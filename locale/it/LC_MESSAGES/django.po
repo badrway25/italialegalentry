@@ -16615,3 +16615,47 @@ msgstr "Un formatore, visto di spalle, scrive su una lavagna a fogli mobili dava
 #: apps/pages/imagery.py
 msgid "Vu d’en haut, un artisan lace une paire de chaussures sur son établi, entre ses outils"
 msgstr "Visto dall’alto, un artigiano allaccia un paio di scarpe sul suo banco di lavoro, tra i suoi attrezzi"
+
+#: apps/pages/content.py
+msgid "Votre porte d’entrée légale vers l’Italie."
+msgstr "La tua porta d’accesso legale all’Italia."
+
+#: apps/pages/content.py
+msgid "Information, orientation et innovation numérique pour une mobilité internationale éclairée."
+msgstr "Informazione, orientamento e innovazione digitale per una mobilità internazionale consapevole."
+
+#: apps/pages/content.py
+msgid "Italy Legal Entry est un projet numérique international et multilingue, conçu pour faciliter l’accès à l’information et orienter les particuliers et les entreprises dans les parcours d’entrée, de séjour et d’intégration légale en Italie."
+msgstr "Italy Legal Entry è un progetto digitale internazionale e multilingue, ideato per facilitare l’accesso alle informazioni e orientare cittadini e imprese nei percorsi di ingresso, soggiorno e integrazione legale in Italia."
+
+#: apps/pages/content.py
+msgid "Je suis un particulier"
+msgstr "Sono un privato"
+
+#: apps/pages/content.py
+msgid "Orientation, parcours et démarches pour entrer et séjourner légalement en Italie."
+msgstr "Orientamento, percorsi e procedure per entrare e soggiornare legalmente in Italia."
+
+#: apps/pages/content.py
+msgid "Je suis une entreprise"
+msgstr "Sono un’azienda"
+
+#: apps/pages/content.py
+msgid "Mobilité internationale du personnel et procédures pour les entreprises."
+msgstr "Mobilità internazionale del personale e procedure per le imprese."
+
+#: apps/pages/content.py
+msgid "Découvrir les parcours légaux"
+msgstr "Scopri i percorsi legali"
+
+#: apps/pages/content.py
+msgid "Demander une assistance"
+msgstr "Richiedi assistenza"
+
+#: templates/pages/home/_hero_brand.html
+msgid "Choisissez votre profil"
+msgstr "Scegli il tuo profilo"
+
+#: apps/pages/content.py
+msgid "Autres acteurs de l’écosystème"
+msgstr "Altri attori dell’ecosistema"

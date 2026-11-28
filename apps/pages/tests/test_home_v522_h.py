@@ -198,7 +198,9 @@ def test_no_line_leaves_the_hero_and_the_orientation_keeps_its_origin_seal(reque
     _response, html = page("/fr/")
     hero = html.split('data-section="hero"', 1)[1].split("</section>", 1)[0]
     assert "he__soglia" not in hero and 'data-sec="soglia"' not in hero
-    assert '<div class="he__statement">' in hero
+    # RESTATED for the owner's mandate and directive of 28 Nov 2026 (ILE-6.1): the statement is the brand hero's, in
+    # both states of the gate
+    assert '<div class="hb__statement">' in hero
     block = _block(html, "orientation")
     # RESTATED under V5.20 for the owner's FINAL HOMEPAGE REBUILD directive of 10 Nov 2026
     # (§10–§11, lane B «il viaggio»): the head, then the journey of four moments; the first moment is its semantic

@@ -1,0 +1,23 @@
+{% load i18n pages_imagery %}{% comment %}8 · THE ECOSYSTEM'S INTRODUCTION (V5.31, the owner's FINAL HOMEPAGE REBUILD §8–§9; lane A). FINAL HOMEPAGE
+VISUAL QA (owner, 11 Nov 2026; point 8 — «too close to the content above, weak hierarchy, paragraph feeling»): a new
+chapter. The statement above (the hero's last row, ONE locked <p>) is set as a chapter head on the page's own split —
+its opening phrase the display line at the reading edge, its continuation (the four notions in the ink) and its
+supporting clause the lighter voice beside it (pages.services.hero_statement; hero.css) — after real air under the
+hero's composition. Under it, on the same split and the warm paper: the one photograph (two people turning the pages
+of the same file — the accompaniment the statement names; its own slot, home.intro, since the precision pass of 11 Nov
+2026 — a lazy body frame, the mask opening from the reading edge) and, beside it, the six actors the statement names as a
+LEDGER — six fine rows, each its own semantic glyph in its own tint and its name, no card, no shadow, no number; two
+columns of rows on a phone. Its heading is for the outline only: the clause above already says «la collaboration
+entre». Adapted from 21st.dev «Comparison Slider with Highlights» (ziegfiroyt/reveal2, id 19262): its media column
+beside a list of icon highlights, without its slider.{% endcomment %}
+<section class="home-intro" aria-labelledby="home-intro-title" data-sec="intro">
+  <div class="container home-intro__grid">
+    <div class="home-intro__media">{% photo "home.intro" "home-intro__foto" %}</div>
+    <div class="home-intro__attori">
+      <h2 class="visually-hidden" id="home-intro-title">{% translate "Une collaboration entre" %}</h2>
+      <ul class="home-intro__lista sez-seq" role="list">
+        {% for actor in d.actors %}<li class="home-intro__attore home-intro__attore--{{ actor.0 }}" data-verb="slide"><span class="home-intro__icona" aria-hidden="true">{% svg_icon actor.1 "icon" %}</span><span class="home-intro__nome">{{ actor.2 }}</span></li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>

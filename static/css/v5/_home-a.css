@@ -71,6 +71,20 @@
   letter-spacing: 0;   /* the opsz-48 cut is spaced for display */
 }
 
+/* ILE-6.1 (owner's mandate, 28 Nov 2026) — the brand hero's gateway line and promise take the same role, 400 only; their
+   sizes and colours are the hero's own sheet's (apps/pages/static/pages/css/hero-brand.css). */
+.page-home :is(.hb__title, .hb__promise, .hb .he__promise) {
+  font-family: var(--f-display-inst);
+  font-weight: 400;
+}
+
+/* on the Arabic home the gateway line — an English line in every language — is set in the Latin sans the page has
+   already loaded: an Arabic page never fetches the home's serif (the route-aware font budget, FONTS_V5.md §1 bis;
+   tests/i18n/test_rtl_browser.py holds the Arabic home's ceiling) */
+[dir="rtl"] .page-home .hb__title {
+  font-family: var(--f-sans-lat);
+}
+
 /* L (--t-home-title): the hero's statement (under the promise at every width; hero.css reads no token of this sheet),
    the orientation's and the ecosystem's statements */
 .page-home :is(.he__apertura, .home-orientation .testa__title, .eco-split__titolo) {

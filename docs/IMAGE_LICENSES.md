@@ -318,6 +318,26 @@ Il logo attuale del sito (tagline «Digital Pathways to Italy» + porta) era
 markup inline di legalitalentry.it in `static/brand/original/logo-mark.svg`. Provenienza,
 anatomia e regole d'uso in `docs/design-v2/BRAND_ASSETS.md`.
 
+**28 novembre 2026 (mandato ILE-6.1).** Il committente ha trasmesso il logo ufficiale completo come raster
+(`logo italy.png`, 640 × 640) e ha chiesto di mostrarlo nell'hero della home al posto del monumento con la
+chiave. In `static/brand/official/`: l'originale (`ile-logo-original.png`), un ritaglio senza perdita
+(`ile-logo.png`, `ile-logo.webp`, 454 × 236) e `PROVENANCE.json`. Nessun pixel è ridisegnato, ricolorato o
+ingrandito. Il brief vale come conferma dell'intenzione di usare il logo; un'approvazione formale scritta non è
+agli atti. La tagline resta nella lista `apps/cms/forbidden.py` come testo: compare solo dentro l'immagine,
+il cui `alt` è «Italy Legal Entry». Il raster è piccolo: per stampa e grandi schermi serve un originale
+vettoriale o ad alta risoluzione.
+
+Con la direttiva dello stesso giorno il logo apre la home in **entrambi gli stati del gate G3**: l'apertura del gate
+cambia i testi dell'hero (i testi prescritti di Fase 3 prendono il loro posto), mai il simbolo. Il monumento con la
+chiave non è più disegnato da alcuna pagina pubblica.
+
+Ingrandimento conservativo: valutato e scartato il 28 novembre 2026. Un ricampionamento 2× del ritaglio (Lanczos e
+bicubico), confrontato in Chromium a densità 2 con il ritaglio originale lasciato scalare dal browser, non mostra alcun
+dettaglio in più — è la stessa interpolazione — e raddoppia il peso. Il logo non è quindi mai disegnato più largo dei
+suoi 454 px, e a densità 1 nessun suo pixel è stirato (`apps/pages/tests/test_browser.py`).
+**Materiale da recuperare dal committente:** l'originale vettoriale (SVG, AI o PDF) oppure un raster di almeno
+1 800 px di base, per gli schermi ad alta densità e per la stampa.
+
 ### 7.1 Fotografia del committente
 
 | Campo | Valore |

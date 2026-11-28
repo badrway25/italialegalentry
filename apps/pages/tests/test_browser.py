@@ -104,7 +104,12 @@ def test_homepage_loads_nothing_outside_the_site(browser, live_server, seeded):
         assert photos and len(others) == 1 and "/static/img/photos/orientation-ecran-" in others[0], photos
         manifest = (Path(settings.BASE_DIR) / "static" / "img" / "photos" / "manifest.json").read_text("utf-8")
         assert '"orientation-ecran' in manifest, "the frame's provenance is recorded"
-        assert len([u for u in requests if "/static/brand/v5/doorway-arch-" in u]) == 1, "the door, once"
+        # RESTATED for the owner's mandate of 28 Nov 2026 (ILE-6.1; it replaces «the door, once»): with gate G3 closed
+        # the home opens on the brand hero — the official logo is asked for once (the preload and the <picture> name
+        # one file), the door's photograph not at all, and the hero's own photographs are the two doors'
+        assert len([u for u in requests if "/static/brand/official/ile-logo." in u]) == 1, "the logo, once"
+        assert not [u for u in requests if "/static/brand/v5/doorway-arch-" in u], "no door behind the brand hero"
+        assert len([u for u in photos if "/static/img/photos/hero/he-" in u]) == 2, "the two doors' photographs"
     finally:
         context.close()
 
@@ -156,8 +161,12 @@ def test_forum_banner_stays_without_javascript(browser, live_server, seeded, bef
         # Without JavaScript the hero is its rested picture, and its four origins are the page's visible entrances at
         # 1280: the doors under the hero are not drawn there (the hero's review fix, W2-D, 9 October 2026 —
         # hero.css), but they stay in the document, the page's structure.
-        assert page.locator(".he-origin__link").count() == 4
-        assert page.locator(".he-origin__link").first.is_visible()
+        # RESTATED for the owner's mandate of 28 Nov 2026 (ILE-6.1): the brand hero needs no script — the logo and its
+        # four audiences (the two doors, the two quieter links) are there at rest; the register is still not drawn
+        audiences = page.locator("[data-section='hero'] a[data-aud]")
+        assert audiences.count() == 4
+        assert all(audiences.nth(i).is_visible() for i in range(4))
+        assert page.locator(".hb__logo").is_visible()
         assert not page.locator(".home-entrances").is_visible()
     finally:
         context.close()
@@ -203,10 +212,19 @@ def test_the_four_entrances_are_a_quay_and_the_dark_chapters_are_deliberate(brow
         # the phone below is where the register is the only copy of the sentences.
         hidden = page.evaluate("getComputedStyle(document.querySelector('.home-entrances')).display")
         assert hidden == "none", "under the hero at 1440 the register repeats the hero's four: not drawn"
-        glosses = page.evaluate(
-            "Array.from(document.querySelectorAll('.he-origin__gloss')).map(e => e.getBoundingClientRect().width)"
+        # RESTATED for the owner's mandate of 28 Nov 2026 (ILE-6.1; it replaces «the hero's four sentences are drawn
+        # on the desktop»): the brand hero draws the four audiences — individuals and businesses as its two doors,
+        # each with its sentence, institutions and universities as two quieter links — so the register stays undrawn
+        audiences = page.evaluate(
+            """() => Array.from(document.querySelectorAll("[data-section='hero'] a[data-aud]"))
+                 .map(a => [a.dataset.aud, a.getBoundingClientRect().width])"""
         )
-        assert len(glosses) == 4 and all(w > 100 for w in glosses), "the hero's four sentences are drawn on the desktop"
+        assert [name for name, _width in audiences] == ["person", "company", "institution", "university"], audiences
+        assert all(width >= 44 for _name, width in audiences), audiences
+        glosses = page.evaluate(
+            "Array.from(document.querySelectorAll('.hb-door__gloss')).map(e => e.getBoundingClientRect().width)"
+        )
+        assert len(glosses) == 2 and all(w > 100 for w in glosses), "the two doors' sentences are drawn on the desktop"
 
         # V5.22 (SECTION_SYSTEM_V2 §1 rule 5: «one night band per page below the header (the home excepted: hero niche,
         # pilot panorama, reserved row)»; V5.20 strict rule): the sections' night grounds, the same ceiling of two
@@ -216,7 +234,9 @@ def test_the_four_entrances_are_a_quay_and_the_dark_chapters_are_deliberate(brow
         # at its end (HERO_FINAL.md §2); the midnight bands of the page start under it.
         first = page.evaluate("document.querySelector(\".sez[data-ground='night']\")?.getAttribute('data-section')")
         assert first != "hero", "the hero is a light wall with a night niche, not a midnight band"
-        assert page.locator("[data-section='hero'] .he-niche").count() == 1
+        # ILE-6.1: the brand hero is the page's own light ground — no night niche in it
+        assert page.locator("[data-section='hero'][data-hero-brand]").count() == 1
+        assert page.locator("[data-section='hero'] .he-niche").count() == 0
     finally:
         context.close()
 
@@ -232,10 +252,10 @@ def test_the_four_entrances_are_a_quay_and_the_dark_chapters_are_deliberate(brow
             """() => { const cw = document.documentElement.clientWidth;
               return {register: getComputedStyle(document.querySelector('.home-entrances')).display,
                       page: document.documentElement.scrollWidth - cw,
-                      links: [...document.querySelectorAll('.he-origin__link')].map((a) => {
+                      links: [...document.querySelectorAll("[data-section='hero'] a[data-aud]")].map((a) => {
                         const r = a.getBoundingClientRect();
                         return {w: r.width, h: r.height, inside: r.left >= -0.5 && r.right <= cw + 0.5,
-                                href: a.getAttribute('href'), named: !!a.getAttribute('aria-labelledby')}; })}; }"""
+                                href: a.getAttribute('href'), named: a.textContent.trim().length > 0}; })}; }"""
         )
         assert doors["register"] == "none", "the register repeats the hero's four doors: not drawn on a phone either"
         assert len(doors["links"]) == 4, doors
@@ -243,10 +263,12 @@ def test_the_four_entrances_are_a_quay_and_the_dark_chapters_are_deliberate(brow
             assert door["href"] and door["named"] and door["inside"], ("a door of the hero, whole in the page", door)
             assert door["w"] >= 44 and door["h"] >= 44, ("a door is a target a thumb reaches", door)
         assert doors["page"] <= 0, doors
+        # ILE-6.1: the two doors' names, never under the reading size
         words = page.evaluate(
-            "Array.from(document.querySelectorAll('.he-origin__word')).map(e => getComputedStyle(e).fontSize)"
+            "Array.from(document.querySelectorAll('.hb-door__label'))"
+            ".map(e => parseFloat(getComputedStyle(e).fontSize))"
         )
-        assert words == ["16px"] * 4, words
+        assert len(words) == 2 and all(size >= 16 for size in words), words
     finally:
         context.close()
 
@@ -335,371 +357,343 @@ def test_the_homepage_with_the_forum_banner_fits_every_width(
         context.close()
 
 
-_HERO_GEOMETRY = """() => {
-  const q = (s) => document.querySelector(s);
+_BRAND_GEOMETRY = """() => {
+  const q = (s) => document.querySelector(s), all = (s) => Array.from(document.querySelectorAll(s));
   const R = (el) => {
     const b = el.getBoundingClientRect();
     return {x: b.left, y: b.top, w: b.width, h: b.height, r: b.right, b: b.bottom};
   };
-  const lines = (el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight));
-  const door = R(q('.he-door')), niche = R(q('.he-niche')), hero = R(q('.he'));
-  const pathWall = q('.he-path--wall') && R(q('.he-path--wall')), rail = q('.he-rail') && R(q('.he-rail'));
-  const vw = document.documentElement.clientWidth, rtl = getComputedStyle(q('.he')).direction === 'rtl';
-  // an element's distance from the window's reading-start edge: what «stands on one column» compares
+  const vw = document.documentElement.clientWidth, hero = q('[data-hero-brand]');
+  const rtl = getComputedStyle(hero).direction === 'rtl';
+  // an element's distance from the window's reading-start edge, and from its reading-end edge: what «stands on one
+  // column» compares, in both directions
   const start = (el) => (el ? (rtl ? vw - R(el).r : R(el).x) : null);
-  const all = (s) => Array.from(document.querySelectorAll(s));
+  const end = (el) => (el ? (rtl ? R(el).x : vw - R(el).r) : null);
+  // a sentence: its box, and whether it is in the document for everyone (never display: none, never aria-hidden)
+  const said = (el) => {
+    const cs = getComputedStyle(el), r = R(el);
+    return {display: cs.display, w: r.w, h: r.h, text: el.textContent.trim().length, size: parseFloat(cs.fontSize),
+            hidden: el.closest('[aria-hidden="true"]') !== null};
+  };
+  const doors = all('.hb-door__link'), body = q('.hb .he__body') || q('.hb__body');
   return {
-    vw, vh: innerHeight, rtl, variant: q('.he').dataset.heroVariant,
-    hero, niche, door, pathWall, rail, promise: R(q('.he__promise')),
-    plates: all('.he-plate').map(e => R(e).w),
-    plateBoxes: all('.he-plate').map(R),
-    columns: all('.he-origin').map(e => R(e).w),
-    tiles: all('.he-origin__link').map(R),
-    glossLines: all('.he-origin__gloss').map(lines),
-    glossTops: all('.he-origin__gloss').map(e => R(e).y),
-    // the precision pass of 11 Nov 2026: the sentence over its plate — its box, whether it is drawn at rest, and that
-    // it is in the document (never display: none, never hidden from assistive technology)
-    // (its resting rise — the `translate` it leaves as it appears — is taken out: the box is where it is DRAWN)
-    glossBoxes: all('.he-origin__gloss').map(e => { const r = R(e);
-      const rise = parseFloat(getComputedStyle(e).translate.split(' ')[1]) || 0;
-      return {...r, y: r.y - rise, b: r.b - rise, rise}; }),
-    glossRest: all('.he-origin__gloss').map(e => { const cs = getComputedStyle(e); return {
-      opacity: +cs.opacity, display: cs.display, visibility: cs.visibility, text: e.textContent.trim().length,
-      hidden: e.closest('[aria-hidden="true"]') !== null,
-      described: e.closest('.he-origin').querySelector('a').getAttribute('aria-describedby')
-        .split(' ').includes(e.id) }; }),
-    wordTops: all('.he-origin__word').map(e => R(e).y),
-    nodes: all('.he-station__node').map(R),
-    labels: all('.he-station__label').map(R),
-    body: R(q('.he__body')),
+    vw, vh: innerHeight, rtl, variant: hero.dataset.heroVariant, over: document.documentElement.scrollWidth - vw,
+    header: R(q('.site-header')).b,
+    h1: all('h1').map((h) => ({h: R(h).h, hidden: h.closest('[aria-hidden="true"]') !== null})),
+    logo: R(q('.hb__logo')), natural: q('.hb__logo').naturalWidth, title: R(q('.hb__title')),
+    face: getComputedStyle(q('.hb__title')).fontFamily.split(',')[0].replace(/"/g, '').trim(),
     edges: {
-      logo: start(q('.site-header .brand')), promise: start(q('.he__promise')), plate: start(q('.he-plate')),
-      body: start(q('.he__body')), chapter: start(q('.sez:not(.home-entrances) .testa__title')),
+      letterhead: start(q('.site-header .brand')), title: start(q('.hb__title')), route: start(q('.hb__route')),
+      door: start(doors[0]), body: start(body), chapter: start(q('.sez:not(.home-entrances) .testa__title')),
+      markEnd: end(q('.hb__logo')), doorEnd: end(doors[doors.length - 1]),
     },
-    lead: q('.he__lead') && {
-      display: getComputedStyle(q('.he__lead')).display, size: getComputedStyle(q('.he__lead')).fontSize,
-    },
-    railStart: rail && getComputedStyle(q('.he-rail')).borderInlineStartWidth,
+    doors: doors.map(R), glosses: all('.hb-door__gloss').map(said), lead: q('.hb__lead') && said(q('.hb__lead')),
+    nodes: all('.hb .he-station__node').map(R), labels: all('.hb .he-station__label').map(R), body: R(body),
+    audiences: all("[data-section='hero'] a[data-aud]").map((a) => ({...R(a), aud: a.dataset.aud})),
+    partners: all('.hb-partner').map((li) => {
+      const g = li.querySelector('.hb-partner__gloss');
+      return {top: R(li.querySelector('a')).y, gloss: g ? said(g) : null};
+    }),
   };
 }"""
 
 
-def _sentences_rise_over_their_plates(g, cell):
-    """RESTATED under V5.20 for the owner's FINAL HOMEPAGE PRECISION PASS of 11 Nov 2026 (§1–§3: «the four accesses
-    must NOT show their description permanently»). Old invariant: no sentence over five lines, the four sentences on
-    one line under the words. New invariant, the same care for the row with the owner's reading: at rest the row is
-    the photograph and the word — the four WORDS share a line —, each sentence is in the document, in its link's
-    description, never display: none, never hidden from assistive technology, not drawn at rest, and its box lies
-    WHOLE inside its own plate (so however many lines it takes, it never runs past its photograph or moves the row)."""
-    assert max(g["wordTops"]) - min(g["wordTops"]) <= 1, (cell, "the four words share a line", g["wordTops"])
-    for rest, box, plate in zip(g["glossRest"], g["glossBoxes"], g["plateBoxes"], strict=True):
-        assert rest["text"] > 20 and rest["described"] and not rest["hidden"], (cell, rest)
-        assert rest["display"] != "none" and rest["visibility"] == "visible" and rest["opacity"] == 0, (cell, rest)
-        assert box["x"] >= plate["x"] - 1 and box["r"] <= plate["r"] + 1, (cell, "inside its plate", box, plate)
-        assert box["y"] >= plate["y"] - 1 and abs(box["b"] - plate["b"]) <= 1, (cell, "on its plate's foot", box, plate)
-        assert 0 <= box["rise"] <= 8, (cell, "it rises a few pixels, never a jump", box)
+def _brand_still(browser, live_server, width, height, lang="fr"):
+    """The brand hero's measures on the settled still (reduced motion: no movement to wait for)."""
+    context = browser.new_context(
+        viewport={"width": width, "height": height}, device_scale_factor=1, reduced_motion="reduce"
+    )
+    page = context.new_page()
+    try:
+        page.goto(live_server.url + f"/{lang}/", wait_until="networkidle")
+        page.wait_for_selector(".hb__logo")
+        return page.evaluate(_BRAND_GEOMETRY)
+    finally:
+        context.close()
 
 
 def test_the_hero_holds_its_geometry(browser, live_server, phase3_live):
     """
-    The hero's geometry, on the settled still (reduced motion: no movement to wait for), Phase 3 (the stations drawn).
+    The hero's geometry, on the settled still (reduced motion: no movement to wait for), Phase 3 (the route drawn).
 
-    What the review fix of 9 October 2026 measured and closed (design V5.4, W2-D;
-    docs/design-v5/QA/v54/w2-d/NOTES.md §7), held: the wall takes the page (it starts at the page's pad, whatever the
-    chrome's column), the composition keeps the hero's height (the fold shows the description's first line, 48 px at
-    1440 × 900), the door stands on the niche's floor with the path on its springing, the plates are 180 px or more
-    and no sentence is over five lines at 1440. And two defects of the port that two smokes had not seen: the
-    product's list reset took the stations' start padding, which left the phone rail's nodes off the rail and Maroc's
-    disc off the compact desktop's path.
+    RESTATED for the owner's directive of 28 Nov 2026 (ILE-6.1: «the official logo in every public configuration,
+    whatever gate G3 says»; it replaces the door hero's geometry — the wall, the niche, the door on its floor, the path
+    on the door's springing, the four plates). What that test protected is held for the brand hero, which now opens the
+    home in both states of the gate:
+    - ONE reading edge: the gateway line, the route, the first door and the description start where the chapter under
+      the hero starts — the page's pad below 75 rem, the container's content edge from there (the review's M1) — and
+      the letterhead keeps its own shell (V5.29);
+    - the page has one h1, the locked name, kept without a box: the mark beside it draws the name at every width;
+    - the mark is never drawn wider than its own pixels; from 64 rem it ends on the column's end edge, and at 1440 it
+      is drawn at its own size;
+    - the route is six stations on one line, in their prescribed order: across the page from 64 rem (the origin on
+      the reading edge, each label under its node), down the reading edge below it (each label beside its node) — in
+      both directions;
+    - the two doors are one height side by side from 64 rem, one over the other below it; the description closes the
+      hero; the two quieter entries carry their prescribed sentences.
     """
-
-    def still(width, height, lang="fr"):
-        context = browser.new_context(
-            viewport={"width": width, "height": height}, device_scale_factor=1, reduced_motion="reduce"
-        )
-        page = context.new_page()
-        page.goto(live_server.url + f"/{lang}/", wait_until="networkidle")
-        page.wait_for_selector(".he.is-ajar")
-        try:
-            return page.evaluate(_HERO_GEOMETRY)
-        finally:
-            context.close()
-
-    g = still(1440, 900)
-    assert abs(g["promise"]["x"] - 32) <= 1, "the wall starts at the page's pad"
-    assert abs(g["niche"]["r"] - g["vw"]) <= 1, "the niche bleeds to the page's far edge"
-    assert abs(g["niche"]["b"] - (g["vh"] - 48)) <= 1, "the composition keeps the hero's height: a 48 px peek"
-    assert g["body"]["y"] >= g["niche"]["b"] - 1 and g["body"]["y"] < g["vh"], "the description opens at the fold"
-    assert abs((g["niche"]["b"] - g["door"]["b"]) - 16) <= 1, "the door stands 16 px above the niche's floor"
-    springing = g["door"]["y"] + g["door"]["h"] * 176 / 456
-    assert abs((g["pathWall"]["y"] + g["pathWall"]["h"] / 2) - springing) <= 1, "the path is on the door's springing"
-    assert all(w >= 180 for w in g["plates"]), g["plates"]
-    _sentences_rise_over_their_plates(g, (1440, 900))
-
-    g = still(1024, 768)
-    maroc, path = g["nodes"][0], g["pathWall"]
-    assert abs((maroc["x"] + maroc["w"] / 2) - path["x"]) <= 1.5, "Maroc's disc is centred on the path's start"
-    assert abs((maroc["y"] + maroc["h"] / 2) - (path["y"] + path["h"] / 2)) <= 1.5
-
-    # The owner's FINAL CLOSURE PASS of 12 Nov 2026 (a new invariant): the compact desktop (1024–1279) in a tall window
-    # left 175–190 px of wall above the promise (1215 × 1050) — the composition now keeps at most 48rem of height there:
-    # the promise starts 40–112 px under the letterhead at every height, the door still hangs on the path by its
-    # springing and stands inside the niche on at least its 16 px floor
-    for lang in ("fr", "ar"):
-        for width, height in ((1024, 1050), (1200, 1050), (1279, 900), (1279, 1050)):
-            g, cell = still(width, height, lang), (lang, width, height)
-            assert 40 <= g["promise"]["y"] - g["hero"]["y"] <= 112, (cell, g["promise"]["y"] - g["hero"]["y"])
-            springing = g["door"]["y"] + g["door"]["h"] * 176 / 456
-            path_y = g["pathWall"]["y"] + g["pathWall"]["h"] / 2
-            assert abs(path_y - springing) <= 1, (cell, "the path on the springing")
-            assert g["door"]["b"] <= g["niche"]["b"] - 15, (cell, "the door stands on the niche's floor")
-
-    for lang in ("fr", "ar"):
-        g = still(390, 844, lang)
-        # the rail is the start edge of an L-shaped box (the rail, its corner, the floor line to the door)
-        rail_x = g["rail"]["r"] if g["rtl"] else g["rail"]["x"]
-        assert len(g["nodes"]) == 6
-        for node, label in zip(g["nodes"], g["labels"]):
-            assert abs((node["x"] + node["w"] / 2) - rail_x) <= 1.5, (lang, "a station's node stands on the rail")
-            gap = (node["x"] - label["r"]) if g["rtl"] else (label["x"] - node["r"])
-            assert 6 <= gap <= 14, (lang, "the label stands beside its node, clear of the rail", gap)
-
-    # The senior review's M1 (9 October 2026; NOTES.md «Review fixes»). Up to 1535 px the wall needs the page: its four
-    # columns are 196 px at 1440 × 900 with the wall at the page's pad. From 1536 px four such columns fit between the
-    # container's content edge and the niche, and the hero stands on the page's column: the promise, the first plate,
-    # the description and the chapter under it start where the letterhead's logo starts (the promise stood 248 px left
-    # of the logo at 1920 × 1080). There the plate is as wide as its column (no sentence runs past its photograph), the
-    # row of four fits the hero's height with air under it, and no sentence is over five lines. 1536 × 960 is the cell
-    # where the wall caps the niche: its columns are the minimum, 192 px — «Universités & Formation →» needs 187.5 px
-    # of column to keep its arrow on its line, and a classic scrollbar (which this browser does not draw) takes 2 px of
-    # each column, because the cap is read in vw and the grid in %: at 188 px the word took two lines under one.
-    # V5.29 («layout & brand refinement» §2, the owner's 6 Nov 2026; amended under V5.20): the letterhead stands on the
-    # wider shell (--site-shell-max, the column + 10rem), so the logo starts OUTSIDE the page's column — at least 80 px
-    # out, never closer than the 40 px gutter to the window. The hero still stands on the page's column: the promise,
-    # the first plate, the description and the chapter under it share ONE edge, the column's (the chapter's head), as
-    # they shared the logo's when the logo stood on the column.
-    for lang in ("fr", "ar"):
-        for width, height in ((1536, 864), (1536, 960), (1920, 1080)):
-            g, cell = still(width, height, lang), (lang, width, height)
-            edge = g["edges"]["chapter"]
-            assert edge > 100, cell
-            logo = g["edges"]["logo"]
-            assert 38.5 <= logo <= edge - 79, (cell, "the logo stands on the shell, out of the column", g["edges"])
-            for name in ("promise", "plate", "body"):
-                assert abs(g["edges"][name] - edge) <= 1.5, (cell, name, g["edges"])
-            far = g["niche"]["x"] if g["rtl"] else g["vw"] - g["niche"]["r"]
-            assert abs(far) <= 1, (cell, "the niche keeps the far edge of the window")
-            for plate, column in zip(g["plateBoxes"], g["columns"]):
-                assert abs(plate["w"] - column) <= 1, (cell, "a plate is as wide as its column", plate["w"], column)
-                assert 2 / 3 - 0.01 <= plate["h"] / plate["w"] <= 5 / 4 + 0.01, (cell, "between 3 : 2 and 4 : 5")
-            assert min(g["columns"]) >= 191.5, (cell, g["columns"])
-            _sentences_rise_over_their_plates(g, cell)
-            assert max(tile["b"] for tile in g["tiles"]) <= g["niche"]["b"] - 8, (cell, "the row fits the composition")
-            assert g["body"]["y"] >= g["niche"]["b"] - 1, (cell, "the niche stands on the composition's bottom edge")
-
-    # …and at every desktop width the description stands on the page's column, under the composition (below 1536 px
-    # the wall keeps the page's pad: the two edges differ there, by design); the four sentences share a line at 1440
-    # and at 1280 too — the fourth word and its arrow took two lines (the review's m2).
-    for width, height in ((1440, 900), (1280, 800)):
-        g = still(width, height)
-        assert abs(g["promise"]["x"] - 32) <= 1, (width, "the wall still takes the page")
-        # V5.29 §2: the logo on the shell's 40 px gutter, out of the column the description and the chapter share
-        assert abs(g["edges"]["logo"] - 40) <= 1.5 and g["edges"]["logo"] < g["edges"]["body"] - 40, (width, g["edges"])
-        assert abs(g["edges"]["body"] - g["edges"]["chapter"]) <= 1.5, (width, g["edges"])
-        _sentences_rise_over_their_plates(g, (width, height))
-
-
-def test_the_interim_hero_on_a_phone_keeps_its_four_tiles_in_the_first_screen(browser, live_server, seeded):
-    """
-    Gate G3 closed — what the site shows today: no station may be drawn (the senior review's M3).
-
-    The phone band kept its rail, so half of the night was empty but for an L-shaped gold line, and the taller
-    statement (eyebrow, title, lead) pushed the tiles out of the first screen: 2 / 4 at 360 × 800 and 390 × 664, none at
-    360 × 640. No rail where there is no station: the door stands in the middle of the band, on the spine's axis, on a
-    floor line that runs from pad to pad; the lead is not drawn (the description says it one swipe lower); the door is
-    sized by the window's height. On the desktop the lead is read at the reading size.
-    """
-
-    def still(width, height, lang="fr"):
-        context = browser.new_context(
-            viewport={"width": width, "height": height}, device_scale_factor=1, reduced_motion="reduce"
-        )
-        page = context.new_page()
-        page.goto(live_server.url + f"/{lang}/", wait_until="networkidle")
-        page.wait_for_selector(".he.is-ajar")
-        try:
-            return page.evaluate(_HERO_GEOMETRY)
-        finally:
-            context.close()
-
-    cells = ((360, 640, "fr"), (390, 664, "fr"), (360, 800, "fr"), (390, 844, "fr"), (390, 844, "ar"))
+    cells = (
+        (1440, 900, "fr"),
+        (1440, 900, "ar"),
+        (1920, 1080, "fr"),
+        (1279, 900, "fr"),
+        (1024, 768, "fr"),
+        (768, 1024, "fr"),
+        (390, 844, "fr"),
+        (390, 844, "ar"),
+    )
     for width, height, lang in cells:
-        g, cell = still(width, height, lang), (width, height, lang)
-        assert g["variant"] == "interim" and g["nodes"] == [], cell
-        lowest = max(tile["b"] for tile in g["tiles"])
-        assert len(g["tiles"]) == 4 and lowest <= g["vh"], (cell, "4 / 4 tiles in the first screen", lowest)
-        assert abs((g["door"]["x"] + g["door"]["w"] / 2) - g["vw"] / 2) <= 1, (cell, "the door on the spine's axis")
-        assert g["railStart"] == "0px", (cell, "no rail without a station: the floor line alone")
-        assert abs(g["rail"]["x"] - 16) <= 1 and abs(g["rail"]["r"] - (g["vw"] - 16)) <= 1, (cell, "from pad to pad")
-        assert g["lead"]["display"] == "none", (cell, "the lead is not drawn on a phone")
-        assert g["hero"]["w"] <= g["vw"], cell
+        g, cell = _brand_still(browser, live_server, width, height, lang), (width, height, lang)
+        edges, wide = g["edges"], width >= 1024
+        assert g["variant"] == "phase3" and g["over"] <= 0, cell
+        assert len(g["h1"]) == 1 and g["h1"][0]["h"] == 0 and not g["h1"][0]["hidden"], (cell, g["h1"])
+        for part in ("title", "route", "door", "body"):
+            assert abs(edges[part] - edges["chapter"]) <= 1.5, (cell, part, "one reading edge", edges)
+        assert g["logo"]["w"] <= g["natural"] + 0.5 and g["natural"] == 454, (cell, g["logo"])
+        if wide:
+            assert abs(edges["markEnd"] - edges["doorEnd"]) <= 1.5, (cell, "the mark ends on the column's end", edges)
 
-    g = still(1440, 900)
-    assert g["lead"]["display"] != "none" and g["lead"]["size"] == "17px", g["lead"]
+        nodes, labels = g["nodes"], g["labels"]
+        assert len(nodes) == 6 and len(labels) == 6, cell
+        # a node's centre, as a distance from the reading-start edge
+        centre = [(g["vw"] - (n["x"] + n["w"] / 2)) if g["rtl"] else (n["x"] + n["w"] / 2) for n in nodes]
+        if wide:
+            assert max(n["y"] for n in nodes) - min(n["y"] for n in nodes) <= 1, (cell, "one line across the page")
+            assert centre == sorted(centre), (cell, "in their prescribed order, from the reading edge", centre)
+            origin = centre[0] - nodes[0]["w"] / 2
+            assert abs(origin - edges["title"]) <= 1.5, (cell, "the origin on the reading edge", origin, edges)
+            for node, label in zip(nodes, labels, strict=True):
+                assert 4 <= label["y"] - node["b"] <= 16, (cell, "a label under its node", node, label)
+        else:
+            assert max(centre) - min(centre) <= 1, (cell, "one line down the reading edge", centre)
+            assert abs(centre[0] - edges["route"]) <= 1.5, (cell, "the nodes on the line", centre, edges)
+            assert [n["y"] for n in nodes] == sorted(n["y"] for n in nodes), (cell, "in their prescribed order")
+            for node, label in zip(nodes, labels, strict=True):
+                gap = (node["x"] - label["r"]) if g["rtl"] else (label["x"] - node["r"])
+                assert 6 <= gap <= 14, (cell, "a label beside its node", gap)
+
+        first, second = g["doors"]
+        assert first["h"] >= 44 and second["h"] >= 44, cell
+        if wide:
+            assert abs(first["y"] - second["y"]) <= 1 and abs(first["h"] - second["h"]) <= 1, (cell, "one height")
+        else:
+            assert second["y"] >= first["b"], (cell, "one over the other below the desktop")
+        assert g["body"]["y"] >= max(first["b"], second["b"]), (cell, "the description closes the hero")
+        # the gateway line: the home's serif — on the Arabic home the Latin sans the page has already loaded (an
+        # Arabic page never fetches the serif: tests/i18n/test_rtl_browser.py holds its ceiling)
+        assert g["face"] == ("Host Grotesk" if lang == "ar" else "ILE Serif"), (cell, g["face"])
+        partners = g["partners"]
+        assert len(partners) == 2 and all(p["gloss"] and p["gloss"]["h"] > 10 for p in partners), (cell, partners)
+        if width >= 640:
+            assert abs(partners[0]["top"] - partners[1]["top"]) <= 1, (cell, "the two names on one line", partners)
+
+    g = _brand_still(browser, live_server, 1440, 900)
+    assert abs(g["logo"]["w"] - 454) <= 0.5, ("at 1440 the mark is drawn at its own size", g["logo"])
+    # V5.29 §2: the letterhead on the shell's 40 px gutter, out of the column the hero and the chapter share
+    edges = g["edges"]
+    assert abs(edges["letterhead"] - 40) <= 1.5 and edges["letterhead"] < edges["body"] - 40, edges
 
 
-_PRESSED = "document.querySelector('.he-origin__link').classList.contains('is-pressed')"
-_FLOWING = "document.querySelector('[data-he]').classList.contains('is-flowing')"
-_PAST_THE_HERO = "window.scrollTo(0, document.querySelector('[data-he]').offsetHeight + 600)"
-_FINGER_LOG = """() => {
+@pytest.mark.parametrize("gate", ["closed", "open"])
+def test_the_hero_on_a_phone_keeps_its_logo_and_its_two_doors_in_the_first_screen(
+    request, browser, live_server, seeded, gate
+):
+    """
+    Gate G3 closed — what the site shows today: no station may be drawn (the senior review's M3) — and gate G3 open.
+
+    RESTATED for the owner's mandate and directive of 28 Nov 2026 (ILE-6.1 §10: «the hero must show the original logo
+    clearly, on a smartphone too»; it replaces the door hero's interim invariant, «4 / 4 tiles in the first screen, the
+    door on the spine's axis, a floor line from pad to pad»). In BOTH states of the gate the brand hero on a phone
+    keeps the official logo — whole, under the header, in its own ratio and never wider than its own pixels —, the
+    gateway line and BOTH doors in the first screen, from 320 x 568 up; with the gate open the route follows the
+    doors. Each door's sentence (and, gate closed, the lead) is always in the document and never hidden from assistive
+    technology: drawn at rest on a tall phone, not drawn on a short one (the description says it one swipe lower).
+    The four audiences are four targets a thumb reaches, whole in the page, and nothing scrolls sideways. On the
+    desktop the lead is read at a reading size and the logo is drawn at its own size.
+    """
+    if gate == "open":
+        request.getfixturevalue("phase3_live")
+    cells = (
+        (320, 568, "fr"),
+        (360, 640, "fr"),
+        (390, 664, "fr"),
+        (360, 800, "fr"),
+        (390, 844, "fr"),
+        (390, 844, "it"),
+        (390, 844, "ar"),
+    )
+    for width, height, lang in cells:
+        g, cell = _brand_still(browser, live_server, width, height, lang), (gate, width, height, lang)
+        assert g["variant"] == ("phase3" if gate == "open" else "interim"), cell
+        assert len(g["nodes"]) == (6 if gate == "open" else 0), (cell, "no station while the gate is closed")
+        logo = g["logo"]
+        assert logo["y"] >= g["header"] - 1 and logo["b"] <= g["title"]["y"], (cell, "the logo, whole, over the line")
+        assert 200 <= logo["w"] <= g["natural"] == 454, (cell, "clear on a phone, never wider than its pixels", logo)
+        assert abs(logo["w"] / logo["h"] - 454 / 236) < 0.02, (cell, "in its own ratio", logo)
+        lowest = max(door["b"] for door in g["doors"])
+        assert len(g["doors"]) == 2 and lowest <= g["vh"], (cell, "2 / 2 doors in the first screen", lowest)
+        if gate == "open":
+            assert min(node["y"] for node in g["nodes"]) >= lowest, (cell, "on a phone the route follows the doors")
+        assert len(g["glosses"]) == 2 and (gate == "open" or g["lead"]), cell
+        short = height <= 736
+        for sentence in [*g["glosses"], *([g["lead"]] if g["lead"] else [])]:
+            assert sentence["display"] != "none" and not sentence["hidden"] and sentence["text"] > 20, (cell, sentence)
+            if short:
+                assert sentence["w"] <= 1.5 and sentence["h"] <= 1.5, (cell, "not drawn on a short phone", sentence)
+            else:
+                assert sentence["w"] > 100 and sentence["h"] > 10, (cell, "drawn at rest", sentence)
+        assert [a["aud"] for a in g["audiences"]] == ["person", "company", "institution", "university"], cell
+        for a in g["audiences"]:
+            assert a["w"] >= 44 and a["h"] >= 44, (cell, "a target a thumb reaches", a)
+            assert a["x"] >= -0.5 and a["r"] <= g["vw"] + 0.5, (cell, "whole in the page", a)
+        assert g["over"] <= 0, cell
+
+    g = _brand_still(browser, live_server, 1440, 900)
+    assert abs(g["logo"]["w"] - 454) <= 0.5, ("on the desktop the logo at its own size", g["logo"])
+    if gate == "closed":
+        assert g["lead"]["display"] != "none" and g["lead"]["size"] >= 17, g["lead"]
+
+
+_GESTURE_LOG = """() => {
   window.__log = [];
-  const hero = document.querySelector('[data-he]'), tile = document.querySelector('.he-origin__link');
-  const note = (what) => window.__log.push([performance.now(), what]);
-  for (const type of ['pointerdown', 'pointerup', 'pointercancel']) tile.addEventListener(type, () => note(type), true);
-  const watch = (el, name) => new MutationObserver(() => note(name + ':' + el.className))
+  const hero = document.querySelector('[data-hero-brand]'), door = document.querySelector('.hb-door__link');
+  const watch = (el, name) => new MutationObserver(() => window.__log.push(name + ':' + el.className))
     .observe(el, { attributes: true, attributeFilter: ['class'] });
   watch(hero, 'hero');
-  watch(tile, 'tile');
-  document.addEventListener('click', (event) => event.preventDefault(), true);
+  watch(door, 'door');
 }"""
+_TIMED_ANIMATIONS = """() => document.getAnimations().filter((a) => {
+  const timed = !a.timeline || a.timeline instanceof DocumentTimeline;
+  const forever = a.effect && a.effect.getComputedTiming().iterations === Infinity;
+  return forever || timed;
+}).map((a) => [a.animationName || a.constructor.name, a.playState])"""
+_PAST_THE_HERO = "window.scrollTo(0, document.querySelector('[data-hero-brand]').offsetHeight + 600)"
+
+
+def _timed_animations_left(page):
+    """The time-based animations still applied once the entrances have had the time to end (read by a function, never
+    by a polled expression: the page's CSP has no 'unsafe-eval')."""
+    left = page.evaluate(_TIMED_ANIMATIONS)
+    for _ in range(20):
+        if not left:
+            break
+        page.wait_for_timeout(300)
+        left = page.evaluate(_TIMED_ANIMATIONS)
+    return left
 
 
 def test_a_finger_on_the_tiles_scrolls_without_a_press_and_taps_with_one(browser, live_server, phase3_live):
     """
-    A finger on the hero's tiles (touch synthesised through the DevTools protocol; the senior review's M2 and M4).
+    A finger on the hero's doors (touch synthesised through the DevTools protocol; the senior review's M2 and M4).
 
-    The four tiles are the bottom fifth of a phone's first screen, where a thumb starts the scroll: a flick that began
-    on one flashed its pressed ground, its chip in colour and a bead on the spine, because the press was set at
-    `pointerdown`. It is armed 100 ms after the finger lands — the browser cancels a scroll's pointer sooner — or at
-    once when the finger lifts before that: a scroll shows nothing, a tap shows its press and sends its light. And
-    where nothing hovers, the hand's short light runs once each time the hero comes back into view.
+    RESTATED for the owner's directive of 28 Nov 2026 (ILE-6.1; it replaces the door hero's four tiles, whose press and
+    travelling light a script armed 100 ms after the finger landed). The brand hero has no script: its doors are plain
+    links. The invariant is the same, and stronger: a scroll that starts on a door moves the page, opens nothing and
+    writes no state on the hero; a tap opens the door's page. And the V5.20 rule the old test also held stays: once
+    the entrance has played no time-based animation is left applied (a finite fill is `backwards`) and nothing loops —
+    when the page has loaded, after a gesture, and when the hero leaves the view and comes back, under a finger and
+    under a mouse.
     """
     context = browser.new_context(
         viewport={"width": 390, "height": 844}, device_scale_factor=2, has_touch=True, is_mobile=True
     )
     try:
         page = context.new_page()
-        # the settled hero of a later load of the session: the first movement is not this test's subject
-        page.add_init_script("try { sessionStorage.setItem('ile.hero.discovered', '1'); } catch (e) {}")
         page.goto(live_server.url + "/fr/", wait_until="networkidle")
-        page.wait_for_selector(".he.is-ajar.has-replay")
+        page.wait_for_selector(".hb-door__link")
         assert page.evaluate("matchMedia('(hover: none)').matches")
+        assert _timed_animations_left(page) == [], "the entrance has played and left nothing applied"
         cdp = context.new_cdp_session(page)
-        page.evaluate(_FINGER_LOG)
-        box = page.locator(".he-origin__link").first.bounding_box()
+        page.evaluate(_GESTURE_LOG)
+        door = page.locator(".hb-door__link").first
+        box, home = door.bounding_box(), page.url
         x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
 
-        # 1 · a scroll that starts on the first tile. The moves follow the touch at once; an attempt counts when the
-        # browser cancelled the pointer within 90 ms of its landing (a stalled machine can deliver them later, and
-        # the press is then rightly armed: such an attempt proves nothing either way and is made again).
-        counted = 0
-        for _attempt in range(5):
-            page.evaluate("window.__log.length = 0; window.scrollTo(0, 0)")
-            page.wait_for_timeout(700)
+        # 1 · a scroll that starts on the first door (a stalled machine can lose a synthesised gesture: made again)
+        scrolled = 0
+        for _attempt in range(3):
+            page.evaluate("window.scrollTo(0, 0)")
+            page.wait_for_timeout(500)
             cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y, "id": 1}]})
             for step in range(1, 13):
                 point = {"x": x, "y": y - 18 * step, "id": 1}
                 cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [point]})
             cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
-            page.wait_for_timeout(1200)
-            log = page.evaluate("window.__log")
-            times = {what: at for at, what in reversed(log)}
-            if "pointercancel" not in times or times["pointercancel"] - times["pointerdown"] > 90:
-                continue
-            counted += 1
-            assert page.evaluate("scrollY") > 100, "the gesture scrolled the page"
-            shown = [what for _at, what in log if "is-pressed" in what or "is-flowing" in what]
-            assert shown == [], ("a scroll that starts on a tile shows no press and sends no light", log)
-            break
-        assert counted, "no scroll gesture was delivered within 90 ms of its touch in five attempts"
+            page.wait_for_timeout(1000)
+            scrolled = page.evaluate("scrollY")
+            if scrolled > 100:
+                break
+        assert scrolled > 100, "the gesture scrolled the page"
+        assert page.url == home, "a scroll that starts on a door opens nothing"
+        assert page.evaluate("window.__log") == [], "and writes no state on the hero"
 
-        # 2 · a tap: the press and the light at the lift, held while the next page answers (the click is refused here)
-        page.evaluate("window.__log.length = 0; window.scrollTo(0, 0)")
-        page.wait_for_timeout(1500)
-        page.locator(".he-origin__link").first.tap()
-        # (a function, not an expression: the page's CSP has no 'unsafe-eval', and a polled expression is eval'd)
-        page.wait_for_function(f"() => {_PRESSED} && {_FLOWING}", timeout=3000)
-        page.wait_for_function(f"() => !{_PRESSED}", timeout=3000)
-        page.wait_for_function(f"() => !{_FLOWING}", timeout=4000)
-        # V5.18 (T3): the page's scroll-driven reveals (lane A's ViewTimeline animations, one iteration each, bound to
-        # the scroll and not to time; V5.15 §6 «section reveals») stay attached for as long as their section exists;
-        # every time-based animation must be GONE — running, paused, or finished and still applied by its fill (V5.20:
-        # «animation remaining applied after completion» is a release blocker; a finite fill is `backwards`) — and
-        # nothing anywhere repeats forever
-        looping = page.evaluate("""() => document.getAnimations().filter((a) => {
-          const timed = !a.timeline || a.timeline instanceof DocumentTimeline;
-          const forever = a.effect && a.effect.getComputedTiming().iterations === Infinity;
-          return forever || timed;
-        }).map((a) => [a.animationName || a.constructor.name, a.playState,
-                       String(a.effect && a.effect.getComputedTiming().iterations)])""")
-        assert looping == [], ("the light ends by itself: nothing loops", looping)
-
-        # 3 · the hero leaves the view and comes back: the short light once more, without a touch (M4)
-        page.evaluate(_PAST_THE_HERO)
-        page.wait_for_timeout(500)
-        page.evaluate("window.scrollTo(0, 0)")
-        page.wait_for_function(f"() => {_FLOWING}", timeout=3000)
-        page.wait_for_function(f"() => !{_FLOWING}", timeout=4000)
-        halo = page.evaluate("getComputedStyle(document.querySelector('.he-key-halo')).opacity")
-        assert 0.3 <= float(halo) <= 0.6, ("the key rests softly lit where nothing hovers", halo)
-    finally:
-        context.close()
-
-    # with a mouse nothing runs when the hero comes back, and the key's halo waits for the hand
-    context, page = _page(browser, 1440, 900)
-    try:
-        page.add_init_script("try { sessionStorage.setItem('ile.hero.discovered', '1'); } catch (e) {}")
-        page.goto(live_server.url + "/fr/", wait_until="networkidle")
-        page.wait_for_selector(".he.is-ajar.has-replay")
-        assert page.evaluate("getComputedStyle(document.querySelector('.he-key-halo')).opacity") == "0"
+        # 2 · the hero leaves the view and comes back: nothing runs — there is no script to run it
         page.evaluate(_PAST_THE_HERO)
         page.wait_for_timeout(500)
         page.evaluate("window.scrollTo(0, 0)")
         page.wait_for_timeout(700)
-        assert not page.evaluate(_FLOWING)
+        assert page.evaluate("window.__log") == []
+        assert _timed_animations_left(page) == [], "nothing stays applied, nothing loops"
+
+        # 3 · a tap opens the door's page — on a fresh page: a tap that follows a synthesised fling is the platform's
+        # «stop the fling», not a click (measured: pointerdown, touchstart, pointerup, touchend and no click)
+        fresh = context.new_page()
+        fresh.goto(live_server.url + "/fr/", wait_until="networkidle")
+        door = fresh.locator(".hb-door__link").first
+        href = door.get_attribute("href")
+        door.tap()
+        fresh.wait_for_url(live_server.url + href, timeout=15000)
+    finally:
+        context.close()
+
+    # under a mouse: the same stillness when the hero comes back
+    context, page = _page(browser, 1440, 900)
+    try:
+        page.goto(live_server.url + "/fr/", wait_until="networkidle")
+        assert _timed_animations_left(page) == []
+        page.evaluate(_PAST_THE_HERO)
+        page.wait_for_timeout(500)
+        page.evaluate("window.scrollTo(0, 0)")
+        page.wait_for_timeout(700)
+        assert _timed_animations_left(page) == []
     finally:
         context.close()
 
 
-_DOOR_LOADED = (
-    "() => { const i = document.querySelector('[data-door-img]'); return i && i.complete && i.naturalWidth > 0; }"
-)
-_DOOR_FILE = """() => {
-  const i = document.querySelector('[data-door-img]');
+_HERO_PICTURES_LOADED = """() => {
+  const pictures = [document.querySelector('.hb__logo'), ...document.querySelectorAll('.hb-door__photo img')];
+  return pictures.every((i) => i && i.complete && i.naturalWidth > 0);
+}"""
+_HERO_PICTURES = """() => {
+  const logo = document.querySelector('.hb__logo');
   return {
-    file: Number((i.currentSrc.match(/doorway-arch-([0-9]+)[.]/) || [])[1]),
-    told: i.naturalWidth,
-    drawn: i.getBoundingClientRect().width,
+    logo: {natural: logo.naturalWidth, drawn: logo.getBoundingClientRect().width,
+           file: logo.currentSrc.split('/').pop()},
+    doors: [...document.querySelectorAll('.hb-door__photo img')].map((i) => ({
+      file: Number((i.currentSrc.match(/-1x1-([0-9]+)[.]/) || [])[1]), told: i.naturalWidth,
+      drawn: i.getBoundingClientRect().width, tall: i.getBoundingClientRect().height,
+    })),
   };
 }"""
 
 
 def test_the_door_photograph_is_told_its_width(browser, live_server, phase3_live):
     """
-    The door's `sizes` say the widest the photograph is drawn, never less.
+    A door's photograph is told the width it is drawn at, and the mark is never stretched.
 
-    The door is the hero's centre and the page's LCP image. Its `sizes` (pages/home/_hero.html, and the preload's
-    `imagesizes` in pages/home.html, the same string) once told the width at the BOTTOM of each range of windows:
-    the browser took a file too small and stretched it — the 400 px file 2 % at 1366 × 768, the 576 px file 15 % at
-    1920 × 1200 and on a 2560 × 1440 screen (design V5.4, W2-D; docs/design-v5/QA/v54/w2-d/NOTES.md §7.9). They now
-    follow hero.css rule for rule, and this test holds the two together: a change to the stage's size is a change to
-    `sizes`.
+    RESTATED for the owner's directive of 28 Nov 2026 (ILE-6.1; it replaces the door hero's photograph, the LCP image
+    whose `sizes` followed hero.css rule for rule). The hero's pictures are now the official logo and the two doors'
+    photographs, and the same care holds them:
+    - the logo is a raster of 454 px and is never drawn wider than that, in any window: at density 1 no pixel of the
+      mark is stretched (above it the browser must scale it — a vector or a larger master is owed by the owner);
+    - each door's photograph says in `sizes` the width it is drawn at (pages/home/_hero_brand.html, with
+      hero-brand.css: 3.5rem on a phone, the 9.5rem panel from 40 rem): never less — the browser would take a file too
+      small and stretch it — and not far more; at density 1 the file is at least as large as the frame it covers.
 
     `naturalWidth` of an image chosen by a `w` descriptor is the width `sizes` resolved to (the file's width over its
-    density, floored). At density 1 no file may be drawn wider than its own pixels; above it the browser's own rule
-    may take a file slightly short of the device's pixels, which is not the page's to decide.
+    density, floored).
     """
-    cells = [
-        (1366, 768, 1),  # was told 400 px and drawn 409
-        (1440, 799, 1),  # the top of a range: was told 400 px and drawn 425
-        (1440, 900, 1),
-        (1920, 1200, 1),  # the hero's 64 rem ceiling: was told 576 px and drawn 662
-        (1536, 1000, 1),  # from 96 rem the wall caps the niche: the height's line told 545 px, the door is 470
-        (1279, 900, 1),  # the compact band: the niche's 40vw decides
-        (960, 600, 1.5),  # a small tablet lying down: the short-phone rule alone drew the door 374 px wide
-        (844, 390, 3),  # the landscape plinth: 34vh told 133 px, the door is 144
-        (390, 844, 3),
-    ]
+    cells = [(1440, 900, 1), (1920, 1200, 1), (1024, 768, 1), (768, 1024, 2), (390, 844, 3), (360, 640, 2)]
     for width, height, density in cells:
         context = browser.new_context(
             viewport={"width": width, "height": height}, device_scale_factor=density, reduced_motion="reduce"
@@ -707,17 +701,19 @@ def test_the_door_photograph_is_told_its_width(browser, live_server, phase3_live
         page = context.new_page()
         try:
             page.goto(live_server.url + "/fr/", wait_until="networkidle")
-            page.wait_for_function(_DOOR_LOADED)
-            door = page.evaluate(_DOOR_FILE)
+            page.wait_for_function(_HERO_PICTURES_LOADED)
+            pictures = page.evaluate(_HERO_PICTURES)
         finally:
             context.close()
-        cell = (width, height, density, door)
-        assert door["told"] + 1.5 >= door["drawn"], ("the door is drawn wider than its sizes say", cell)
-        assert door["told"] <= door["drawn"] * 1.05 + 1.5, ("the door's sizes say far more than it is drawn", cell)
-        if density == 1:
-            assert door["file"] + 1 >= door["drawn"], ("a file stretched at density 1", cell)
-        if width < 1024:
-            assert door["drawn"] <= 272.5, ("below the desktop the door keeps the tablets' 17 rem", cell)
+        cell = (width, height, density, pictures)
+        logo = pictures["logo"]
+        assert logo["natural"] == 454 and logo["drawn"] <= 454.5 and logo["file"] == "ile-logo.webp", cell
+        assert len(pictures["doors"]) == 2, cell
+        for door in pictures["doors"]:
+            assert door["told"] + 1.5 >= door["drawn"], ("a door's photograph is drawn wider than its sizes say", cell)
+            assert door["told"] <= door["drawn"] * 1.05 + 1.5, ("its sizes say far more than it is drawn", cell)
+            if density == 1:
+                assert door["file"] + 1 >= max(door["drawn"], door["tall"]), ("a file stretched at density 1", cell)
 
 
 @pytest.mark.parametrize("lang", ["fr", "ar"])
@@ -810,20 +806,23 @@ _SECTIONS = """() => {
     fields: Array.from(main.querySelectorAll('.esplora__campo')).map((f) => [f.tagName, f.getAttribute('aria-hidden'),
       f.querySelectorAll('img, picture').length]),
     // what a person reads under the hero: the paragraphs and the doors' sentences
+    // (RESTATED for ILE-6.1, the owner's directive of 28 Nov 2026: «under the hero» is told by the hero's own
+    // section, [data-section=hero] — the brand hero in both states of gate G3 — not by the door hero's class)
     reading: Array.from(main.querySelectorAll('.sez p, .sez .passaggio__testo, .sez li'))
-      .filter((e) => shown(e) && !e.closest('.he') && !e.closest('.visually-hidden') && !e.matches(notReading)
+      .filter((e) => shown(e) && !e.closest('[data-section=hero]') && !e.closest('.visually-hidden')
+        && !e.matches(notReading)
         && !e.closest(notReading) && !e.matches(compact))
       .map((e) => px(e, 'fontSize')),
     compact: Array.from(main.querySelectorAll(compact)).filter(shown).map((e) => px(e, 'fontSize')),
     // black and white rests in the hero only (DL54-12)
     grey: Array.from(main.querySelectorAll('*'))
-      .filter((e) => !e.closest('.he') && /grayscale/.test(getComputedStyle(e).filter)).length,
+      .filter((e) => !e.closest('[data-section=hero]') && /grayscale/.test(getComputedStyle(e).filter)).length,
     // the imagery registry's frames are the home's photographs under the hero; nothing else is
     // RESTATED under V5.20 for the owner's FINAL HOMEPAGE REBUILD directive of 10 Nov 2026 (§25, lane A): and the
     // promoter's own two marks
     // (pages.imagery.MARKS, drawn whole) in its band — nothing else
     picturesUnderTheHero: Array.from(main.querySelectorAll('img, picture, video'))
-      .filter((e) => !e.closest('.he') && !e.closest('.foto[data-slot]') && !e.closest(own)
+      .filter((e) => !e.closest('[data-section=hero]') && !e.closest('.foto[data-slot]') && !e.closest(own)
         && !e.closest('.agami-banda picture[data-mark^="agami."]')).length,
     frenchRuns: Array.from(main.querySelectorAll('.sez [lang="fr"]'))
       .filter((e) => shown(e) && e.matches('p, h2, h3'))

@@ -126,7 +126,10 @@ def test_home_has_no_inline_style_or_external_resource(page, seeded, phase3_open
     urls = re.findall(r'(?:src|href|srcset|content|action)="(https?://[^"]+)"', checked)
     assert [u for u in urls if "testserver" not in u] == []
     assert 'href="/static/css/dist/pages/css/pages.css"' in html
-    assert 'href="/static/css/dist/pages/css/hero.css"' in html
+    # RESTATED for the owner's directive of 28 Nov 2026 (ILE-6.1): the home's hero sheet is the brand hero's in both
+    # states of gate G3; the door hero's sheet is linked by no public page
+    assert 'href="/static/css/dist/pages/css/hero-brand.css"' in html
+    assert 'href="/static/css/dist/pages/css/hero.css"' not in html
     # The home's one script (V5.4 plan §2.3): the hero's module and the dismissible notice, bundled by esbuild.
     assert '<script type="module" src="/static/js/dist/home.js"></script>' in html
     assert "/static/pages/js/home.js" not in html
@@ -136,14 +139,100 @@ def test_home_has_no_inline_style_or_external_resource(page, seeded, phase3_open
 # Hero
 # ---------------------------------------------------------------------------------------------
 def test_interim_hero_before_phase3(page, seeded):
+    """RESTATED for the owner's mandate of 28 Nov 2026 (ILE-6.1, §10–§11): while gate G3 is closed the home opens on the
+    brand hero — the official logo, the gateway statement, the two doors (individuals, businesses) and two quieter
+    calls. The Phase 1 prescribed fragment that the previous interim hero showed as its description stays on the page,
+    once: the trust chapter lists it (test_trust_gate_closed_uses_phase1_fragments_and_neutral_statements)."""
     _response, html = page("/fr/")
-    assert 'data-hero-variant="interim"' in html
-    assert h1_text(html) == "Un écosystème pour les parcours réguliers vers l’Italie"
-    assert "Orientation · Formation · Mobilité régulière" in html
-    # Body = Phase 1 prescribed fragment, resolved through the registry.
-    assert escaped(text_of("p1.persons.replacement_1")) in html
-    assert 'href="/fr/orientation/"' in html
-    assert 'href="/fr/entreprises/recueil-des-besoins/"' in html
+    assert 'data-hero-variant="interim"' in html and "data-hero-brand" in html
+    assert h1_text(html) == "Your Legal Gateway to Italy"
+    hero = html.split('data-section="hero"', 1)[1].split("</section>", 1)[0]
+    assert '<p class="hb__promise">Votre porte d’entrée légale vers l’Italie.</p>' in hero
+    assert html.count(escaped(text_of("p1.persons.replacement_1"))) == 1
+    assert "hb-partner__gloss" not in hero and "he-stations" not in hero, "the gate's words wait for the gate"
+    doors = re.findall(r'<a class="hb-door__link" href="([^"]+)" data-aud="[a-z]+" data-cta>', hero)
+    assert doors == ["/fr/orientation/", "/fr/entreprises/"]
+    links = re.findall(r'<a class="btn btn--link hb__link" href="([^"]+)">', hero)
+    assert links == ["/fr/parcours/", "/fr/contact/"]
+    # the hero still shows the FOUR audiences (the register under it is not drawn on the home): the two doors, then
+    # the institutions' and the universities' own entrances as two quieter links
+    assert re.findall(r'href="([^"]+)" data-aud="([a-z]+)"', hero) == [
+        ("/fr/orientation/", "person"),
+        ("/fr/entreprises/", "company"),
+        ("/fr/collaboration/institutions/", "institution"),
+        ("/fr/collaboration/universites-formation/", "university"),
+    ]
+
+
+@pytest.mark.parametrize(
+    "lang, promise, doors",
+    [
+        ("fr", "Votre porte d’entrée légale vers l’Italie.", ["Je suis un particulier", "Je suis une entreprise"]),
+        ("it", "La tua porta d’accesso legale all’Italia.", ["Sono un privato", "Sono un’azienda"]),
+        ("en", None, ["I am an individual", "I am a business"]),
+        ("ar", "بوابتك القانونية إلى إيطاليا.", ["أنا فرد", "أنا شركة"]),
+    ],
+)
+def test_the_brand_hero_keeps_the_gateway_line_english_and_says_the_rest_in_the_page_language(
+    page, seeded, lang, promise, doors
+):
+    """ILE-6.1 (the owner's mandate, 28 Nov 2026 §11): «Your Legal Gateway to Italy» is the one h1 in every language,
+    marked as English and left to right; the promise under it is the page's language — the English page does not say
+    the same line twice; the two doors are named in the page's language, the Italian in the owner's own words."""
+    _response, html = page(f"/{lang}/")
+    hero = html.split('data-section="hero"', 1)[1].split("</section>", 1)[0]
+    assert html.count("<h1") == 1
+    assert '<h1 class="hb__title" id="hero-title" lang="en" dir="ltr">Your Legal Gateway to Italy</h1>' in hero
+    if promise is None:
+        assert "hb__promise" not in hero
+    else:
+        assert f'<p class="hb__promise">{promise}</p>' in hero
+    assert re.findall(r'<span class="hb-door__label">([^<]+)</span>', hero) == doors
+    assert len(re.findall(r'<span class="hb-door__gloss">[^<]+</span>', hero)) == 2
+    # the brand hero's own strings are all translated: no French fallback run. The two other audiences' names are
+    # the four entrances' own entries and keep the language mark those compute (pages.services.entrances)
+    own = hero.split('<ul class="hb__partners-list"', 1)[0]
+    assert 'lang="fr"' not in own, "every string of the brand hero is translated: no French fallback run"
+    assert len(re.findall(r'data-aud="(?:institution|university)"', hero)) == 2
+
+
+def test_the_brand_hero_carries_the_official_logo_unaltered(page, seeded):
+    """ILE-6.1 (§10): the hero shows the owner's official logo in place of the monument and the key. The served files
+    are a lossless crop of the original raster — the same pixels, never redrawn, recoloured or resized; it is the hero's
+    one high-priority image and the preload names the very file the <picture> then picks. It is not a <figure>: a
+    mark has no caption. Its text alternative is the name: the tagline is a detail of the picture, and the register of
+    forbidden formulations (cms.forbidden) still keeps its words out of the page's text. The doors' photographs are
+    paired with their audiences as the door hero pairs them, and exist — a missing file is a 500 under the
+    production storage."""
+    from PIL import Image
+
+    _response, html = page("/fr/")
+    hero = html.split('data-section="hero"', 1)[1].split("</section>", 1)[0]
+    logo = re.search(
+        r'<div class="hb__mark">\s*<picture><source type="image/webp" srcset="([^"]+)">'
+        r'<img class="hb__logo" src="([^"]+)" alt="([^"]*)" width="454" height="236" fetchpriority="high"',
+        hero,
+    )
+    assert logo, "the official logo"
+    assert logo.group(1) == "/static/brand/official/ile-logo.webp"
+    assert logo.group(2) == "/static/brand/official/ile-logo.png"
+    assert logo.group(3) == "Italy Legal Entry"
+    assert hero.count('fetchpriority="high"') == 1 and "<figure" not in hero
+    preload = re.search(r'<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="([^"]+)">', html)
+    assert preload and preload.group(1) == logo.group(1), "the preload names the file the picture picks"
+    assert 'href="/static/css/dist/pages/css/hero-brand.css"' in html
+    assert 'href="/static/css/dist/pages/css/hero.css"' not in html and "doorway-arch" not in html
+    folder = settings.BASE_DIR / "static" / "brand" / "official"
+    crop = Image.open(folder / "ile-logo-original.png").convert("RGB").crop((94, 197, 548, 433))
+    for name in ("ile-logo.png", "ile-logo.webp"):
+        served = Image.open(folder / name).convert("RGB")
+        assert served.size == (454, 236) and served.tobytes() == crop.tobytes(), f"{name} is the original's own pixels"
+    pairs = re.findall(r'<li class="hb-door hb-door--([a-z]+)">.*?/he-([a-z-]+)-1x1-256\.webp"', hero, flags=re.S)
+    assert pairs == [("person", "lectrice-bibliotheque-dos"), ("company", "chai-cuve-chene")]
+    photos = settings.BASE_DIR / "static" / "img" / "photos" / "hero"
+    for _key, slug in pairs:
+        for suffix in ("-1x1-128.avif", "-1x1-256.avif", "-1x1-256.webp"):
+            assert (photos / f"he-{slug}{suffix}").is_file(), (slug, suffix)
 
 
 def test_phase3_hero_renders_exact_prescribed_texts(page, seeded, phase3_open):
@@ -208,57 +297,64 @@ def test_a_plate_is_captioned_and_a_stock_frame_is_not(page, seeded):
             assert "<figcaption" not in body and "Pexels" not in body, "a stock frame carries no credit"
 
 
-def test_the_hero_carries_the_owners_doorway_and_no_uncaptioned_figure(page, seeded):
-    """Since 23/09/2026 the arch, the key and the steps of legalitalentry.it are the project's own
-    composition (BRAND_ASSETS.md §2): the photograph lives INSIDE the arch, as the owner's site has
-    it, and is the only image of the hero. It is not a <figure>: nothing to caption."""
+@pytest.fixture(params=["closed", "open"])
+def gate_state(request):
+    """Both states of gate G3 — the brand hero is the home's hero in each (ILE-6.1, the owner's directive of 28 Nov
+    2026: «the official logo in every public configuration, whatever gate G3 says»)."""
+    if request.param == "open":
+        request.getfixturevalue("phase3_open")
+    return request.param
+
+
+def test_the_hero_carries_the_official_logo_and_nothing_of_the_door_in_both_states(page, seeded, gate_state):
+    """RESTATED for the owner's directive of 28 Nov 2026 (ILE-6.1; it replaces «the hero carries the owner's doorway»:
+    the arch, the photograph inside it, the key and the steps of the door hero). In both states of the gate the
+    hero's one high-priority image is the official logo — a mark, not a <figure>: nothing to caption — and nothing of
+    the door hero is drawn: no stage, no doorway, no niche, no origin tile, no replay control. Its only other pictures
+    are the two doors' photographs; no <image> element, no control."""
     _response, html = page("/fr/")
     hero = html.split('data-section="hero"', 1)[1].split("</section>", 1)[0]
-    # The V5 stage (W2-D): the photograph is a <picture> of the door-master derivatives in stage units — the LCP
-    # element, the one high-priority image —, the arch, the inner door and the steps stay the SVG, the key is an HTML
-    # layer that turns once; no <image> element is left.
-    assert 'class="door-stage__photo"' in hero and 'class="door-stage__key doorway__key"' in hero
-    assert 'class="doorway__steps"' in hero and 'class="doorway__arch"' in hero and 'class="doorway__inner"' in hero
-    assert "<figure" not in hero
-    assert hero.count("<image ") == 0
-    assert hero.count('fetchpriority="high"') == 1, "the door's photograph, nothing else"
-    assert hero.count("<picture") == 9, "the door and the four origins' two layers (black-and-white, colour)"
-    assert hero.count('loading="lazy"') == 8, "every photograph but the door is lazy"
-    assert "doorway-arch-576.webp" in hero and "doorway-arch-1200.avif" in hero
+    variant = "phase3" if gate_state == "open" else "interim"
+    assert "data-hero-brand" in hero and f'data-hero-variant="{variant}"' in hero
+    assert 'class="hb__logo" src="/static/brand/official/ile-logo.png" alt="Italy Legal Entry"' in hero
+    for gone in ("door-stage", "doorway", "he-niche", "he-origin", "he-path", "data-replay", "data-door"):
+        assert gone not in hero, (gate_state, gone)
+    assert "doorway-arch" not in html, "the door's photograph is neither drawn nor preloaded"
+    assert "<figure" not in hero and hero.count("<image ") == 0
+    assert hero.count('fetchpriority="high"') == 1, "the logo, nothing else"
+    assert hero.count("<picture") == 3, "the logo and the two doors"
+    assert hero.count("<button") == 0, "no control: the brand hero has no script"
 
 
-def test_the_four_photographs_pair_with_the_four_entrances_in_order(page, seeded):
-    """The template pairs the photographs with the entrances BY ORDER ({% cycle %}): the order of
-    pages.content.ENTRANCES is the pairing, and this test is what holds it (PROVENANCE.json names the audiences)."""
+def test_the_two_doors_pair_with_their_audiences_and_the_hero_shows_the_four(page, seeded, gate_state):
+    """RESTATED for ILE-6.1 (it replaces «the four photographs pair with the four entrances in order», the door
+    hero's four origins). The two doors keep the pairing the door hero gave their audiences — the reader in the
+    library for individuals, the cellar for businesses (static/img/photos/hero/PROVENANCE.json names them) — and the
+    hero shows the four audiences in the order of pages.content.ENTRANCES: the two doors, then the institutions' and
+    the universities' own entrances. Every one of the four is a link that answers."""
     _response, html = page("/fr/")
     hero = html.split('data-section="hero"', 1)[1].split("</section>", 1)[0]
-    pairs = re.findall(r'data-aud="([a-z]+)" data-photo="([a-z-]+)"', hero)
-    assert pairs == [
-        ("person", "lectrice-bibliotheque-dos"),
-        ("company", "chai-cuve-chene"),
-        ("institution", "table-en-seance"),
-        ("university", "paillasse-deux-etudiantes"),
-    ]
-    for _actor, slug in pairs:
-        # src and srcset, in the black-and-white layer and in the colour layer
-        assert hero.count(f"he-{slug}-1x1-192.webp") == 4, slug
+    pairs = re.findall(r'<li class="hb-door hb-door--([a-z]+)">.*?/he-([a-z-]+)-1x1-256\.webp"', hero, flags=re.S)
+    assert pairs == [("person", "lectrice-bibliotheque-dos"), ("company", "chai-cuve-chene")]
+    audiences = re.findall(r'href="([^"]+)" data-aud="([a-z]+)"', hero)
+    assert [aud for _url, aud in audiences] == ["person", "company", "institution", "university"], gate_state
+    for url, aud in audiences:
+        assert url.startswith("/fr/"), (gate_state, aud, url)
+        assert page(url)[0].status_code == 200, (gate_state, aud, url)
 
 
-def test_the_doors_preload_and_sources_are_character_identical(page, seeded):
-    """CD C-9: the preload (home.html) and the hero's AVIF <source> carry the same candidates and the same sizes, so the
-    preloaded file is the one the browser then picks."""
+def test_the_logos_preload_names_the_file_its_picture_picks(page, seeded, gate_state):
+    """RESTATED for ILE-6.1 (it replaces «the door's preload and sources are character identical», CD C-9). The same
+    promise for the hero's new high-priority image: the one image preload of home.html names the very file the logo's
+    <picture> offers first, in both states of the gate — and nothing preloads the door any more."""
     _response, html = page("/fr/")
-    preload = re.search(
-        r'<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="([^"]+)" '
-        r'imagesizes="([^"]+)">',
-        html,
-    )
-    assert preload, "the door's preload"
-    source = re.search(r'<source type="image/avif" srcset="([^"]+doorway-arch[^"]+)" sizes="([^"]+)">', html)
-    assert source, "the door's AVIF source"
-    assert preload.group(1) == source.group(1) and preload.group(2) == source.group(2)
-    webp = re.search(r'<source type="image/webp" srcset="([^"]+doorway-arch[^"]+)" sizes="([^"]+)">', html)
-    assert webp and webp.group(2) == source.group(2)
+    preloads = re.findall(r'<link rel="preload" as="image"[^>]*>', html)
+    assert preloads == [
+        '<link rel="preload" as="image" type="image/webp" fetchpriority="high" '
+        'href="/static/brand/official/ile-logo.webp">'
+    ], (gate_state, preloads)
+    source = re.search(r'<div class="hb__mark">\s*<picture><source type="image/webp" srcset="([^"]+)">', html)
+    assert source and source.group(1) == "/static/brand/official/ile-logo.webp", gate_state
 
 
 def _aria_hidden_ancestors_of(html: str, needle: str) -> list[str]:
@@ -293,59 +389,65 @@ def _aria_hidden_ancestors_of(html: str, needle: str) -> list[str]:
     return walker.found
 
 
-@pytest.mark.parametrize(
-    "lang, label",
-    [("fr", "Rejouer l’animation de la porte"), ("ar", "إعادة تشغيل الرسوم المتحركة للباب")],
-)
-def test_the_niche_is_decorative_and_its_one_control_is_the_replay_button(page, seeded, lang, label):
-    """The review fix (design V5.4, W2-D, 9 October 2026): keyboard users get the repeatable flow too. The door stage
-    stays decorative (aria-hidden on the stage, the reveal and the halo — not on the niche), and beside the stage, in
-    the door box, stands the one control of the niche: a real button over the golden key, named by the catalogue in
-    the page's language, outside every aria-hidden subtree (a focusable control inside one would be unreachable for
-    assistive technology). hero.js shows it only on a page that moves; hero.css hides it under reduced motion and
-    forced colours."""
+@pytest.mark.parametrize("lang, label", [("fr", "Séquence du projet pilote"), ("ar", "تسلسل المشروع التجريبي")])
+def test_the_route_is_a_named_list_and_the_hero_hides_nothing_a_reader_needs(page, seeded, phase3_open, lang, label):
+    """RESTATED for ILE-6.1 (it replaces «the niche is decorative and its one control is the replay button»: the door
+    stage, its replay control and the four origins' disclosures left with the door hero). What that test protected —
+    nothing a reader needs sits inside an aria-hidden subtree, and what is decorative says so — holds for the brand
+    hero. With gate G3 open the route is ONE list, named in the page's language, of six stations whose nodes alone are
+    decorative; the page's h1 (the locked name) has no box but is not hidden from assistive technology; the four
+    audiences are four links outside every aria-hidden subtree; there is no control."""
     _response, html = page(f"/{lang}/")
     hero = html.split('data-section="hero"', 1)[1].split("</section>", 1)[0]
-    assert '<div class="he-niche" data-niche>' in hero, "the niche itself is not aria-hidden: it holds a control"
-    assert '<div class="door-stage he-door" data-door aria-hidden="true">' in hero
-    assert '<span class="he-niche__reveal" aria-hidden="true">' in hero
-    assert 'class="he-niche__halo" aria-hidden="true"' in hero
-    button = f'<button type="button" class="he-replay" data-replay aria-label="{label}"></button>'
-    assert hero.count(button) == 1, "one replay control, named in the page's language"
-    # RESTATED under V5.20 for the owner's FINAL HOMEPAGE PRECISION PASS of 11 Nov 2026 (§1–§3: the accesses'
-    # descriptions come on intent, and on a phone by a real control): the NICHE still holds exactly one control, the
-    # replay; the hero's only other buttons are the four accesses' disclosures — each a real button outside every
-    # aria-hidden subtree, hidden until the script runs, closed, controlling the very sentence its link is described by
-    niche = hero.split('<div class="he-niche" data-niche>', 1)[1]
-    assert niche.count("<button") == 1
-    more = re.findall(
-        r'<button type="button" class="he-origin__more" data-origin-more aria-expanded="false" '
-        r'aria-controls="(he-gloss-[a-z]+)" aria-label="[^"]+" hidden>',
-        hero,
-    )
-    assert len(more) == 4 and len(set(more)) == 4 and hero.count("<button") == 5, more
-    for gloss in more:
-        assert hero.count(f'id="{gloss}"') == 1, "the sentence is in the document"
-        assert re.search(rf'aria-describedby="{gloss} he-call-[a-z]+"', hero), "and it is the link's description"
-        assert _aria_hidden_ancestors_of(hero, f'aria-controls="{gloss}"') == []
-        assert _aria_hidden_ancestors_of(hero, f'id="{gloss}"') == []
-    assert _aria_hidden_ancestors_of(hero, 'class="he-replay"') == []
-    # the key's light response: its halo behind the key and the glint inside the key, both decorative layers of the
-    # stage
-    assert 'class="kt__l he-key-halo" data-key-halo' in hero and 'class="kt__l kg__glint" data-key-glint' in hero
-    assert _aria_hidden_ancestors_of(hero, "data-key-glint") == ["div"]
+    assert hero.count(f'<ol class="he-stations hb__route" role="list" aria-label="{label}" data-stations>') == 1
+    assert hero.count('<span class="he-station__node" aria-hidden="true"></span>') == 6
+    assert hero.count('class="he-station__label"') == 6
+    assert _aria_hidden_ancestors_of(hero, 'class="he-station__label"') == []
+    assert '<h1 class="he__title he__title--name" id="hero-title" data-hero-title>' in hero
+    assert _aria_hidden_ancestors_of(hero, 'id="hero-title"') == []
+    audiences = re.findall(r'data-aud="([a-z]+)"', hero)
+    assert audiences == ["person", "company", "institution", "university"]
+    for aud in audiences:
+        assert _aria_hidden_ancestors_of(hero, f'data-aud="{aud}"') == [], aud
+    assert hero.count("<button") == 0
+    # the mark draws the name at every width, so the h1 keeps no box at any (the brand hero's sheet; main.css gives it
+    # none from 20.51 rem, where the header reads the name)
+    sheet = (settings.BASE_DIR / "static" / "css" / "dist" / "pages" / "css" / "hero-brand.css").read_text("utf-8")
+    assert ".hb .he__title--name{block-size:0;margin:0;overflow:hidden}" in sheet
 
 
-def test_interim_hero_draws_the_path_the_origins_and_the_door_without_a_station(page, seeded):
-    """While gate G3 is closed the pilot sequence may not be shown: the path, the four origins and the door are drawn,
-    the stations are not (test_no_phase3_prescribed_text_while_gate_closed holds the words)."""
+@pytest.mark.parametrize("lang", ["fr", "it", "ar"])
+def test_with_the_gate_open_the_four_audiences_carry_their_prescribed_sentences(page, seeded, phase3_open, lang):
+    """ILE-6.1 (the owner's directive of 28 Nov 2026). With gate G3 open the brand hero says the four entrances'
+    PRESCRIBED sentences — the door hero drew them under the hand, and the register that also holds them is not drawn
+    on the home. The two doors are described by theirs, in place of the editorial gloss; the institutions' and the
+    universities' entries carry theirs under their names. On a page whose language has no rendering the sentence is a
+    French run and says so; the Arabic page reads its provisional renderings. With the gate closed the two quieter
+    entries are names alone (test_interim_hero_before_phase3)."""
+    _response, html = page(f"/{lang}/")
+    hero = html.split('data-section="hero"', 1)[1].split("</section>", 1)[0]
+    run = ' lang="fr" dir="ltr"' if lang == "it" else ""
+    for actor, part in (("person", "door"), ("company", "door"), ("institution", "partner"), ("university", "partner")):
+        sentence = locked_content.get(f"p3.entrances.{actor}.text", lang)[0]
+        assert f'<span class="hb-{part}__gloss"{run}>{escaped(sentence)}</span>' in hero, (lang, actor)
+    assert hero.count('class="hb-door__gloss"') == 2 and hero.count('class="hb-partner__gloss"') == 2
+
+
+def test_interim_hero_draws_no_station_and_nothing_of_the_door_hero(page, seeded):
+    """While gate G3 is closed the pilot sequence may not be shown: no station is drawn
+    (test_no_phase3_prescribed_text_while_gate_closed holds the words).
+
+    RESTATED for the owner's mandate of 28 Nov 2026 (ILE-6.1 §10; it replaces «the path, the four origins and the door
+    are drawn»): the interim hero is the brand hero — the logo and the two doors' photographs are its only pictures,
+    and the monument, the key, the path, the four origins and the editorial eyebrow are gone with the door hero."""
     _response, html = page("/fr/")
     hero = html.split('data-section="hero"', 1)[1].split("</section>", 1)[0]
     assert 'data-hero-variant="interim"' in hero
     assert "data-station=" not in hero and "he-stations" not in hero
-    assert hero.count("<picture") == 9 and 'class="door-stage__photo"' in hero
-    assert hero.count('class="he-origin"') == 4
-    assert 'class="he__eyebrow"' in hero
+    assert hero.count("<picture") == 3, "the logo and the two doors"
+    for gone in ("door-stage", "doorway", "he-niche", "he-origin", "he-path", "he__eyebrow", "data-replay"):
+        assert gone not in hero, gone
+    assert hero.count("<button") == 0, "the brand hero has no script and no control: two doors and two links"
 
 
 def test_hero_disabled_keeps_exactly_one_h1(page, seeded):
@@ -669,10 +771,13 @@ def test_trust_gate_closed_uses_phase1_fragments_and_neutral_statements(page, se
     _response, html = page("/fr/")
     block = html.split('data-section="trust"', 1)[1].split("</section>", 1)[0]
     assert 'data-trust="interim"' in block
-    # One thing once (pages.services._say_once): the hero's description IS the first of the two Phase 1 fragments,
-    # so the chapter lists the other one and does not print the hero's sentence a second time.
-    assert escaped(text_of("p1.persons.replacement_1")) not in block
+    # One thing once (pages.services._say_once). RESTATED for the owner's mandate of 28 Nov 2026 (ILE-6.1; it replaces
+    # «the hero's description IS the first of the two Phase 1 fragments, so the chapter lists the other one»): the
+    # brand hero's description is the project's own statement, so the chapter lists BOTH fragments — each still
+    # printed exactly once on the page.
+    assert escaped(text_of("p1.persons.replacement_1")) in block
     assert html.count(escaped(text_of("p1.persons.replacement_1"))) == 1
+    assert html.count(escaped(text_of("p1.persons.replacement_2"))) == 1
     assert escaped(text_of("p1.persons.replacement_2")) in block
     # V5.22 (SECTION_SYSTEM_V2 §3.1 S5 «gate closed: the interim two lists become two plates»; V5.20 strict rule)
     # RESTATED under V5.20 for the owner's FINAL HOMEPAGE REBUILD directive of 10 Nov 2026

@@ -16540,3 +16540,47 @@ msgstr "مدرّب يُرى من الخلف يكتب على لوح ورقي قل
 #: apps/pages/imagery.py
 msgid "Vu d’en haut, un artisan lace une paire de chaussures sur son établi, entre ses outils"
 msgstr "من الأعلى، حِرفيّ يربط أربطة زوج من الأحذية على طاولة عمله، بين أدواته"
+
+#: apps/pages/content.py
+msgid "Votre porte d’entrée légale vers l’Italie."
+msgstr "بوابتك القانونية إلى إيطاليا."
+
+#: apps/pages/content.py
+msgid "Information, orientation et innovation numérique pour une mobilité internationale éclairée."
+msgstr "معلومات وتوجيه وابتكار رقمي من أجل تنقّل دولي واعٍ."
+
+#: apps/pages/content.py
+msgid "Italy Legal Entry est un projet numérique international et multilingue, conçu pour faciliter l’accès à l’information et orienter les particuliers et les entreprises dans les parcours d’entrée, de séjour et d’intégration légale en Italie."
+msgstr "Italy Legal Entry مشروع رقمي دولي متعدد اللغات، صُمّم لتيسير الوصول إلى المعلومات وتوجيه الأفراد والشركات في مسارات الدخول والإقامة والاندماج القانوني في إيطاليا."
+
+#: apps/pages/content.py
+msgid "Je suis un particulier"
+msgstr "أنا فرد"
+
+#: apps/pages/content.py
+msgid "Orientation, parcours et démarches pour entrer et séjourner légalement en Italie."
+msgstr "توجيه ومسارات وإجراءات للدخول إلى إيطاليا والإقامة فيها بصفة قانونية."
+
+#: apps/pages/content.py
+msgid "Je suis une entreprise"
+msgstr "أنا شركة"
+
+#: apps/pages/content.py
+msgid "Mobilité internationale du personnel et procédures pour les entreprises."
+msgstr "التنقّل الدولي للعاملين والإجراءات الخاصة بالشركات."
+
+#: apps/pages/content.py
+msgid "Découvrir les parcours légaux"
+msgstr "اكتشف المسارات القانونية"
+
+#: apps/pages/content.py
+msgid "Demander une assistance"
+msgstr "اطلب المساعدة"
+
+#: templates/pages/home/_hero_brand.html
+msgid "Choisissez votre profil"
+msgstr "اختر صفتك"
+
+#: apps/pages/content.py
+msgid "Autres acteurs de l’écosystème"
+msgstr "فاعلون آخرون في المنظومة"

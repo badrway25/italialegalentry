@@ -132,6 +132,43 @@ HERO_INTERIM = {
     "secondary_cta_url_name": "enquiries:company_needs",
 }
 
+# The brand hero (ILE-6.1, the owner's mandate of 28 Nov 2026 §10–§11): the official logo in place of the monument and
+# the key, the gateway statement, and the two doors — individuals and businesses. French sources; the Italian is the
+# owner's own wording (locale/it). «Your Legal Gateway to Italy» is English in every language: the template
+# writes it (templates/pages/home/_hero_brand.html).
+HERO_BRAND = {
+    "promise_fr": _("Votre porte d’entrée légale vers l’Italie."),
+    "lead_fr": _("Information, orientation et innovation numérique pour une mobilité internationale éclairée."),
+    "body_fr": _(
+        "Italy Legal Entry est un projet numérique international et multilingue, conçu pour faciliter l’accès à "
+        "l’information et orienter les particuliers et les entreprises dans les parcours d’entrée, de séjour et "
+        "d’intégration légale en Italie."
+    ),
+    # (key, label, gloss, url name, the door's photograph — static/img/photos/hero/he-<slug>-1x1-*)
+    "doors": (
+        (
+            "person",
+            _("Je suis un particulier"),
+            _("Orientation, parcours et démarches pour entrer et séjourner légalement en Italie."),
+            "orientation:start",
+            "lectrice-bibliotheque-dos",
+        ),
+        (
+            "company",
+            _("Je suis une entreprise"),
+            _("Mobilité internationale du personnel et procédures pour les entreprises."),
+            "ecosystem:companies",
+            "chai-cuve-chene",
+        ),
+    ),
+    "links": (
+        (_("Découvrir les parcours légaux"), "pathways:index"),
+        (_("Demander une assistance"), "pages:contact"),
+    ),
+    # over the institutions' and the universities' entrances (their names and routes are the four entrances' own)
+    "partners_fr": _("Autres acteurs de l’écosystème"),
+}
+
 # Phase 3 hero: title / subtitle / body are locked (p3.hero.*); only the calls to action are editorial.
 HERO_PHASE3 = {
     "eyebrow_fr": "",

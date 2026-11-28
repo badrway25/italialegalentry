@@ -105,7 +105,8 @@ _MEET = """() => {
   // RESTATED under V5.20 for the owner's FINAL HOMEPAGE REBUILD directive of 10 Nov 2026 (§8–§9, lane A):
   // the hero's statement is now followed by the ecosystem's introduction, part of the hero's group (no section key
   // of its own) — the band follows THAT, with no gap
-  const group = document.querySelector('.he + .home-intro') || document.querySelector('.he');
+  // RESTATED for ILE-6.1 (the owner's directive of 28 Nov 2026): the hero is the brand hero in both states of the gate
+  const group = document.querySelector('.hb + .home-intro') || document.querySelector('.hb');
   const heroBox = group.getBoundingClientRect();
   return {drawn: document.querySelectorAll('.he__soglia, .he__soglia-linea, .orienta__soglia').length,
           heroBottom: heroBox.bottom, top: sec.top,
@@ -297,58 +298,45 @@ def test_the_phone_doors_are_one_rail_the_keyboard_crosses_plate_by_plate(browse
     context, page = _open(browser, live_server, f"/{lang}/", 390, 844)
     try:
         assert page.evaluate("getComputedStyle(document.querySelector('.home-entrances')).display") == "none"
-        # RESTATED under V5.20 for the owner's FINAL HOMEPAGE PRECISION PASS of 11 Nov 2026 (§3: on a phone the four
-        # descriptions were lost — «restore them with an accessible progressive pattern on the hero's own doors»).
-        # Old invariant: Tab crosses four links in order. New, stronger: Tab crosses door by door — the door's link,
-        # then its own disclosure (a real button, a 44 px target) — each focused whole inside the page; the keyboard
-        # opens a door's sentence (Enter), one at a time, the sentence is then drawn inside the page and is the one the
-        # link is described by; the page never scrolls sideways, closed or open
-        page.locator(".he-origin__link").first.focus()
-        seen = []
-        for n in range(4):
-            box = page.evaluate(
-                """() => { const a = document.activeElement, r = a.getBoundingClientRect();
-                   return {cls: a.className, href: a.getAttribute('href'), left: r.left, right: r.right,
+        # RESTATED for the owner's directive of 28 Nov 2026 (ILE-6.1; it replaces the door hero's four tiles and their
+        # disclosures — a link, then a real button that drew its sentence, one at a time). The brand hero needs no
+        # disclosure: each door's sentence is drawn at rest inside the door and is part of its link's name, and the two
+        # quieter entries carry theirs under their names. Tab crosses the hero in reading order — the two doors, the
+        # two calls, the two other audiences — each stop a link focused whole inside the page with its ring, a target
+        # a thumb reaches; six stops are six ways; the four sentences are drawn; the page never scrolls sideways
+        page.locator(".hb-door__link").first.focus()
+        page.keyboard.press("Shift+Tab")
+        page.keyboard.press("Tab")
+        page.wait_for_timeout(150)
+        stops = []
+        for _n in range(6):
+            stop = page.evaluate(
+                """() => { const a = document.activeElement, r = a.getBoundingClientRect(), cs = getComputedStyle(a);
+                   return {tag: a.tagName, aud: a.dataset.aud || '', href: a.getAttribute('href'),
+                           name: a.textContent.trim().length, hero: !!a.closest('[data-hero-brand]'),
+                           left: r.left, right: r.right, w: r.width, h: r.height,
+                           ring: cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 2,
                            vw: document.documentElement.clientWidth}; }"""
             )
-            assert "he-origin__link" in box["cls"], box
-            assert box["left"] >= -1 and box["right"] <= box["vw"] + 1, (lang, "a focused door stands whole", box)
-            seen.append(box["href"])
+            assert stop["tag"] == "A" and stop["hero"] and stop["href"] and stop["name"] > 2, (lang, stop)
+            assert stop["left"] >= -1 and stop["right"] <= stop["vw"] + 1, (lang, "a focused stop stands whole", stop)
+            assert stop["ring"] and stop["w"] >= 44 and stop["h"] >= 44, (lang, "its ring, a thumb's target", stop)
+            stops.append(stop)
             page.keyboard.press("Tab")
-            page.wait_for_timeout(350)
-            more = page.evaluate(
-                """() => { const b = document.activeElement, t = getComputedStyle(b, '::before');
-                   const r = b.getBoundingClientRect(), link = b.closest('.he-origin').querySelector('a');
-                   return {tag: b.tagName, cls: b.className, expanded: b.getAttribute('aria-expanded'),
-                           controls: b.getAttribute('aria-controls'), described: link.getAttribute('aria-describedby'),
-                           named: !!b.getAttribute('aria-label'), left: r.left, right: r.right,
-                           target: r.width - 2 * parseFloat(t.insetInlineStart),
-                           vw: document.documentElement.clientWidth}; }"""
-            )
-            assert more["tag"] == "BUTTON" and "he-origin__more" in more["cls"] and more["named"], (lang, n, more)
-            assert more["expanded"] == "false" and more["controls"] in more["described"].split(), (lang, n, more)
-            assert more["target"] >= 44 and more["left"] >= -11 and more["right"] <= more["vw"] + 1, (lang, n, more)
-            page.keyboard.press("Enter")
-            page.wait_for_timeout(350)
-            opened = page.evaluate(
-                """() => { const g = document.getElementById(document.activeElement.getAttribute('aria-controls'));
-                   const r = g.getBoundingClientRect();
-                   return {open: [...document.querySelectorAll('[data-origin-more]')]
-                             .map(b => b.getAttribute('aria-expanded')),
-                           w: r.width, h: r.height, left: r.left, right: r.right, text: g.textContent.trim().length,
-                           vw: document.documentElement.clientWidth,
-                           page: document.documentElement.scrollWidth - document.documentElement.clientWidth}; }"""
-            )
-            assert opened["open"] == ["true" if k == n else "false" for k in range(4)], (lang, "one at a time", opened)
-            assert opened["w"] > 250 and opened["h"] > 20 and opened["text"] > 20, (
-                lang,
-                "the sentence is drawn",
-                opened,
-            )
-            assert opened["left"] >= -1 and opened["right"] <= opened["vw"] + 1 and opened["page"] <= 0, (lang, opened)
-            page.keyboard.press("Tab")
-            page.wait_for_timeout(350)
-        assert len(set(seen)) == 4, (lang, "four doors, each its own way", seen)
+            page.wait_for_timeout(150)
+        assert [stop["aud"] for stop in stops] == ["person", "company", "", "", "institution", "university"], stops
+        assert len({stop["href"] for stop in stops}) == 6, (lang, "six stops, each its own way", stops)
+        said = page.evaluate(
+            """() => [...document.querySelectorAll('.hb-door__gloss, .hb-partner__gloss')].map((g) => {
+                 const r = g.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+                 return {w: r.width, h: r.height, text: g.textContent.trim().length,
+                         inside: r.left >= -1 && r.right <= vw + 1,
+                         hidden: g.closest('[aria-hidden="true"]') !== null}; })"""
+        )
+        assert len(said) == 4, (lang, said)
+        for sentence in said:
+            drawn = sentence["w"] > 150 and sentence["h"] > 12 and sentence["text"] > 20
+            assert drawn and sentence["inside"] and not sentence["hidden"], (lang, "the four sentences are drawn", said)
         assert page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 0
     finally:
         context.close()
@@ -693,7 +681,7 @@ def test_final_a_phone_door_s_lunette_is_painted_as_one_line_from_its_foot(brows
                 """() => { const band = document.querySelector('.home-entrances');
                   return {boxes: band.getClientRects().length,
                           drawn: band.querySelectorAll('.passaggio__seggio, .passaggio__arco, .sez-disc, mask').length,
-                          doors: [...document.querySelectorAll('.he-origin__link')]
+                          doors: [...document.querySelectorAll('[data-section=hero] a[data-aud]')]
                             .filter((a) => a.getBoundingClientRect().width > 0).length}; }"""
             )
             cell = (dsf, width, lang)

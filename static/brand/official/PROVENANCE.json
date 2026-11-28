@@ -1,0 +1,13 @@
+{
+  "source": "the owner's official logo, file «logo italy.png», received 28 Nov 2026 (640 x 640 raster)",
+  "original": "ile-logo-original.png",
+  "sha256_original": "115a9e3074c806e3d14680d42c722fa9eaaf7a90083e226e1cb6438c052ad5f6",
+  "derivatives": {
+    "ile-logo.png": "lossless crop, box (94, 197, 548, 433), 454x236",
+    "ile-logo.webp": "the same crop, lossless WebP"
+  },
+  "note": "No pixel redrawn, recoloured or upscaled. The raster is small: a vector or high-resolution master is needed for print and large screens.",
+  "use": "the home's hero, in both states of gate G3 (owner's directive, 28 Nov 2026); never drawn wider than 454 px",
+  "upscaling": "evaluated and rejected on 28 Nov 2026: a 2x Lanczos or bicubic resample shows no more detail than the browser's own scaling at density 2, and doubles the weight",
+  "to_recover": "from the owner: the vector master (SVG, AI or PDF) or a raster at least 1800 px wide"
+}

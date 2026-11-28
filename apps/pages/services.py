@@ -454,7 +454,53 @@ def build_hero(ctx: BuildContext) -> dict | None:
     data["photo"] = photo_from_asset(row.image, ctx.lang) if row.image_id else photo_for_slot("hero", ctx.lang)
     data["exits"] = hero_exits(data["eyebrow"])
     data["legend"] = hero_legend(ctx.lang, ctx.phase3, with_exits=bool(data["exits"]))
+    # ILE-6.1 (the owner's directive of 28 Nov 2026): the home opens on the brand hero in BOTH states of gate G3 — the
+    # official logo and the two doors. The gate changes the words (the prescribed Phase 3 texts above), never the
+    # symbol.
+    data["brand"] = hero_brand(ctx.lang, data["legend"], ctx.phase3)
+    data["template"] = "pages/home/_hero_brand.html"
+    if not ctx.phase3:
+        data["subtitle"] = data["brand"]["lead"]
+        # The brand hero's description is the project's own statement, not the Phase 1 fragment the previous interim
+        # hero showed: _say_once reads data["body"], so the trust chapter lists that fragment again — once on the page.
+        data["body"] = data["brand"]["body"]
+        data["body_is_fragment"] = False
     return data
+
+
+def hero_brand(lang: str, legend: list[dict], phase3: bool = False) -> dict[str, Any]:
+    """The brand hero's words and doors (content.HERO_BRAND): a door or a link whose route is closed is left out.
+
+    The hero still shows the FOUR audiences of the ecosystem: individuals and businesses are its two doors, and the
+    institutions' and the universities' entrances (the same entries the four entrances resolve) are two quieter links
+    at the end of the row under the doors — the register under the hero is not drawn on the home (v5/_home-b.css).
+
+    With gate G3 open each of the four is described by its entrance's PRESCRIBED sentence — the entry's own text, with
+    its language when it is a French run: the two doors by theirs, in place of the editorial gloss, and the two quieter
+    links by theirs under their names (the template). The four prescribed sentences stay drawn on the home, once."""
+    source = content.HERO_BRAND
+    entrance = {entry["actor"]: entry for entry in legend}
+    doors = []
+    for key, label, gloss, url_name, photo in source["doors"]:
+        cta = _cta(label, url_name, lang)
+        if not cta:
+            continue
+        said = entrance.get(key, {})
+        if phase3 and said.get("text"):
+            words = {"gloss": said["text"], "gloss_lang": said.get("text_lang", "")}
+        else:
+            words = {"gloss": editorial(gloss, lang), "gloss_lang": ""}
+        doors.append({"key": key, "photo": photo, **words, **cta})
+    links = [cta for label, url_name in source["links"] if (cta := _cta(label, url_name, lang))]
+    return {
+        "promise": editorial(source["promise_fr"], lang),
+        "lead": editorial(source["lead_fr"], lang),
+        "body": editorial(source["body_fr"], lang),
+        "doors": doors,
+        "links": links,
+        "partners": [entry for entry in legend if entry["actor"] in ("institution", "university") and entry.get("url")],
+        "partners_label": editorial(source["partners_fr"], lang),
+    }
 
 
 # ---- 2b. The stage of the hero (design V4, docs/design-v4/CREATIVE_DIRECTION.md §4) ----------
@@ -1046,7 +1092,7 @@ def home_sections(request) -> list[SectionView]:
         views.append(
             SectionView(
                 key=row.key,
-                template=f"pages/home/_{row.key}.html",
+                template=data.get("template") or f"pages/home/_{row.key}.html",
                 anchor=f"home-{row.key}",
                 heading=heading,
                 intro=intro,

@@ -17276,3 +17276,47 @@ msgstr "A trainer, seen from behind, writes on a flipchart in front of seated pa
 #: apps/pages/imagery.py
 msgid "Vu d’en haut, un artisan lace une paire de chaussures sur son établi, entre ses outils"
 msgstr "Seen from above, a craftsman laces a pair of shoes at his workbench, among his tools"
+
+#: apps/pages/content.py
+msgid "Votre porte d’entrée légale vers l’Italie."
+msgstr "Your legal gateway to Italy."
+
+#: apps/pages/content.py
+msgid "Information, orientation et innovation numérique pour une mobilité internationale éclairée."
+msgstr "Information, guidance and digital innovation for informed international mobility."
+
+#: apps/pages/content.py
+msgid "Italy Legal Entry est un projet numérique international et multilingue, conçu pour faciliter l’accès à l’information et orienter les particuliers et les entreprises dans les parcours d’entrée, de séjour et d’intégration légale en Italie."
+msgstr "Italy Legal Entry is an international, multilingual digital project designed to make information easier to reach and to guide individuals and businesses through the pathways of legal entry, stay and integration in Italy."
+
+#: apps/pages/content.py
+msgid "Je suis un particulier"
+msgstr "I am an individual"
+
+#: apps/pages/content.py
+msgid "Orientation, parcours et démarches pour entrer et séjourner légalement en Italie."
+msgstr "Guidance, pathways and procedures to enter and stay in Italy legally."
+
+#: apps/pages/content.py
+msgid "Je suis une entreprise"
+msgstr "I am a business"
+
+#: apps/pages/content.py
+msgid "Mobilité internationale du personnel et procédures pour les entreprises."
+msgstr "International staff mobility and procedures for businesses."
+
+#: apps/pages/content.py
+msgid "Découvrir les parcours légaux"
+msgstr "Explore the legal pathways"
+
+#: apps/pages/content.py
+msgid "Demander une assistance"
+msgstr "Request assistance"
+
+#: templates/pages/home/_hero_brand.html
+msgid "Choisissez votre profil"
+msgstr "Choose your profile"
+
+#: apps/pages/content.py
+msgid "Autres acteurs de l’écosystème"
+msgstr "Other actors of the ecosystem"
