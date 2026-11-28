@@ -349,7 +349,10 @@ SLOTS: tuple[Slot, ...] = (
         "accueil",
         "pierre-appareillee",
         "21x9",
-        "",  # decorative: the integrity band's ground under its 60 % stone veil; no caption (V5.24 §2)
+        # decorative, no caption (V5.24 §2). It was the integrity band's ground under its 60 % stone veil; since
+        # ILE-DESIGN-02 (28 Nov 2026) it is the wall of the home's hero stage, drawn by the hero's own template
+        # (pages/home/_hero_brand.html: eager and unmasked, as a first screen needs) — one frame, one context
+        "",
         role="ground",
         narrow="4x5",
         sizes="100vw",

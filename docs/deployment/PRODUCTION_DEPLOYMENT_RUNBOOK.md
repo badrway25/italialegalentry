@@ -357,6 +357,12 @@ sudo ile-manage shell -c "from django.contrib.sites.models import Site; Site.obj
   `<loc>` of `/sitemap.xml` reads `http://example.com/…` (verified locally). Set it again if the domain changes.
 - Keep the old static files: never `collectstatic --clear` — a rollback, and pages still open in browsers, reference
   the previous release's hashed names.
+- **Three warnings are expected.** `collectstatic` prints «Found another file with the destination path» for
+  `admin/js/actions.js`, `admin/js/popup_response.js` and `admin/js/admin/RelatedObjectLookups.js`: django-unfold
+  ships its own version of these three admin scripts, and `unfold` stands before `django.contrib.admin` in
+  `INSTALLED_APPS` on purpose (ADR-005, `config/settings/base.py`), so Unfold's files are the ones collected and
+  Django says the admin's are ignored (`manage.py findstatic admin/js/actions.js` lists both). No file of the project
+  is involved. Seen at the ILE-6.1 deployment of 28 November 2026; any OTHER duplicate is a defect to report.
 - **What a browser keeps, and for how long.** Every file a page loads is a hashed name — the scripts and stylesheets
   the templates link, the fonts and images the stylesheets name, and the ES modules each script imports (the shared
   chunks, and the entries loaded on demand: `loader.js`, `depot.js`, `piece-drawer.js`), whose import specifiers

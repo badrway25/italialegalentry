@@ -378,14 +378,14 @@ _BRAND_GEOMETRY = """() => {
   const doors = all('.hb-door__link'), body = q('.hb .he__body') || q('.hb__body');
   return {
     vw, vh: innerHeight, rtl, variant: hero.dataset.heroVariant, over: document.documentElement.scrollWidth - vw,
-    header: R(q('.site-header')).b,
+    header: R(q('.site-header')).b, stage: R(q('.hb__stage')), plaque: R(q('.hb__mark')),
     h1: all('h1').map((h) => ({h: R(h).h, hidden: h.closest('[aria-hidden="true"]') !== null})),
     logo: R(q('.hb__logo')), natural: q('.hb__logo').naturalWidth, title: R(q('.hb__title')),
     face: getComputedStyle(q('.hb__title')).fontFamily.split(',')[0].replace(/"/g, '').trim(),
     edges: {
       letterhead: start(q('.site-header .brand')), title: start(q('.hb__title')), route: start(q('.hb__route')),
       door: start(doors[0]), body: start(body), chapter: start(q('.sez:not(.home-entrances) .testa__title')),
-      markEnd: end(q('.hb__logo')), doorEnd: end(doors[doors.length - 1]),
+      markEnd: end(q('.hb__niche')), doorEnd: end(doors[doors.length - 1]),
     },
     doors: doors.map(R), glosses: all('.hb-door__gloss').map(said), lead: q('.hb__lead') && said(q('.hb__lead')),
     nodes: all('.hb .he-station__node').map(R), labels: all('.hb .he-station__label').map(R), body: R(body),
@@ -424,8 +424,11 @@ def test_the_hero_holds_its_geometry(browser, live_server, phase3_live):
       the hero starts — the page's pad below 75 rem, the container's content edge from there (the review's M1) — and
       the letterhead keeps its own shell (V5.29);
     - the page has one h1, the locked name, kept without a box: the mark beside it draws the name at every width;
-    - the mark is never drawn wider than its own pixels; from 64 rem it ends on the column's end edge, and at 1440 it
-      is drawn at its own size;
+    - the mark is never drawn wider than its own pixels; from 64 rem the niche that holds its plaque ends on the
+      column's end edge (ILE-DESIGN-02: the plaque stands in the niche, the logo on the plaque), and at 1440 the logo
+      is drawn at its own size, never resampled;
+    - the night stage (ILE-DESIGN-02): the plaque stands on the wall with the logo's air around it; from 64 rem the
+      doors stand across the stage's threshold, below it inside the stage;
     - the route is six stations on one line, in their prescribed order: across the page from 64 rem (the origin on
       the reading edge, each label under its node), down the reading edge below it (each label beside its node) — in
       both directions;
@@ -474,10 +477,17 @@ def test_the_hero_holds_its_geometry(browser, live_server, phase3_live):
 
         first, second = g["doors"]
         assert first["h"] >= 44 and second["h"] >= 44, cell
+        # ILE-DESIGN-02: the night stage — the plaque (the logo with air around it) stands in it; the doors stand
+        # across its foot from 64 rem (half on the night, half on the paper) and inside it below
+        stage, plaque, logo = g["stage"], g["plaque"], g["logo"]
+        assert stage["y"] <= plaque["y"] and plaque["b"] <= stage["b"], (cell, "the plaque on the wall", plaque, stage)
+        assert logo["x"] - plaque["x"] >= 6 and plaque["r"] - logo["r"] >= 6, (cell, "the logo on its plate", plaque)
         if wide:
             assert abs(first["y"] - second["y"]) <= 1 and abs(first["h"] - second["h"]) <= 1, (cell, "one height")
+            assert first["y"] + 24 <= stage["b"] <= first["b"] - 24, (cell, "the doors across the threshold", stage)
         else:
             assert second["y"] >= first["b"], (cell, "one over the other below the desktop")
+            assert second["b"] <= stage["b"] + 0.5, (cell, "the doors inside the stage", second, stage)
         assert g["body"]["y"] >= max(first["b"], second["b"]), (cell, "the description closes the hero")
         # the gateway line: the home's serif — on the Arabic home the Latin sans the page has already loaded (an
         # Arabic page never fetches the serif: tests/i18n/test_rtl_browser.py holds its ceiling)
@@ -532,6 +542,7 @@ def test_the_hero_on_a_phone_keeps_its_logo_and_its_two_doors_in_the_first_scree
         assert abs(logo["w"] / logo["h"] - 454 / 236) < 0.02, (cell, "in its own ratio", logo)
         lowest = max(door["b"] for door in g["doors"])
         assert len(g["doors"]) == 2 and lowest <= g["vh"], (cell, "2 / 2 doors in the first screen", lowest)
+        assert lowest <= g["stage"]["b"] + 0.5, (cell, "on a phone the doors stand inside the night stage", g["stage"])
         if gate == "open":
             assert min(node["y"] for node in g["nodes"]) >= lowest, (cell, "on a phone the route follows the doors")
         assert len(g["glosses"]) == 2 and (gate == "open" or g["lead"]), cell

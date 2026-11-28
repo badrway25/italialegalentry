@@ -322,8 +322,30 @@ def test_the_hero_carries_the_official_logo_and_nothing_of_the_door_in_both_stat
     assert "doorway-arch" not in html, "the door's photograph is neither drawn nor preloaded"
     assert "<figure" not in hero and hero.count("<image ") == 0
     assert hero.count('fetchpriority="high"') == 1, "the logo, nothing else"
-    assert hero.count("<picture") == 3, "the logo and the two doors"
+    assert hero.count("<picture") == 4, "the stone wall, the logo and the two doors"
     assert hero.count("<button") == 0, "no control: the brand hero has no script"
+
+
+def test_the_hero_is_a_night_stage_with_the_plaque_in_its_niche(page, seeded, gate_state):
+    """ILE-DESIGN-02 (the owner's premium directive of 28 Nov 2026: «the logo must not look like an image laid on a
+    page»). In both states of the gate the hero is a night stage: a wall of dressed stone — the home's own stone frame,
+    decorative, hidden from assistive technology, never the high-priority image, never lazy (it is the first screen) —
+    and, in a niche on it, the plaque that carries the official logo. The statement, the niche and the doors stand in
+    the stage; the two quieter calls, the two other audiences and the description stand under it, on the paper."""
+    _response, html = page("/fr/")
+    hero = html.split('data-section="hero"', 1)[1].split("</section>", 1)[0]
+    stage, under = hero.split('<div class="container hb__ways">', 1)
+    assert '<div class="hb__stage">' in stage and '<div class="hb__wall" aria-hidden="true">' in stage
+    wall = stage.split('<div class="hb__wall" aria-hidden="true">', 1)[1].split("</div>", 1)[0]
+    assert wall.count("<picture") == 1 and wall.count("pierre-appareillee-") >= 6 and ' alt=""' in wall
+    assert "fetchpriority" not in wall and 'loading="lazy"' not in wall and 'width="640" height="800"' in wall
+    assert 'type="image/avif" media="(min-width: 64rem)"' in wall and 'type="image/webp"' in wall
+    folder = settings.BASE_DIR / "static" / "img" / "v5" / "accueil"
+    for name in re.findall(r"pierre-appareillee-[0-9a-z]+-[0-9]+[.](?:avif|webp)", wall):
+        assert (folder / name).is_file(), name
+    assert stage.index('<div class="hb__niche">') < stage.index('<div class="hb__mark">') < stage.index("hb__logo")
+    assert 'class="hb__doors"' in stage and "hb-door__link" in stage and "hb-door__link" not in under
+    assert 'class="hb__partners-list"' in under and 'class="container hb__about"' in under
 
 
 def test_the_two_doors_pair_with_their_audiences_and_the_hero_shows_the_four(page, seeded, gate_state):
@@ -444,7 +466,7 @@ def test_interim_hero_draws_no_station_and_nothing_of_the_door_hero(page, seeded
     hero = html.split('data-section="hero"', 1)[1].split("</section>", 1)[0]
     assert 'data-hero-variant="interim"' in hero
     assert "data-station=" not in hero and "he-stations" not in hero
-    assert hero.count("<picture") == 3, "the logo and the two doors"
+    assert hero.count("<picture") == 4, "the stone wall, the logo and the two doors"
     for gone in ("door-stage", "doorway", "he-niche", "he-origin", "he-path", "he__eyebrow", "data-replay"):
         assert gone not in hero, gone
     assert hero.count("<button") == 0, "the brand hero has no script and no control: two doors and two links"

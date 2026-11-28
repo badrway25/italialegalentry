@@ -1,78 +1,87 @@
 {% load i18n static locked_split %}{% comment %}
-THE BRAND HERO — ILE-6.1 (owner's mandate, 28 Nov 2026 §10–§11, and his directive of the same day: «the official logo in
-every public configuration, whatever gate G3 says»). The home's one hero, in both states of the gate: the OFFICIAL logo
-in place of the monument and the key, drawn as the owner supplied it — static/brand/official/ile-logo.png is a lossless
-crop of the original raster (PROVENANCE.json), never redrawn, recoloured, upscaled or mirrored.
+THE BRAND HERO — «la targa sul palazzo» (ILE-DESIGN-02, the owner's premium directive of 28 Nov 2026, on the brand hero
+of ILE-6.1). The home's one hero, in both states of gate G3: the gate changes the words, never the symbol.
 
-The composition is the same in both states; the gate changes the words, never the symbol:
-- gate G3 closed (variant «interim»): the gateway line is the h1; under it the promise in the page's language and the
-  lead; the hero's last row is the project's statement (pages.content.HERO_BRAND, the catalogue's strings);
-- gate G3 open (variant «phase3»): the prescribed Phase 3 texts take their places, each under the name that has
-  always held it (he__title--name, he__promise, he-stations, he__body) — the locked name is the page's h1, kept for
-  the outline without a box, because the logo beside it draws the name at every width (the rule of 11 Nov 2026:
-  where the name is drawn, the hero's h1 has no box); the locked promise under the gateway line; THE ROUTE —
-  the Morocco → Italy model, which the home says once: the origin's shore, then the pilot sequence's second to sixth
-  steps, whole and in their prescribed order, an ordered line that ends under the mark (the door hero's path carried
-  it; its list keeps its names, he-stations, so what holds the prescribed sequence still holds it); the locked
-  description as the hero's last row, ONE <p data-locked> in three voices (pages.services.hero_statement, the home's
-  chapter head — its split and its display role are the home's sheet's, v5/_home-a.css); then the ecosystem's
-  introduction (pages/home/_intro.html). Nothing prescribed is typed here.
+THE SCENE. A night stage: a wall of dressed stone under the night's light (the home's own stone frame, slot
+home.integrity.stone of apps/pages/imagery.py — licensed, self-hosted, its provenance in static/img/v5/accueil; drawn
+here directly because the hero needs it eager and unmasked; decorative, alt=""), the page's night mesh and its grain. On
+the wall, at the reading end, a NICHE: two fine arches in satin gold, and in it THE PLAQUE — the OFFICIAL logo on an
+ivory plate with a gold fillet, as a nameplate stands by the door of an Italian institution. The logo is the owner's
+raster, a lossless crop of the original (static/brand/official/PROVENANCE.json): never redrawn, recoloured, upscaled or
+mirrored; `multiply` lays its own white on the plate's ivory. The arches are CSS, a generic architectural frame: they
+draw nothing of the mark.
 
-The two doors — individuals and businesses, the distinction the mandate asks to make evident — then two quieter calls
-and the institutions' and the universities' entrances: the hero shows the four audiences (the register under it is not
-drawn on the home). With the gate open each of the four carries its entrance's prescribed sentence: the doors as
-their description (in place of the editorial gloss), the two quieter entries under their names. «Your Legal Gateway to Italy» is an English line in every language: its lang says so. No script:
-the entrance is one CSS animation, off under reduced motion, and the content never waits for it. The doors' frames are
-the door hero's own photographs, paired with their audiences as it paired them. The two doors as image cards after
-21st.dev «Split Hero With Image Cards» (felipemenezes098/hero-08, id 19078): its serif headline over two image cards,
-one light and one dark — here the photograph is a panel of the door and the words stand on the door's own ground,
-never over the image.
+THE WORDS. Gate closed (variant «interim»): the gateway line is the h1, then the promise in the page's language and the
+lead; the hero's last row is the project's statement (pages.content.HERO_BRAND, the catalogue's strings). Gate open
+(variant «phase3»): the prescribed Phase 3 texts take their places, each under the name that has always held it
+(he__title--name, he__promise, he-stations, he__body) — the locked name is the page's h1, kept for the outline without a
+box, because the plaque beside it draws the name at every width; the locked promise under the gateway line; THE ROUTE,
+the Morocco → Italy model the home says once (the origin's shore, then the pilot sequence's second to sixth steps, whole
+and in their prescribed order); the locked description as the hero's last row, ONE <p data-locked> in three voices
+(pages.services.hero_statement); then the ecosystem's introduction (pages/home/_intro.html). Nothing prescribed is typed
+here.
+
+THE TWO DOORS — individuals and businesses, the distinction the mandate asks to make evident: two entrances at the foot
+of the stage, standing across its threshold from 64 rem (half on the night, half on the paper). Under them, on the
+paper, two quieter calls and the institutions' and the universities' entrances: the hero shows the four audiences (the
+register under it is not drawn on the home). With the gate open each of the four carries its entrance's prescribed
+sentence. «Your Legal Gateway to Italy» is an English line in every language: its lang says so. No script: one entrance
+animation, off under reduced motion; the content never waits for it. After 21st.dev «Split Hero With Image Cards»
+(felipemenezes098/hero-08, id 19078): its serif headline over two image cards, one light and one dark — here the
+photograph is a panel of the door and the words stand on the door's own ground, never over the image.
 {% endcomment %}
 {% get_current_language as current_lang %}
 <section class="hb" id="{{ s.anchor }}" data-section="hero" data-hero data-hero-variant="{{ d.variant }}" data-hero-brand aria-labelledby="hero-title">
-  <div class="container hb__grid">
-    <div class="hb__mark">
-      <picture><source type="image/webp" srcset="{% static 'brand/official/ile-logo.webp' %}"><img class="hb__logo" src="{% static 'brand/official/ile-logo.png' %}" alt="Italy Legal Entry" width="454" height="236" fetchpriority="high" decoding="async" lang="en" dir="ltr"></picture>
+  <div class="hb__stage">
+    <div class="hb__wall" aria-hidden="true">
+      <picture class="hb__stone"><source type="image/avif" media="(min-width: 64rem)" srcset="{% static 'img/v5/accueil/pierre-appareillee-21x9-1200.avif' %} 1200w, {% static 'img/v5/accueil/pierre-appareillee-21x9-1600.avif' %} 1600w, {% static 'img/v5/accueil/pierre-appareillee-21x9-1920.avif' %} 1920w" sizes="100vw"><source type="image/avif" srcset="{% static 'img/v5/accueil/pierre-appareillee-4x5-480.avif' %} 480w, {% static 'img/v5/accueil/pierre-appareillee-4x5-640.avif' %} 640w, {% static 'img/v5/accueil/pierre-appareillee-4x5-800.avif' %} 800w" sizes="100vw"><source type="image/webp" media="(min-width: 64rem)" srcset="{% static 'img/v5/accueil/pierre-appareillee-21x9-800.webp' %} 800w, {% static 'img/v5/accueil/pierre-appareillee-21x9-1200.webp' %} 1200w" sizes="100vw"><img src="{% static 'img/v5/accueil/pierre-appareillee-4x5-640.webp' %}" alt="" width="640" height="800" decoding="async"></picture>
     </div>
-    <div class="hb__statement">
-      {% if d.variant == "phase3" %}
-      <h1 class="he__title he__title--name" id="hero-title" data-hero-title><span class="he__name" id="hero-name" translate="no" dir="ltr" lang="en">{{ d.title }}</span></h1>
-      <p class="hb__title" lang="en" dir="ltr">Your Legal Gateway to Italy</p>
-      <p class="he__promise"{% if d.subtitle.lang %} lang="{{ d.subtitle.lang }}" dir="ltr"{% endif %}>{{ d.subtitle }}</p>
-      {% else %}
-      <h1 class="hb__title" id="hero-title" lang="en" dir="ltr">Your Legal Gateway to Italy</h1>
-      {% if current_lang != "en" %}<p class="hb__promise">{{ d.brand.promise }}</p>{% endif %}
-      <p class="hb__lead">{{ d.brand.lead }}</p>
-      {% endif %}
-    </div>
-    {% if d.variant == "phase3" %}{% locked "p3.pilot.sequence" as sequence %}{% locked_lang "p3.pilot.sequence" as sequence_lang %}
-    <ol class="he-stations hb__route" role="list" aria-label="{% translate 'Séquence du projet pilote' %}" data-stations><li class="he-station he-station--maroc" data-station="0"><span class="he-station__node" aria-hidden="true"></span><span class="he-station__label">{% translate "Maroc" %}</span></li>{% for step in sequence|slice:"1:6" %}<li class="he-station{% if forloop.last %} he-station--door{% endif %}" data-station="{{ forloop.counter }}"><span class="he-station__node" aria-hidden="true"></span><span class="he-station__label"{% if sequence_lang != current_lang %} lang="{{ sequence_lang }}" dir="ltr"{% endif %}>{{ step }}</span></li>{% endfor %}</ol>
-    {% endif %}
-    <nav class="hb__doors" aria-label="{% translate 'Choisissez votre profil' %}">
-      <ul class="hb__doors-list" role="list">
-        {% for door in d.brand.doors %}{% with base="img/photos/hero/he-"|add:door.photo %}
-        <li class="hb-door hb-door--{{ door.key }}">
-          <a class="hb-door__link" href="{{ door.url }}" data-aud="{{ door.key }}" data-cta>
-            <picture class="hb-door__photo"><source type="image/avif" srcset="{% static base|add:'-1x1-128.avif' %} 128w, {% static base|add:'-1x1-256.avif' %} 256w, {% static base|add:'-1x1-384.avif' %} 384w" sizes="(min-width: 40rem) 9.5rem, 3.5rem"><img src="{% static base|add:'-1x1-256.webp' %}" alt="" width="256" height="256" decoding="async"></picture>
-            <span class="hb-door__text"><span class="hb-door__label">{{ door.label }}</span><span class="hb-door__gloss"{% if door.gloss_lang %} lang="{{ door.gloss_lang }}" dir="ltr"{% endif %}>{{ door.gloss }}</span></span>
-            <span class="hb-door__go" aria-hidden="true">{% svg_icon "arrow" "icon icon--flip-rtl" %}</span>
-          </a>
-        </li>
-        {% endwith %}{% endfor %}
-      </ul>
-      <div class="hb__ways">
-        {% if d.brand.links %}<p class="hb__links">{% for link in d.brand.links %}<a class="btn btn--link hb__link" href="{{ link.url }}">{% svg_icon "chevron-end" "icon icon--flip-rtl" %}<span>{{ link.label }}</span></a>{% endfor %}</p>{% endif %}
-        {% if d.brand.partners %}
-        <div class="hb__partners">
-          <p class="hb__partners-label" id="hero-partners">{{ d.brand.partners_label }}</p>
-          <ul class="hb__partners-list" role="list" aria-labelledby="hero-partners">
-            {% for entry in d.brand.partners %}<li class="hb-partner"><a class="btn btn--link hb__link" href="{{ entry.url }}" data-aud="{{ entry.actor }}">{% svg_icon "chevron-end" "icon icon--flip-rtl" %}<span{% if entry.label_lang %} lang="{{ entry.label_lang }}"{% endif %}>{{ entry.label }}</span></a>{% if d.variant == "phase3" and entry.text %}<span class="hb-partner__gloss"{% if entry.text_lang %} lang="{{ entry.text_lang }}" dir="ltr"{% endif %}>{{ entry.text }}</span>{% endif %}</li>
-            {% endfor %}
-          </ul>
-        </div>
+    <div class="container hb__grid">
+      <div class="hb__statement">
+        {% if d.variant == "phase3" %}
+        <h1 class="he__title he__title--name" id="hero-title" data-hero-title><span class="he__name" id="hero-name" translate="no" dir="ltr" lang="en">{{ d.title }}</span></h1>
+        <p class="hb__title" lang="en" dir="ltr">Your Legal Gateway to Italy</p>
+        <p class="he__promise"{% if d.subtitle.lang %} lang="{{ d.subtitle.lang }}" dir="ltr"{% endif %}>{{ d.subtitle }}</p>
+        {% else %}
+        <h1 class="hb__title" id="hero-title" lang="en" dir="ltr">Your Legal Gateway to Italy</h1>
+        {% if current_lang != "en" %}<p class="hb__promise">{{ d.brand.promise }}</p>{% endif %}
+        <p class="hb__lead">{{ d.brand.lead }}</p>
         {% endif %}
       </div>
-    </nav>
+      <div class="hb__niche">
+        <div class="hb__mark">
+          <picture><source type="image/webp" srcset="{% static 'brand/official/ile-logo.webp' %}"><img class="hb__logo" src="{% static 'brand/official/ile-logo.png' %}" alt="Italy Legal Entry" width="454" height="236" fetchpriority="high" decoding="async" lang="en" dir="ltr"></picture>
+        </div>
+      </div>
+      {% if d.variant == "phase3" %}{% locked "p3.pilot.sequence" as sequence %}{% locked_lang "p3.pilot.sequence" as sequence_lang %}
+      <ol class="he-stations hb__route" role="list" aria-label="{% translate 'Séquence du projet pilote' %}" data-stations><li class="he-station he-station--maroc" data-station="0"><span class="he-station__node" aria-hidden="true"></span><span class="he-station__label">{% translate "Maroc" %}</span></li>{% for step in sequence|slice:"1:6" %}<li class="he-station{% if forloop.last %} he-station--door{% endif %}" data-station="{{ forloop.counter }}"><span class="he-station__node" aria-hidden="true"></span><span class="he-station__label"{% if sequence_lang != current_lang %} lang="{{ sequence_lang }}" dir="ltr"{% endif %}>{{ step }}</span></li>{% endfor %}</ol>
+      {% endif %}
+      <nav class="hb__doors" aria-label="{% translate 'Choisissez votre profil' %}">
+        <ul class="hb__doors-list" role="list">
+          {% for door in d.brand.doors %}{% with base="img/photos/hero/he-"|add:door.photo %}
+          <li class="hb-door hb-door--{{ door.key }}">
+            <a class="hb-door__link" href="{{ door.url }}" data-aud="{{ door.key }}" data-cta>
+              <picture class="hb-door__photo"><source type="image/avif" srcset="{% static base|add:'-1x1-128.avif' %} 128w, {% static base|add:'-1x1-256.avif' %} 256w, {% static base|add:'-1x1-384.avif' %} 384w" sizes="(min-width: 40rem) 9.5rem, 3.5rem"><img src="{% static base|add:'-1x1-256.webp' %}" alt="" width="256" height="256" decoding="async"></picture>
+              <span class="hb-door__text"><span class="hb-door__label">{{ door.label }}</span><span class="hb-door__gloss"{% if door.gloss_lang %} lang="{{ door.gloss_lang }}" dir="ltr"{% endif %}>{{ door.gloss }}</span></span>
+              <span class="hb-door__go" aria-hidden="true">{% svg_icon "arrow" "icon icon--flip-rtl" %}</span>
+            </a>
+          </li>
+          {% endwith %}{% endfor %}
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div class="container hb__ways">
+    {% if d.brand.links %}<p class="hb__links">{% for link in d.brand.links %}<a class="btn btn--link hb__link" href="{{ link.url }}">{% svg_icon "chevron-end" "icon icon--flip-rtl" %}<span>{{ link.label }}</span></a>{% endfor %}</p>{% endif %}
+    {% if d.brand.partners %}
+    <div class="hb__partners">
+      <p class="hb__partners-label" id="hero-partners">{{ d.brand.partners_label }}</p>
+      <ul class="hb__partners-list" role="list" aria-labelledby="hero-partners">
+        {% for entry in d.brand.partners %}<li class="hb-partner"><a class="btn btn--link hb__link" href="{{ entry.url }}" data-aud="{{ entry.actor }}">{% svg_icon "chevron-end" "icon icon--flip-rtl" %}<span{% if entry.label_lang %} lang="{{ entry.label_lang }}"{% endif %}>{{ entry.label }}</span></a>{% if d.variant == "phase3" and entry.text %}<span class="hb-partner__gloss"{% if entry.text_lang %} lang="{{ entry.text_lang }}" dir="ltr"{% endif %}>{{ entry.text }}</span>{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
   </div>
   <div class="container hb__about">
     {% if d.variant == "phase3" %}

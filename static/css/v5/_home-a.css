@@ -85,6 +85,14 @@
   font-family: var(--f-sans-lat);
 }
 
+/* ILE-DESIGN-02: from 40 rem, where a door is an image card, its name takes the display role too (400 only; on an
+   Arabic page the role is Readex Pro, whose weight the hero's sheet restores) */
+@media (min-width: 40rem) {
+  .page-home .hb-door__label {
+    font-family: var(--f-display-inst);
+  }
+}
+
 /* L (--t-home-title): the hero's statement (under the promise at every width; hero.css reads no token of this sheet),
    the orientation's and the ecosystem's statements */
 .page-home :is(.he__apertura, .home-orientation .testa__title, .eco-split__titolo) {
