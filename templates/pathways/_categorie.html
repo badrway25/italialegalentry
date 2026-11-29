@@ -10,16 +10,41 @@ an icon and a name each; here as ledgers that need no script (the family's name 
 never a grid of identical cards. Its ground is the stone: the head is paper and the explorer / the notice under it is paper,
 and two neighbouring grounds never share a kind (tests/frontend/test_pages_v522_p1.py). Contract: `families` (pathways.categories.families()).
 {% endcomment %}<section class="sez privati" id="categorie" data-sec="privati" data-ground="stone" data-rhythm="band" aria-labelledby="privati-title">
-  <div class="container">
+  <div class="container" data-filtro>
     <div class="privati__testa">
       <h2 class="privati__titolo" id="privati-title">{% translate "Votre parcours vers l’Italie." %}</h2>
       <p class="privati__testo">{% translate "Chaque personne a une histoire, des besoins et des objectifs différents. Italy Legal Entry est né pour aider les citoyens du monde entier à comprendre les possibilités d’entrée et de séjour légal en Italie, en repérant les informations pertinentes pour leur situation." %}</p>
     </div>
-    <div class="privati__registro" data-categories>
-      {% for family in families %}<div class="privati__famiglia" data-famiglia="{{ family.key }}">
+    {% comment %}ILE-7.2 (the owner's mandate of 29 Nov 2026 §14: «Area privati as a digital services portal: the 14
+    categories, a search, filters»). The tools are the shared filter's (static/js/src/filtro.js, v5/_filtro.css): `hidden`
+    here, so that without the script the page is the plain ledger, whole; with it a category is found by a word or by
+    its family, and a family named in the address (#privati-work: the home's explorer leads here) is chosen at load.
+    Nothing is fetched, nothing is stored.
+    ILE-7.2, the rows (the owner's mandate of 28 Nov 2026 §13: «each category must be able to grow towards … access to
+    the orientation; a request for assistance»): a category that has no page of its own yet is a native disclosure
+    (<details name>: one open at a time, no script) on the two ways that exist for it TODAY — the orientation
+    questionnaire, and a message to the site's one public address whose subject names the category. Nothing about the
+    category's law is said; nothing is announced. A category whose page answers stays a link to it.
+    Context adds `contact_email` (the caller passes site.contact_email: the include is `only`).{% endcomment %}
+    <div class="filtro__strumenti" data-filtro-tools hidden>
+      <label class="filtro__cerca">
+        <span class="visually-hidden">{% translate "Rechercher une catégorie" %}</span>
+        {% svg_icon "search" "icon" %}
+        <input class="filtro__campo" type="search" data-filtro-search placeholder="{% translate "Rechercher : travail, études, famille…" %}" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      </label>
+      <div class="filtro__chips" role="group" aria-label="{% translate "Filtrer par domaine" %}">
+        <button class="filtro__chip" type="button" data-filtro-chip="" aria-pressed="true">{% translate "Toutes les catégories" %}</button>
+        {% for family in families %}<button class="filtro__chip" type="button" data-filtro-chip="{{ family.key }}" data-filtro-anchor="privati-{{ family.key }}" aria-pressed="false">{{ family.label }}</button>
+        {% endfor %}
+      </div>
+    </div>
+    <p class="filtro__esito" role="status" data-filtro-status data-many="{% translate "Catégories affichées : {n}" %}" data-none="{% translate "Aucune catégorie ne correspond à cette recherche." %}" hidden></p>
+    <p class="filtro__vuoto" data-filtro-empty hidden><button class="btn btn--secondary btn--sm" type="button" data-filtro-reset>{% translate "Effacer la recherche" %}</button></p>
+    <div class="privati__registro" data-categories data-filtro-list>
+      {% for family in families %}<div class="privati__famiglia" data-famiglia="{{ family.key }}" data-filtro-group="{{ family.key }}">
         <h3 class="privati__nome" id="privati-{{ family.key }}">{{ family.label }}</h3>
         <ul class="privati__voci" role="list" aria-labelledby="privati-{{ family.key }}" data-registro>
-          {% for item in family.items %}<li class="privati__voce" data-categoria="{{ item.key }}">{% if item.url %}<a class="privati__riga privati__riga--link" href="{{ item.url }}">{% svg_icon item.icon "icon privati__icona" %}<span class="privati__etichetta">{{ item.label }}</span>{% svg_icon "arrow" "icon icon--sm icon--flip-rtl privati__vai" %}</a>{% else %}<span class="privati__riga">{% svg_icon item.icon "icon privati__icona" %}<span class="privati__etichetta">{{ item.label }}</span></span>{% endif %}</li>
+          {% for item in family.items %}<li class="privati__voce" data-categoria="{{ item.key }}" data-filtro-item>{% if item.url %}<a class="privati__riga privati__riga--link" href="{{ item.url }}">{% svg_icon item.icon "icon privati__icona" %}<span class="privati__etichetta" data-filtro-label>{{ item.label }}</span>{% svg_icon "arrow" "icon icon--sm icon--flip-rtl privati__vai" %}</a>{% else %}<details class="privati__dettaglio" name="privati-categoria"><summary class="privati__riga privati__riga--apri">{% svg_icon item.icon "icon privati__icona" %}<span class="privati__etichetta" data-filtro-label>{{ item.label }}</span></summary><p class="privati__azioni"><a class="privati__azione" href="{% url 'orientation:start' %}">{% translate "Commencer le questionnaire d’orientation" %}</a><a class="privati__azione" href="mailto:{{ contact_email }}?subject={{ item.subject|urlencode }}">{% translate "Écrire au sujet de cette catégorie" %}</a></p></details>{% endif %}</li>
           {% endfor %}
         </ul>
       </div>

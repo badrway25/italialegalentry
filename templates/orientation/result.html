@@ -2,6 +2,7 @@
 {% comment %}
 The pre-evaluation. Design V5.4 (W3-F1, step 2 — the public interior, static/css/v5/_interior.css, through
 orientation/wizard.css), the page as a chain of questions:
+  * (ILE-7.2: the pathway family comes first, then its explanation; «Vos réponses» closed before the record's note)
   * what is my result, and what is it worth? — the entrance: «Votre pré-évaluation», the result as the h1, and under
     it the ONE inset, the informational banner (orientation/_result_banner.html);
   * what does it mean? — the explanation, at the reading measure;
@@ -30,15 +31,6 @@ orientation/wizard.css), the page as a chain of questions:
   {% else %}
   {% include "pages/partials/_ingresso.html" with label=result_label title=r.title meta_template="orientation/_result_banner.html" only %}
   {% endif %}
-
-  <section class="chapter" aria-labelledby="explanation-title">
-    <div class="container chapter__inner">
-      {% translate "Ce que cela signifie" as explanation_title %}{% include "pages/partials/_chapter_head.html" with title_id="explanation-title" title=explanation_title only %}
-      <div class="chapter__body">
-        <div class="chapter__prose wizard-result__explanation"{% if r.lang != site.lang %} lang="{{ r.lang }}"{% endif %}>{% for p in r.explanation_paragraphs %}<p>{{ p }}</p>{% endfor %}</div>
-      </div>
-    </div>
-  </section>
 
   {% if r.is_individual_analysis %}
     {% safe_url 'pathways:index' as pathways_url %}
@@ -77,6 +69,15 @@ orientation/wizard.css), the page as a chain of questions:
     {% endif %}
   {% endif %}
 
+  <section class="chapter" aria-labelledby="explanation-title">
+    <div class="container chapter__inner">
+      {% translate "Ce que cela signifie" as explanation_title %}{% include "pages/partials/_chapter_head.html" with title_id="explanation-title" title=explanation_title only %}
+      <div class="chapter__body">
+        <div class="chapter__prose wizard-result__explanation"{% if r.lang != site.lang %} lang="{{ r.lang }}"{% endif %}>{% for p in r.explanation_paragraphs %}<p>{{ p }}</p>{% endfor %}</div>
+      </div>
+    </div>
+  </section>
+
   {% if r.checklist_groups %}
   <section class="chapter wizard-result__checklist" aria-labelledby="checklist-title">
     <div class="container chapter__inner">
@@ -104,6 +105,14 @@ orientation/wizard.css), the page as a chain of questions:
         <p class="chapter__prose">{% translate "Vous avez indiqué votre intérêt pour la formation avant le départ. Ces parcours de préparation (professionnels, linguistiques, civiques) sont présentés dans l’Espace Personnes." %}</p>
         {% if phase3_open %}{% safe_url 'pathways:training' as training_url %}{% if training_url %}<p class="chapter__more"><a href="{{ training_url }}">{% translate "En savoir plus sur la formation avant le départ" %}</a></p>{% endif %}{% endif %}
       </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if answers %}
+  <section class="chapter chapter--quiet wizard-result__answers" aria-label="{% translate 'Vos réponses' %}">
+    <div class="container chapter__inner">
+      <div class="chapter__body">{% include "orientation/_answers.html" with answers=answers site=site where="result" %}</div>
     </div>
   </section>
   {% endif %}
@@ -163,4 +172,4 @@ orientation/wizard.css), the page as a chain of questions:
   </div>
 </article>
 {% endblock %}
-{% block extra_scripts %}<script type="module" src="{% static 'orientation/wizard.js' %}"></script>{% endblock %}
+{% block extra_scripts %}<script type="module" src="{% static 'js/dist/orienta.js' %}"></script>{% endblock %}

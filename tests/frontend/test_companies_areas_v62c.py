@@ -53,7 +53,9 @@ NOTE_IT = (
     "direttamente attività di ricerca, selezione o intermediazione del personale; tali attività potranno essere "
     "sviluppate attraverso collaborazioni con operatori debitamente autorizzati."
 )
-CTA_IT = "Sei un’azienda interessata ad assumere personale straniero? Contattaci per una valutazione delle tue esigenze."
+CTA_IT = (
+    "Sei un’azienda interessata ad assumere personale straniero? Contattaci per una valutazione delle tue esigenze."
+)
 
 
 def _main(html: str) -> BeautifulSoup:
@@ -132,9 +134,10 @@ def test_the_band_is_complete_in_every_language_and_never_forbidden(closed, lang
         pairs += list(zip(band.select(".imprese-aree__nome"), french.select(".imprese-aree__nome"), strict=True))
         for ours, theirs in pairs:
             assert _text(ours) != _text(theirs), (lang, _text(theirs))
-        assert band.select_one("ul.imprese-aree__lista")["aria-label"] != french.select_one("ul.imprese-aree__lista")[
-            "aria-label"
-        ]
+        assert (
+            band.select_one("ul.imprese-aree__lista")["aria-label"]
+            != french.select_one("ul.imprese-aree__lista")["aria-label"]
+        )
 
 
 def test_the_arabic_band_is_arabic_and_the_page_mirrors(closed):
@@ -149,8 +152,10 @@ def test_the_arabic_band_is_arabic_and_the_page_mirrors(closed):
 def test_the_areas_are_a_two_column_list_with_one_glyph_each_and_no_numeral(request, state):
     band = _band(request.getfixturevalue(state)("it"))
     assert band["data-ground"] == "night" and band["data-rhythm"] == "band"
+    # RESTATED for ILE-7.2 (the owner's directive of 29 Nov 2026, 18:15: «pages become interactive tools»). Was: the band held no role=status and no aside. Now: the tool's two live regions (the count of the chosen areas, the filter's count of the areas shown) are the only role=status; still no alert, no aside, no list-as-table, no card.
     lista = band.select_one("ul.imprese-aree__lista")
-    assert lista is not None and not band.select("ol, table, .card, [role=alert], [role=status], aside")
+    assert lista is not None and not band.select("ol, table, .card, [role=alert], aside")
+    assert len(band.select("[role=status]")) == 2
     items = lista.select(":scope > li.imprese-aree__voce")
     assert len(items) == 11
     glyphs = []
@@ -159,7 +164,9 @@ def test_the_areas_are_a_two_column_list_with_one_glyph_each_and_no_numeral(requ
         assert len(marks) == 1, item
         glyphs.append(re.search(r"#icon-([a-z0-9-]+)", marks[0].select_one("use")["href"]).group(1))
         assert not re.search(r"\d", item.get_text()), "no numeral: the areas are not a sequence"
+        # RESTATED for ILE-7.2 (the owner's directive of 29 Nov 2026, 18:15: «pages become interactive tools»). Was: an area held no control. Now: an area holds ONE checkbox with its label and no link or button: it is a subject the person may choose, never a link.
         assert not item.select("a, button"), "an area is a subject, not a link"
+        assert len(item.select("input[type=checkbox]")) == 1 and len(item.select("label")) == 1
     assert glyphs == [icons.resolve(g) for g in icons.COMPANY_AREA]
     assert len(set(glyphs)) == 11
     assert not [g for g in glyphs if "check" in g], "never a check on a list that is not a sequence"
@@ -179,12 +186,16 @@ def test_one_call_to_action_leads_to_the_existing_needs_section_and_opens_no_gat
     for fetch in (closed, opened):
         soup = fetch("it")
         band = _band(soup)
-        buttons = band.select("a.btn, button")
-        assert len(buttons) == 1 and buttons[0].name == "a" and buttons[0]["href"] == "#formulaire"
-        assert "btn--primary" not in buttons[0]["class"], "the page's one primary stays the form's submit"
+        # RESTATED for ILE-7.2 (the owner's directive of 29 Nov 2026, 18:15: «pages become interactive tools»). Was: the band held ONE a.btn: the call. Now: the call (a.btn--invito, shown while the script is not running) and the panel's plain way to write both lead to #formulaire; no other link or button in the band is a primary; the tool's own controls are the filter's chips and the panel's.
+        calls = [a for a in band.select("a.btn") if a["href"] == "#formulaire"]
+        assert len(calls) == 2 and calls[0].find_parent(class_="imprese-aree__invito")
+        assert not band.select(".btn--primary"), "the page's one primary stays the form's submit"
+        assert len(soup.select(".btn--primary")) <= 1
         target = soup.select_one("section#formulaire")
         assert target is not None and "chapter--area" in target["class"]
-        assert not band.select("form, input, textarea, select")
+        # RESTATED for ILE-7.2 (the owner's directive of 29 Nov 2026, 18:15: «pages become interactive tools»). Was: the band held no input. Now: the band holds the areas' checkboxes only: no form, no text field, no name attribute, nothing posted.
+        assert not band.select("form, textarea, select, input:not([type=checkbox]), [name]")
+        assert len(band.select("input[type=checkbox]")) == 11
     # the closed gate's notice of the form block is still there, and the form is not duplicated
     closed_soup = closed("it")
     assert closed_soup.select_one("section#formulaire")
@@ -196,7 +207,15 @@ def test_the_dom_order_is_the_reading_order_statement_call_sheet_note(closed):
     band = _band(closed("it"))
     grid = band.select_one(".imprese-aree__grid")
     order = [child["class"][0] for child in grid.find_all(recursive=False)]
-    assert order == ["imprese-aree__testa", "imprese-aree__invito", "imprese-aree__foglio", "imprese-aree__nota"]
+    # RESTATED for ILE-7.2 (the owner's directive of 29 Nov 2026, 18:15: «pages become interactive tools»). Was: statement, call, sheet, note. Now: statement, call (the plain band), the bench (the filter's chips and the sheet), the panel «Votre sélection», the note: the note closes the band at every width.
+    assert order == [
+        "imprese-aree__testa",
+        "imprese-aree__invito",
+        "imprese-aree__banco",
+        "imprese-aree__selezione",
+        "imprese-aree__nota",
+    ]
+    assert band.select_one(".imprese-aree__banco > .imprese-aree__foglio ul.imprese-aree__lista")
 
 
 def test_the_band_stands_under_the_entrance_and_before_the_prescribed_quotation(closed):

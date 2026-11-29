@@ -162,7 +162,10 @@ def test_the_italian_labels_follow_the_owner_s_order_inside_each_family(client):
     block = _block(client, "it")
     rank = {label: i for i, label in enumerate(OWNER_ORDER_IT)}
     for family in block.select(".privati__famiglia"):
-        ranks = [rank[li.get_text(strip=True)] for li in family.select("li[data-categoria]")]
+        # (ILE-7.2: a row also holds its two ways forward — the category's NAME is its «privati__etichetta»)
+        ranks = [
+            rank[li.select_one(".privati__etichetta").get_text(strip=True)] for li in family.select("li[data-categoria]")
+        ]
         assert ranks and ranks == sorted(ranks), family.get("data-famiglia")
 
 
@@ -189,7 +192,12 @@ def test_grouped_ledgers_each_row_with_one_glyph_and_no_card_no_number(client, l
     for li in block.select("li[data-categoria]"):
         assert len(li.select("svg.privati__icona[aria-hidden='true']")) == 1
     assert not block.select(".card, .tile, ol")
-    assert not block.select("[style], script, img, figure, form, .btn--primary, button")
+    # RESTATED for ILE-7.2 (the owner's mandate of 29 Nov 2026 §14: «a search, filters»). Was: no button anywhere in
+    # the block. Now the block holds the shared filter's tools — real buttons, `hidden` in the markup until the module
+    # runs — while the ledger itself still draws none: a row is a link or a native disclosure
+    assert not block.select("[style], script, img, figure, form, .btn--primary")
+    assert not block.select(".privati__registro button")
+    assert all(button.find_parent(attrs={"hidden": True}) is not None for button in block.select("button"))
     assert len(block.select("p.privati__nota")) == 1
 
 
@@ -214,7 +222,14 @@ def test_closed_state_the_interim_page_shows_the_block_and_every_category_is_pla
     main = _main(html)
     block = main.select_one("section.privati#categorie")
     assert block is not None
-    assert not block.select("a"), "no category leads anywhere while the pages behind them answer 404"
+    # RESTATED for ILE-7.2 (the owner's mandate of 28 Nov 2026 §13: «each category must be able to grow towards … access
+    # to the orientation; a request for assistance»). Was: no link at all in the block. Now: still no link to a
+    # category's own page (none answers), and each category opens on the two ways that DO exist — the questionnaire,
+    # which answers, and a message to the site's one public address (tests/frontend/test_pathways_tools_ile72.py)
+    assert not block.select("a.privati__riga--link"), "no category leads to a page while those pages answer 404"
+    ways = {a["href"].split("?", 1)[0] for a in block.select("a")}
+    assert len(ways) == 2 and "/it/orientation/" in ways and client.get("/it/orientation/").status_code == 200
+    assert len({way for way in ways if way.startswith("mailto:")}) == 1, "one recipient: the public address"
     # the page keeps what it showed: the entrance's panel is the one primary action, the notice, the rail
     assert len(main.select(".btn--primary")) == 1
     assert main.select_one("section.esplora-attesa") and main.select_one("section.esplora-come#orientation")
@@ -232,7 +247,8 @@ def test_open_state_the_open_page_shows_the_block_and_seven_categories_lead_to_l
     main = _main(html)
     block = main.select_one("section.privati#categorie")
     assert block is not None
-    links = {a.find_parent("li")["data-categoria"]: a["href"] for a in block.select("a")}
+    # (ILE-7.2: a category's own page is the row's link, «privati__riga--link»; the other rows open on two ways)
+    links = {a.find_parent("li")["data-categoria"]: a["href"] for a in block.select("a.privati__riga--link")}
     assert links == {
         "recognition_of_qualifications": f"/{lang}/diplomes-et-titres/",
         "living_and_settling": f"/{lang}/vivre-en-italie/",
@@ -246,7 +262,7 @@ def test_open_state_the_open_page_shows_the_block_and_seven_categories_lead_to_l
     for href in links.values():
         assert client.get(href).status_code == 200, href
     # one sign for a link on the page: the explorer's arrow, and the arrow keeps its RTL mirroring class
-    assert all(a.select_one("svg.privati__vai.icon--flip-rtl") for a in block.select("a"))
+    assert all(a.select_one("svg.privati__vai.icon--flip-rtl") for a in block.select("a.privati__riga--link"))
     # the same addresses as the explorer's rows for the same pathways
     explorer = {a["href"] for a in main.select(".esplora__link[href]")}
     assert {links[k] for k in links if k not in ("recognition_of_qualifications", "living_and_settling")} <= explorer

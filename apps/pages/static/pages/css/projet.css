@@ -5,4 +5,5 @@
    the other institutional pages never download (page-only sheets, route-specific bundles with their own recorded
    budgets). V5.32: the material partial left with the incastro it drew.
    ============================================================================================ */
+@import url("../../css/v5/_sec-indice-base.css"); /* ILE-7.2: the four competences are the library's index, form «tabs» */
 @import url("_projet.css");

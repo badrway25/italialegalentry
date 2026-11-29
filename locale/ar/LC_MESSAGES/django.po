@@ -17013,3 +17013,247 @@ msgstr "المشروع التجريبي Vénétie–Maroc"
 #: apps/pages/imagery.py
 msgid "Des tours d’habitation contemporaines sous un ciel dégagé, au crépuscule."
 msgstr "أبراج سكنية معاصرة تحت سماء صافية عند الغسق."
+
+#: templates/pathways/_categorie.html
+msgid "Rechercher une catégorie"
+msgstr "ابحث عن فئة"
+
+#: templates/pathways/_categorie.html
+msgid "Rechercher : travail, études, famille…"
+msgstr "ابحث: العمل، الدراسة، الأسرة…"
+
+#: templates/pathways/_categorie.html
+msgid "Toutes les catégories"
+msgstr "جميع الفئات"
+
+#: templates/pathways/_categorie.html
+msgid "Catégories affichées : {n}"
+msgstr "الفئات المعروضة: {n}"
+
+#: templates/pathways/_categorie.html
+msgid "Aucune catégorie ne correspond à cette recherche."
+msgstr "لا توجد فئة مطابقة لهذا البحث."
+
+#: templates/pathways/_categorie.html
+msgid "Effacer la recherche"
+msgstr "مسح البحث"
+
+#: apps/pages/content.py
+msgid "Une approche multidisciplinaire"
+msgstr "مقاربة متعددة التخصصات"
+
+#: apps/pages/content.py
+msgid "Les quatre compétences du projet"
+msgstr "مجالات الخبرة الأربعة للمشروع"
+
+#: apps/pages/content.py
+msgid "Compétences juridiques"
+msgstr "الخبرة القانونية"
+
+#: apps/pages/content.py
+msgid "Compétences technologiques"
+msgstr "الخبرة التقنية"
+
+#: apps/pages/content.py
+msgid "Compétences en matière de formation"
+msgstr "الخبرة في مجال التكوين"
+
+#: apps/pages/content.py
+msgid "Compétences interculturelles"
+msgstr "الخبرة في التواصل بين الثقافات"
+
+#: apps/pages/content.py
+msgid "Les voies régulières d’entrée et de séjour en Italie, présentées par catégorie."
+msgstr "السبل النظامية للدخول إلى إيطاليا والإقامة فيها، معروضة حسب الفئة."
+
+#: apps/pages/content.py
+msgid "Un questionnaire d’orientation qui indique, à titre informatif, la famille de parcours à explorer."
+msgstr "استبيان توجيهي يبيّن، على سبيل الإعلام، فئة المسارات التي يُستحسن استكشافها."
+
+#: apps/pages/content.py
+msgid "Un modèle de coopération entre territoires : ses dimensions et ses lieux."
+msgstr "نموذج للتعاون بين الأقاليم: أبعاده وأماكنه."
+
+#: apps/pages/content.py
+msgid "Mission et vision"
+msgstr "الرسالة والرؤية"
+
+#: apps/pages/content.py
+msgid "Des parcours d’information et de formation, dans le pays d’origine puis en Italie."
+msgstr "مسارات للإعلام والتكوين، في بلد المنشأ ثم في إيطاليا."
+
+#: templates/pages/project.html
+msgid "Pourquoi ce projet"
+msgstr "لماذا هذا المشروع"
+
+#: templates/pathways/_categorie.html
+msgid "Écrire au sujet de cette catégorie"
+msgstr "راسلونا بخصوص هذه الفئة"
+
+#: apps/pages/content.py
+msgid "Refus de visa"
+msgstr "رفض التأشيرة"
+
+#: apps/pages/content.py
+msgid "Démarches administratives"
+msgstr "الإجراءات الإدارية"
+
+#: apps/pages/content.py
+msgid "Situation juridique"
+msgstr "الوضع القانوني"
+
+#: templates/pages/partials/_pubblici.html
+msgid "Objet du message : {s}"
+msgstr "موضوع الرسالة: {s}"
+
+#: templates/news/index.html
+msgid "Connaître les règles pour choisir en connaissance de cause."
+msgstr "معرفة القواعد لاتخاذ قرارات عن دراية."
+
+#: templates/news/index.html
+msgid "Rechercher un article"
+msgstr "البحث عن مقال"
+
+#: templates/news/index.html
+msgid "Rechercher dans les titres et les résumés"
+msgstr "ابحث في العناوين والملخصات"
+
+#: templates/news/index.html
+msgid "La recherche porte sur les articles de cette page."
+msgstr "يشمل البحث مقالات هذه الصفحة."
+
+#: templates/news/index.html
+msgid "Articles affichés : {n}"
+msgstr "المقالات المعروضة: {n}"
+
+#: templates/news/index.html
+msgid "Aucun article ne correspond à cette recherche."
+msgstr "لا يوجد مقال يطابق هذا البحث."
+
+#: templates/news/detail.html
+msgid "Dans cet article"
+msgstr "في هذا المقال"
+
+#: templates/news/detail.html
+msgid "Copier le lien"
+msgstr "نسخ الرابط"
+
+#: templates/news/detail.html
+msgid "Lien copié."
+msgstr "تم نسخ الرابط."
+
+#: templates/news/detail.html
+msgid "Copie impossible : le lien est dans la barre d’adresse."
+msgstr "تعذّر النسخ: الرابط موجود في شريط العنوان."
+
+#: templates/orientation/_answers.html
+msgid "Vos réponses"
+msgstr "إجاباتك"
+
+#: templates/orientation/_start_action.html
+msgid "Questions au maximum : %(n)s"
+msgstr "الحد الأقصى للأسئلة: %(n)s"
+
+#: templates/orientation/_start_action.html
+msgid "Une question par écran, sans aucune donnée personnelle."
+msgstr "سؤال واحد في كل شاشة، دون أي بيانات شخصية."
+
+#: apps/ecosystem/services.py
+msgid "Recrutement et entrée"
+msgstr "التوظيف ودخول العمالة"
+
+#: apps/ecosystem/services.py
+msgid "Conformité et suivi"
+msgstr "المتطلبات والمتابعة"
+
+#: apps/ecosystem/services.py
+msgid "Formation et mobilité"
+msgstr "التكوين والتنقل"
+
+#: apps/ecosystem/services.py
+msgid "Quotas du « Decreto flussi »"
+msgstr "حصص مرسوم التدفقات"
+
+#: apps/ecosystem/services.py
+msgid "Demande de nulla osta"
+msgstr "طلب الترخيص للعمل"
+
+#: apps/ecosystem/services.py
+msgid "Conditions requises"
+msgstr "المتطلبات"
+
+#: apps/ecosystem/services.py
+msgid "Carte bleue UE"
+msgstr "البطاقة الزرقاء الأوروبية"
+
+#: apps/ecosystem/services.py
+msgid "Mobilité du personnel"
+msgstr "تنقل الموظفين"
+
+#: apps/ecosystem/services.py
+msgid "Rejets et retards"
+msgstr "الرفض والتأخير"
+
+#: apps/ecosystem/services.py
+msgid "Après l’entrée"
+msgstr "بعد الدخول"
+
+#: apps/ecosystem/services.py
+msgid "Internationalisation"
+msgstr "التدويل"
+
+#: templates/ecosystem/companies.html
+msgid "Votre sélection"
+msgstr "اختيارك"
+
+#: templates/ecosystem/companies.html
+msgid "Bonjour, nous souhaitons une évaluation de nos besoins sur les domaines suivants :"
+msgstr "مرحبًا، نرغب في تقييم احتياجاتنا في المجالات التالية:"
+
+#: templates/ecosystem/companies.html
+msgid "Cordialement"
+msgstr "مع خالص التحية"
+
+#: templates/ecosystem/companies.html
+msgid "Liste copiée"
+msgstr "تم نسخ القائمة"
+
+#: templates/ecosystem/companies.html
+msgid "Filtrer les domaines par groupe"
+msgstr "تصفية المجالات حسب المجموعة"
+
+#: templates/ecosystem/companies.html
+msgid "Domaines affichés : {n}"
+msgstr "المجالات المعروضة: {n}"
+
+#: templates/ecosystem/companies.html
+msgid "Aucun domaine à afficher."
+msgstr "لا توجد مجالات للعرض."
+
+#: templates/ecosystem/companies.html
+msgid "Aucun domaine sélectionné"
+msgstr "لم يتم تحديد أي مجال"
+
+#: templates/ecosystem/companies.html
+msgid "1 domaine sélectionné"
+msgstr "تم تحديد مجال واحد"
+
+#: templates/ecosystem/companies.html
+msgid "{n} domaines sélectionnés"
+msgstr "تم تحديد {n} من المجالات"
+
+#: templates/ecosystem/companies.html
+msgid "Retirer : {area}"
+msgstr "إزالة: {area}"
+
+#: templates/ecosystem/companies.html
+msgid "Écrire avec cette sélection"
+msgstr "اكتب مع هذا الاختيار"
+
+#: templates/ecosystem/companies.html
+msgid "Copier la liste"
+msgstr "نسخ القائمة"
+
+#: templates/ecosystem/companies.html
+msgid "Voir la sélection"
+msgstr "عرض الاختيار"

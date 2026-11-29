@@ -175,7 +175,10 @@ def test_no_overflow_three_corners_and_no_raised_shadow_at_rest(
             "() => document.querySelectorAll('input[name=answer]').forEach((i) => i.removeAttribute('required'))"
         )
         page.locator("button[name=action][value=answer]").click()
-        page.wait_for_load_state("load")
+        # RESTATED for ILE-7.2 (the owner's directive of 29 Nov 2026, 18:15: «pages become interactive tools»).
+        # Was: wait for the full page load, then assert the error is visible. Now: the refusal is swapped in place
+        # without a reload, so the test waits for the error itself to appear (same assertion, as strong).
+        page.locator("#answer-error").wait_for(state="visible", timeout=5000)
         assert page.locator("#answer-error").is_visible()
         assert page.evaluate(OVERFLOW_JS) <= 0, ("in flight", "error", lang, width)
         page.wait_for_function(AT_REST_JS, timeout=5000)

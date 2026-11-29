@@ -3,12 +3,19 @@ The questionnaire's first page: the ONE action, the action card of v5/card.css, 
 and right after the lead and its notice on a phone (pages/partials/_ingresso.html, `aside_template` — W3-F1's review
 M4: «Commencer» stood under the first screen at every width). What it is and why, «Commencer», the way back in with
 a resume code. Without a ruleset: the pending notice and the live «who can help me» line. Context (passed by the
-page): `available`, `csrf_token`, `site`.
+page): `available`, `max_steps` (read from the active ruleset: its longest path, never typed), `csrf_token`, `site`.
 {% endcomment %}
 {% if available %}
 <div class="card card--action action wizard-intro__action" data-action="orientation-start">
   <h2 class="card__title" id="start-title">{% translate "Questionnaire d’orientation" %}</h2>
   <p class="card__text">{% translate "Vos réponses servent uniquement à une pré-évaluation à caractère informatif." %}</p>
+  {% if max_steps %}
+  <div class="wizard-intro__preview">
+    <span class="wizard-intro__segments" aria-hidden="true">{% for i in segments_preview %}<span class="wizard__segment"></span>{% endfor %}</span>
+    <p class="wizard-intro__count">{% blocktranslate with n=max_steps %}Questions au maximum : {{ n }}{% endblocktranslate %}</p>
+    <p class="wizard-intro__nodata">{% translate "Une question par écran, sans aucune donnée personnelle." %}</p>
+  </div>
+  {% endif %}
   <form method="post" action="{% url 'orientation:start' %}" class="wizard-intro__start card__action">
     {% csrf_token %}
     <button type="submit" class="btn btn--primary btn--lg btn--arrow">{% translate "Commencer" %} {% svg_icon "arrow" "icon icon--flip-rtl" %}</button>

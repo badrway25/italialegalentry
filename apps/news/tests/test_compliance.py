@@ -60,10 +60,23 @@ def test_locked_news_texts_rendered_verbatim(news_pages):
                 assert 'data-locked-caption="p3.news.newsletter_consent"' in html, (lang, path)
                 continue
             assert 'data-locked-caption="p3.news.newsletter_consent"' not in html, (lang, path)
+            if lang != "fr":
+                # RESTATED for the owner's decision of 29 Nov 2026 («Correggi progressivamente il problema delle pagine
+                # che mostrano testi francesi quando l'utente seleziona italiano, inglese o arabo. Predisponi traduzioni
+                # fedeli e professionali.»): Italian and English held the four texts in French, marked lang="fr". The
+                # three compositional texts (C-UI) now read their own renderings and their French is gone; the consent
+                # (C-SUBST-FR, this page is its source) is still the French, verbatim, said with lang="fr" — uncaptioned
+                # (above)
+                from cms import locked_renderings
+
+                for key in ("p3.news.title", "p3.news.body", "p3.news.newsletter_label"):
+                    assert locked_renderings.rendering(key, lang) in html, (lang, path, key)
+                    assert locked_content.text(key, "fr") not in html, (lang, path, key)
+                assert locked_content.text("p3.news.newsletter_consent", "fr") in html, (lang, path)
+                assert 'lang="fr"' in html, (lang, path)
+                continue
             for key in ("p3.news.title", "p3.news.body", "p3.news.newsletter_label", "p3.news.newsletter_consent"):
                 assert locked_content.text(key, "fr") in html, (lang, path, key)
-            if lang != "fr":
-                assert 'lang="fr"' in html, (lang, path)
 
 
 def test_no_forbidden_formulations(news_pages):

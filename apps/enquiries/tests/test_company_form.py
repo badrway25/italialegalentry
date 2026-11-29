@@ -44,12 +44,25 @@ def test_field_order_and_labels():
 
 @pytest.mark.parametrize("lang", ["it", "en"])
 def test_labels_fallback_to_french_with_lang_marker(lang):
+    # RESTATED for the owner's decision of 29 Nov 2026 («Correggi progressivamente il problema delle pagine che mostrano
+    # testi francesi quando l'utente seleziona italiano, inglese o arabo. Predisponi traduzioni fedeli e professionali.
+    # Distingui i normali testi editoriali dai contenuti giuridici che richiedono approvazione.»): the field labels
+    # (C-UI) held their French with the «fr» marker on /it/ and /en/; each of the fourteen now reads its Italian/English
+    # rendering with no marker, in the prescribed order; the consent (C-SUBST-FR) keeps its French, marked «fr», as
+    # before
+    from cms import locked_renderings
+
     with translation.override(lang):
         form = CompanyNeedsForm()
         first = form["company_name"]
-        assert str(first.label) == locked_content.get("p1.companies.form.fields", "fr")[0][0]
-        assert first.field.label_lang == "fr"
+        assert str(first.label) == locked_renderings.rendering("p1.companies.form.fields[0]", lang)
+        assert str(first.label) != locked_content.get("p1.companies.form.fields", "fr")[0][0]
+        assert first.field.label_lang == ""
+        labels = [str(form.fields[name].label) for name in EXPECTED_ORDER]
+        assert labels == [locked_renderings.rendering(f"p1.companies.form.fields[{i}]", lang) for i in range(14)]
+        assert all(form.fields[name].label_lang == "" for name in EXPECTED_ORDER)
         assert form.fields["consent"].label_lang == "fr"
+        assert str(form.fields["consent"].label) == locked_content.text("p1.companies.form.consent", "fr")
 
 
 def test_arabic_labels_read_the_provisional_rendering_and_the_consent_stays_french():

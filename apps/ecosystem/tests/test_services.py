@@ -85,13 +85,17 @@ def test_split_enumeration_shapes():
     assert recipients.label == "Destinataires"
     assert len(recipients.items) == 6
     universities = services.enumeration("p3.universities.intro", "it")
-    assert universities.source.lang_attr == "fr", "French fallback is tagged on non-French pages"
-    assert universities.label_items == (
-        "Universités",
-        "organismes de formation",
-        "instituts et centres de recherche",
-    )
+    # RESTATED for the owner's decision of 29 Nov 2026 («Correggi progressivamente il problema delle pagine che mostrano
+    # testi francesi quando l'utente seleziona italiano, inglese o arabo. Predisponi traduzioni fedeli e
+    # professionali.»): the Italian cut held the French source, tagged «fr»; the intro is compositional (C-UI) and the
+    # Italian page cuts its Italian rendering — the same shape (three named actors, seven items), in the page's
+    # language, so no tag
+    assert universities.source.lang_attr == "", "the Italian rendering is the page's own language"
+    assert universities.label_items == ("Università", "organismi di formazione", "istituti e centri di ricerca")
     assert len(universities.items) == 7
+    french = services.enumeration("p3.universities.intro", "fr")
+    assert french.label_items == ("Universités", "organismes de formation", "instituts et centres de recherche")
+    assert len(french.items) == 7 and french.source.lang_attr == ""
 
 
 def test_split_enumeration_without_colon():
@@ -264,10 +268,22 @@ def test_recruitment_guarantee_is_the_prescribed_faq_entry(seeded, phase3_open):
 def test_pilot_flow_numbers_and_languages():
     flow = services.pilot_flow("it")
     assert [s.number for s in flow.steps] == ["01", "02", "03", "04", "05", "06", "07", "08"]
-    assert [s.label for s in flow.steps] == locked_content.get("p3.pilot.sequence", "fr")[0]
+    # RESTATED for the owner's decision of 29 Nov 2026 («Correggi progressivamente il problema delle pagine che mostrano
+    # testi francesi quando l'utente seleziona italiano, inglese o arabo. Predisponi traduzioni fedeli e
+    # professionali.»): the Italian flow held the eight French stations, tagged «fr»; the stations are compositional
+    # (C-UI) and read their Italian rendering, still all eight locked, untagged
+    from cms import locked_renderings
+
+    assert [s.label for s in flow.steps] == [
+        locked_renderings.rendering(f"p3.pilot.sequence[{i}]", "it") for i in range(8)
+    ]
+    assert [s.label for s in flow.steps] != locked_content.get("p3.pilot.sequence", "fr")[0]
     assert all(s.locked for s in flow.steps)
-    assert (flow.lang_attr, flow.locked_count) == ("fr", 8)
-    assert services.pilot_flow("fr").lang_attr == ""
+    assert (flow.lang_attr, flow.locked_count) == ("", 8)
+    french = services.pilot_flow("fr")
+    assert (
+        french.lang_attr == "" and [s.label for s in french.steps] == locked_content.get("p3.pilot.sequence", "fr")[0]
+    )
 
 
 def test_company_moments_are_three_neutral_steps():

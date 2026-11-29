@@ -206,7 +206,10 @@ def test_the_material_partial_reaches_the_pages_through_their_route_sheets_only(
     ]
     # RESTATED under V5.20 for the owner's GLOBAL SITE + PLATFORM DESIGN COMPLETION directive of 12 Nov 2026: Le projet no longer draws a
     # material recipe (the incastro left), so its route sheet carries its own rules only — the partial reaches the Forum alone
-    assert re.findall(r'@import url\("([^"]+)"\);', projet) == ["_projet.css"]
+    # RESTATED for ILE-7.2 (the owner's directive of 29 Nov 2026, 18:15): Le projet's four competences are the
+    # library's index, form «tabs», so the route sheet imports that pattern's base partial (the tabs alone, as the home
+    # does) before its own rules — still no material recipe, which is what this test guards
+    assert re.findall(r'@import url\("([^"]+)"\);', projet) == ["../../css/v5/_sec-indice-base.css", "_projet.css"]
     for sheet in (
         "static/css/main.css",
         "apps/pages/static/pages/css/interior.css",
@@ -351,7 +354,10 @@ def test_privacy_policy_is_an_isolated_english_run_in_the_faq_s_links(get, lang)
 # day, for the owner's premium directive (ILE-DESIGN, «every new page is a functional AND an aesthetic step»): the plaque's inner
 # fillet on the two panels, the ringed glyphs, the values as a frieze of medallions in place of the ledger — 2 117 B at the
 # measure. The ceiling is re-recorded ONCE for the two, at the final measure + 3 %
-PROJET_CSS_CEILING = 2_180
+# RESTATED for ILE-7.2 (the owner's mandate of 28 Nov 2026 §12 «Chi siamo»; his directive of 29 Nov 2026, 18:15: «pages
+# become useful, interactive digital tools»): + the library's index base (the four competences as tabs) and the
+# summary that follows the reading. Was: 2 180. Now: its measure, 3 089 B (gzip -9) — a ratchet, only down
+PROJET_CSS_CEILING = 3_089
 FORM_SHEETS = {"css/dist/core/forms.css", "css/dist/core/steps.css", "css/dist/core/glyph.css"}
 STYLESHEET = re.compile(r'<link rel="stylesheet" href="/static/(css/dist/[^"?]+\.css)[^"]*"')
 

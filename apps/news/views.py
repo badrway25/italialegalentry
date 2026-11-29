@@ -44,12 +44,20 @@ def _index_context(request, form: NewsletterForm | None = None) -> dict:
     articles = services.public_articles(category)
     paginator = Paginator(articles, PAGE_SIZE)
     page_obj = paginator.get_page(request.GET.get("page"))
+    all_categories = list(NewsCategory.objects.all())
+    shown = [(article, article.texts(lang)) for article in page_obj.object_list]
+    on_page = {article.category_id for article, _texts in shown}
+    # ILE-7.2: the live filter's chips exist only where they tell the truth (the whole news on one page, two groups)
+    page_categories = [c for c in all_categories if c.pk in on_page]
     context = {
         "phase3": gates.phase3_public(),
         "category": category,
-        "categories": list(NewsCategory.objects.all()),
+        "categories": all_categories,
         "page_obj": page_obj,
-        "articles": [(article, article.texts(lang)) for article in page_obj.object_list],
+        "articles": shown,
+        "featured": page_obj.number == 1 and bool(shown),
+        "page_categories": page_categories,
+        "chips": category is None and not page_obj.has_other_pages() and len(page_categories) > 1,
         "query": urlencode({"categorie": category.slug}) if category else "",
         "breadcrumbs": [{"label": _("Actualités"), "url": ""}],
         "lang": lang,
@@ -86,10 +94,13 @@ def detail(request, slug: str):
         require_second_factor(request)
         preview = True
     texts = article.texts(lang)
+    article_blocks = blocks(texts.body)
     context = {
         "article": article,
         "texts": texts,
-        "blocks": blocks(texts.body),
+        "blocks": article_blocks,
+        # two intertitles at least: the page keeps the contents' place from the first paint (notizia.js fills it)
+        "with_toc": sum(1 for block in article_blocks if block.kind == "h2") >= 2,
         "sources": article.source_links or [],
         "related": [(rel, rel.texts(lang)) for rel in services.related_articles(article)],
         "jsonld": services.article_jsonld(article, request, texts, lang),

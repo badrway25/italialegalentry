@@ -126,7 +126,25 @@ def test_entry_for_uses_published_translation_only(category):
     FAQItemTranslation.objects.create(
         master=item, language="it", question="Domanda IT", answer="Risposta IT", status=TranslationStatus.DRAFT
     )
-    assert services.entry_for(item, "it").is_fallback is True
+    # RESTATED for the owner's decision of 29 Nov 2026 («Predisponi traduzioni fedeli e professionali. Distingui i
+    # normali testi editoriali dai contenuti giuridici che richiedono approvazione.»): a draft translation still never
+    # shows; in its place this entry (an informational answer, C-UI) used to fall back to the French and now reads the
+    # registry's provisional Italian, no fallback — a substantive entry still falls back to its French (below); a
+    # published translation still wins over both
+    entry = services.entry_for(item, "it")
+    assert entry.question != "Domanda IT" and entry.answer != "Risposta IT"
+    assert entry.question == locked_renderings.rendering(entry.answer_key.replace(".answer", ".question"), "it")
+    assert entry.answer == locked_renderings.rendering(entry.answer_key, "it")
+    assert entry.is_fallback is False and entry.lang == "it"
+    substantive = FAQItem.objects.create(
+        key="faq_data_protection", category=category, is_locked=True, question_fr="", answer_fr="", status="published"
+    )
+    FAQItemTranslation.objects.create(
+        master=substantive, language="it", question="Q IT", answer="R IT", status=TranslationStatus.DRAFT
+    )
+    entry = services.entry_for(substantive, "it")
+    assert entry.answer == registry.item("faq_data_protection")["answer"] and entry.answer != "R IT"
+    assert entry.is_fallback is True and entry.lang == "fr"
     FAQItemTranslation.objects.filter(master=item, language="it").update(
         status=TranslationStatus.PUBLISHED, source="ufficiale"
     )

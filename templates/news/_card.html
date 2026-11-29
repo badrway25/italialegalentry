@@ -1,18 +1,23 @@
-{% load i18n %}{% comment %}Contract: `article` (news.Article), `texts` (ArticleText), `heading_level` (default 2).
+{% load i18n notizie %}{% comment %}Contract: `article` (news.Article), `texts` (ArticleText), `heading_level` (default 2), `featured` (the
+first, most recent article of the index), `filtro` (the record is an item of the index's live filter).
 
-Design V5.4 (W3-F2): a record of v5/card.css on the list's shared hairlines (`card--flat`) — the facts (category ·
-date), the title, the summary; the title's link covers the record (one destination, one tab stop). A cover when the
-article has one (PX17: never a placeholder): decorative, the title beside it says the same.{% endcomment %}
-<article class="card card--flat card--link news-card">
-  <div class="news-card__body">
-    <p class="card__eyebrow news-card__meta">
-      <span class="news-card__category"{% if article.category.name_is_fallback %} lang="fr"{% endif %}>{{ article.category.name }}</span>
-      {% if article.date_published %} · <time datetime="{{ article.date_published|date:'c' }}">{{ article.date_published|date:"d.m.Y" }}</time>{% endif %}
+ILE-7.2 (the owner's mandate of 29 Nov 2026, §14 «Notizie»: a modern editorial experience): a record of the news — the
+facts on one quiet line (category · published · «updated», the last only when the editor gave a day that differs), the
+title, the summary; the title's link covers the record (one destination, one tab stop). A cover when the article has
+one (never a placeholder): decorative, the title beside it says the same. The featured record is the same record, larger.
+{% endcomment %}{% with updated=article|updated_on %}
+<article class="notizia{% if featured %} notizia--prima{% endif %}"{% if filtro %} data-filtro-item data-filtro-keys="{{ article.category.slug }}"{% endif %}>
+  <div class="notizia__corpo">
+    <p class="notizia__fatti">
+      <span class="notizia__categoria"{% if article.category.name_is_fallback %} lang="fr"{% endif %}>{{ article.category.name }}</span>
+      {% if article.date_published %}<span class="notizia__data"><time datetime="{{ article.date_published|date:'c' }}">{{ article.date_published|date:"d.m.Y" }}</time></span>{% endif %}
+      {% if updated %}<span class="notizia__data">{% translate "Mis à jour le" %} <time datetime="{{ updated|date:'c' }}">{{ updated|date:"d.m.Y" }}</time></span>{% endif %}
     </p>
-    {% if heading_level == 3 %}<h3 class="card__title news-card__title"{% if texts.is_fallback %} lang="{{ texts.language }}"{% endif %}><a href="{{ article.get_absolute_url }}">{{ texts.title }}</a></h3>{% else %}<h2 class="card__title news-card__title"{% if texts.is_fallback %} lang="{{ texts.language }}"{% endif %}><a href="{{ article.get_absolute_url }}">{{ texts.title }}</a></h2>{% endif %}
-    {% if texts.summary %}<p class="card__text news-card__summary"{% if texts.is_fallback %} lang="{{ texts.language }}"{% endif %}>{{ texts.summary }}</p>{% endif %}
+    {% if heading_level == 3 %}<h3 class="notizia__titolo"{% if texts.is_fallback %} lang="{{ texts.language }}"{% endif %}><a href="{{ article.get_absolute_url }}">{{ texts.title }}</a></h3>{% else %}<h2 class="notizia__titolo"{% if texts.is_fallback %} lang="{{ texts.language }}"{% endif %}><a href="{{ article.get_absolute_url }}">{{ texts.title }}</a></h2>{% endif %}
+    {% if texts.summary %}<p class="notizia__sintesi"{% if texts.is_fallback %} lang="{{ texts.language }}"{% endif %}>{{ texts.summary }}</p>{% endif %}
   </div>
   {% if article.hero_image and article.hero_image.file %}
-  <img class="news-card__media" src="{{ article.hero_image.file.url }}" alt="" loading="lazy" decoding="async"{% if article.hero_image.width %} width="{{ article.hero_image.width }}" height="{{ article.hero_image.height }}"{% endif %}>
+  <img class="notizia__copertina" src="{{ article.hero_image.file.url }}" alt="" loading="{% if featured %}eager{% else %}lazy{% endif %}" decoding="async"{% if article.hero_image.width %} width="{{ article.hero_image.width }}" height="{{ article.hero_image.height }}"{% endif %}>
   {% endif %}
 </article>
+{% endwith %}

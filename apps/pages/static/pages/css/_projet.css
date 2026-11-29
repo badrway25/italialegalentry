@@ -115,6 +115,70 @@
   text-wrap: pretty;
 }
 
+/* ---- «il sommario» (ILE-7.2): the page's own index under the head — the chapters as anchors, the one being read under
+   the accent's 2 px (the scroll-spy's aria-current); sticky under the letterhead from 64 rem, a row that scrolls
+   sideways on a phone (the Forum's local index, the same drawing: forum/_forum-pubblico.css) ---- */
+.chi-sommario {
+  position: sticky;
+  z-index: 2;
+  inset-block-start: var(--header-h-scrolled);
+  border-block-end: 1px solid var(--line-rhythm);
+  background-color: var(--surface-page);
+}
+
+.chi-sommario__lista {
+  display: flex;
+  gap: var(--s-1);
+  margin: 0;
+  margin-inline: calc(-1 * var(--s-3));   /* the first name stands on the page's reading edge */
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.chi-sommario__lista > li { flex: none; }
+
+/* a block, never a flex box: a heading holding an isolate keeps the space between its runs */
+.chi-sommario__voce {
+  display: block;
+  padding-block: calc((3rem - var(--t-small-lh)) / 2);
+  padding-inline: var(--s-3);
+  border-block-end: 2px solid transparent;
+  font-size: var(--t-small);
+  line-height: var(--t-small-lh);
+  font-weight: var(--w-control);
+  color: var(--text-2);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--motion-fast) var(--ease-enter), border-color var(--motion-fast) var(--ease-enter);
+}
+
+.chi-sommario__voce:hover { color: var(--text-1); }
+.chi-sommario__voce:active { color: var(--accent-text); }
+.chi-sommario__voce[aria-current] { border-block-end-color: var(--accent-text); color: var(--text-1); }
+.chi-sommario__voce:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: -2px; }
+
+@media (max-width: 63.99rem) {
+  .chi-sommario { position: static; }
+}
+
+html:has(.chi-sommario) { scroll-padding-block-start: calc(var(--header-h-scrolled) + 3rem + var(--s-4)); }
+
+/* ---- the four competences (ILE-7.2): a second hairline row of the presentation, as the origins' — its name in the
+   statement's column, the explorer beside it (the library's index, form «tabs»: v5/_sec-indice-base.css) ---- */
+.chi-competenze {
+  display: grid;
+  gap: var(--s-5);
+  min-inline-size: 0;
+  padding-block-start: var(--s-6);
+  border-block-start: 1px solid var(--line-rhythm);
+}
+
+.chi-competenze__indice { min-inline-size: 0; }
+.chi-competenze .indice__corpo > p { margin: 0; color: var(--text-2); }
+.chi-competenze .indice__link { margin-block-start: var(--s-3); }
+
 /* mission and vision: facing panels */
 .chi-intenti__coppia {
   display: grid;
@@ -256,7 +320,8 @@
     grid-template-areas:
       "titolo titolo"
       "enunciato testo"
-      "origini origini";
+      "origini origini"
+      "competenze competenze";
     column-gap: var(--chi-gap);
     row-gap: var(--s-8);
     align-items: start;
@@ -276,6 +341,14 @@
     padding-block-start: var(--s-8);
   }
 
+  /* the competences' row: its name at the reading edge, the explorer across the rest of the measure */
+  .chi-competenze {
+    grid-area: competenze;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: var(--chi-gap);
+    align-items: start;
+    padding-block-start: var(--s-8);
+  }
 }
 
 /* ---- 1 · la tesi ---- */

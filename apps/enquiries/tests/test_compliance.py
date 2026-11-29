@@ -74,11 +74,22 @@ def test_company_page_renders_every_locked_key_exactly(client, seeded, legal_pub
 
 @pytest.mark.parametrize("lang", ["it", "en"])
 def test_fallback_french_marked_with_lang_attribute(client, seeded, legal_published, lang):
+    # RESTATED for the owner's decision of 29 Nov 2026 («Correggi progressivamente il problema delle pagine che mostrano
+    # testi francesi quando l'utente seleziona italiano, inglese o arabo. Predisponi traduzioni fedeli e
+    # professionali.»): the title and the field labels (C-UI) held their French, marked lang="fr"; they now read their
+    # Italian/English rendering, unmarked, as on /ar/ — and the consent (C-SUBST-FR, this is its page) is still the
+    # French, marked lang="fr": the fallback that remains is marked
+    from cms import locked_renderings
+
     html = client.get(f"/{lang}/entreprises/recueil-des-besoins/").content.decode()
     title = locked_content.text("p1.companies.title", "fr")
-    assert f'lang="fr">{title}' in html
+    assert title not in html and locked_renderings.rendering("p1.companies.title", lang) in html
+    assert f'lang="fr">{locked_renderings.rendering("p1.companies.title", lang)}' not in html
     first_label = locked_content.get("p1.companies.form.fields", "fr")[0][0]
-    assert f'<span lang="fr">{first_label}</span>' in html
+    assert f'<span lang="fr">{first_label}</span>' not in html
+    assert locked_renderings.rendering("p1.companies.form.fields[0]", lang) in html
+    consent = locked_content.text("p1.companies.form.consent", "fr")
+    assert f'lang="fr">{consent}' in html or f'lang="fr" dir="ltr">{consent}' in html, "the consent stays French"
     assert html.count("<h1") == 1
 
 

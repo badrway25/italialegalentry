@@ -1017,7 +1017,9 @@ def test_the_opening_plays_once_per_tab(browser, live_server, seeded):
     try:
         page = context.new_page()
         page.goto(f"{live_server.url}/fr/", wait_until="load")
-        page.wait_for_function("window.sessionStorage.getItem('ile.hero.discovered') === '1'", timeout=10000)
+        # a FUNCTION, never an expression: an expression string is evaluated in the page, which the site's policy
+        # (script-src 'self') refuses whenever the condition is not already true at the first look
+        page.wait_for_function("() => window.sessionStorage.getItem('ile.hero.discovered') === '1'", timeout=10000)
         first = page.evaluate(OPENING_JS)
         assert not first["seen"] and first["clock"] != "0s", first
         # the flag is the head script's: it is set while the document is still being parsed (before any paint)

@@ -13,6 +13,9 @@ The home's hero gives the sequence its signs (ILE-DESIGN-02): the bronze rule th
 fillet on the two panels, the niche's double line around each medallion.
 Patterns adapted (21st.dev, the PATTERN only — never the React code): «About Section» (uilayout.contact/about-section,
 id 6289) and «About 3» (shadcnblockscom/about-3, id 2202): a large statement beside supporting paragraphs.
+ILE-7.2 (the owner's directive of 29 Nov 2026, 18:15: «pages become useful, interactive digital tools»): the
+presentation closes on a second hairline row, «Une approche multidisciplinaire» — the four competences his sentence
+names, each said by the place where a visitor meets it on the site today (a link only while that page is public).
 Context: `chi` (pages.services.chi_siamo).
 {% endcomment %}
 <section class="sez chi-presentazione" id="chi-siamo" data-ground="paper" data-rhythm="band" aria-labelledby="chi-siamo-title">
@@ -27,6 +30,11 @@ Context: `chi` (pages.services.chi_siamo).
       <section class="chi-origini" id="chi-origini" aria-labelledby="chi-origini-title">
         <h3 class="chi-sottotitolo chi-origini__titolo" id="chi-origini-title">{{ chi.origins_title }}</h3>
         <p class="chi-origini__testo">{{ chi.origins }}</p>
+      </section>
+      {# ILE-7.2: the four competences the presentation names, as an explorer of the places where a visitor meets them today (the library's index, form «tabs»: tabs from 64 rem, one disclosure at a time on a phone; without script every panel is shown) #}
+      <section class="chi-competenze" id="chi-competenze" aria-labelledby="chi-competenze-title">
+        <h3 class="chi-sottotitolo chi-competenze__titolo" id="chi-competenze-title">{{ chi.competences_title }}</h3>
+        <div class="chi-competenze__indice">{% include "components/sezioni/indice.html" with form="tabs" id="chi-competenza" label=chi.competences_label items=chi.competences level=4 only %}</div>
       </section>
     </div>
   </div>

@@ -12,6 +12,11 @@ register, all or none ([data-registro]; each glyph is the icon registry's, pages
 literal); the panels draw no icon: their links are underlined words (the page's cap of
 six loose icons, DS V5 §14.2).
 
+ILE-7.2 (the owner's mandate of 28 Nov 2026 §19 «Assistenza professionale»): the individuals' panel also says his three
+situations and his sentence about the professionals. Without script they are three lines of text; with it each is a
+button (aria-pressed, one at a time): the chosen one is written in the subject of the panel's message, and said in a
+live line. No form, no field, no document asked, the same one address.
+
 Without script the four panels are listed in order and the four names are links to them. With it
 (static/js/src/contatto.js) they are tabs — the ARIA pattern: roving tabindex, the arrows (mirrored on a right-to-left
 page), Home and End, activation on focus — one panel at a time, and a cursor that glides under the chosen name.
@@ -35,8 +40,19 @@ Context: `audiences` — [{key, label, icon, title, text, actions: [{label, url,
         <ul class="pubblici__azioni" role="list">
           {% for action in a.actions %}<li><a class="{% if action.primary %}btn btn--secondary{% else %}pubblici__link{% endif %}" href="{{ action.url }}">{{ action.label }}</a></li>
           {% endfor %}
-          <li><a class="pubblici__link" href="mailto:{{ site.contact_email }}?subject={{ a.subject|urlencode }}">{% translate "Écrire à cette adresse" %}</a></li>
+          <li><a class="pubblici__link" href="mailto:{{ site.contact_email }}?subject={{ a.subject|urlencode }}" data-pubblici-posta>{% translate "Écrire à cette adresse" %}</a></li>
         </ul>
+        {% if a.situations %}
+        <div class="pubblici__situazioni" data-pubblici-situazioni data-subject="{{ a.subject }}">
+          <h4 class="pubblici__domanda">{{ a.assistance_title }}</h4>
+          <ul class="pubblici__casi" role="list">
+            {% for s in a.situations %}<li class="pubblici__caso" data-pubblici-caso="{{ s.subject }}">{{ s.question }}</li>
+            {% endfor %}
+          </ul>
+          <p class="pubblici__oggetto" role="status" data-pubblici-oggetto data-said="{% translate "Objet du message : {s}" %}"></p>
+          <p class="pubblici__professionisti">{{ a.assistance_text }}</p>
+        </div>
+        {% endif %}
       </section>
       {% endfor %}
     </div>

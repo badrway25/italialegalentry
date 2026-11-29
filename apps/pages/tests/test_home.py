@@ -511,7 +511,7 @@ def test_the_route_is_a_named_list_and_the_hero_hides_nothing_a_reader_needs(pag
     assert ".hb .he__title--name{position:absolute;block-size:0;margin:0;overflow:hidden}" in sheet
 
 
-@pytest.mark.parametrize("lang", ["fr", "it", "ar"])
+@pytest.mark.parametrize("lang", ["fr", "it", "en", "ar"])
 def test_with_the_gate_open_the_four_audiences_carry_their_prescribed_sentences(page, seeded, phase3_open, lang):
     """ILE-6.1 (the owner's directive of 28 Nov 2026). With gate G3 open the brand hero says the four entrances'
     PRESCRIBED sentences — the door hero drew them under the hand, and the register that also holds them is not drawn
@@ -521,9 +521,19 @@ def test_with_the_gate_open_the_four_audiences_carry_their_prescribed_sentences(
     entries are names alone (test_interim_hero_before_phase3)."""
     _response, html = page(f"/{lang}/")
     hero = html.split('data-section="hero"', 1)[1].split("</section>", 1)[0]
-    run = ' lang="fr" dir="ltr"' if lang == "it" else ""
+    # RESTATED for the owner's decision of 29 Nov 2026 («Correggi progressivamente il problema delle pagine che mostrano
+    # testi francesi quando l'utente seleziona italiano, inglese o arabo. Predisponi traduzioni fedeli e
+    # professionali.»): the Italian page held the four sentences as French runs (lang="fr" dir="ltr"); the sentences are
+    # compositional (C-UI) and every page language now has its rendering — on /it/ and /en/, as on /ar/, each sentence
+    # is the page's own text, with no run, and never the French (held for English too, a case this test did not cover)
+    from cms import locked_renderings
+
+    run = ""
     for actor, part in (("person", "door"), ("company", "door"), ("institution", "partner"), ("university", "partner")):
         sentence = locked_content.get(f"p3.entrances.{actor}.text", lang)[0]
+        if lang != "fr":
+            assert sentence == locked_renderings.rendering(f"p3.entrances.{actor}.text", lang), (lang, actor)
+            assert escaped(text_of(f"p3.entrances.{actor}.text")) not in hero, (lang, actor)
         assert f'<span class="hb-{part}__gloss"{run}>{escaped(sentence)}</span>' in hero, (lang, actor)
     assert hero.count('class="hb-door__gloss"') == 2 and hero.count('class="hb-partner__gloss"') == 2
 
@@ -644,6 +654,21 @@ def test_the_arabic_pilot_title_keeps_its_bytes_and_isolates_its_french_name(pag
     _response, html = page("/fr/")
     title = html.split('id="home-pilot-title"', 1)[1].split("</h2>", 1)[0]
     assert '<span class="em-keyword">VÉNÉTIE–MAROC</span>' in title, title
+
+
+@pytest.mark.parametrize("lang, name", [("it", "VENETO–MAROCCO"), ("en", "VENETO–MOROCCO")])
+def test_the_rendered_pilot_title_keeps_the_two_territories_on_one_line(page, seeded, phase3_open, lang, name):
+    """ILE-7.2 (the owner's decision of 29 Nov 2026: an Italian or English page reads its own rendering of the C-UI
+    texts). The rendered title names the two territories in its language; the render-time span that keeps them on one
+    line follows the rendering — the heading's textContent is the rendering itself."""
+    from cms import locked_content
+
+    _response, html = page(f"/{lang}/")
+    text, said = locked_content.get("p3.pilot.title", lang)
+    assert said == lang and name in text
+    assert _text_content(html, "#home-pilot-title") == [text]
+    title = html.split('id="home-pilot-title"', 1)[1].split("</h2>", 1)[0]
+    assert f'<span class="em-keyword">{name}</span>' in title, title
 
 
 @pytest.mark.parametrize("state", ["closed", "open"])
@@ -1115,14 +1140,22 @@ def test_the_morocco_italy_model_is_said_once_by_the_heros_path(page, seeded, ph
     # No station of the hero's path is printed again under it: the pilot chapter is a statement — its prescribed
     # title, the section's sentence, one link — and the whole sequence stands on the pilot's own page.
     sequence = locked_content.LOCKED_TEXTS["fr"]["p3.pilot.sequence"]
-    for step in sequence:
+    # RESTATED for the owner's decision of 29 Nov 2026 («Correggi progressivamente il problema delle pagine che mostrano
+    # testi francesi quando l'utente seleziona italiano, inglese o arabo. Predisponi traduzioni fedeli e
+    # professionali.») (with the title below): the stations now read the page's language — no station is printed again
+    # under the path, in French nor (on /it/ and /en/, the pages restated here) in the page's own rendering
+    rendered = locked_content.get("p3.pilot.sequence", lang)[0] if lang in ("it", "en") else []
+    for step in [*sequence, *rendered]:
         assert escaped(step) not in below, step
     pilot = html.split('data-section="pilot"', 1)[1].split("</section>", 1)[0]
     # V5.22 round 1 (QA_ROUND1 m5, §1 rule 6; V5.20 strict rule): the title is re-composed by a render-time span — held
     # to its heading's textContent, exactly the locked title
     # V5.27 (FINAL_DELIVERY_V2 R7′; V5.20, the steward's amendment at the v524-ar merge): the Arabic title is its
     # provisional rendering, held the same way
-    expected = locked_content.get("p3.pilot.title", lang)[0] if lang == "ar" else text_of("p3.pilot.title")
+    # RESTATED for the owner's decision of 29 Nov 2026 (above): Italian and English held the French title; the title
+    # is compositional (C-UI) and reads its rendering in every page language — the registry's French on /fr/ only
+    expected = locked_content.get("p3.pilot.title", lang)[0]
+    assert (expected == text_of("p3.pilot.title")) is (lang == "fr"), lang
     assert _text_content(pilot, "#home-pilot-title") == [expected]
     assert "<ol" not in pilot and "<li" not in pilot
     assert pilot.count("<a ") == 1 and 'href="/' + lang + "/" in pilot

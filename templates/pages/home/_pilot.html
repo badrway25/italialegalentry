@@ -20,7 +20,8 @@ and M3, the edges set here). Under a fine pointer a half lifts its veil. Each ha
 motion: colour, still. Adapted from 21st.dev «Image Compare» (0xuser64bit, id 35803; ibelick «Image Comparison», id 1466):
 the two images meeting at a seam, the divider driven by the scroll instead of a handle.
 Round 1 (QA_ROUND1 m5): the two shores' names stay together — «VÉNÉTIE–MAROC» never breaks after its dash (a span set
-at render by cms.locked_split.emphasize; the title's text is the locked text itself). FINAL CLOSURE PASS (owner, 12 Nov
+at render by cms.locked_split.emphasize; the title's text is the locked text itself; ILE-7.2: the Italian and English
+renderings' names too, «VENETO–MAROCCO», «VENETO–MOROCCO»). FINAL CLOSURE PASS (owner, 12 Nov
 2026): in Arabic the prescribed «المشروع التجريبي Vénétie–Maroc» keeps its bytes; its French name is isolated at render as
 one left-to-right unit (<bdi dir="ltr">, the isolate_ltr filter; no lang: the heading would turn ltr as a whole) — the dash never reordered, the Arabic phrase
 right to left around it.
@@ -39,7 +40,7 @@ existing entry (context «companies taxonomy»: Veneto, فينيتو) — no new
 {% translate "Le même geste" as diptych_label %}
 <section class="sez home-pilot on-inverse" id="{{ s.anchor }}" aria-labelledby="home-pilot-title" data-section="pilot" data-sec="pilota" data-ground="night" data-rhythm="moment">
   <div class="container pilota-testa">
-    <h2 class="pilota__titolo" id="home-pilot-title"{% if d.title.lang %} lang="{{ d.title.lang }}"{% endif %}>{% if LANGUAGE_BIDI %}{{ d.title|isolate_ltr:"Vénétie–Maroc|VÉNÉTIE–MAROC" }}{% else %}{{ d.title|emphasize:"VÉNÉTIE–MAROC" }}{% endif %}</h2>
+    <h2 class="pilota__titolo" id="home-pilot-title"{% if d.title.lang %} lang="{{ d.title.lang }}"{% endif %}>{% if LANGUAGE_BIDI %}{{ d.title|isolate_ltr:"Vénétie–Maroc|VÉNÉTIE–MAROC" }}{% else %}{{ d.title|emphasize:"VÉNÉTIE–MAROC|VENETO–MAROCCO|VENETO–MOROCCO" }}{% endif %}</h2>
     <div class="pilota-testa__a-lato">
       {% if s.intro %}<p class="pilota__lead"{% if s.intro.lang %} lang="{{ s.intro.lang }}"{% endif %}>{{ s.intro|typo }}</p>{% endif %}
       {% if s.note %}<p class="pilota__nota"{% if s.note.lang %} lang="{{ s.note.lang }}"{% endif %}>{{ s.note|typo }}</p>{% endif %}

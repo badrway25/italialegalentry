@@ -32,7 +32,7 @@ verso l’Italia.» and the fourteen categories (pathways/_categorie.html, share
 {% translate "Identifiez la voie régulière à explorer" as way_title %}{% translate "Le questionnaire d’orientation vous propose, en quelques questions progressives, une pré-évaluation à caractère informatif. Les décisions relèvent des autorités compétentes." as way_text %}{% translate "Commencer le questionnaire d’orientation" as way_label %}{% translate "Le questionnaire d’orientation sera disponible prochainement." as way_pending %}
 {% include "pages/partials/_ingresso.html" with label=space_label title=space_title lead=lead_html audience="person" aside_template="pathways/_via_panel.html" way_title=way_title way_title_id="orientation-title" way_text=way_text way_label=way_label way_url=links.orientation way_pending=way_pending motif="route" glyph="compass" compose="route" words_first=True fronte_linked=True only %}
 
-{% include "pathways/_categorie.html" with families=categories only %}
+{% include "pathways/_categorie.html" with families=categories contact_email=site.contact_email only %}
 
 {% translate "Fiches des parcours réguliers" as sheets_title %}
 <section class="sez esplora-attesa" data-sec="esplora" data-ground="paper" data-rhythm="strip" aria-labelledby="interim-notice-title">
@@ -63,3 +63,4 @@ verso l’Italia.» and the fourteen categories (pathways/_categorie.html, share
   </div>
 </section>
 {% endblock %}
+{% block extra_scripts %}<script type="module" src="{% static 'js/dist/filtro.js' %}"></script>{% endblock %}

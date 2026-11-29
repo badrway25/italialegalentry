@@ -68,10 +68,10 @@ Garanzie verificate:
 
 | Garanzia | Test |
 |---|---|
-| Il tag `{% locked %}` aggiunge `lang="fr"` solo fuori dal francese | `tests/i18n/test_locked_texts.py::test_locked_tag_renders_french_with_a_lang_attribute`, `tests/i18n/test_locked_texts.py::test_locked_tag_needs_no_lang_attribute_in_french` |
+| Il tag `{% locked %}` rende i testi d'interfaccia (C-UI) nella lingua della pagina e aggiunge `lang="fr"` ai soli testi sostanziali rimasti in francese (ILE-7.2) | `tests/i18n/test_locked_texts.py::test_locked_tag_renders_the_rendering_and_keeps_french_substance_with_a_lang_attribute`, `tests/i18n/test_locked_texts.py::test_locked_tag_needs_no_lang_attribute_in_french` |
 | Una tabella di lingua del registro contiene solo chiavi ufficiali; il resto ricade sul francese | `tests/i18n/test_locked_texts.py::test_registry_falls_back_to_french_without_an_official_version` |
 | Nessun catalogo traduce un testo prescritto | `tests/i18n/test_locked_texts.py::test_no_catalogue_translates_a_locked_text`, `tests/i18n/test_catalogues.py::test_no_unreviewed_locked_fragment_in_the_catalogue` |
-| Le pagine reali mantengono il testo prescritto francese con `lang="fr"` | `tests/i18n/test_locked_texts.py::test_companies_page_keeps_the_prescribed_french_wording`, `tests/i18n/test_locked_texts.py::test_forum_page_keeps_the_prescribed_french_wording`, `tests/i18n/test_locked_texts.py::test_phase3_hero_keeps_the_prescribed_french_wording` |
+| Le pagine reali rendono i testi d'interfaccia prescritti nella lingua della pagina; i titoli ufficiali e i testi sostanziali restano in francese con `lang="fr"` (ILE-7.2) | `tests/i18n/test_locked_texts.py::test_companies_page_reads_the_prescribed_title_in_the_page_language`, `tests/i18n/test_locked_texts.py::test_forum_page_keeps_the_official_title_and_renders_the_subtitle`, `tests/i18n/test_locked_texts.py::test_phase3_hero_renders_the_prescribed_subtitle_in_the_page_language` |
 | Il testo legale ufficiale è italiano in ogni lingua | `tests/i18n/test_locked_texts.py::test_official_legal_text_is_italian_in_every_language` |
 | Il markup di fallback non finisce mai in `<head>` o in un attributo | `tests/i18n/test_page_integrity.py::test_fallback_markup_never_leaks_into_head_or_attributes` |
 

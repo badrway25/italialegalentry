@@ -76,9 +76,24 @@ def test_fallback_to_french_for_other_languages():
     registry is byte-identical in every case (``test_checksum_file_matches_registry``)."""
     from cms import locked_renderings
 
+    # RESTATED for the owner's decision of 29 Nov 2026 («Correggi progressivamente il problema delle pagine che mostrano
+    # testi francesi quando l'utente seleziona italiano, inglese o arabo. Predisponi traduzioni fedeli e professionali.
+    # Distingui i normali testi editoriali dai contenuti giuridici che richiedono approvazione.»): Italian and English
+    # held the anti-fraud TITLE in French; a compositional text now answers its Italian/English rendering in the page's
+    # language, while the substantive BODY and the official mark still fall back to the French source, «fr» — outside a
+    # request, on the body's own page and off it
     for lang in ("it", "en"):
         value, effective = locked_content.get("p3.antifraud.title", lang)
-        assert effective == "fr" and value == "ATTENTION AUX FRAUDES", lang
+        assert effective == lang and value == locked_renderings.rendering("p3.antifraud.title", lang), lang
+        assert value != "ATTENTION AUX FRAUDES", lang
+        for route in (None, "pages:antifraud", "pages:home"):
+            locked_renderings.set_route_for_tests(route)
+            try:
+                value, effective = locked_content.get("p3.antifraud.body", lang)
+                assert effective == "fr" and value == locked_content.LOCKED_TEXTS["fr"]["p3.antifraud.body"], lang
+                assert locked_content.get("p1.trademark.mark", lang) == ("Italy Legal Entry™", "fr"), lang
+            finally:
+                locked_renderings.set_route_for_tests(None)
     value, effective = locked_content.get("p3.antifraud.body", "ar")
     assert effective == "fr" and value == locked_content.LOCKED_TEXTS["fr"]["p3.antifraud.body"]
     value, effective = locked_content.get("p1.trademark.mark", "ar")

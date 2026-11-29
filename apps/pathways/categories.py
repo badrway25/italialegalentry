@@ -15,8 +15,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from django.utils.translation import gettext, pgettext_lazy
 from django.utils.translation import gettext_lazy as _
-from django.utils.translation import pgettext_lazy
 
 
 @dataclass(frozen=True)
@@ -96,14 +96,27 @@ def _url(category: Category, sheet_urls: dict[str, str]) -> str:
 
 def families(sheet_urls: dict[str, str] | None = None) -> list[dict]:
     """The families in their order, each with its categories (the owner's order kept) and the URL of each one that has a
-    public destination right now — for the shared partial: ``[{key, label, items: [{key, label, icon, url}]}]``.
-    ``sheet_urls`` is ``{pathway key: address}`` of the sheets that are live (empty while gate G3 is closed)."""
+    public destination right now — for the shared partial:
+    ``[{key, label, items: [{key, label, icon, url, subject}]}]``.
+    ``sheet_urls`` is ``{pathway key: address}`` of the sheets that are live (empty while gate G3 is closed).
+
+    ILE-7.2 (the owner's mandate of 28 Nov 2026 §13: «each category must be able to grow towards … access to the
+    orientation; a request for assistance»): ``subject`` is the subject of a message about the category to the site's
+    one public address — the audience's name as on the contact page, then the category, in the page's language (this is
+    called inside the request). No new recipient, no form."""
     sheet_urls = sheet_urls or {}
+    audience = gettext("Particuliers")
 
     groups = []
     for family in FAMILIES:
         items = [
-            {"key": c.key, "label": c.label, "icon": c.icon, "url": _url(c, sheet_urls)}
+            {
+                "key": c.key,
+                "label": c.label,
+                "icon": c.icon,
+                "url": _url(c, sheet_urls),
+                "subject": f"Italy Legal Entry — {audience} — {c.label}",
+            }
             for c in CATEGORIES
             if c.family == family.key
         ]

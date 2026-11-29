@@ -369,7 +369,16 @@ def test_the_orientation_sheet_imports_the_interior_first_and_draws_on_tokens():
     )
     assert "!important" not in css and "transition: none" not in css
     radii = set(re.findall(r"border(?:-[a-z-]+)?-radius:\s*([^;]+);", css))
-    assert radii <= {"var(--field-radius)", "var(--radius-sm)"}, radii
+    # RESTATED for ILE-7.2 (the owner's directive of 29 Nov 2026, 18:15: «pages become interactive tools»). Was: radii
+    # within {field, sm}. Now: also the stepper's segments and the summary's count (full), the choice cards and the
+    # summary panel (2xl, the panels' radius of ILE-7), the summary column's 0 from 64 rem — still a closed list of tokens.
+    assert radii <= {
+        "var(--field-radius)",
+        "var(--radius-sm)",
+        "var(--radius-full)",
+        "var(--radius-2xl)",
+        "0",
+    }, radii
     assert not re.search(r"(?<![\w-])(?:margin|padding)-(?:left|right)\s*:|(?<![\w-])(?:left|right)\s*:", css), (
         "logical properties only"
     )

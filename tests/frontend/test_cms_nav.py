@@ -283,8 +283,14 @@ def test_portico_glosses_and_second_lines_carry_their_language(seeded, legal_pub
     # V5.27 (FINAL_DELIVERY_V2 R7′; V5.20, the steward's amendment at the v524-ar merge): the person door's prescribed
     # gloss is a compositional text (C-UI) — on /ar/ its provisional Arabic rendering, in the page's language; on /it/
     # (no official version) the prescribed French, said with lang="fr", as before
-    italian = {item.audience: item for item in cms_nav.build_menu(MenuLocation.MAIN, lang="it")}
-    assert italian["person"].gloss and italian["person"].gloss_lang == "fr"
+    # RESTATED for the owner's decision of 29 Nov 2026 («Correggi progressivamente il problema delle pagine che
+    # mostrano testi francesi quando l'utente seleziona italiano, inglese o arabo. Predisponi traduzioni fedeli e
+    # professionali.»): the gloss held the prescribed French with lang="fr" on /it/; it now reads its Italian (and
+    # its English on /en/) rendering in the page's language, saying nothing — as on /ar/
+    for lang in ("it", "en"):
+        menu = {item.audience: item for item in cms_nav.build_menu(MenuLocation.MAIN, lang=lang)}
+        assert menu["person"].gloss == locked_renderings.rendering("p3.entrances.person.text", lang), lang
+        assert menu["person"].gloss_lang == "", lang
     items = {item.audience or item.url_name: item for item in cms_nav.build_menu(MenuLocation.MAIN, lang="ar")}
     assert locked_renderings.treatment("p3.entrances.person.text") == "C-UI"
     assert items["person"].gloss == locked_renderings.rendering("p3.entrances.person.text")

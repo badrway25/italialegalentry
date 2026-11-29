@@ -167,13 +167,26 @@ def test_institutions_secondary_links(get_html, seeded, phase3_open):
 
 
 def test_institutions_fallback_language_marked(get_html, seeded, phase3_open):
-    html = get_html("en", GATED_PATHS["institutions"])
-    assert '<p class="ingresso__lead"><span lang="fr">' + _t("p3.institutions.intro") + "</span></p>" in html
-    # V5.22 (SECTION_SYSTEM_V2 §3.7 IN-1; strict rule): the sentence's element in «l'emiciclo» says it is French
+    # RESTATED for the owner's decision of 29 Nov 2026 («Correggi progressivamente il problema delle pagine che mostrano
+    # testi francesi quando l'utente seleziona italiano, inglese o arabo. Predisponi traduzioni fedeli e
+    # professionali.»): the English page held the lead and the recipients' sentence in French, marked lang="fr". Both
+    # are compositional (C-UI) and now read their English rendering: the lead is the rendering, whole, with no French
+    # run inside it; the sentence in «l'emiciclo» is the rendering, rebuilt by its spans, and says no other language
+    # than the page's
     from bs4 import BeautifulSoup
 
-    sentence = BeautifulSoup(html, "html.parser").select_one("#destinataires p.emiciclo__frase")
-    assert sentence["lang"] == "fr" and sentence.get_text("") == _t("p3.institutions.recipients")
+    from cms import locked_renderings
+
+    html = get_html("en", GATED_PATHS["institutions"])
+    soup = BeautifulSoup(html, "html.parser")
+    lead = soup.select_one("p.ingresso__lead")
+    assert lead.get_text("") == locked_renderings.rendering("p3.institutions.intro", "en")
+    assert lead.get("lang") is None and not lead.select("[lang]")
+    assert _t("p3.institutions.intro") not in html
+    # V5.22 (SECTION_SYSTEM_V2 §3.7 IN-1; strict rule): the sentence's element in «l'emiciclo»
+    sentence = soup.select_one("#destinataires p.emiciclo__frase")
+    assert sentence.get("lang") in (None, "")
+    assert sentence.get_text("") == locked_renderings.rendering("p3.institutions.recipients", "en")
 
 
 # ---------------------------------------------------------------------------------------------

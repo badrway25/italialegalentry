@@ -32,6 +32,25 @@ Each step keeps its chapter's anchor (#project-why-title still lands on «Pourqu
 {% include "pages/partials/_ingresso.html" with label=page_label title=brand_html lead=lead lead_lang=lead.lang motif="mission" tone="night" slot="project.hall" fronte_linked=True only %}
 {% endblock %}
 {% block page_body %}
+{% comment %}ILE-7.2: «il sommario» — the page's own index under the head: the chapters as anchors, the one being read
+marked (the library's scroll-spy, static/js/src/sezioni/spia.js: aria-current="location", announced on focus only);
+sticky under the letterhead from 64 rem, a row that scrolls sideways on a phone. Every link names a part that is on
+the page in this gate state (the spy needs them all). «Pourquoi» is named by a short label of the index's own: its
+prescribed heading is a title in capitals, a line of a list it is not.{% endcomment %}
+<nav class="chi-sommario" aria-labelledby="chi-sommario-title" data-sec-js="spia">
+  <div class="container">
+    <p class="visually-hidden" id="chi-sommario-title">{% translate "Sommaire de la page" %}</p>
+    <ul class="chi-sommario__lista" role="list">
+      <li><a class="chi-sommario__voce" href="#chi-siamo">{{ chi.title }}</a></li>
+      <li><a class="chi-sommario__voce" href="#chi-origini">{{ chi.origins_title }}</a></li>
+      <li><a class="chi-sommario__voce" href="#chi-competenze">{{ chi.competences_title }}</a></li>
+      <li><a class="chi-sommario__voce" href="#chi-missione-visione">{{ chi.intents_label }}</a></li>
+      <li><a class="chi-sommario__voce" href="#chi-valori">{{ chi.values_title }}</a></li>
+      {% for s in story %}<li>{% if s.id == "project-why" %}<a class="chi-sommario__voce" href="#{{ s.id }}">{% translate "Pourquoi ce projet" %}</a>{% else %}<a class="chi-sommario__voce" href="#{{ s.id }}"{% if s.heading_lang %} lang="{{ s.heading_lang }}"{% endif %}>{{ s.heading }}</a>{% endif %}</li>
+      {% endfor %}{% if doors %}<li><a class="chi-sommario__voce" href="#project-spaces">{% translate "Les espaces de l’écosystème" %}</a></li>{% endif %}
+    </ul>
+  </div>
+</nav>
 {% include "pages/partials/projet/_chi_siamo.html" with chi=chi only %}
 {% for s in story %}
 {% if s.id == "project-presentation" %}
@@ -67,7 +86,7 @@ Each step keeps its chapter's anchor (#project-why-title still lands on «Pourqu
 {% endfor %}
 
 {% if doors %}
-<section class="sez projet-spazi" data-ground="night" data-rhythm="band" aria-labelledby="project-spaces-title">
+<section class="sez projet-spazi" id="project-spaces" data-ground="night" data-rhythm="band" aria-labelledby="project-spaces-title">
   <div class="container projet-spazi__griglia">
     <h2 class="projet-titolo projet-spazi__titolo" id="project-spaces-title">{% translate "Les espaces de l’écosystème" %}</h2>
     <ul class="projet-spazi__lista" role="list" data-registro>

@@ -272,6 +272,7 @@ def _contact_audiences() -> list[dict]:
     one left is the panel's primary. The address itself is the template's (site.contact_email); `subject` names the
     audience in the page's language."""
     audiences = []
+    assistance = content.HOME_CHAPTERS["assistance"]
     for key, label, title, text, concept, actions in content.CONTACT_AUDIENCES:
         open_actions = [
             {"label": str(action_label), "url": url}
@@ -289,6 +290,16 @@ def _contact_audiences() -> list[dict]:
                 "icon": _audience_glyph(concept),
                 "actions": open_actions,
                 "subject": f"Italy Legal Entry — {label}",
+                # ILE-7.2 (§19): an individual says what the request is about — the owner's three questions, each with
+                # the words that name it in the message's subject; the professionals' sentence, his, beside them
+                "situations": [
+                    {"question": str(question), "subject": str(short)}
+                    for question, short in zip(assistance["questions"], content.CONTACT_SITUATIONS, strict=True)
+                ]
+                if key == "particuliers"
+                else [],
+                "assistance_title": str(assistance["title"]) if key == "particuliers" else "",
+                "assistance_text": str(assistance["text"]) if key == "particuliers" else "",
             }
         )
     return audiences

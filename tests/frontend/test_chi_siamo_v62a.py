@@ -175,7 +175,10 @@ def test_the_sequence_follows_the_frontispiece_and_precedes_the_kept_bands(close
     bands = [s for s in main.select(".sez[data-ground]") if s.find_parent(class_="sez") is None]
     ids = [s.get("id") or s["class"][1] for s in bands]
     assert ids[:3] == list(SEQUENCE)
-    assert ids[3:] == ["project-why", "project-promoter", "projet-spazi", "projet-piede"]
+    # RESTATED for ILE-7.2 (the owner's directive of 29 Nov 2026, 18:15: «pages become interactive tools»). Was: the
+    # spaces' band had no id, so it was listed by its class «projet-spazi». Now: it is «project-spaces», the anchor the
+    # page's own index leads to (tests/frontend/test_chi_siamo_tools_ile72.py); the same four bands, in the same order
+    assert ids[3:] == ["project-why", "project-promoter", "project-spaces", "projet-piede"]
     # the prescribed «Pourquoi», the promoter's plate with its seal and the four spaces are kept
     assert main.select_one("#project-why [data-locked='p2.forum.why.body']") is not None
     assert main.select_one("#project-promoter .projet-chi__lastra") is not None
@@ -211,7 +214,10 @@ def test_the_compositions_are_different_blocks(closed, lang):
     # the outline: «Chi siamo» is the sequence's one h2; the four blocks under it are h3s
     sequence = main.select("#chi-siamo, #chi-missione-visione, #chi-valori")
     levels = [h.name for s in sequence for h in s.select("h1, h2, h3, h4")]
-    assert levels == ["h2", "h3", "h3", "h3", "h3"], levels
+    # RESTATED for ILE-7.2 (the same directive). Was: h2, then four h3s (origins, mission, vision, values). Now the
+    # presentation closes on a fifth block, «Une approche multidisciplinaire» (h3), whose four competences are h4s
+    # under it — the outline stays a tree, never a flat run of headings
+    assert levels == ["h2", "h3", "h3", "h4", "h4", "h4", "h4", "h3", "h3", "h3"], levels
     panels = main.select("#chi-missione-visione .chi-pannello")
     assert [p["id"] for p in panels] == ["chi-mission", "chi-vision"]
     assert "chi-pannello--carta" in panels[0]["class"] and "chi-pannello--notte" in panels[1]["class"]

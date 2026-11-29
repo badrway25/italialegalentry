@@ -1,14 +1,17 @@
 """
-The Arabic rendering policy of the prescribed texts (V5.27 «ARABIC OWNER DECISION — FINAL», 5 Nov 2026;
-FINAL_DELIVERY_V2.md R7′ and §3.8; lane AR, label v524-ar).
+The rendering policy of the prescribed texts (V5.27 «ARABIC OWNER DECISION — FINAL», 5 Nov 2026;
+FINAL_DELIVERY_V2.md R7′ and §3.8; lane AR, label v524-ar) — extended to Italian and English for the C-UI texts by the
+owner's decision of 29 Nov 2026 (ILE-6.4: «Predisponi traduzioni fedeli e professionali. Distingui i normali testi
+editoriali dai contenuti giuridici che richiedono approvazione. Non alterare testi prescritti senza rispettare il
+relativo processo di validazione»).
 
 The registry (``cms.locked_content``) keeps every prescribed French text byte for byte, with its checksum. This module
 holds, BESIDE it, what the Arabic product does with each text — never a change to the text itself:
 
 * **C-UI** — compositional, non-legal copy (titles, entrances, buttons, the pilot's words, the Forum's institutional
-  copy, the FAQ questions and its informational answers, the form labels …): a PROVISIONAL professional Arabic
-  rendering, served on ``/ar/`` as the page's own text (no ``lang`` attribute), flagged ``STATUS_PROVISIONAL`` here
-  and on the dev board — never on the public UI;
+  copy, the FAQ questions and its informational answers, the form labels …): a PROVISIONAL professional rendering in
+  Arabic, Italian and English (``RENDERINGS``), served on ``/ar/``, ``/it/`` and ``/en/`` as the page's own text (no
+  ``lang`` attribute), flagged ``STATUS_PROVISIONAL`` here and on the dev board — never on the public UI;
 * **C-SUBST-FR** — substantive content whose only source is the prescribed French (the FAQ's substantive answers,
   the glossary definitions, the pathways' descriptions, the anti-fraud and diplomas bodies, the persons' intro, the
   consent sentences): on its OWN source page the French stands, isolated (``lang="fr"``) and identified by a caption;
@@ -19,8 +22,12 @@ holds, BESIDE it, what the Arabic product does with each text — never a change
 * **C-OFFICIAL** — official titles and proper names kept in the original in every language (the trademark, the Forum's
   name, the e-mail address, the Italian terms of the glossary).
 
-No French text is reworded, machine-translated or moved (V5.12 …); ``locked_content.sha256.json`` is untouched. Italian
-and English keep today's behaviour (the French source with ``lang="fr"``): the owner's decision is Arabic (R7′ (1)).
+No French text is reworded, machine-translated or moved (V5.12 …); ``locked_content.sha256.json`` is untouched. The
+treatment of the substantive classes on ``/ar/`` — the caption on its own page, the hidden form and its pointer line
+elsewhere, the menu's notice withheld — is Arabic only (``SUBSTANTIVE_POLICY_LANGUAGE``; R7′ (1)): on ``/it/`` and
+``/en/`` every C-SUBST-FR, C-SUBST-IT and C-OFFICIAL text keeps its behaviour of before 29 Nov 2026 — the French
+source, said with ``lang="fr"``, never hidden, never captioned — until its own translation is validated (the
+C-SUBST-FR proposals of ILE-6.4 wait for the owner and are not wired here).
 
 How the policy reaches a page — ONE seam: ``locked_content.get(key, lang)`` asks ``resolve_value`` first, so every
 reader of the registry (the ``{% locked %}`` tag, the services, the forms, the menu) gets the rendering, the pointer
@@ -67,8 +74,9 @@ STATUS_OF = {
     C_OFFICIAL: STATUS_ORIGINAL,
 }
 
-#: the one language the renderings are served in (R7′ (1): «the decision is Arabic; it/en keep today's behaviour»)
-RENDERED_LANGUAGE = "ar"
+#: the one language whose substantive texts are hidden off their page, pointed to and captioned on it (R7′ (1)); Italian
+#: and English render the C-UI texts only (the owner's decision of 29 Nov 2026) and keep the French source elsewhere
+SUBSTANTIVE_POLICY_LANGUAGE = "ar"
 SOURCE_LANGUAGE = "fr"
 
 #: a list item in a pattern: ``p3.faq.items[].answer`` stands for every ``p3.faq.items[<n>].answer``
@@ -504,6 +512,541 @@ AR: dict[str, str] = {
     "p3.reserved.button": "تسجيل الدخول",
 }
 
+# --------------------------------------------------------------------------------------------
+# The provisional professional Italian and English renderings of the same C-UI texts (the owner's decision of
+# 29 Nov 2026: «Predisponi traduzioni fedeli e professionali. Distingui i normali testi editoriali dai contenuti
+# giuridici che richiedono approvazione»; release ILE-6.4, renderings/it_en_cui.json and its NOTES.md). Generated
+# from the delivered file, byte for byte, never retyped. Register: Italian courtesy «Lei» to a person, «voi» to an
+# organisation, buttons in the infinitive; ’ and «…» without inner spaces in both languages; times 15:00–18:00;
+# Vénétie → Veneto, Maroc → Marocco / Morocco except in the Forum's own name «Forum Vénétie–Maroc». The owner's
+# area names (29 Nov 2026): «Privati», «Aziende», «Chi siamo». The brand «Italy Legal Entry» stays as written, and so
+# does the permanent Forum's official name «Forum Permanent Vénétie–Maroc» (OFFICIAL_MSGIDS) — the one change made to
+# the delivered values, in three texts per language (objectives.body, programme.items[2], news.body). One delivered
+# rendering is not served: see NOT_RENDERED below.
+# --------------------------------------------------------------------------------------------
+IT: dict[str, str] = {
+    "p1.companies.title": "DI QUALI PROFILI PROFESSIONALI HA BISOGNO LA VOSTRA AZIENDA?",
+    "p1.companies.intro": (
+        "Italy Legal Entry raccoglie i fabbisogni professionali delle imprese italiane per costruire, con i soggetti "
+        "competenti, percorsi regolari di formazione e di mobilità. Segnalate i fabbisogni della vostra azienda: "
+        "sarete ricontattati per approfondire le possibili collaborazioni nell’ambito del progetto."
+    ),
+    "p1.companies.quote": (
+        "«Partiamo dai fabbisogni reali delle imprese italiane e costruiamo, con i soggetti competenti, percorsi "
+        "regolari di formazione e di mobilità.»"
+    ),
+    "p1.companies.form.fields[0]": "Ragione sociale dell’azienda",
+    "p1.companies.form.fields[1]": "Settore di attività",
+    "p1.companies.form.fields[2]": "Sede (comune e provincia)",
+    "p1.companies.form.fields[3]": "Nome e ruolo del referente",
+    "p1.companies.form.fields[4]": "E-mail",
+    "p1.companies.form.fields[5]": "Telefono",
+    "p1.companies.form.fields[6]": "Profili professionali di cui l’azienda ha bisogno",
+    "p1.companies.form.fields[7]": "Numero indicativo di persone",
+    "p1.companies.form.fields[8]": "Qualifiche e competenze richieste",
+    "p1.companies.form.fields[9]": "Esperienza richiesta",
+    "p1.companies.form.fields[10]": "Requisiti linguistici",
+    "p1.companies.form.fields[11]": "Fabbisogni formativi",
+    "p1.companies.form.fields[12]": "Tempistica indicativa",
+    "p1.companies.form.fields[13]": "Note (campo libero)",
+    "p1.companies.form.button": "MANIFESTARE INTERESSE PER IL PROGETTO",
+    "p1.persons.replacement_1": (
+        "orientamento verso percorsi di formazione e di mobilità regolare, costruiti con i soggetti competenti"
+    ),
+    "p1.persons.replacement_2": (
+        "raccolta dei fabbisogni delle imprese e costruzione di percorsi regolari di formazione e di mobilità"
+    ),
+    "p1.trademark.words_fr": "marchio depositato",
+    "p2.forum.header.subtitle": "Dialogo giuridico, cooperazione economica e mobilità regolare",
+    "p2.forum.header.meta": "Rovigo — 2 ottobre 2026 — Sala della Gran Guardia — 15:00–18:00",
+    "p2.forum.header.patronage": "Con il patrocinio della Regione del Veneto e del Comune di Rovigo",
+    "p2.forum.who.title": "CHI SIAMO",
+    "p2.forum.who.body": (
+        "Il Forum è promosso da AGAMI — Dialogo Giuridico Interculturale APS, associazione di giuristi attiva dal 2011 "
+        "nel dialogo giuridico tra l’Italia e il Marocco, nell’ambito del progetto Italy Legal Entry™: un ecosistema "
+        "dedicato all’orientamento, alla formazione prima della partenza e all’accompagnamento dei percorsi regolari "
+        "verso l’Italia, costruito con il concorso di professionisti, imprese, istituzioni, università e organismi di "
+        "formazione."
+    ),
+    "p2.forum.why.title": "PERCHÉ ITALY LEGAL ENTRY",
+    "p2.forum.why.body": (
+        "La mobilità verso l’Italia è troppo spesso affidata a canali improvvisati, alla disinformazione e a "
+        "intermediari non qualificati. Italy Legal Entry nasce per offrire l’alternativa: percorsi regolari, "
+        "organizzati e trasparenti, costruiti a partire dai fabbisogni reali delle imprese italiane e fondati "
+        "sull’orientamento, sulla formazione nel Paese di origine e sull’accompagnamento professionale, nel pieno "
+        "rispetto della normativa italiana ed europea. La legalità non è un vincolo: è la via più sicura e più "
+        "efficace per le persone, le imprese e i territori."
+    ),
+    "p2.forum.what.title": "CHE COS’È IL FORUM",
+    "p2.forum.what.body[0]": (
+        "Il Forum Vénétie–Maroc nasce come spazio permanente di dialogo e di cooperazione tra l’Italia e il Marocco, "
+        "con un’attenzione particolare alle relazioni tra il Veneto e i territori marocchini."
+    ),
+    "p2.forum.what.body[1]": (
+        "L’iniziativa intende riunire istituzioni, rappresentanze economiche, imprese, professionisti, università, "
+        "organismi di formazione e altri soggetti interessati allo sviluppo di relazioni strutturate tra i due Paesi."
+    ),
+    "p2.forum.what.body[2]": (
+        "L’obiettivo è trasformare il dialogo in progetti concreti nei settori della cooperazione economica, della "
+        "formazione, della mobilità regolare e delle relazioni istituzionali. Nel corso del Forum saranno inoltre "
+        "presentati Italy Legal Entry e il progetto pilota Veneto–Marocco."
+    ),
+    "p2.forum.objectives.title": "OBIETTIVI",
+    "p2.forum.objectives.body": (
+        "Favorire il dialogo istituzionale Veneto–Marocco; sviluppare le relazioni tra imprese; individuare i "
+        "fabbisogni professionali; sviluppare la formazione prima della partenza; promuovere percorsi di mobilità "
+        "regolare; favorire le collaborazioni universitarie; creare partenariati economici e professionali; dare "
+        "continuità alle relazioni attraverso il Forum Permanent Vénétie–Maroc."
+    ),
+    "p2.forum.audience.title": "A CHI SI RIVOLGE",
+    "p2.forum.audience.body": (
+        "Istituzioni italiane e marocchine, imprese, associazioni professionali, Camere di Commercio, università, "
+        "organismi di formazione, professionisti, enti del lavoro e rappresentanze diplomatiche e consolari."
+    ),
+    "p2.forum.programme.title": "PROGRAMMA",
+    "p2.forum.programme.items[0]": "15:00 — Accoglienza e registrazione",
+    "p2.forum.programme.items[1]": "Saluti istituzionali",
+    "p2.forum.programme.items[2]": "Presentazione del Forum Permanent Vénétie–Maroc",
+    "p2.forum.programme.items[3]": "Presentazione di Italy Legal Entry",
+    "p2.forum.programme.items[4]": "Presentazione del progetto pilota Veneto–Marocco",
+    "p2.forum.programme.items[5]": "Interventi istituzionali ed economici",
+    "p2.forum.programme.items[6]": "Dialogo con le imprese, le università e i partner",
+    "p2.forum.programme.items[7]": "Conclusioni e prossimi passi",
+    "p2.forum.programme.note": (
+        "Il programma dettagliato degli interventi è in corso di definizione e sarà aggiornato su questa pagina."
+    ),
+    "p2.forum.speakers.title": "INTERVENGONO",
+    "p2.forum.speakers.body": (
+        "Sono previsti, tra gli altri, gli interventi di un Senatore della Repubblica, del Consigliere del Ministro "
+        "delle Imprese e del Made in Italy, del Sindaco di Rovigo e del Prefetto di Rovigo. I nomi dei relatori "
+        "saranno pubblicati con il programma definitivo."
+    ),
+    "p2.forum.speakers.roles[0]": "Senatore della Repubblica",
+    "p2.forum.speakers.roles[1]": "Consigliere del Ministro delle Imprese e del Made in Italy",
+    "p2.forum.speakers.roles[2]": "Sindaco di Rovigo",
+    "p2.forum.speakers.roles[3]": "Prefetto di Rovigo",
+    "p2.forum.registration.title": "ISCRIZIONE",
+    "p2.forum.registration.intro": "La partecipazione è gratuita, previa iscrizione.",
+    "p2.forum.registration.fields[0]": "Nome",
+    "p2.forum.registration.fields[1]": "Cognome",
+    "p2.forum.registration.fields[2]": "Ente / Azienda",
+    "p2.forum.registration.fields[3]": "Ruolo",
+    "p2.forum.registration.fields[4]": "E-mail",
+    "p2.forum.registration.fields[5]": "Telefono",
+    "p2.forum.registration.fields[6]": "Paese",
+    "p2.forum.registration.category_label": "Categoria",
+    "p2.forum.registration.categories[0]": "Istituzione",
+    "p2.forum.registration.categories[1]": "Azienda",
+    "p2.forum.registration.categories[2]": "Associazione professionale / Camera di Commercio",
+    "p2.forum.registration.categories[3]": "Università / Organismo di formazione",
+    "p2.forum.registration.categories[4]": "Professionista",
+    "p2.forum.registration.categories[5]": "Ente del lavoro",
+    "p2.forum.registration.categories[6]": "Rappresentanza diplomatica o consolare",
+    "p2.forum.registration.categories[7]": "Altro",
+    "p2.forum.registration.sector_label": "Settore di interesse",
+    "p2.forum.registration.button_primary": "PARTECIPARE AL FORUM",
+    "p2.forum.registration.button_secondary_pilot": "MANIFESTARE INTERESSE PER IL PROGETTO PILOTA",
+    "p2.forum.registration.button_secondary_collab": "PROPORRE UNA COLLABORAZIONE",
+    "p2.home.banner.meta": "Rovigo | 2 ottobre 2026 | 15:00–18:00",
+    "p2.home.banner.quote": (
+        "«Istituzioni, imprese, università e professionisti per costruire nuove relazioni tra il Veneto e il Marocco.»"
+    ),
+    "p2.home.banner.button": "SCOPRIRE IL FORUM",
+    "p3.hero.subtitle": "Il percorso regolare verso l’Italia, dall’orientamento all’integrazione.",
+    "p3.hero.body": (
+        "Italy Legal Entry è un ecosistema digitale italiano dedicato all’orientamento, alla formazione e "
+        "all’accompagnamento dei percorsi regolari verso l’Italia, sviluppato attraverso la collaborazione tra "
+        "privati, imprese, istituzioni, università, organismi di formazione e professionisti."
+    ),
+    "p3.entrances.person.title": "È UN PRIVATO?",
+    "p3.entrances.person.text": (
+        "Individui il percorso regolare più adatto alla sua situazione e scopra le tappe principali."
+    ),
+    "p3.entrances.person.button": "SCOPRIRE IL PROPRIO PERCORSO",
+    "p3.entrances.company.title": "SIETE UN’AZIENDA?",
+    "p3.entrances.company.text": (
+        "Segnalate i fabbisogni professionali della vostra azienda e scoprite i percorsi di formazione e di mobilità "
+        "regolare."
+    ),
+    "p3.entrances.company.button": "MANIFESTARE INTERESSE",
+    "p3.entrances.institution.title": "SIETE UN’ISTITUZIONE?",
+    "p3.entrances.institution.text": (
+        "Costruiamo insieme programmi e partenariati di mobilità regolare, di formazione e di cooperazione "
+        "internazionale."
+    ),
+    "p3.entrances.institution.button": "PROPORRE UNA COLLABORAZIONE",
+    "p3.entrances.university.title": "SIETE UN’UNIVERSITÀ O UN ORGANISMO DI FORMAZIONE?",
+    "p3.entrances.university.text": "Formazione, mobilità, tirocini, scambi e cooperazione internazionale.",
+    "p3.entrances.university.button": "COLLABORARE CON NOI",
+    "p3.persons.title": "IL SUO PERCORSO REGOLARE VERSO L’ITALIA",
+    "p3.persons.pathways[0].title": "Lavoro subordinato",
+    "p3.persons.pathways[1].title": "Lavoro qualificato — Carta Blu UE",
+    "p3.persons.pathways[2].title": "Formazione nel Paese di origine",
+    "p3.persons.pathways[3].title": "Studio e formazione in Italia",
+    "p3.persons.pathways[4].title": "Ricongiungimento familiare",
+    "p3.persons.pathways[5].title": "Lavoro autonomo e imprenditorialità",
+    "p3.persons.pathways[6].title": "Ricerca scientifica",
+    "p3.persons.pathways[7].title": "Altre vie regolari",
+    "p3.persons.how_it_works": (
+        "Come funziona: risponda alle domande di orientamento → riceva una prevalutazione a carattere informativo → si "
+        "prepari con la formazione prima della partenza → segua la procedura regolare con i soggetti competenti. "
+        "Nessun risultato amministrativo è promesso né garantito."
+    ),
+    "p3.institutions.intro": (
+        "Italy Legal Entry promuove modelli di cooperazione istituzionale finalizzati alla costruzione di percorsi "
+        "regolari, trasparenti e organizzati di mobilità e di formazione."
+    ),
+    "p3.institutions.recipients": (
+        "Destinatari: Regioni, Comuni, enti pubblici, Camere di Commercio, enti del lavoro, rappresentanze "
+        "diplomatiche e consolari e istituzioni dei Paesi partner."
+    ),
+    "p3.institutions.button": "PROPORRE UNA COLLABORAZIONE ISTITUZIONALE",
+    "p3.universities.intro": (
+        "Università, organismi di formazione, istituti e centri di ricerca: formazione, tirocini, mobilità "
+        "internazionale, scambi di studenti, programmi congiunti, cooperazione accademica, formazione prima della "
+        "partenza e valorizzazione delle competenze."
+    ),
+    "p3.universities.button": "PROPORRE UN PARTENARIATO",
+    "p3.pilot.title": "PROGETTO PILOTA VENETO–MAROCCO",
+    "p3.pilot.body": (
+        "Italy Legal Entry intende partire da un progetto pilota tra il Veneto e il Marocco, costruito sui fabbisogni "
+        "delle imprese e sulla cooperazione con interlocutori istituzionali e formativi. Il modello è replicabile con "
+        "altri territori e altri Paesi."
+    ),
+    "p3.pilot.sequence[0]": "FABBISOGNI DELLE IMPRESE",
+    "p3.pilot.sequence[1]": "PROFILI E COMPETENZE",
+    "p3.pilot.sequence[2]": "FORMAZIONE NEL PAESE DI ORIGINE",
+    "p3.pilot.sequence[3]": "PREPARAZIONE PRIMA DELLA PARTENZA",
+    "p3.pilot.sequence[4]": "PROCEDURE REGOLARI",
+    "p3.pilot.sequence[5]": "INGRESSO IN ITALIA",
+    "p3.pilot.sequence[6]": "ACCOMPAGNAMENTO",
+    "p3.pilot.sequence[7]": "MONITORAGGIO",
+    "p3.antifraud.title": "ATTENZIONE ALLE FRODI",
+    "p3.faq.items[0].question": "Italy Legal Entry rilascia visti?",
+    "p3.faq.items[1].question": "Italy Legal Entry è un’agenzia di reclutamento?",
+    "p3.faq.items[2].question": "La prevalutazione garantisce l’ingresso in Italia?",
+    "p3.faq.items[3].question": "Che cos’è il «decreto flussi»?",
+    "p3.faq.items[4].question": "Italy Legal Entry riconosce i diplomi esteri?",
+    "p3.faq.items[5].question": "Un diniego passato impedisce qualsiasi domanda futura?",
+    "p3.faq.items[6].question": "Chi c’è dietro Italy Legal Entry?",
+    "p3.faq.items[7].question": "I miei dati sono protetti?",
+    "p3.faq.items[8].question": "Qualcuno mi propone un visto garantito a pagamento. Che cosa fare?",
+    "p3.faq.items[0].answer": (
+        "No. I visti, i permessi di soggiorno e le autorizzazioni spettano esclusivamente alle autorità competenti. La "
+        "piattaforma la orienta verso la via regolare più adatta e la aiuta a prepararsi."
+    ),
+    "p3.faq.items[2].answer": (
+        "No. Si tratta di un orientamento a carattere informativo, basato sulle informazioni da lei fornite. Ogni "
+        "decisione spetta alle autorità."
+    ),
+    "p3.faq.items[4].answer": (
+        "No. Il riconoscimento spetta alle autorità e agli organismi competenti; la piattaforma la orienta sulla "
+        "documentazione, sulle traduzioni, sulla legalizzazione o apostille e sulle procedure da seguire."
+    ),
+    "p3.faq.items[6].answer": (
+        "Il progetto è promosso da AGAMI — Dialogo Giuridico Interculturale APS, associazione di giuristi attiva dal "
+        "2011 nel dialogo giuridico Italia–Marocco, con il concorso di professionisti, imprese, istituzioni e "
+        "organismi di formazione."
+    ),
+    "p3.faq.items[8].answer": (
+        "Rifiuti. Nessun risultato può essere garantito e nessun intermediario può rilasciare visti. Consulti la "
+        "sezione «Attenzione alle frodi»."
+    ),
+    "p3.living.title": "VIVERE IN ITALIA",
+    "p3.living.body": (
+        "Prepararsi all’arrivo significa anche conoscere la vita quotidiana: lingua italiana, alloggio, salute e "
+        "iscrizione al servizio sanitario, scuola ed educazione civica, diritti e doveri, sicurezza sul lavoro, "
+        "fiscalità di base e servizi pubblici. Questa sezione raccoglie informazioni pratiche e guide, "
+        "progressivamente arricchite, per accompagnare l’integrazione dopo l’ingresso regolare."
+    ),
+    "p3.training_after.title": "FORMAZIONE DOPO L’ARRIVO",
+    "p3.news.title": "NOTIZIE",
+    "p3.news.body": (
+        "Novità normative, scadenze ufficiali, iniziative del Forum Permanent Vénétie–Maroc e attività dell’ecosistema."
+    ),
+    "p3.news.newsletter_label": "Rimanere informati",
+    "p3.virtual_forum.title": "FORUM VIRTUALE",
+    "p3.virtual_forum.body": (
+        "Il Forum non si ferma all’evento. Il Forum Virtuale è lo spazio di dialogo e di comunicazione del sito, "
+        "riservato ai partecipanti — istituzioni, imprese, università, organismi di formazione e professionisti — per "
+        "proseguire gli scambi, condividere documenti e iniziative, proporre collaborazioni e seguire i progetti nati "
+        "dal Forum. L’accesso avviene previa iscrizione."
+    ),
+    "p3.virtual_forum.button": "ACCEDERE AL FORUM VIRTUALE",
+    "p3.diplomas.title": "DIPLOMI E TITOLI ESTERI",
+    "p3.reserved.title": "AREA RISERVATA",
+    "p3.reserved.body": (
+        "Acceda alla sua area personale per seguire le sue richieste, i suoi percorsi e le sue comunicazioni."
+    ),
+    "p3.reserved.button": "ACCESSO",
+}
+
+EN: dict[str, str] = {
+    "p1.companies.title": "WHAT PROFESSIONAL PROFILES DOES YOUR BUSINESS NEED?",
+    "p1.companies.intro": (
+        "Italy Legal Entry collects the professional needs of Italian businesses in order to build, with the competent "
+        "stakeholders, regular training and mobility pathways. Indicate your business’s needs: you will be contacted "
+        "again to explore possible collaborations within the framework of the project."
+    ),
+    "p1.companies.quote": (
+        "«We start from the real needs of Italian businesses and we build, with the competent stakeholders, regular "
+        "training and mobility pathways.»"
+    ),
+    "p1.companies.form.fields[0]": "Registered name of the business",
+    "p1.companies.form.fields[1]": "Sector of activity",
+    "p1.companies.form.fields[2]": "Head office (municipality and province)",
+    "p1.companies.form.fields[3]": "Name and position of the contact person",
+    "p1.companies.form.fields[4]": "Email",
+    "p1.companies.form.fields[5]": "Telephone",
+    "p1.companies.form.fields[6]": "Professional profiles the business needs",
+    "p1.companies.form.fields[7]": "Indicative number of people",
+    "p1.companies.form.fields[8]": "Qualifications and skills required",
+    "p1.companies.form.fields[9]": "Experience required",
+    "p1.companies.form.fields[10]": "Language requirements",
+    "p1.companies.form.fields[11]": "Training needs",
+    "p1.companies.form.fields[12]": "Indicative timeline",
+    "p1.companies.form.fields[13]": "Notes (free text)",
+    "p1.companies.form.button": "EXPRESS YOUR INTEREST IN THE PROJECT",
+    "p1.persons.replacement_1": (
+        "orientation towards training and regular mobility pathways, built with the competent stakeholders"
+    ),
+    "p1.persons.replacement_2": (
+        "collection of businesses’ needs and building of regular training and mobility pathways"
+    ),
+    "p2.forum.header.subtitle": "Legal dialogue, economic cooperation and regular mobility",
+    "p2.forum.header.meta": "Rovigo — 2 October 2026 — Sala della Gran Guardia — 15:00–18:00",
+    "p2.forum.header.patronage": "Under the patronage of the Veneto Region and the Municipality of Rovigo",
+    "p2.forum.who.title": "ABOUT US",
+    "p2.forum.who.body": (
+        "The Forum is promoted by AGAMI — Dialogo Giuridico Interculturale APS, an association of jurists active since "
+        "2011 in legal dialogue between Italy and Morocco, within the framework of the Italy Legal Entry™ project: an "
+        "ecosystem dedicated to orientation, pre-departure training and support for regular pathways to Italy, built "
+        "with the contribution of professionals, businesses, institutions, universities and training bodies."
+    ),
+    "p2.forum.why.title": "WHY ITALY LEGAL ENTRY",
+    "p2.forum.why.body": (
+        "Mobility to Italy is too often left to improvised channels, to disinformation and to unqualified "
+        "intermediaries. Italy Legal Entry was created to offer the alternative: regular, organised and transparent "
+        "pathways, built on the real needs of Italian businesses and founded on orientation, training in the country "
+        "of origin and professional support, in full compliance with Italian and European regulations. Legality is not "
+        "a constraint: it is the safest and most effective route for people, businesses and territories."
+    ),
+    "p2.forum.what.title": "WHAT IS THE FORUM",
+    "p2.forum.what.body[0]": (
+        "The Forum Vénétie–Maroc was created as a permanent space for dialogue and cooperation between Italy and "
+        "Morocco, with particular attention to relations between Veneto and the Moroccan territories."
+    ),
+    "p2.forum.what.body[1]": (
+        "The initiative aims to bring together institutions, economic representative bodies, businesses, "
+        "professionals, universities, training bodies and other stakeholders interested in developing structured "
+        "relations between the two countries."
+    ),
+    "p2.forum.what.body[2]": (
+        "The objective is to turn dialogue into concrete projects in the fields of economic cooperation, training, "
+        "regular mobility and institutional relations. Italy Legal Entry and the Veneto–Morocco pilot project will "
+        "also be presented during the Forum."
+    ),
+    "p2.forum.objectives.title": "OBJECTIVES",
+    "p2.forum.objectives.body": (
+        "To foster Veneto–Morocco institutional dialogue; to develop relations between businesses; to identify "
+        "professional needs; to develop pre-departure training; to promote regular mobility pathways; to foster "
+        "university collaborations; to create economic and professional partnerships; to give continuity to relations "
+        "through the Forum Permanent Vénétie–Maroc."
+    ),
+    "p2.forum.audience.title": "WHO IT IS FOR",
+    "p2.forum.audience.body": (
+        "Italian and Moroccan institutions, businesses, professional associations, Chambers of Commerce, universities, "
+        "training bodies, professionals, labour bodies and diplomatic and consular missions."
+    ),
+    "p2.forum.programme.title": "PROGRAMME",
+    "p2.forum.programme.items[0]": "15:00 — Welcome and registration",
+    "p2.forum.programme.items[1]": "Institutional addresses",
+    "p2.forum.programme.items[2]": "Presentation of the Forum Permanent Vénétie–Maroc",
+    "p2.forum.programme.items[3]": "Presentation of Italy Legal Entry",
+    "p2.forum.programme.items[4]": "Presentation of the Veneto–Morocco pilot project",
+    "p2.forum.programme.items[5]": "Institutional and economic contributions",
+    "p2.forum.programme.items[6]": "Dialogue with businesses, universities and partners",
+    "p2.forum.programme.items[7]": "Conclusions and next steps",
+    "p2.forum.programme.note": (
+        "The detailed programme of contributions is being drawn up and will be updated on this page."
+    ),
+    "p2.forum.speakers.title": "SPEAKERS",
+    "p2.forum.speakers.body": (
+        "Contributions are expected from, among others, a Senator of the Republic, the Adviser to the Minister of "
+        "Enterprises and Made in Italy, the Mayor of Rovigo and the Prefect of Rovigo. The names of the speakers will "
+        "be published with the final programme."
+    ),
+    "p2.forum.speakers.roles[0]": "Senator of the Republic",
+    "p2.forum.speakers.roles[1]": "Adviser to the Minister of Enterprises and Made in Italy",
+    "p2.forum.speakers.roles[2]": "Mayor of Rovigo",
+    "p2.forum.speakers.roles[3]": "Prefect of Rovigo",
+    "p2.forum.registration.title": "REGISTRATION",
+    "p2.forum.registration.intro": "Participation is free of charge, subject to prior registration.",
+    "p2.forum.registration.fields[0]": "First name",
+    "p2.forum.registration.fields[1]": "Surname",
+    "p2.forum.registration.fields[2]": "Organisation / Business",
+    "p2.forum.registration.fields[3]": "Position",
+    "p2.forum.registration.fields[4]": "Email",
+    "p2.forum.registration.fields[5]": "Telephone",
+    "p2.forum.registration.fields[6]": "Country",
+    "p2.forum.registration.category_label": "Category",
+    "p2.forum.registration.categories[0]": "Institution",
+    "p2.forum.registration.categories[1]": "Business",
+    "p2.forum.registration.categories[2]": "Professional association / Chamber of Commerce",
+    "p2.forum.registration.categories[3]": "University / Training body",
+    "p2.forum.registration.categories[4]": "Professional",
+    "p2.forum.registration.categories[5]": "Labour body",
+    "p2.forum.registration.categories[6]": "Diplomatic or consular mission",
+    "p2.forum.registration.categories[7]": "Other",
+    "p2.forum.registration.sector_label": "Sector of interest",
+    "p2.forum.registration.button_primary": "TAKE PART IN THE FORUM",
+    "p2.forum.registration.button_secondary_pilot": "EXPRESS YOUR INTEREST IN THE PILOT PROJECT",
+    "p2.forum.registration.button_secondary_collab": "PROPOSE A COLLABORATION",
+    "p2.home.banner.meta": "Rovigo | 2 October 2026 | 15:00–18:00",
+    "p2.home.banner.quote": (
+        "«Institutions, businesses, universities and professionals to build new relations between Veneto and Morocco.»"
+    ),
+    "p2.home.banner.button": "DISCOVER THE FORUM",
+    "p3.hero.subtitle": "The regular pathway to Italy, from orientation to integration.",
+    "p3.hero.body": (
+        "Italy Legal Entry is an Italian digital ecosystem dedicated to orientation, training and support for regular "
+        "pathways to Italy, developed through collaboration between individuals, businesses, institutions, "
+        "universities, training bodies and professionals."
+    ),
+    "p3.entrances.person.title": "ARE YOU AN INDIVIDUAL?",
+    "p3.entrances.person.text": (
+        "Identify the regular pathway best suited to your situation and discover the main stages."
+    ),
+    "p3.entrances.person.button": "DISCOVER YOUR PATHWAY",
+    "p3.entrances.company.title": "ARE YOU A BUSINESS?",
+    "p3.entrances.company.text": (
+        "Indicate your business’s professional needs and discover the training and regular mobility pathways."
+    ),
+    "p3.entrances.company.button": "EXPRESS YOUR INTEREST",
+    "p3.entrances.institution.title": "ARE YOU AN INSTITUTION?",
+    "p3.entrances.institution.text": (
+        "Let us build together programmes and partnerships for regular mobility, training and international "
+        "cooperation."
+    ),
+    "p3.entrances.institution.button": "PROPOSE A COLLABORATION",
+    "p3.entrances.university.title": "ARE YOU A UNIVERSITY OR A TRAINING BODY?",
+    "p3.entrances.university.text": "Training, mobility, internships, exchanges and international cooperation.",
+    "p3.entrances.university.button": "COLLABORATE WITH US",
+    "p3.persons.title": "YOUR REGULAR PATHWAY TO ITALY",
+    "p3.persons.pathways[0].title": "Employment",
+    "p3.persons.pathways[1].title": "Skilled work — EU Blue Card",
+    "p3.persons.pathways[2].title": "Training in the country of origin",
+    "p3.persons.pathways[3].title": "Study and training in Italy",
+    "p3.persons.pathways[4].title": "Family reunification",
+    "p3.persons.pathways[5].title": "Self-employment and entrepreneurship",
+    "p3.persons.pathways[6].title": "Scientific research",
+    "p3.persons.pathways[7].title": "Other regular routes",
+    "p3.persons.how_it_works": (
+        "How it works: answer the orientation questions → receive a preliminary assessment for information purposes → "
+        "prepare with pre-departure training → follow the regular procedure with the competent stakeholders. No "
+        "administrative result is promised or guaranteed."
+    ),
+    "p3.institutions.intro": (
+        "Italy Legal Entry promotes models of institutional cooperation aimed at building regular, transparent and "
+        "organised mobility and training pathways."
+    ),
+    "p3.institutions.recipients": (
+        "Intended recipients: Regions, Municipalities, public bodies, Chambers of Commerce, labour bodies, diplomatic "
+        "and consular missions and institutions of partner countries."
+    ),
+    "p3.institutions.button": "PROPOSE AN INSTITUTIONAL COLLABORATION",
+    "p3.universities.intro": (
+        "Universities, training bodies, institutes and research centres: training, internships, international "
+        "mobility, student exchanges, joint programmes, academic cooperation, pre-departure training and the "
+        "enhancement of skills."
+    ),
+    "p3.universities.button": "PROPOSE A PARTNERSHIP",
+    "p3.pilot.title": "VENETO–MOROCCO PILOT PROJECT",
+    "p3.pilot.body": (
+        "Italy Legal Entry intends to start from a pilot project between Veneto and Morocco, built on the needs of "
+        "businesses and on cooperation with institutional and training counterparts. The model can be replicated with "
+        "other territories and other countries."
+    ),
+    "p3.pilot.sequence[0]": "BUSINESS NEEDS",
+    "p3.pilot.sequence[1]": "PROFILES AND SKILLS",
+    "p3.pilot.sequence[2]": "TRAINING IN THE COUNTRY OF ORIGIN",
+    "p3.pilot.sequence[3]": "PRE-DEPARTURE PREPARATION",
+    "p3.pilot.sequence[4]": "REGULAR PROCEDURES",
+    "p3.pilot.sequence[5]": "ENTRY INTO ITALY",
+    "p3.pilot.sequence[6]": "SUPPORT",
+    "p3.pilot.sequence[7]": "FOLLOW-UP",
+    "p3.antifraud.title": "BEWARE OF FRAUD",
+    "p3.faq.items[0].question": "Does Italy Legal Entry issue visas?",
+    "p3.faq.items[1].question": "Is Italy Legal Entry a recruitment agency?",
+    "p3.faq.items[2].question": "Does the preliminary assessment guarantee entry into Italy?",
+    "p3.faq.items[3].question": "What is the «decreto flussi»?",
+    "p3.faq.items[4].question": "Does Italy Legal Entry recognise foreign diplomas?",
+    "p3.faq.items[5].question": "Does a past refusal prevent any future application?",
+    "p3.faq.items[6].question": "Who is behind Italy Legal Entry?",
+    "p3.faq.items[7].question": "Are my data protected?",
+    "p3.faq.items[8].question": "Someone is offering me a guaranteed visa in exchange for payment. What should I do?",
+    "p3.faq.items[0].answer": (
+        "No. Visas, residence permits and authorisations rest exclusively with the competent authorities. The platform "
+        "guides you towards the most suitable regular route and helps you to prepare."
+    ),
+    "p3.faq.items[2].answer": (
+        "No. It is guidance of an informative nature, based on the information you provide. Every decision rests with "
+        "the authorities."
+    ),
+    "p3.faq.items[4].answer": (
+        "No. Recognition rests with the competent authorities and bodies; the platform guides you on documentation, "
+        "translations, legalisation or apostille and the procedures to follow."
+    ),
+    "p3.faq.items[6].answer": (
+        "The project is promoted by AGAMI — Dialogo Giuridico Interculturale APS, an association of jurists active "
+        "since 2011 in Italy–Morocco legal dialogue, with the contribution of professionals, businesses, institutions "
+        "and training bodies."
+    ),
+    "p3.faq.items[8].answer": (
+        "Refuse. No result can be guaranteed and no intermediary can issue visas. See the «Beware of fraud» section."
+    ),
+    "p3.living.title": "LIVING IN ITALY",
+    "p3.living.body": (
+        "Preparing for arrival also means getting to know everyday life: the Italian language, housing, health and "
+        "registration with the health service, school and civic education, rights and duties, safety at work, basic "
+        "taxation and public services. This section brings together practical information and guides, progressively "
+        "expanded, to support integration after regular entry."
+    ),
+    "p3.training_after.title": "TRAINING AFTER ARRIVAL",
+    "p3.news.title": "NEWS",
+    "p3.news.body": (
+        "Regulatory updates, official deadlines, initiatives of the Forum Permanent Vénétie–Maroc and activities of "
+        "the ecosystem."
+    ),
+    "p3.news.newsletter_label": "Stay informed",
+    "p3.virtual_forum.title": "VIRTUAL FORUM",
+    "p3.virtual_forum.body": (
+        "The Forum does not end with the event. The Virtual Forum is the site’s space for dialogue and communication, "
+        "reserved for participants — institutions, businesses, universities, training bodies and professionals — to "
+        "continue exchanges, share documents and initiatives, propose collaborations and follow the projects arising "
+        "from the Forum. Access is subject to registration."
+    ),
+    "p3.virtual_forum.button": "ACCESS THE VIRTUAL FORUM",
+    "p3.diplomas.title": "FOREIGN DIPLOMAS AND QUALIFICATIONS",
+    "p3.reserved.title": "RESERVED AREA",
+    "p3.reserved.body": "Access your personal area to follow your requests, your pathways and your communications.",
+    "p3.reserved.button": "SIGN IN",
+}
+
+#: a delivered rendering that is NOT served, with its reason — the page keeps the French source, said with
+#: lang="fr", as before 29 Nov 2026
+NOT_RENDERED: dict[tuple[str, str], str] = {
+    ("en", "p1.trademark.words_fr"): (
+        "«registered trademark» says the mark is registered — a forbidden public formulation (cms.forbidden): the "
+        "mark is filed («marque déposée»); its English words wait for the owner"
+    ),
+}
+
+#: every rendered language → its renderings (the same keys: the C-UI texts, less NOT_RENDERED); a language outside
+#: this table reads the French source
+RENDERINGS: dict[str, dict[str, str]] = {"ar": AR, "it": IT, "en": EN}
+RENDERED_LANGUAGES = tuple(RENDERINGS)
+
 #: the identification caption before a C-SUBST-FR block on its own page, and before an Italian authoritative text —
 #: UI strings, in the label role, translated by the catalogue (it/en/ar; the Arabic reviewed)
 CAPTION_SOURCE_FR = pgettext_lazy(
@@ -591,9 +1134,10 @@ def treatment(subkey: str) -> str | None:
     return found
 
 
-def rendering(subkey: str) -> str | None:
-    """The provisional Arabic rendering of a C-UI text, or None."""
-    return AR.get(subkey)
+def rendering(subkey: str, lang: str = SUBSTANTIVE_POLICY_LANGUAGE) -> str | None:
+    """The provisional rendering of a C-UI text in ``lang`` (Arabic by default; ``RENDERINGS``), or None."""
+    lang = (lang or SOURCE_LANGUAGE).split("-")[0]
+    return RENDERINGS.get(lang, {}).get(subkey)
 
 
 def source_routes(subkey: str) -> tuple[str, ...]:
@@ -617,7 +1161,7 @@ def is_hidden(subkey: str, lang: str) -> bool:
     """Whether a text is in its hidden form on the page being served: a C-SUBST-FR text quoted off its own page, in
     Arabic."""
     lang = (lang or SOURCE_LANGUAGE).split("-")[0]
-    return lang == RENDERED_LANGUAGE and treatment(subkey) == C_SUBST_FR and on_source_route(subkey) is False
+    return lang == SUBSTANTIVE_POLICY_LANGUAGE and treatment(subkey) == C_SUBST_FR and on_source_route(subkey) is False
 
 
 def menu_notice_allowed(subkey: str, lang: str) -> bool:
@@ -625,7 +1169,7 @@ def menu_notice_allowed(subkey: str, lang: str) -> bool:
     Arabic page at all — its own page carries it, identified (V5.27 §2: hiding is preferable to mixed-language
     content)."""
     lang = (lang or SOURCE_LANGUAGE).split("-")[0]
-    return not (lang == RENDERED_LANGUAGE and treatment(subkey) == C_SUBST_FR)
+    return not (lang == SUBSTANTIVE_POLICY_LANGUAGE and treatment(subkey) == C_SUBST_FR)
 
 
 def page_name(subkey: str) -> str:
@@ -633,7 +1177,7 @@ def page_name(subkey: str) -> str:
     title (its rendering), every other block the catalogue's name of its page."""
     if pattern(subkey) == "p3.persons.pathways[].description":
         title_key = subkey.rsplit(".", 1)[0] + ".title"
-        found = rendering(title_key)
+        found = rendering(title_key, SUBSTANTIVE_POLICY_LANGUAGE)  # the pointer line is said on /ar/ only
         if found:
             return found
         from cms import locked_content
@@ -652,8 +1196,8 @@ def caption_text(subkey: str, lang: str) -> str:
     """The identification caption of a block shown in its source language on a page of another language, "" when the
     block needs none (a C-UI rendering, a C-OFFICIAL name, a French page)."""
     lang = (lang or SOURCE_LANGUAGE).split("-")[0]
-    if lang != RENDERED_LANGUAGE:
-        return ""  # the decision is Arabic: Italian and English keep today's rendering, caption included
+    if lang != SUBSTANTIVE_POLICY_LANGUAGE:
+        return ""  # the substantive treatment is Arabic: Italian and English show the French as before, uncaptioned
     kind = treatment(subkey)
     if kind == C_SUBST_FR:
         return str(CAPTION_SOURCE_FR)
@@ -665,26 +1209,27 @@ def caption_text(subkey: str, lang: str) -> str:
 def _resolve_leaf(subkey: str, lang: str) -> tuple[str, str] | None:
     kind = treatment(subkey)
     if kind == C_UI:
-        found = rendering(subkey)
+        found = rendering(subkey, lang)
         return (found, lang) if found else None
-    if kind == C_SUBST_FR and on_source_route(subkey) is False:
+    if kind == C_SUBST_FR and lang == SUBSTANTIVE_POLICY_LANGUAGE and on_source_route(subkey) is False:
         return pointer_line(subkey), lang
     return None
 
 
 def resolve_value(subkey: str, french: Any, lang: str | None) -> tuple[Any, str] | None:
     """
-    The value the Arabic product shows for the registry's ``french`` at ``subkey`` — ``(value, effective_language)`` —
-    or None when the French stands (``locked_content.get`` then answers ``(french, "fr")`` as it always did).
+    The value the page of ``lang`` shows for the registry's ``french`` at ``subkey`` — ``(value, effective_language)``
+    — or None when the French stands (``locked_content.get`` then answers ``(french, "fr")`` as it always did).
 
     A compound value (a list, a dict, a list of dicts) is rebuilt leaf by leaf: C-UI leaves take their rendering,
-    C-SUBST-FR leaves quoted off their page take the pointer line, identifiers and C-OFFICIAL leaves stay as written;
+    C-SUBST-FR leaves quoted off their page take the pointer line on ``/ar/`` (on ``/it/`` and ``/en/`` they stay French
+    everywhere), identifiers and C-OFFICIAL leaves stay as written;
     when a leaf must stay French on this page (a C-SUBST-FR on its source route, a C-SUBST-IT) the WHOLE value stays
     French — a compound value carries one language, and a page lane that needs a mixed composition reads the parts by
     their sub-keys.
     """
     lang = (lang or SOURCE_LANGUAGE).split("-")[0]
-    if lang != RENDERED_LANGUAGE or subkey in DEFERRED_WHOLE:
+    if lang not in RENDERINGS or subkey in DEFERRED_WHOLE:
         return None
     changed = False
     french_left = False

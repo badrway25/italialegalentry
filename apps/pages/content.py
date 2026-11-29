@@ -506,6 +506,47 @@ CHI_SIAMO_VALUES: tuple[ProjectValue, ...] = (
     ProjectValue("inclusion", _("Inclusion et respect des diversités culturelles"), "earth"),
 )
 
+#: ILE-7.2 — «Chi siamo» becomes a page one moves in (the owner's directive of 29 Nov 2026, 18:15: «pages become useful,
+#: interactive digital tools»; his mandate §14: «presentation of the multidisciplinary dimension»). The four competences
+#: are the ones his own sentence names (CHI_SIAMO_PRESENTATION[2]: «juridiques, technologiques, de formation et
+#: interculturelles»). Each is said by WHERE a visitor meets it on the site today — a real page, linked only while it is
+#: public (pages.services.chi_siamo): (key, name, line, link label, url name). A line describes a page, never a
+#: service; no glyph (the page's cap of loose icons).
+CHI_SIAMO_COMPETENCES_TITLE = _("Une approche multidisciplinaire")
+CHI_SIAMO_COMPETENCES_LABEL = _("Les quatre compétences du projet")
+CHI_SIAMO_COMPETENCES = (
+    (
+        "juridiques",
+        _("Compétences juridiques"),
+        _("Les voies régulières d’entrée et de séjour en Italie, présentées par catégorie."),
+        _("Espace Personnes"),
+        "pathways:index",
+    ),
+    (
+        "technologiques",
+        _("Compétences technologiques"),
+        _("Un questionnaire d’orientation qui indique, à titre informatif, la famille de parcours à explorer."),
+        _("Questionnaire d’orientation"),
+        "orientation:start",
+    ),
+    (
+        "formation",
+        _("Compétences en matière de formation"),
+        _("Des parcours d’information et de formation, dans le pays d’origine puis en Italie."),
+        _("Universités & Formation"),
+        "ecosystem:universities",
+    ),
+    (
+        "interculturelles",
+        _("Compétences interculturelles"),
+        _("Un modèle de coopération entre territoires : ses dimensions et ses lieux."),
+        _("Coopération internationale"),
+        "pages:cooperation",
+    ),
+)
+#: the page's own index names «Mission» and «Vision» as one stop (they share a band)
+CHI_SIAMO_INTENTS_LABEL = _("Mission et vision")
+
 
 # ---------------------------------------------------------------------------------------------------------------------
 # ILE-7.1 — the contacts by audience (the owner's mandate of 28 Nov 2026 §20) and the cooperation page (§17)
@@ -553,6 +594,16 @@ CONTACT_AUDIENCES = (
         "institution",
         ((_("Coopération internationale"), "pages:cooperation"), (_("Le Forum Vénétie–Maroc"), "forum:index")),
     ),
+)
+
+#: ILE-7.2 — the individuals' panel of /contact/ (the owner's mandate of 28 Nov 2026 §19 «Assistenza
+#: professionale»): his three situations — the questions already said on the home
+#: (HOME_CHAPTERS["assistance"]["questions"], in his order) — each with the few words that name it in the subject of
+#: the message. No form, no document asked: the choice writes a subject, nothing else (static/js/src/contatto.js).
+CONTACT_SITUATIONS = (
+    _("Refus de visa"),
+    _("Démarches administratives"),
+    _("Situation juridique"),
 )
 
 #: The cooperation model's three dimensions (the mandate, §17: «cooperazione professionale, economica, formativa») —

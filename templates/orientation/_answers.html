@@ -1,0 +1,19 @@
+{% load i18n %}{% comment %}
+«Vos réponses» (ILE-7.2) — what was answered so far, in order: the question and the chosen answer(s), the session's own
+data (services.answers_summary), read-only. No edit link: «Précédent» is the way back, one question at a time.
+A native disclosure: closed on a phone and on the result; from 64rem the step's copy stands open beside the question
+(orienta.js opens it, the sheet draws it as a column). Context: `answers`, `site`, `where` ("step" or "result").
+{% endcomment %}
+{% if answers %}
+<details class="wizard__answers wizard__answers--{{ where }}" data-answers>
+  <summary class="wizard__answers-toggle"><span>{% translate "Vos réponses" %}</span> <span class="wizard__answers-count">{{ answers|length }}</span></summary>
+  <ol class="wizard__answers-list">
+    {% for a in answers %}
+    <li class="wizard__answers-item">
+      <span class="wizard__answers-q"{% if a.lang != site.lang %} lang="{{ a.lang }}"{% endif %}>{{ a.question }}</span>
+      <span class="wizard__answers-a"{% if a.lang != site.lang %} lang="{{ a.lang }}"{% endif %}>{{ a.answers|join:", " }}</span>
+    </li>
+    {% endfor %}
+  </ol>
+</details>
+{% endif %}

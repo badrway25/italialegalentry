@@ -37,9 +37,16 @@ def test_locked_text_falls_back_to_french_with_lang_attr(client, seeded, flag_on
     French body."""
     from cms import locked_renderings
 
-    html = client.get("/it/forum-virtuel/").content.decode()
-    assert 'lang="fr"' in html
-    assert locked_content.text("p3.virtual_forum.body", "fr") in html
+    # RESTATED for the owner's decision of 29 Nov 2026 («Correggi progressivamente il problema delle pagine che mostrano
+    # testi francesi quando l'utente seleziona italiano, inglese o arabo. Predisponi traduzioni fedeli e
+    # professionali.»): the Italian page held the French body, marked lang="fr"; the title, the body and the button are
+    # compositional (C-UI) and now read their Italian and English renderings, as /ar/ reads its Arabic — no French body
+    # on either page
+    for lang in ("it", "en"):
+        html = client.get(f"/{lang}/forum-virtuel/").content.decode()
+        assert locked_content.text("p3.virtual_forum.body", "fr") not in html, lang
+        for key in ("p3.virtual_forum.title", "p3.virtual_forum.body", "p3.virtual_forum.button"):
+            assert locked_renderings.rendering(key, lang) in html, (lang, key)
     arabic = client.get("/ar/forum-virtuel/").content.decode()
     assert locked_content.text("p3.virtual_forum.body", "fr") not in arabic
     assert locked_renderings.rendering("p3.virtual_forum.body") in arabic

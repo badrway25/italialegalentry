@@ -37,6 +37,12 @@
   text-wrap: pretty;
 }
 
+/* ---- the tools are the shared filter's (v5/_filtro.css, static/js/src/filtro.js): this sheet keeps the ledger's own
+   answer to a filtered list ---- */
+/* a filtered ledger: the rows that are left stand without their hairlines (the first one left would keep a rule over
+   it), and from 64rem a family's rows fill the measure instead of one column of three */
+.privati__registro[data-filtered] .privati__voce { border-block-start: 0; }
+
 /* the ledger: under 64rem one band per family, a hairline over each */
 .privati__famiglia {
   padding-block-start: var(--s-6);
@@ -133,6 +139,72 @@
   outline-offset: 2px;
 }
 
+/* ---- a category that opens (ILE-7.2): the row is the disclosure's summary — the same glyph and name, a chevron drawn
+   by the sheet at its end (no second icon in the register); under it, the two ways that exist today. Native
+   <details name>: one open at a time, the keyboard and the reader's «find in page» included ---- */
+.privati__dettaglio > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.privati__dettaglio > summary::-webkit-details-marker { display: none; }
+
+.privati__riga--apri::after {
+  content: "";
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  margin-inline-end: var(--s-1);
+  border: solid var(--text-3);
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+  translate: 0 -0.125rem;
+  transition: rotate var(--motion-fast) var(--ease-enter), translate var(--motion-fast) var(--ease-enter),
+    border-color var(--motion-fast) var(--ease-enter);
+}
+
+.privati__dettaglio[open] > .privati__riga--apri::after {
+  rotate: 225deg;
+  translate: 0 0.125rem;
+  border-color: var(--accent-text);
+}
+
+.privati__riga--apri:hover .privati__etichetta { color: var(--accent-text-hover); }
+.privati__riga--apri:hover::after { border-color: var(--accent-text); }
+
+.privati__riga--apri:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+/* the two ways: on the name's column (under the glyph's gap), quiet links with the hand's 44 px */
+.privati__azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-6);
+  margin: 0;
+  padding-block-end: var(--s-4);
+  padding-inline-start: calc(1.5rem + var(--s-4));
+}
+
+.privati__azione {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  font-size: var(--t-ui);
+  font-weight: var(--w-control);
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  transition: text-decoration-color var(--motion-fast) var(--ease-enter);
+}
+
+.privati__azione:hover {
+  color: var(--accent-text-hover);
+  text-decoration-color: currentColor;
+}
+
 /* the quiet statement under the whole index: a short bronze rule, then a few balanced lines (as the home hero's) */
 .privati__nota {
   margin: var(--s-8) 0 0;
@@ -197,6 +269,15 @@
 
   .privati__nota {
     margin-block-start: var(--s-12);
+  }
+
+  .privati__registro[data-filtered] {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--s-8);
+  }
+
+  .privati__registro[data-filtered] .privati__voci {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

@@ -297,6 +297,17 @@ def test_antifraud_is_200_with_exact_locked_text_when_open(page, seeded, phase3_
 
         title = escaped(locked_renderings.rendering("p3.antifraud.title"))
         assert 'lang="fr" data-locked="p3.antifraud.body"' in main
+    elif lang != "fr":
+        # RESTATED for the owner's decision of 29 Nov 2026 («Correggi progressivamente il problema delle pagine che
+        # mostrano testi francesi quando l'utente seleziona italiano, inglese o arabo. Predisponi traduzioni fedeli e
+        # professionali.»): Italian and English held the French title; the title (C-UI) now reads its Italian/English
+        # rendering, and the body (C-SUBST-FR, on its own page) stays the French, verbatim, said with lang="fr" — no
+        # caption on these pages
+        from cms import locked_renderings
+
+        assert title not in main
+        title = escaped(locked_renderings.rendering("p3.antifraud.title", lang))
+        assert 'lang="fr" data-locked="p3.antifraud.body"' in main and "locked-caption" not in main
     # RESTATED under V5.20 for the owner's GLOBAL SITE + PLATFORM DESIGN COMPLETION directive of 12 Nov 2026
     # (lane D, «l'avvertenza»):
     # the h1 is the page's own head's; the prescribed text stands whole in ONE element carrying its key, cut at render

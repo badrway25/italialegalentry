@@ -17100,3 +17100,247 @@ msgstr "Le projet pilote Vénétie–Maroc"
 #: apps/pages/imagery.py
 msgid "Des tours d’habitation contemporaines sous un ciel dégagé, au crépuscule."
 msgstr "Des tours d’habitation contemporaines sous un ciel dégagé, au crépuscule."
+
+#: templates/pathways/_categorie.html
+msgid "Rechercher une catégorie"
+msgstr "Rechercher une catégorie"
+
+#: templates/pathways/_categorie.html
+msgid "Rechercher : travail, études, famille…"
+msgstr "Rechercher : travail, études, famille…"
+
+#: templates/pathways/_categorie.html
+msgid "Toutes les catégories"
+msgstr "Toutes les catégories"
+
+#: templates/pathways/_categorie.html
+msgid "Catégories affichées : {n}"
+msgstr "Catégories affichées : {n}"
+
+#: templates/pathways/_categorie.html
+msgid "Aucune catégorie ne correspond à cette recherche."
+msgstr "Aucune catégorie ne correspond à cette recherche."
+
+#: templates/pathways/_categorie.html
+msgid "Effacer la recherche"
+msgstr "Effacer la recherche"
+
+#: apps/pages/content.py
+msgid "Une approche multidisciplinaire"
+msgstr "Une approche multidisciplinaire"
+
+#: apps/pages/content.py
+msgid "Les quatre compétences du projet"
+msgstr "Les quatre compétences du projet"
+
+#: apps/pages/content.py
+msgid "Compétences juridiques"
+msgstr "Compétences juridiques"
+
+#: apps/pages/content.py
+msgid "Compétences technologiques"
+msgstr "Compétences technologiques"
+
+#: apps/pages/content.py
+msgid "Compétences en matière de formation"
+msgstr "Compétences en matière de formation"
+
+#: apps/pages/content.py
+msgid "Compétences interculturelles"
+msgstr "Compétences interculturelles"
+
+#: apps/pages/content.py
+msgid "Les voies régulières d’entrée et de séjour en Italie, présentées par catégorie."
+msgstr "Les voies régulières d’entrée et de séjour en Italie, présentées par catégorie."
+
+#: apps/pages/content.py
+msgid "Un questionnaire d’orientation qui indique, à titre informatif, la famille de parcours à explorer."
+msgstr "Un questionnaire d’orientation qui indique, à titre informatif, la famille de parcours à explorer."
+
+#: apps/pages/content.py
+msgid "Un modèle de coopération entre territoires : ses dimensions et ses lieux."
+msgstr "Un modèle de coopération entre territoires : ses dimensions et ses lieux."
+
+#: apps/pages/content.py
+msgid "Mission et vision"
+msgstr "Mission et vision"
+
+#: apps/pages/content.py
+msgid "Des parcours d’information et de formation, dans le pays d’origine puis en Italie."
+msgstr "Des parcours d’information et de formation, dans le pays d’origine puis en Italie."
+
+#: templates/pages/project.html
+msgid "Pourquoi ce projet"
+msgstr "Pourquoi ce projet"
+
+#: templates/pathways/_categorie.html
+msgid "Écrire au sujet de cette catégorie"
+msgstr "Écrire au sujet de cette catégorie"
+
+#: apps/pages/content.py
+msgid "Refus de visa"
+msgstr "Refus de visa"
+
+#: apps/pages/content.py
+msgid "Démarches administratives"
+msgstr "Démarches administratives"
+
+#: apps/pages/content.py
+msgid "Situation juridique"
+msgstr "Situation juridique"
+
+#: templates/pages/partials/_pubblici.html
+msgid "Objet du message : {s}"
+msgstr "Objet du message : {s}"
+
+#: templates/news/index.html
+msgid "Connaître les règles pour choisir en connaissance de cause."
+msgstr "Connaître les règles pour choisir en connaissance de cause."
+
+#: templates/news/index.html
+msgid "Rechercher un article"
+msgstr "Rechercher un article"
+
+#: templates/news/index.html
+msgid "Rechercher dans les titres et les résumés"
+msgstr "Rechercher dans les titres et les résumés"
+
+#: templates/news/index.html
+msgid "La recherche porte sur les articles de cette page."
+msgstr "La recherche porte sur les articles de cette page."
+
+#: templates/news/index.html
+msgid "Articles affichés : {n}"
+msgstr "Articles affichés : {n}"
+
+#: templates/news/index.html
+msgid "Aucun article ne correspond à cette recherche."
+msgstr "Aucun article ne correspond à cette recherche."
+
+#: templates/news/detail.html
+msgid "Dans cet article"
+msgstr "Dans cet article"
+
+#: templates/news/detail.html
+msgid "Copier le lien"
+msgstr "Copier le lien"
+
+#: templates/news/detail.html
+msgid "Lien copié."
+msgstr "Lien copié."
+
+#: templates/news/detail.html
+msgid "Copie impossible : le lien est dans la barre d’adresse."
+msgstr "Copie impossible : le lien est dans la barre d’adresse."
+
+#: templates/orientation/_answers.html
+msgid "Vos réponses"
+msgstr "Vos réponses"
+
+#: templates/orientation/_start_action.html
+msgid "Questions au maximum : %(n)s"
+msgstr "Questions au maximum : %(n)s"
+
+#: templates/orientation/_start_action.html
+msgid "Une question par écran, sans aucune donnée personnelle."
+msgstr "Une question par écran, sans aucune donnée personnelle."
+
+#: apps/ecosystem/services.py
+msgid "Recrutement et entrée"
+msgstr "Recrutement et entrée"
+
+#: apps/ecosystem/services.py
+msgid "Conformité et suivi"
+msgstr "Conformité et suivi"
+
+#: apps/ecosystem/services.py
+msgid "Formation et mobilité"
+msgstr "Formation et mobilité"
+
+#: apps/ecosystem/services.py
+msgid "Quotas du « Decreto flussi »"
+msgstr "Quotas du « Decreto flussi »"
+
+#: apps/ecosystem/services.py
+msgid "Demande de nulla osta"
+msgstr "Demande de nulla osta"
+
+#: apps/ecosystem/services.py
+msgid "Conditions requises"
+msgstr "Conditions requises"
+
+#: apps/ecosystem/services.py
+msgid "Carte bleue UE"
+msgstr "Carte bleue UE"
+
+#: apps/ecosystem/services.py
+msgid "Mobilité du personnel"
+msgstr "Mobilité du personnel"
+
+#: apps/ecosystem/services.py
+msgid "Rejets et retards"
+msgstr "Rejets et retards"
+
+#: apps/ecosystem/services.py
+msgid "Après l’entrée"
+msgstr "Après l’entrée"
+
+#: apps/ecosystem/services.py
+msgid "Internationalisation"
+msgstr "Internationalisation"
+
+#: templates/ecosystem/companies.html
+msgid "Votre sélection"
+msgstr "Votre sélection"
+
+#: templates/ecosystem/companies.html
+msgid "Bonjour, nous souhaitons une évaluation de nos besoins sur les domaines suivants :"
+msgstr "Bonjour, nous souhaitons une évaluation de nos besoins sur les domaines suivants :"
+
+#: templates/ecosystem/companies.html
+msgid "Cordialement"
+msgstr "Cordialement"
+
+#: templates/ecosystem/companies.html
+msgid "Liste copiée"
+msgstr "Liste copiée"
+
+#: templates/ecosystem/companies.html
+msgid "Filtrer les domaines par groupe"
+msgstr "Filtrer les domaines par groupe"
+
+#: templates/ecosystem/companies.html
+msgid "Domaines affichés : {n}"
+msgstr "Domaines affichés : {n}"
+
+#: templates/ecosystem/companies.html
+msgid "Aucun domaine à afficher."
+msgstr "Aucun domaine à afficher."
+
+#: templates/ecosystem/companies.html
+msgid "Aucun domaine sélectionné"
+msgstr "Aucun domaine sélectionné"
+
+#: templates/ecosystem/companies.html
+msgid "1 domaine sélectionné"
+msgstr "1 domaine sélectionné"
+
+#: templates/ecosystem/companies.html
+msgid "{n} domaines sélectionnés"
+msgstr "{n} domaines sélectionnés"
+
+#: templates/ecosystem/companies.html
+msgid "Retirer : {area}"
+msgstr "Retirer : {area}"
+
+#: templates/ecosystem/companies.html
+msgid "Écrire avec cette sélection"
+msgstr "Écrire avec cette sélection"
+
+#: templates/ecosystem/companies.html
+msgid "Copier la liste"
+msgstr "Copier la liste"
+
+#: templates/ecosystem/companies.html
+msgid "Voir la sélection"
+msgstr "Voir la sélection"

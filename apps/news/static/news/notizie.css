@@ -1,0 +1,539 @@
+/* ============================================================================================
+   THE NEWS AS A EDITORIAL TOOL — ILE-7.2 (the owner's mandate of 29 Nov 2026, §14 «Notizie»: «a modern editorial
+   experience: categories, search, sources, dates of update and intuitive navigation»; and his directive of the same
+   evening: «pages become useful, interactive digital tools»). Loaded after cms/lettura.css by news/index.html and
+   news/detail.html.
+   The index: the statement under the title, the live filter (the shared v5/_filtro.css: a word, the categories as
+   chips), the first article featured on a raised panel, the others as records on shared hairlines — two columns from
+   64 rem. The article: the facts on one quiet line, a reading progress (CSS scroll-driven, inside @supports, none under
+   reduced motion), «Dans cet article» (static/js/src/notizia.js) sticky beside the column from 80 rem and a closed
+   disclosure on a phone, «Copier le lien».
+   Tokens of v5/tokens.css only; logical properties only (Arabic mirrors by itself).
+   ============================================================================================ */
+@import url("../css/v5/_filtro.css");
+
+/* ---- the index ---------------------------------------------------------------------------------------------- */
+.notizie__enunciato {
+  max-inline-size: var(--measure-lead);
+  margin: var(--s-5) 0 0;
+  font-size: var(--t-lead);
+  line-height: var(--t-lead-lh);
+  font-weight: var(--w-title);
+  color: var(--text-1);
+  text-wrap: balance;
+}
+
+.notizie__aiuto {
+  margin: 0;
+  font-size: var(--t-small);
+  line-height: var(--t-small-lh);
+  color: var(--text-2);
+}
+
+/* without the script, the category links are the filter; with it, the chips take their place */
+.news-index[data-chips]:has([data-filtro-tools]:not([hidden])) .notizie__vie {
+  display: none;
+}
+
+/* the search on its own row, the chips under it: they never share a row with a wrapped remainder (Arabic at 1440) */
+@media (min-width: 64rem) {
+  .notizie__strumenti {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--s-4);
+  }
+
+  .notizie__strumenti .filtro__cerca {
+    max-inline-size: 28rem;
+  }
+}
+
+/* the register uses the container's width (not the eight columns of a chapter without a head); three columns for
+   the records that are not featured from 80 rem */
+@media (min-width: 75rem) {
+  .news-index .chapter__inner > .chapter__body:only-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 80rem) {
+  .news-index .notizie__registro {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* the tools are the script's: where scripting is on, their place is kept from the first paint (no jump when they appear) */
+@media (scripting: enabled) {
+  .notizie__strumenti[hidden] {
+    display: grid;
+    visibility: hidden;
+  }
+
+  /* with chips the links give way to them at once, not when the script has run (one swap, no jump) */
+  .news-index[data-chips] .notizie__vie {
+    display: none;
+  }
+}
+
+.notizie__vie + .notizie__strumenti {
+  margin-block-start: var(--s-6);
+}
+
+.notizie__registro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  border-block-end: 1px solid var(--line-rhythm);
+}
+
+.notizie__registro[data-filtered] {
+  border-block-end-color: transparent;
+}
+
+@media (min-width: 64rem) {
+  .notizie__registro {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s-12);
+  }
+
+  .notizie__registro > .notizia--prima {
+    grid-column: 1 / -1;
+  }
+
+  .related-articles .notizie__registro {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--s-8);
+  }
+}
+
+/* a record: the facts, the title, the summary; the title's link covers it (one destination, one tab stop) */
+.notizia {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--s-3);
+  padding-block: var(--s-6);
+  border-block-start: 1px solid var(--line-rhythm);
+}
+
+.notizia[hidden] {
+  display: none;
+}
+
+.notizia__corpo {
+  display: grid;
+  gap: var(--s-2);
+  min-inline-size: 0;
+}
+
+.notizia__fatti {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-4);
+  margin: 0;
+  font-size: var(--t-small);
+  line-height: var(--t-small-lh);
+  font-variant-numeric: var(--numeric-data);
+  color: var(--text-2);
+}
+
+.notizia__categoria {
+  font-weight: var(--w-control);
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+.notizia__titolo {
+  margin: 0;
+  font-size: var(--t-entry);
+  line-height: var(--t-entry-lh);
+  font-weight: var(--w-title);
+  letter-spacing: var(--track-entry);
+  color: var(--text-1);
+  text-wrap: balance;
+}
+
+.notizia__titolo a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.notizia__titolo a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.notizia__titolo a:focus-visible {
+  outline: none;
+}
+
+.notizia:has(.notizia__titolo a:focus-visible) {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+  border-radius: var(--radius-md);
+}
+
+.notizia__sintesi {
+  max-inline-size: var(--measure-body);
+  margin: 0;
+  font-size: var(--t-ui);
+  line-height: var(--t-ui-lh);
+  color: var(--text-2);
+}
+
+.notizia__copertina {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius-xl);
+}
+
+@media (hover: hover) {
+  .notizia:hover .notizia__titolo a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+}
+
+/* a cover above the words on a phone, beside them from 48 rem */
+.notizia:has(.notizia__copertina) .notizia__copertina {
+  order: -1;
+}
+
+@media (min-width: 48rem) {
+  .notizia:has(.notizia__copertina) {
+    grid-template-columns: minmax(0, 1fr) 13rem;
+    column-gap: var(--s-6);
+    align-items: start;
+  }
+
+  .notizia:has(.notizia__copertina) .notizia__copertina {
+    order: 0;
+  }
+}
+
+/* the featured record: the most recent, on its own raised panel, larger */
+.notizia--prima {
+  gap: var(--s-5);
+  margin-block-end: var(--s-6);
+  padding: var(--s-6);
+  border: 1px solid var(--line-structure);
+  border-radius: var(--radius-2xl);
+  background: var(--surface-raised);
+  transition: box-shadow var(--motion-standard) var(--ease-enter), border-color var(--motion-standard) var(--ease-enter);
+}
+
+.notizia--prima .notizia__titolo {
+  font-size: var(--t-title-2);
+  line-height: var(--t-title-2-lh);
+}
+
+.notizia--prima .notizia__sintesi {
+  font-size: var(--t-body);
+  line-height: var(--t-body-lh);
+}
+
+.notizia--prima .notizia__corpo {
+  gap: var(--s-3);
+}
+
+@media (hover: hover) {
+  .notizia--prima:hover {
+    border-color: var(--text-3);
+    box-shadow: var(--shadow-2);
+  }
+}
+
+@media (min-width: 48rem) {
+  .notizia--prima {
+    padding: var(--s-8);
+  }
+
+  .notizia--prima:has(.notizia__copertina) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    column-gap: var(--s-10);
+    align-items: center;
+  }
+
+  .notizia--prima:has(.notizia__copertina) .notizia__copertina {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.notizia--prima[hidden] + .notizia {
+  border-block-start-color: transparent;
+}
+
+/* ---- the article ------------------------------------------------------------------------------------------- */
+.notizia__fatti--articolo {
+  margin-block-start: var(--s-6);
+}
+
+@media (pointer: coarse) {
+  .notizia__fatti--articolo a.notizia__categoria {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--hit-primary);
+  }
+}
+
+/* the reading progress: a hairline under the letterhead that fills as the column is read — no script, and nothing
+   where the browser lacks scroll-driven animation or the reader asked for no motion */
+.notizia__progresso {
+  position: sticky;
+  inset-block-start: var(--header-h-scrolled);
+  z-index: 2;
+  block-size: 0;
+  pointer-events: none;
+}
+
+.notizia__progresso span {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .notizia-pagina {
+      timeline-scope: --lettura;
+    }
+
+    .notizia__colonna {
+      view-timeline: --lettura block;
+    }
+
+    .notizia__progresso {
+      block-size: 3px;
+    }
+
+    .notizia__progresso span {
+      display: block;
+      block-size: 100%;
+      background: var(--accent-text);
+      transform: scaleX(0);
+      transform-origin: left center;
+      animation: notizia-progresso linear both;
+      animation-timeline: --lettura;
+      animation-range: contain 0% contain 100%;
+    }
+
+    [dir="rtl"] .notizia__progresso span {
+      transform-origin: right center;
+    }
+  }
+}
+
+@keyframes notizia-progresso {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.notizia__telaio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--s-6);
+}
+
+.article__chapter .chapter__inner > .notizia__telaio:only-child {
+  grid-column: 1 / -1;
+}
+
+.notizia__colonna {
+  min-inline-size: 0;
+  max-inline-size: var(--measure-body);
+}
+
+.notizia__indice[hidden] {
+  display: none;
+}
+
+/* the contents' place is kept from the first paint where scripting is on and the body has two intertitles (the view
+   says so: --con-indice): the column does not jump when the script reveals it. Without script: collapsed. */
+@media (scripting: enabled) {
+  .notizia__telaio--con-indice .notizia__indice[hidden] {
+    display: block;
+    visibility: hidden;
+  }
+}
+
+.notizia__indice-titolo {
+  display: none;
+  margin: 0 0 var(--s-3);
+  font-size: var(--t-small);
+  line-height: var(--t-small-lh);
+  font-weight: var(--w-control);
+  color: var(--text-2);
+}
+
+.notizia__indice-dettagli > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-block-size: var(--hit-primary);
+  padding-inline: var(--s-4);
+  border: 1px solid var(--line-structure);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  font-size: var(--t-ui);
+  font-weight: var(--w-control);
+  color: var(--text-1);
+  cursor: pointer;
+  list-style: none;
+}
+
+.notizia__indice-dettagli > summary::-webkit-details-marker {
+  display: none;
+}
+
+.notizia__indice-dettagli > summary::after {
+  content: "";
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform var(--motion-fast) var(--ease-enter);
+}
+
+.notizia__indice-dettagli[open] > summary::after {
+  transform: rotate(-135deg);
+}
+
+.notizia__indice-dettagli > summary:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.notizia__indice-elenco {
+  display: grid;
+  gap: var(--s-1);
+  margin: var(--s-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notizia__indice-elenco a {
+  display: block;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--radius-md);
+  font-size: var(--t-small);
+  line-height: var(--t-small-lh);
+  color: var(--text-2);
+  text-decoration: none;
+  transition: background-color var(--motion-fast) var(--ease-enter), color var(--motion-fast) var(--ease-enter);
+}
+
+.notizia__indice-elenco a:hover {
+  background: var(--surface-hover);
+  color: var(--text-1);
+}
+
+.notizia__indice-elenco a[aria-current] {
+  background: var(--surface-selected);
+  color: var(--text-1);
+  font-weight: var(--w-control);
+}
+
+.notizia__indice-elenco a:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .notizia__indice-elenco a {
+    padding-block: var(--s-3);
+  }
+}
+
+@media (min-width: 80rem) {
+  .notizia__telaio:has(.notizia__indice:not([hidden])) {
+    grid-template-columns: 15rem minmax(0, var(--measure-body));
+    column-gap: var(--s-12);
+    justify-content: center;
+  }
+
+  @media (scripting: enabled) {
+    .notizia__telaio--con-indice {
+      grid-template-columns: 15rem minmax(0, var(--measure-body));
+      column-gap: var(--s-12);
+      justify-content: center;
+    }
+  }
+
+  .notizia__indice {
+    grid-column: 1;
+    grid-row: 1;
+    position: sticky;
+    inset-block-start: calc(var(--header-h-scrolled) + var(--s-8));
+    align-self: start;
+  }
+
+  .notizia__colonna {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .notizia__indice-titolo {
+    display: block;
+  }
+
+  .notizia__indice-dettagli > summary {
+    display: none;
+  }
+
+  .notizia__indice-elenco {
+    margin-block-start: 0;
+  }
+}
+
+.notizia__azioni {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  margin-block-start: var(--s-10);
+}
+
+.notizia__azioni .btn[hidden] {
+  display: none;
+}
+
+.notizia__esito {
+  min-block-size: var(--t-small-lh);
+  font-size: var(--t-small);
+  line-height: var(--t-small-lh);
+  color: var(--text-2);
+}
+
+.notizia__esito[data-said] {
+  animation: notizia-esito var(--motion-standard) var(--ease-enter) both;
+}
+
+@keyframes notizia-esito {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notizia__esito[data-said],
+  .notizia--prima,
+  .notizia__indice-dettagli > summary::after {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* a title or a summary held in another language on the Arabic page (an untranslated article): the words keep their
+   direction, their box stands on the reading edge — the end of an ltr line is the right-hand one */
+[dir="rtl"] .notizia :is(.notizia__titolo, .notizia__sintesi)[lang]:not([lang="ar"]) {
+  direction: ltr;
+  text-align: end;
+  max-inline-size: none;
+}

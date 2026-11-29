@@ -151,6 +151,89 @@ html[data-input="key"] .pubblici [data-pubblici-live] .pubblici__pannello:not([h
   text-decoration-color: currentColor;
 }
 
+/* ---- «de quoi s'agit-il ?» (ILE-7.2, the individuals' panel): the owner's three situations — three lines of text
+   without script, three buttons with it (one pressed at a time), then the subject said, then his sentence about the
+   professionals. A soft sheet inside the panel: no ring, no stripe ---- */
+.pubblici__situazioni {
+  display: grid;
+  gap: var(--s-3);
+  margin-block-start: var(--s-4);
+  padding: var(--s-5);
+  border: 1px solid var(--line-rhythm);
+  border-radius: var(--radius-2xl);
+  background: var(--surface-raised);
+}
+
+/* a sentence, not a label: base.css draws an h4 as a tracked capital label — this one is the owner's question */
+.pubblici__domanda {
+  margin: 0;
+  font-size: var(--t-entry);
+  line-height: var(--t-entry-lh);
+  font-weight: var(--w-title);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-1);
+}
+
+.pubblici__casi {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pubblici__caso {
+  font-size: var(--t-ui);
+  line-height: var(--t-ui-lh);
+  color: var(--text-2);
+}
+
+.pubblici__scelta {
+  display: block;
+  inline-size: 100%;
+  min-block-size: var(--hit-primary);
+  padding: var(--s-2) var(--s-4);
+  border: 1px solid var(--line-structure);
+  border-radius: var(--radius-xl);
+  background: none;
+  color: var(--text-1);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease-enter), border-color var(--motion-fast) var(--ease-enter);
+}
+
+.pubblici__scelta:hover { border-color: var(--text-2); background: var(--surface-hover); }
+
+.pubblici__scelta[aria-pressed="true"] {
+  border-color: var(--accent-text);
+  background: color-mix(in oklab, var(--accent-text) 9%, var(--surface-raised));
+  font-weight: var(--w-control);
+}
+
+.pubblici__scelta:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.pubblici__oggetto {
+  margin: 0;
+  font-size: var(--t-small);
+  line-height: var(--t-small-lh);
+  color: var(--accent-text);
+}
+
+.pubblici__oggetto:empty { display: none; }
+
+.pubblici__professionisti {
+  margin: 0;
+  max-inline-size: 40rem;
+  font-size: var(--t-small);
+  line-height: var(--t-small-lh);
+  color: var(--text-3);
+}
+
 .pubblici__nota {
   display: flex;
   align-items: flex-start;

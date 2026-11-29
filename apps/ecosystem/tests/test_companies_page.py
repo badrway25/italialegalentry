@@ -28,10 +28,15 @@ def test_page_is_online_in_every_language_with_both_gates_closed(get_html, seede
     assert gates.phase3_public() is False, "precondition: gate G3 closed"
     assert gates.public_forms_enabled().open is False, "precondition: gate G2 closed"
     html = get_html(lang, COMPANIES_PATH)
-    if lang == "ar":
+    if lang != "fr":
         # V5.27 (FINAL_DELIVERY_V2 R7′; V5.20, the steward's amendment at the v524-ar merge): the title, the intro and
         # the quotation are compositional texts (C-UI) — on /ar/ their provisional Arabic renderings, whole, and never
-        # the French; every other language keeps the prescribed French, whole
+        # the French.
+        # RESTATED for the owner's decision of 29 Nov 2026 («Correggi progressivamente il problema delle pagine che
+        # mostrano testi francesi quando l'utente seleziona italiano, inglese o arabo. Predisponi traduzioni fedeli e
+        # professionali. Distingui i normali testi editoriali dai contenuti giuridici che richiedono approvazione.»):
+        # Italian and English held the prescribed French, whole; they now read their own renderings, whole, like Arabic,
+        # and the French is not on the page — the French page keeps the prescribed French, whole (below)
         from cms import locked_renderings
 
         for key, prescribed in (
@@ -40,7 +45,7 @@ def test_page_is_online_in_every_language_with_both_gates_closed(get_html, seede
             ("p1.companies.quote", QUOTE),
         ):
             assert locked_renderings.treatment(key) == "C-UI", key
-            assert locked_renderings.rendering(key) in html, (lang, key)
+            assert locked_renderings.rendering(key, lang) in html, (lang, key)
             assert prescribed not in html, (lang, key)
         return
     for prescribed in (TITLE, INTRO, QUOTE):
@@ -74,10 +79,28 @@ def test_prescribed_texts_in_their_prescribed_places(get_html, seeded):
 
 
 def test_fallback_language_is_marked_on_prescribed_texts(get_html, seeded):
-    html = get_html("it", COMPANIES_PATH)
-    assert re.search(r'<h1 class="ingresso__title[^"]*" lang="fr">' + re.escape(TITLE), html)
-    # V5.22 §3.6 EN-1 (strict rule): the quotation's blockquote is the flow's statement; its language still marked
-    assert re.search(r'<blockquote class="imprese-citazione" lang="fr">', html)
+    # RESTATED for the owner's decision of 29 Nov 2026 («Correggi progressivamente il problema delle pagine che mostrano
+    # testi francesi quando l'utente seleziona italiano, inglese o arabo. Predisponi traduzioni fedeli e professionali.
+    # Distingui i normali testi editoriali dai contenuti giuridici che richiedono approvazione.»): this test held the
+    # Italian page's h1 and quotation in French, marked lang="fr". The title and the quotation are compositional (C-UI)
+    # and now read the page's language on /it/ and /en/: each is its rendering, whole, in its prescribed place, with NO
+    # lang attribute (a lang="fr" on Italian words would be the wrong voice); a substantive text quoted on the page (the
+    # FAQ's answer on recruitment, C-SUBST-FR) still says its French with lang="fr"
+    from cms import locked_renderings
+
+    for lang in ("it", "en"):
+        html = get_html(lang, COMPANIES_PATH)
+        title = locked_renderings.rendering("p1.companies.title", lang)
+        assert re.search(r'<h1 class="ingresso__title[^"]*">' + re.escape(title) + "</h1>", html), lang
+        assert not re.search(r'<h1 class="ingresso__title[^"]*" lang="fr">', html), lang
+        # V5.22 §3.6 EN-1 (strict rule): the quotation's blockquote is the flow's statement, in the page's language
+        quote = re.search(r'<blockquote class="imprese-citazione">.*?<p>(.*?)</p>', html, flags=re.S)
+        assert quote and quote.group(1) == locked_renderings.rendering("p1.companies.quote", lang), lang
+        assert not re.search(r'<blockquote class="imprese-citazione" lang="fr">', html), lang
+        assert locked_renderings.treatment("p3.faq.items[1].answer") == "C-SUBST-FR"
+        answer = FAQ_ENTRY["answer"]
+        if answer[:40] in html:
+            assert re.search(r'lang="fr">[^<]*' + re.escape(answer[:40]), html), lang
     french = get_html("fr", COMPANIES_PATH)
     assert re.search(r'<h1 class="ingresso__title[^"]*">', french), "no lang attribute on a page already in French"
 

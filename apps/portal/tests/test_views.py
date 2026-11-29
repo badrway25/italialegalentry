@@ -5,9 +5,8 @@ from __future__ import annotations
 import re
 
 import pytest
-from django.utils import timezone, translation
+from django.utils import timezone
 from django.utils.html import escape
-from django.utils.translation import gettext
 
 from core.models import SiteSettings
 from portal.tests.conftest import DASHBOARD, DEADLINES, DOCUMENTS, MESSAGES, PATHWAYS, REQUESTS
@@ -354,22 +353,22 @@ def test_four_languages_render_with_correct_direction(client, seeded, alice, lan
         assert f'<html lang="{lang}"' in html
         assert ('dir="rtl"' in html.split(">", 2)[1]) == (lang == "ar")
     dashboard = _html(client, DASHBOARD.replace("/fr/", f"/{lang}/", 1))
-    if lang == "ar":
+    if lang != "fr":
         # V5.27 (FINAL_DELIVERY_V2 R7′; V5.20, the steward's amendment at the v524-ar merge): p3.reserved.* are
         # compositional texts (C-UI) — on /ar/ their provisional Arabic renderings head the page in the page's language;
-        # still never the French under a translated eyebrow
-        from cms import locked_renderings
+        # still never the French under a translated eyebrow.
+        # RESTATED for the owner's decision of 29 Nov 2026 («Correggi progressivamente il problema delle pagine che
+        # mostrano testi francesi quando l'utente seleziona italiano, inglese o arabo. Predisponi traduzioni fedeli e
+        # professionali.»): on /it/ and /en/ the head was the console's «Tableau de bord» (V5.18 P-3: the French had no
+        # version in the page's language); the two texts now have their Italian and English renderings, so they head the
+        # page as on /ar/ — the rendering's title as the h1, its body as the lead, and still never the French
+        from cms import locked_content, locked_renderings
 
         assert "ESPACE RÉSERVÉ" not in dashboard
-        title = escape(locked_renderings.rendering("p3.reserved.title"))
+        title = escape(locked_renderings.rendering("p3.reserved.title", lang))
         assert f'<h1 class="ws-head__title">{title}</h1>' in dashboard
-        assert escape(locked_renderings.rendering("p3.reserved.body")) in dashboard
-    elif lang != "fr":
-        # V5.18 (P-3): the access point's prescribed French (p3.reserved.*, no official it/en/ar version) heads the page
-        # only in French; elsewhere the console's own translated head, never the French under a translated eyebrow
-        assert "ESPACE RÉSERVÉ" not in dashboard
-        with translation.override(lang):
-            assert f'<h1 class="ws-head__title">{escape(gettext("Tableau de bord"))}</h1>' in dashboard
+        assert escape(locked_renderings.rendering("p3.reserved.body", lang)) in dashboard
+        assert escape(locked_content.text("p3.reserved.body", "fr")) not in dashboard
 
 
 def test_kill_switch_renders_503_for_accounts_but_not_for_staff(client, seeded, alice, staff_user):

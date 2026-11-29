@@ -122,7 +122,11 @@ def test_question_pages_use_fieldset_legend_progressbar_and_help(client, active_
     assert soup.find("details", class_="wizard__help") is not None  # explanation toggle, no JS needed
     assert soup.find("input", {"type": "radio"}) is not None
     form = soup.find("form", class_="wizard__form")
-    assert form["method"] == "post" and form["hx-post"] == url
+    # RESTATED for ILE-7.2 (the owner's directive of 29 Nov 2026, 18:15: «pages become interactive tools»).
+    # Was: the form carried hx-post (HTMX, which is not loaded). Now: it is marked for the project's own script
+    # (data-wizard-form, static/js/src/orienta.js) and posts to the same address — the plain form works without it.
+    assert form["method"] == "post" and form["action"] == url and form.has_attr("data-wizard-form")
+    assert not any(a.startswith("hx-") for a in form.attrs)
     assert 'style="' not in str(soup.find(id="orientation-step"))  # CSP: no inline styles
 
 

@@ -20,13 +20,15 @@ news (the review's m7).
   {% else %}
     <h1 class="page-header__title">{% translate "Actualités" %}</h1>
   {% endif %}
+  <p class="notizie__enunciato">{% translate "Connaître les règles pour choisir en connaissance de cause." %}</p>
 </header>
 
 {% if articles or category %}{# V5.12 §8: the page exists with a live article (core.gates.news_public); a category's empty answer keeps its way back #}
-<section class="chapter news-index" aria-label="{% translate 'Liste des articles' %}">
+<section class="chapter news-index"{% if chips %} data-chips{% endif %} aria-label="{% translate 'Liste des articles' %}">
   <div class="container chapter__inner">
-    <div class="chapter__body">
+    <div class="chapter__body" data-filtro>
       {% if categories and articles or categories and category %}
+      <div class="notizie__vie">
       <nav class="filter-bar" aria-label="{% translate 'Filtrer par catégorie' %}">
         <ul class="filter-bar__list">
           <li><a class="filter-bar__link{% if not category %} is-active{% endif %}" href="{% url 'news:index' %}"{% if not category %} aria-current="true"{% endif %}>{% translate "Toutes" %}</a></li>
@@ -35,12 +37,35 @@ news (the review's m7).
           {% endfor %}
         </ul>
       </nav>
+      </div>
       {% endif %}
 
       {% if articles %}
-      <div class="news-list">
+      {% comment %}ILE-7.2 (§14 «Notizie»: categories, search, intuitive navigation). The shared filter's tools (static/js/src/filtro.js,
+      v5/_filtro.css), `hidden` here: without the script the page is the plain list and the category links above. The chips
+      exist only when the news fits one page and has two categories at least (else a chip would pretend to filter the
+      archive); on a longer news the field says it reads «this page» and the links above stay the way through the archive.{% endcomment %}
+      <div class="filtro__strumenti notizie__strumenti" data-filtro-tools hidden>
+        <label class="filtro__cerca">
+          <span class="visually-hidden">{% translate "Rechercher un article" %}</span>
+          {% svg_icon "search" "icon" %}
+          <input class="filtro__campo" type="search" data-filtro-search placeholder="{% translate "Rechercher dans les titres et les résumés" %}" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        </label>
+        {% if chips %}
+        <div class="filtro__chips" role="group" aria-label="{% translate 'Filtrer par catégorie' %}">
+          <button class="filtro__chip" type="button" data-filtro-chip="" aria-pressed="true">{% translate "Toutes" %}</button>
+          {% for cat in page_categories %}<button class="filtro__chip" type="button" data-filtro-chip="{{ cat.slug }}" aria-pressed="false"{% if cat.name_is_fallback %} lang="fr"{% endif %}>{{ cat.name }}</button>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% if page_obj.has_other_pages %}<p class="notizie__aiuto">{% translate "La recherche porte sur les articles de cette page." %}</p>{% endif %}
+      </div>
+      <p class="filtro__esito" role="status" data-filtro-status data-many="{% translate "Articles affichés : {n}" %}" data-none="{% translate "Aucun article ne correspond à cette recherche." %}" hidden></p>
+      <p class="filtro__vuoto" data-filtro-empty hidden><button class="btn btn--secondary btn--sm" type="button" data-filtro-reset>{% translate "Effacer la recherche" %}</button></p>
+
+      <div class="notizie__registro" data-filtro-list>
         {% for article, texts in articles %}
-          {% include "news/_card.html" with article=article texts=texts heading_level=2 %}
+          {% if featured and forloop.first %}{% include "news/_card.html" with article=article texts=texts heading_level=2 filtro=True featured=True %}{% else %}{% include "news/_card.html" with article=article texts=texts heading_level=2 filtro=True featured=False %}{% endif %}
         {% endfor %}
       </div>
       {% include "components/pagination.html" with page_obj=page_obj query=query %}
@@ -57,4 +82,5 @@ news (the review's m7).
 
 {% include "news/_newsletter.html" %}
 {% endblock %}
-{% block extra_head %}<link rel="stylesheet" href="{% static 'css/dist/cms/lettura.css' %}">{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/dist/cms/lettura.css' %}"><link rel="stylesheet" href="{% static 'css/dist/news/notizie.css' %}">{% endblock %}
+{% block extra_scripts %}<script type="module" src="{% static 'js/dist/filtro.js' %}"></script>{% endblock %}

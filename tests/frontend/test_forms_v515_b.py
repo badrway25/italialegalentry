@@ -165,7 +165,10 @@ def test_budgets():
     assert gz(STATIC / "css" / "dist" / "core" / "glyph.css") <= 2 * 1024
     assert gz(STATIC / "css" / "dist" / "core" / "steps.css") <= 3 * 1024, "the steps' own sheet (round 2)"
     assert gz(STATIC / "css" / "dist" / "core" / "receipt.css") <= 2 * 1024
-    assert gz(STATIC / "css" / "dist" / "orientation" / "wizard.css") <= 6 * 1024
+    # RESTATED for ILE-7.2 (the owner's directives of 29 Nov 2026, 18:15 and 21:28: the questionnaire «one of the
+    # distinctive functions» — a segmented stepper, «Vos réponses», the start's preview of the steps). Was: 6 KiB
+    # (6 144 B). Now: its measure, 6 376 B (gzip -9) — a ratchet, only down
+    assert gz(STATIC / "css" / "dist" / "orientation" / "wizard.css") <= 6_376
     main = (STATIC / "css" / "main.css").read_text(encoding="utf-8")
     assert "_steps.css" not in main and "_steps.css" not in (STATIC / "css" / "v5" / "_form.css").read_text(encoding="utf-8")
     assert "_formwork.css" not in main and "_glyph.css" not in main and "_receipt.css" not in main

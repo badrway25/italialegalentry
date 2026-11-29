@@ -96,7 +96,32 @@
 
 /* one column at the form's measure, at the reading edge — the trail's edge */
 .wizard__step {
+  min-inline-size: 0;
+}
+
+/* a question that arrives travels a few pixels along the line (orienta.js): its seat clips that travel, so the page is
+   never wider than its viewport while it moves (on a phone it was, by a few pixels, for the time of the move) */
+.wizard {
+  overflow-x: clip;
+}
+
+/* ILE-7.2: the question and, from 64 rem, «Vos réponses» beside it as a quiet column */
+.wizard__layout {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.wizard__main {
+  min-inline-size: 0;
   max-inline-size: calc(var(--measure-body) + var(--s-16));
+}
+
+@media (min-width: 64rem) {
+  .wizard__layout {
+    grid-template-columns: minmax(0, calc(var(--measure-body) + var(--s-16))) minmax(0, var(--measure-small));
+    column-gap: var(--s-16);
+    align-items: start;
+  }
 }
 
 /* the progress: the count in words over a 2 px line on its hairline, filled from the reading edge */
@@ -112,38 +137,29 @@
   color: var(--text-1);
 }
 
+/* ILE-7.2: the segmented stepper — one segment per question at most (never a percentage: the questionnaire is adaptive,
+   the count is a maximum); the answered filled, the current one marked in the accent ink, the rest on the hairline.
+   Filled from the reading edge (a flex row follows the direction); on a phone the segments shrink, never wrap */
 .wizard__progress-bar {
-  block-size: 2px;
+  display: flex;
+  gap: var(--s-2);
+}
+
+.wizard__segment {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  block-size: var(--s-1);
+  border-radius: var(--radius-full);
   background-color: var(--line-rhythm);
 }
 
 .wizard__progress-fill {
-  block-size: 100%;
-  inline-size: 0;
   background-color: var(--text-1);
 }
 
-.wizard__progress-fill--0 { inline-size: 0; }
-.wizard__progress-fill--5 { inline-size: 5%; }
-.wizard__progress-fill--10 { inline-size: 10%; }
-.wizard__progress-fill--15 { inline-size: 15%; }
-.wizard__progress-fill--20 { inline-size: 20%; }
-.wizard__progress-fill--25 { inline-size: 25%; }
-.wizard__progress-fill--30 { inline-size: 30%; }
-.wizard__progress-fill--35 { inline-size: 35%; }
-.wizard__progress-fill--40 { inline-size: 40%; }
-.wizard__progress-fill--45 { inline-size: 45%; }
-.wizard__progress-fill--50 { inline-size: 50%; }
-.wizard__progress-fill--55 { inline-size: 55%; }
-.wizard__progress-fill--60 { inline-size: 60%; }
-.wizard__progress-fill--65 { inline-size: 65%; }
-.wizard__progress-fill--70 { inline-size: 70%; }
-.wizard__progress-fill--75 { inline-size: 75%; }
-.wizard__progress-fill--80 { inline-size: 80%; }
-.wizard__progress-fill--85 { inline-size: 85%; }
-.wizard__progress-fill--90 { inline-size: 90%; }
-.wizard__progress-fill--95 { inline-size: 95%; }
-.wizard__progress-fill--100 { inline-size: 100%; }
+.wizard__segment[data-state="current"] {
+  background-color: var(--accent-text);
+}
 
 /* the question: the legend of its group, at the entry's size */
 .wizard__fieldset {
@@ -160,8 +176,8 @@
 
 .wizard__question {
   display: block;
-  font-size: var(--t-entry);
-  line-height: var(--t-entry-lh);
+  font-size: var(--t-title-2);
+  line-height: var(--t-title-2-lh);
   font-weight: var(--w-title);
   letter-spacing: var(--track-entry);
   color: var(--text-1);
@@ -457,7 +473,7 @@ html[data-input="key"] .wizard__help-toggle::after {
 }
 
 @media (forced-colors: active) {
-  .wizard__progress-bar {
+  .wizard__segment {
     forced-color-adjust: none;
     background-color: GrayText;
   }
@@ -556,5 +572,206 @@ html[data-input="key"] .wizard__help-toggle::after {
     column-gap: var(--s-6);
     align-items: center;
     max-inline-size: none;
+  }
+}
+
+/* ============================================================================================
+   ILE-7.2 — the questionnaire as an onboarding (lane «orienta»; the owner's mandate of 29 Nov 2026, §14): the
+   question as the screen's subject, calmer and larger choices, an action bar that stays reachable on a phone,
+   «Vos réponses», the start's preview of the stepper. Tokens only; logical properties only.
+   ============================================================================================ */
+
+/* the choices: larger and calmer — the generous radius of a panel, the words at the reading size */
+.wizard__choices {
+  gap: var(--s-3);
+}
+
+.wizard__choice {
+  --field-radius: var(--radius-2xl);
+  min-block-size: calc(var(--control-lg) + var(--s-3));
+  padding: var(--s-4) var(--s-5);
+}
+
+.wizard__choice .choice__title {
+  font-size: var(--t-body);
+  line-height: var(--t-body-lh);
+}
+
+/* the action bar: «Continuer» then «Précédent» on one row; on a phone it stays at the foot of the screen */
+.wizard__actions {
+  border-block-start: 0;
+  padding-block-start: 0;
+  margin-block-start: var(--s-6);
+}
+
+@media (max-width: 47.999rem) {
+  .wizard__actions {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 2;
+    flex-wrap: nowrap;
+    padding-block: var(--s-3);
+    border-block-start: 1px solid var(--line-rhythm);
+    background-color: var(--surface-page);
+  }
+
+  .wizard__actions > .btn {
+    min-block-size: var(--hit-primary);
+  }
+}
+
+/* while a request is in flight the bar says so without moving: the buttons stay in place, quieter */
+.wizard__actions[aria-busy="true"] > .btn {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* «Vos réponses» — the summary of the questions answered so far: the question over its answer(s), in order */
+.wizard__answers {
+  max-inline-size: var(--measure-small);
+  border-radius: var(--radius-2xl);
+  background-color: var(--surface-raised);
+  box-shadow: var(--shadow-1);
+}
+
+.wizard__answers-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-block-size: var(--hit-primary);
+  padding-inline: var(--s-5);
+  list-style: none;
+  font-size: var(--t-ui);
+  line-height: var(--t-ui-lh);
+  font-weight: var(--w-control);
+  color: var(--text-1);
+  cursor: pointer;
+}
+
+.wizard__answers-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.wizard__answers-count {
+  min-inline-size: var(--icon-lg);
+  padding-inline: var(--s-2);
+  border-radius: var(--radius-full);
+  background-color: var(--surface-selected);
+  font-size: var(--t-small);
+  line-height: var(--icon-lg);
+  text-align: center;
+  color: var(--accent-text);
+  font-variant-numeric: var(--numeric-data);
+}
+
+.wizard__answers-toggle::after {
+  content: "";
+  flex: none;
+  margin-inline-start: auto;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border: solid currentcolor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform var(--motion-standard) var(--ease-enter);
+}
+
+.wizard__answers[open] > .wizard__answers-toggle::after {
+  transform: translateY(25%) rotate(-135deg);
+}
+
+.wizard__answers-list {
+  margin: 0;
+  padding: 0 var(--s-5) var(--s-4);
+  list-style: none;
+}
+
+.wizard__answers-item {
+  display: grid;
+  gap: var(--s-1);
+  padding-block: var(--s-3);
+  border-block-start: 1px solid var(--line-rhythm);
+}
+
+.wizard__answers-q {
+  font-size: var(--t-small);
+  line-height: var(--t-small-lh);
+  color: var(--text-2);
+}
+
+.wizard__answers-a {
+  font-size: var(--t-ui);
+  line-height: var(--t-ui-lh);
+  font-weight: var(--w-control);
+  color: var(--text-1);
+}
+
+/* from 64 rem the step's copy is a column, not a control: it stays open (the script opens it; where `details` content
+   can be styled, it shows even before) and its toggle is a heading */
+@media (min-width: 64rem) {
+  .wizard__answers--step {
+    background-color: transparent;
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  .wizard__answers--step > .wizard__answers-toggle {
+    padding-inline: 0;
+    pointer-events: none;
+    cursor: default;
+  }
+
+  .wizard__answers--step > .wizard__answers-toggle::after {
+    content: none;
+  }
+
+  .wizard__answers--step > .wizard__answers-list {
+    padding-inline: 0;
+  }
+
+  .wizard__answers--step::details-content {
+    content-visibility: visible;
+    display: block;
+  }
+}
+
+html[data-input="key"] .wizard__answers-toggle::after {
+  transition-duration: 0ms;
+}
+
+.wizard__answers--result {
+  margin-block: 0;
+}
+
+/* the start: the stepper to come, drawn as it will be — one segment per question at most, the count beside it */
+.wizard-intro__preview {
+  display: grid;
+  gap: var(--s-2);
+  margin-block: var(--s-4);
+}
+
+.wizard-intro__segments {
+  display: flex;
+  gap: var(--s-2);
+}
+
+.wizard-intro__count {
+  margin: 0;
+  font-size: var(--t-ui);
+  line-height: var(--t-ui-lh);
+  font-weight: var(--w-control);
+  color: var(--text-1);
+}
+
+.wizard-intro__nodata {
+  margin: 0;
+  font-size: var(--t-small);
+  line-height: var(--t-small-lh);
+  color: var(--text-2);
+}
+
+@media print {
+  .wizard__actions {
+    display: none;
   }
 }

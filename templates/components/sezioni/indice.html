@@ -13,7 +13,8 @@ Motion GLIDE: the marker glides (--spring-soft), the stage's content crosses in 
 
 Contract: `form` (tabs | explorer | disclosure); `id` (the set's prefix: unique on the page); `label` (the index's
 accessible name); `items` — [{"id", "title", "title_lang", "glyph", "body" (safe), "body_lang", "links" (safe: the
-stage's links row), "marked" (True: an ink reading-edge rule — the FAQ's fraud question)}]; `name` (disclosure: the
+stage's links row), "marked" (True: an ink reading-edge rule — the FAQ's fraud question)}]; `level` (tabs and explorer:
+the panels' heading level, 3 by default — 4 where the set stands under an h3 of its own, ILE-7.2); `name` (disclosure: the
 <details> group's name); `seal` (explorer: the answer plate's small T1 seal, a mark id — the plate's one concept: the
 stage then draws no item tile beside it, §4.10 «one concept once a section»). V5.29 §10–§13 (lane PUB2, the FAQ): an
 explorer's row glyph stands in the library's small T2 tile (stream SYS's icon primitive), and with a seal the panel
@@ -30,7 +31,7 @@ panel is the list's row (a phone's disclosure), bare, at text size (v5/_sec-indi
     {% if seal %}{% include "components/sezioni/sigillo.html" with mark=seal size="small" css_class="indice__sigillo" only %}{% endif %}
     {% for item in items %}<section class="indice__pannello" id="{{ item.id }}" aria-labelledby="{{ item.id }}-title">
       {% if item.glyph and not seal %}<span class="sez-tile indice__tessera" aria-hidden="true">{% svg_icon item.glyph "icon" %}</span>{% endif %}
-      <h3 class="indice__titolo" id="{{ item.id }}-title"{% if item.title_lang %} lang="{{ item.title_lang }}"{% endif %}>{% if item.glyph and seal %}<span class="sez-tile sez-tile--sm indice__glifo" aria-hidden="true">{% svg_icon item.glyph "icon" %}</span>{% endif %}{{ item.title }}</h3>
+      <h{{ level|default:3 }} class="indice__titolo" id="{{ item.id }}-title"{% if item.title_lang %} lang="{{ item.title_lang }}"{% endif %}>{% if item.glyph and seal %}<span class="sez-tile sez-tile--sm indice__glifo" aria-hidden="true">{% svg_icon item.glyph "icon" %}</span>{% endif %}{{ item.title }}</h{{ level|default:3 }}>
       <div class="indice__corpo"{% if item.body_lang %} lang="{{ item.body_lang }}"{% endif %}>{{ item.body }}{% if item.links %}<p class="indice__link">{{ item.links }}</p>{% endif %}</div>
     </section>{% endfor %}
   </div>

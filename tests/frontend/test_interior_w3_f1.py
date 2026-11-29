@@ -187,7 +187,7 @@ def test_how_it_works_stands_on_the_line_and_reads_back_whole(interior):
 
 
 def test_the_cut_never_retypes_the_sentence():
-    from cms import locked_content
+    from cms import locked_content, locked_renderings
     from pathways import services
 
     for lang in ("fr", "it", "en", "ar"):
@@ -195,7 +195,13 @@ def test_the_cut_never_retypes_the_sentence():
         assert cut is not None and cut.text == locked_content.get("p3.persons.how_it_works", lang)[0]
         assert len(cut.steps) == 4 and cut.lead.endswith(": ")
         # V5.27 (FINAL_DELIVERY_V2 R7′; V5.20, the steward's amendment at the v524-ar merge): the Arabic is the provisional rendering, in the page's language
-        assert cut.lang == ("" if lang in ("fr", "ar") else "fr")
+        # RESTATED for the owner's decision of 29 Nov 2026 («Correggi progressivamente il problema delle pagine che
+        # mostrano testi francesi quando l'utente seleziona italiano, inglese o arabo. Predisponi traduzioni fedeli e
+        # professionali.»): Italian and English held the French cut, marked «fr»; each now cuts its own rendering, in
+        # the page's language
+        assert cut.lang == ""
+        if lang != "fr":
+            assert cut.text == locked_renderings.rendering("p3.persons.how_it_works", lang), lang
 
 
 def test_the_programme_numbers_its_rows_when_not_every_row_has_a_time(interior):
@@ -570,7 +576,8 @@ def test_the_pathway_sheet_has_one_local_index_naming_exactly_its_drawn_chapters
         ("apps/pages/static/pages/css/frodi.css", ["_frodi.css"]),
         # RESTATED under V5.20 for the owner's GLOBAL SITE + PLATFORM DESIGN COMPLETION directive of 12 Nov 2026: the
         # incastro left, so does the material partial — the sheet is a plain list of its one partial
-        ("apps/pages/static/pages/css/projet.css", ["_projet.css"]),
+        # ILE-7.2: Le projet's four competences are the library's index (the tabs' base partial), then its own rules
+        ("apps/pages/static/pages/css/projet.css", ["../../css/v5/_sec-indice-base.css", "_projet.css"]),
         # FINAL MICRO-PASS §6 B1 (V5.20): the explorer's pattern partial left the FAQ's route sheet with the explorer
         ("apps/cms/static/cms/faq.css", ["_faq-v2.css"]),
         ("apps/cms/static/cms/lessico.css", ["_lessico-v2.css"]),

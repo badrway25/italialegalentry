@@ -100,4 +100,42 @@ function initAudiences(root) {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => place(tabs.find((tab) => tab.getAttribute("aria-selected") === "true") || tabs[0]));
 }
 
+/**
+ * ILE-7.2 — «de quoi s'agit-il ?» (the owner's mandate of 28 Nov 2026 §19): in the individuals' panel his three
+ * situations become three buttons (one pressed at a time; pressing it again releases it). The chosen one is written in
+ * the SUBJECT of the panel's message — «Italy Legal Entry — Privati — Rigetto di un visto» — and said in a live line.
+ * Nothing else: no field, nothing stored, nothing sent; the address is the template's. Without this module the three
+ * situations are three lines of text and the message keeps its plain subject.
+ */
+function initSituations(box) {
+  const panel = box.closest("[data-pubblici-panel]");
+  const mail = panel && panel.querySelector("[data-pubblici-posta]");
+  const said = box.querySelector("[data-pubblici-oggetto]");
+  const base = box.dataset.subject || "";
+  if (!mail || !base) return;
+  const address = mail.getAttribute("href").split("?")[0];
+  const buttons = [...box.querySelectorAll("[data-pubblici-caso]")].map((item) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "pubblici__scelta";
+    button.textContent = item.textContent.trim();
+    button.setAttribute("aria-pressed", "false");
+    button.dataset.subject = item.dataset.pubbliciCaso;
+    item.textContent = "";
+    item.append(button);
+    return button;
+  });
+  const choose = (chosen) => {
+    for (const button of buttons) button.setAttribute("aria-pressed", String(button === chosen));
+    const subject = chosen ? `${base} — ${chosen.dataset.subject}` : base;
+    mail.setAttribute("href", `${address}?subject=${encodeURIComponent(subject)}`);
+    if (said) said.textContent = chosen ? said.dataset.said.replace("{s}", subject) : "";
+  };
+  for (const button of buttons) {
+    button.addEventListener("click", () => choose(button.getAttribute("aria-pressed") === "true" ? null : button));
+  }
+  box.setAttribute("data-pubblici-scelte", "");
+}
+
 document.querySelectorAll("[data-pubblici]").forEach(initAudiences);
+document.querySelectorAll("[data-pubblici-situazioni]").forEach(initSituations);

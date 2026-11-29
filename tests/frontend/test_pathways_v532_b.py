@@ -50,7 +50,10 @@ CEILINGS = {
     # sentence flow — ceilings unchanged, each still measure + ≤ 3 %
     # RESTATED for the owner's mandate of 28 Nov 2026 (ILE-6.2B): the «Area privati» ledger (_privati.css) joins the sheet;
     # measure + <= 3 % again (was 9 000 over a measured 8 928)
-    "css/dist/pathways/index.css": 9_530,  # measured 9 254
+    # RESTATED for ILE-7.2 (the owner's mandate of 29 Nov 2026 §14: «a digital services portal: a search, filters»;
+    # of 28 Nov §13: «access to the orientation, a request for assistance» for each category): the shared filter's
+    # drawing (v5/_filtro.css) and the categories' disclosures join the sheet — measure + <= 3 % again (was 9 530)
+    "css/dist/pathways/index.css": 10_230,  # measured 9 939
     "css/dist/pathways/sheet.css": 8_648,  # measured 8 473 (8 420 at lane B; 8 470 before P2-3; was 9 186)
     "css/dist/pathways/diplomas.css": 8_229,  # measured 8 048 (7 990 at lane B; 8 232 before P2-3; was 8 717)
     "css/dist/pathways/training.css": 7_850,  # measured 7 677 (7 622 at lane B; 7 905 before P2-3; was 8 353)

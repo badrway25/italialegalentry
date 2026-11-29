@@ -58,11 +58,22 @@ def strip_locked(html: str) -> str:
     span is inline: removing its tags joins no two blocks); the invariant is the same, and no prescribed sentence cut
     into spans slips past the scan as «team text»."""
     out = re.sub(r"</?span\b[^>]*>", "", html)
-    for value in locked_content.LOCKED_TEXTS["fr"].values():
-        for text in _iter_locked_strings(value):
-            if len(text) < 12:
-                continue
-            out = out.replace(escape(text), " ").replace(text, " ")
+    # RESTATED for the owner's decision of 29 Nov 2026 («Correggi progressivamente il problema delle pagine che mostrano
+    # testi francesi quando l'utente seleziona italiano, inglese o arabo. Predisponi traduzioni fedeli e
+    # professionali.»): a prescribed text now also stands in its Italian, English or Arabic rendering
+    # (cms.locked_renderings.RENDERINGS) — prescribed words, never the team's — so the renderings are removed with the
+    # French source; the scan of what remains (the team's own text) is unchanged
+    from cms import locked_renderings
+
+    texts = [text for value in locked_content.LOCKED_TEXTS["fr"].values() for text in _iter_locked_strings(value)]
+    renderings = [text for table in locked_renderings.RENDERINGS.values() for text in table.values()]
+    # a rendering re-composed at render (the route's stations and its caveat, cms.locked_split) stands in parts: each
+    # part of its cut is prescribed too
+    texts += renderings + [part.strip() for text in renderings for part in re.split(r"(?<=[.?;:])\s+|→", text)]
+    for text in texts:
+        if len(text) < 12:
+            continue
+        out = out.replace(escape(text), " ").replace(text, " ")
     return out
 
 

@@ -588,6 +588,27 @@ def present_question(ruleset: Ruleset, question: engine.QuestionSpec, lang: str 
     }
 
 
+def answers_summary(session: OrientationSession, spec: engine.RulesetSpec | None = None) -> list[dict[str, Any]]:
+    """ILE-7.2 («Vos réponses»): what was answered so far, in order — READ-ONLY, from the session's own state.
+
+    ``[{"question": text, "answers": [labels]}]`` for the history, through ``present_question`` (published
+    translations, French fallback). Nothing is stored and the engine is not consulted beyond its spec."""
+    spec = spec or spec_for(session.ruleset)
+    by_key = {q.key: q for q in spec.questions}
+    answers = session.answers
+    rows: list[dict[str, Any]] = []
+    for key in session.history:
+        question = by_key.get(key)
+        if question is None or key not in answers:
+            continue
+        shown = present_question(session.ruleset, question)
+        value = answers[key]
+        chosen = {str(v).lower() if isinstance(v, bool) else v for v in (value if isinstance(value, list) else [value])}
+        labels = [c["label"] for c in shown["choices"] if c["key"] in chosen]
+        rows.append({"question": shown["text"], "answers": labels, "lang": shown["lang"]})
+    return rows
+
+
 def present_result(result: OrientationResult, lang: str | None = None) -> dict[str, Any]:
     lang = lang or _lang()
     outcome = result.outcome

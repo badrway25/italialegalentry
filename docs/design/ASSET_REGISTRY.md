@@ -117,7 +117,7 @@ distanza, sotto il minimo di WCAG 2.2 §2.5.8).
 |---|---|---|
 | `static/js/head.js` | — | Toglie `no-js`, prima della pittura; costruito (minificato) da `static/js/src/head/head.js` con `npm run build:js` |
 | `static/js/main.js` | — | Navigazione, dialoghi, accordion |
-| `apps/orientation/static/orientation/wizard.js` | — | Miglioramenti del questionario |
+| `static/js/src/orienta.js` | — | Il questionario: una domanda dopo l'altra senza lasciare la pagina, le risposte date, la stampa (ILE-7.2; compilato in `static/js/dist/orienta.js`) |
 | `apps/pages/static/pages/js/home.js` | 41 | Homepage |
 
 **Nessuna funzione dipende da JavaScript.** Ogni pagina ha un percorso senza script, e il progetto

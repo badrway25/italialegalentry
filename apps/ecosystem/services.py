@@ -433,6 +433,24 @@ def company_moments() -> list[dict]:
     ]
 
 
+#: ILE-7.2 (the owner's mandate of 29 Nov 2026, §14: «a functional categorisation»): the eleven areas in three
+#: groups; the areas keep the owner's order inside each group and in the page's list.
+COMPANY_AREA_GROUP = {
+    "decreto-flussi": "assunzione", "nulla-osta": "assunzione", "stagionale": "assunzione", "carta-blu": "assunzione",
+    "requisiti": "conformita", "scadenze": "conformita", "rigetti": "conformita", "adempimenti": "conformita",
+    "formazione": "formazione", "mobilita": "formazione", "internazionalizzazione": "formazione",
+}  # fmt: skip
+
+
+def company_area_groups() -> list[dict]:
+    """The three groups of the businesses' areas, as the filter's chips (key, label)."""
+    return [
+        {"key": "assunzione", "label": _("Recrutement et entrée")},
+        {"key": "conformita", "label": _("Conformité et suivi")},
+        {"key": "formazione", "label": _("Formation et mobilité")},
+    ]
+
+
 def company_areas() -> list[dict]:
     """
     ILE-6.2C (owner's mandate of 28 Nov 2026): the eleven areas the Espace Entreprises names, in the owner's order, each
@@ -452,7 +470,27 @@ def company_areas() -> list[dict]:
         _("Formalités postérieures à l’entrée."),
         _("Internationalisation des entreprises."),
     )
-    return [{"glyph": glyph, "label": label} for glyph, label in zip(icons.COMPANY_AREA, labels, strict=True)]
+    keys = (
+        "decreto-flussi", "nulla-osta", "requisiti", "stagionale", "carta-blu", "formazione", "mobilita",
+        "scadenze", "rigetti", "adempimenti", "internazionalizzazione",
+    )  # fmt: skip
+    shorts = (
+        _("Quotas du « Decreto flussi »"),
+        _("Demande de nulla osta"),
+        _("Conditions requises"),
+        _("Travail saisonnier"),
+        _("Carte bleue UE"),
+        _("Formation"),
+        _("Mobilité du personnel"),
+        _("Échéances"),
+        _("Rejets et retards"),
+        _("Après l’entrée"),
+        _("Internationalisation"),
+    )
+    return [
+        {"key": key, "group": COMPANY_AREA_GROUP[key], "glyph": glyph, "label": label, "short": short}
+        for key, glyph, label, short in zip(keys, icons.COMPANY_AREA, labels, shorts, strict=True)
+    ]
 
 
 # --------------------------------------------------------------------------------------------

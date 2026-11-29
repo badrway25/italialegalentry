@@ -40,10 +40,12 @@ STATIC = ROOT / "static"
 #: the lane's new bundles: dist file → ceiling in bytes (gzip -9), measured on 12 Nov 2026 and rounded up (≤ + 3 %)
 NEW_BUNDLES = {
     # ILE-7.1 (the owner's mandate of 28 Nov 2026 §20): + the contacts by audience (_pubblici.css) — was 1 870
-    "css/dist/pages/css/contatto.css": 2_540,  # measured 2 475 — «lo sportello», the trail's rules, the four audiences
+    # ILE-7.2 (the owner's mandate of 28 Nov 2026 §19): + the individuals' three situations — was 2 540
+    "css/dist/pages/css/contatto.css": 2_740,  # measured 2 659 — «lo sportello», the trail's rules, the audiences, the situations
     "css/dist/forum/pubblico.css": 5_680,  # measured 5 540 — the public Forum's own sheet (pagina, interior, sezioni, page)
     # ILE-7.1: + the audiences' tabs (the ARIA pattern, the cursor) — was 418
-    "js/dist/contatto.js": 1_130,  # measured 1 097 — the address's copy action, the four audiences' tabs
+    # ILE-7.2: + the situations' three buttons and the subject they write — was 1 130
+    "js/dist/contatto.js": 1_460,  # measured 1 417 — the copy action, the audiences' tabs, the situations
 }
 STYLESHEET = re.compile(r'<link rel="stylesheet" href="/static/(css/dist/[^"?]+\.css)[^"]*"')
 SCRIPT = re.compile(r'<script type="module" src="/static/(js/dist/[^"?]+\.js)[^"]*"')

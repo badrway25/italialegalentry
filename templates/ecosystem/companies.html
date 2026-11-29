@@ -1,4 +1,4 @@
-{% extends "ecosystem/_layout.html" %}{% load i18n enquiries_tags pages_imagery %}
+{% extends "ecosystem/_layout.html" %}{% load i18n static enquiries_tags pages_imagery %}
 {% comment %}
 Espace Entreprises — PHASE 1 (Implementation §1.1): online now, never gated, independent of gate G3.
 Replaces the former recruitment page: no ranking, no selection, no candidate profiles.
@@ -74,7 +74,15 @@ a truncation of p3.entrances.company.text; the fr-fallback branch stays for a ca
 {% translate "Mobilité internationale et solutions pour les entreprises." as areas_title %}{% translate "Domaines d’intervention" as areas_label %}
 {% translate "Italy Legal Entry s’adresse aux entreprises italiennes et étrangères intéressées par l’embauche de travailleurs étrangers, la mobilité internationale du personnel et le développement d’opportunités de coopération économique. L’objectif est de faciliter la compréhension des procédures, des formalités et des opportunités prévues par la réglementation italienne et européenne." as areas_lead %}
 <section id="aree" class="sez imprese-aree" data-sec="aree" data-ground="night" data-rhythm="band" aria-labelledby="aree-header">
-  <div class="container imprese-aree__grid">
+  {% comment %}ILE-7.2 (the owner's mandate of 29 Nov 2026, §14 «Area aziende»; his directive of the same evening: «pages become
+  useful, interactive digital tools»): the band becomes «compose your request». Without the script it is the plain list of the
+  eleven areas with the owner's call and note, as it was. With it (html.js; static/js/src/aziende.js): the shared filter's
+  chips keep one of the three groups, each area is a real checkbox (not a form: no name, nothing posted, nothing stored,
+  nothing fetched), and «Votre sélection» beside the list counts, lists and removes the chosen areas and opens a mail to the
+  site's one address — or copies the list. The call moves into the panel while the script runs (it speaks while nothing is
+  chosen); the mandatory note never moves and is never hidden.{% endcomment %}
+  {% translate "Entreprises" as audience_label %}{% translate "Votre sélection" as pick_title %}{% with subject="Italy Legal Entry — "|add:audience_label %}
+  <div class="container imprese-aree__grid" data-aziende data-email="{{ site.contact_email }}" data-subject="{{ subject }}" data-intro="{% translate "Bonjour, nous souhaitons une évaluation de nos besoins sur les domaines suivants :" %}" data-outro="{% translate "Cordialement" %}" data-copied="{% translate "Liste copiée" %}">
     <div class="imprese-aree__testa">
       {% include "components/sezioni/_testa.html" with role="statement" title_id="aree-header" title=areas_title lead=areas_lead only %}
     </div>
@@ -82,14 +90,46 @@ a truncation of p3.entrances.company.text; the fr-fallback branch stays for a ca
       <p class="imprese-aree__invito-testo">{% translate "Votre entreprise souhaite embaucher du personnel étranger ? Contactez-nous pour une évaluation de vos besoins." %}</p>
       <a class="btn btn--invito" href="#formulaire"><span>{% translate "Contactez-nous" %}</span>{% svg_icon "arrow" "icon icon--flip-rtl" %}</a>
     </div>
-    <div class="imprese-aree__foglio">
-      <ul class="imprese-aree__lista" role="list" data-registro aria-label="{{ areas_label }}">
-        {% for entry in areas %}<li class="imprese-aree__voce"><span class="imprese-aree__segno" aria-hidden="true">{% svg_icon entry.glyph "icon" %}</span><span class="imprese-aree__nome">{{ entry.label }}</span></li>
-        {% endfor %}
-      </ul>
+    <div class="imprese-aree__banco" data-filtro>
+      <div class="filtro__strumenti imprese-aree__gruppi" data-filtro-tools hidden>
+        <div class="filtro__chips" role="group" aria-label="{% translate "Filtrer les domaines par groupe" %}">
+          <button class="filtro__chip" type="button" data-filtro-chip="" aria-pressed="true">{% translate "Tous les domaines" %}</button>
+          {% for group in area_groups %}<button class="filtro__chip" type="button" data-filtro-chip="{{ group.key }}" data-filtro-anchor="aree-{{ group.key }}" aria-pressed="false">{{ group.label }}</button>
+          {% endfor %}
+        </div>
+      </div>
+      <p class="filtro__esito imprese-aree__esito" role="status" data-filtro-status data-many="{% translate "Domaines affichés : {n}" %}" data-none="{% translate "Aucun domaine à afficher." %}" hidden></p>
+      <div class="imprese-aree__foglio">
+        <ul class="imprese-aree__lista" role="list" data-registro data-filtro-list aria-label="{{ areas_label }}">
+          {% for entry in areas %}<li class="imprese-aree__voce" data-area="{{ entry.key }}" data-filtro-item data-filtro-keys="{{ entry.group }}"><input class="imprese-aree__casella" type="checkbox" id="area-{{ entry.key }}" data-aziende-area data-short="{{ entry.short }}"><span class="imprese-aree__spunta" aria-hidden="true"></span><span class="imprese-aree__segno" aria-hidden="true">{% svg_icon entry.glyph "icon" %}</span><label class="imprese-aree__nome" for="area-{{ entry.key }}">{{ entry.label }}</label></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% comment %}the phone's bar (the lane's QA): under 64 rem the panel stands after the eleven rows — while something
+      is chosen, one line stays at the foot of the list's view: the count (the panel's own words; said aloud by the panel's
+      status, not twice) and the way to the selection. `hidden` in the markup: the script shows it.{% endcomment %}
+      <p class="imprese-aree__barra" data-aziende-dock hidden><span class="imprese-aree__barra-conto" data-aziende-dock-count aria-hidden="true"></span><a class="imprese-aree__barra-vai" href="#aree-selezione">{% translate "Voir la sélection" %}</a></p>
+    </div>
+    <div class="imprese-aree__selezione" data-aziende-panel role="group" aria-labelledby="aree-selezione">
+      <h3 class="imprese-aree__selezione-titolo" id="aree-selezione" tabindex="-1">{{ pick_title }}</h3>
+      <p class="imprese-aree__conto" role="status" data-aziende-count data-none="{% translate "Aucun domaine sélectionné" %}" data-one="{% translate "1 domaine sélectionné" %}" data-many="{% translate "{n} domaines sélectionnés" %}">{% translate "Aucun domaine sélectionné" %}</p>
+      <div class="imprese-aree__vuoto" data-aziende-empty>
+        <p class="imprese-aree__selezione-testo">{% translate "Votre entreprise souhaite embaucher du personnel étranger ? Contactez-nous pour une évaluation de vos besoins." %}</p>
+        <a class="btn btn--secondary" href="#formulaire">{% translate "Contactez-nous" %}</a>
+      </div>
+      <div class="imprese-aree__pieno" data-aziende-full hidden>
+        <ul class="imprese-aree__scelte" role="list" data-aziende-chosen aria-label="{{ pick_title }}"></ul>
+        <a class="btn btn--secondary" data-aziende-mail href="mailto:{{ site.contact_email }}?subject={{ subject|urlencode }}">{% translate "Écrire avec cette sélection" %}{% svg_icon "mail" "icon" %}</a>
+        <div class="imprese-aree__azioni">
+          <button class="imprese-aree__azione" type="button" data-aziende-copy hidden><span>{% translate "Copier la liste" %}</span></button>
+          <button class="imprese-aree__azione" type="button" data-aziende-clear>{% translate "Tout effacer" %}</button>
+        </div>
+      </div>
+      <template data-aziende-model data-remove="{% translate "Retirer : {area}" %}"><li class="imprese-aree__scelta"><button class="imprese-aree__togli" type="button"><span class="imprese-aree__togli-testo"></span>{% svg_icon "close" "icon icon--sm" %}</button></li></template>
     </div>
     <p class="imprese-aree__nota" data-notice="company-areas">{% translate "Les prestations professionnelles réservées seront assurées par des professionnels habilités. Italy Legal Entry n’exerce pas directement d’activité de recherche, de sélection ou d’intermédiation de personnel ; ces activités pourront être développées dans le cadre de collaborations avec des opérateurs dûment autorisés." %}</p>
   </div>
+{% endwith %}
 </section>
 
 {% translate "Trois temps, une même démarche" as moments_title %}{% translate "Les trois temps de la démarche" as moments_label %}
@@ -149,3 +189,4 @@ a truncation of p3.entrances.company.text; the fr-fallback branch stays for a ca
 </section>
 {% endif %}
 {% endblock %}
+{% block extra_scripts %}<script type="module" src="{% static 'js/dist/filtro.js' %}"></script><script type="module" src="{% static 'js/dist/aziende.js' %}"></script>{% endblock %}

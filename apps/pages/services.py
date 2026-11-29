@@ -27,6 +27,7 @@ from django.conf import settings
 from django.templatetags.static import static
 from django.urls import NoReverseMatch, reverse
 from django.utils import formats, translation
+from django.utils.html import format_html
 from django.utils.translation import gettext, gettext_noop
 from django.utils.translation import gettext_lazy as _
 
@@ -1510,6 +1511,22 @@ def chi_siamo() -> dict:
         "vision": content.CHI_SIAMO_VISION,
         "values_title": content.CHI_SIAMO_VALUES_TITLE,
         "values": content.CHI_SIAMO_VALUES,
+        # ILE-7.2: the four competences as the library's index (components/sezioni/indice.html, form «tabs»): each
+        # panel says where a visitor meets the competence today; a page that is closed is not linked (never a dead link)
+        "intents_label": content.CHI_SIAMO_INTENTS_LABEL,
+        "competences_title": content.CHI_SIAMO_COMPETENCES_TITLE,
+        "competences_label": content.CHI_SIAMO_COMPETENCES_LABEL,
+        "competences": [
+            {
+                "id": f"chi-competenza-{key}",
+                "title": name,
+                "body": format_html("<p>{}</p>", line),
+                "links": format_html('<a class="link-arrow" href="{}">{}</a>', url, label)
+                if (url := public_url(url_name))
+                else "",
+            }
+            for key, name, line, label, url_name in content.CHI_SIAMO_COMPETENCES
+        ],
     }
 
 

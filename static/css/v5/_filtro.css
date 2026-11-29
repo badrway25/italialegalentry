@@ -1,0 +1,114 @@
+/* ============================================================================================
+   «IL FILTRO» — a list found by a word or by a group (ILE-7.2; the owner's mandate of 29 Nov 2026, §14 and §18: «every
+   improvement of the design system is used at once in a real screen»). The shared drawing of static/js/src/filtro.js'
+   tools: a search field with its glyph and the groups as chips — pills, as the letterhead's controls; the chosen chip
+   is the night. Imported by the sheet of each page that filters a list (never by main.css): pathways/index.css
+   (/parcours/, the fourteen categories).
+   The tools are the script's: `hidden` in the markup, so the plain list is the page without it.
+   A page on another ground restates three properties on its own block: --filtro-on, --filtro-on-ink, --filtro-field.
+   Patterns adapted, never copied: 21st.dev «Chip Group» (kuratlielia, id 35042: a row of selectable filter chips) and
+   «Component Search» (uiable, id 27914: an input with a leading glyph).
+   Tokens of v5/tokens.css only; logical properties only (Arabic mirrors by itself).
+   ============================================================================================ */
+.filtro__strumenti {
+  --filtro-on: var(--surface-night);
+  --filtro-on-ink: var(--text-on-night-1);
+  --filtro-field: var(--surface-raised);
+  display: grid;
+  gap: var(--s-4);
+  margin-block-end: var(--s-5);
+}
+
+.filtro__strumenti[hidden] { display: none; }
+
+.filtro__cerca {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-block-size: 3rem;
+  max-inline-size: 28rem;
+  padding-inline: var(--s-4);
+  border: 1px solid var(--line-structure);
+  border-radius: var(--radius-full);
+  background: var(--filtro-field);
+  color: var(--text-3);
+  transition: border-color var(--motion-fast) var(--ease-enter), box-shadow var(--motion-fast) var(--ease-enter);
+}
+
+.filtro__cerca:focus-within {
+  border-color: var(--accent-text);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent-text) 18%, transparent);
+  color: var(--accent-text);
+}
+
+.filtro__campo {
+  flex: 1;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--t-ui);
+  color: var(--text-1);
+  outline: none;   /* the field's ring is its pill's (:focus-within, above) */
+}
+
+/* base.css gives every text field a halo of its own at the field's 4 px corners: here the pill carries the ring */
+.filtro__cerca .filtro__campo:focus-visible { outline: none; box-shadow: none; }
+
+.filtro__campo::placeholder { color: var(--text-3); opacity: 1; }
+
+.filtro__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.filtro__chip {
+  min-block-size: 2.5rem;
+  padding-inline: var(--s-4);
+  border: 1px solid var(--line-structure);
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--text-2);
+  font: inherit;
+  font-size: var(--t-small);
+  font-weight: var(--w-control);
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease-enter), border-color var(--motion-fast) var(--ease-enter),
+    color var(--motion-fast) var(--ease-enter);
+}
+
+.filtro__chip:hover { border-color: var(--text-2); color: var(--text-1); }
+
+.filtro__chip[aria-pressed="true"] {
+  border-color: var(--filtro-on);
+  background: var(--filtro-on);
+  color: var(--filtro-on-ink);
+}
+
+.filtro__chip:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .filtro__chip { min-block-size: var(--hit-primary); }
+}
+
+.filtro__esito {
+  margin: 0 0 var(--s-4);
+  font-size: var(--t-small);
+  line-height: var(--t-small-lh);
+  color: var(--text-2);
+}
+
+.filtro__vuoto { margin: 0 0 var(--s-6); }
+
+@media (min-width: 64rem) {
+  .filtro__strumenti {
+    grid-template-columns: minmax(0, 28rem) minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--s-6);
+  }
+}

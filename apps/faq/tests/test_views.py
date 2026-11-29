@@ -181,13 +181,37 @@ def test_jsonld_faqpage_lists_the_nine_published_items_only(client, faq_seeded, 
 def test_other_languages_fall_back_to_french_with_lang_attr(client, faq_seeded, phase3_open):
     # V5.22 (SECTION_SYSTEM_V2 §3.13 Q1; strict rule V5.20): the questions are the explorer's panels' headings —
     # FINAL MICRO-PASS §6 B1 (V5.20): the list's rows' headings, the same invariants on the one list
+    # RESTATED for the owner's decision of 29 Nov 2026 («Correggi progressivamente il problema delle pagine che mostrano
+    # testi francesi quando l'utente seleziona italiano, inglese o arabo. Predisponi traduzioni fedeli e professionali.
+    # Distingui i normali testi editoriali dai contenuti giuridici che richiedono approvazione.»): Italian and English
+    # held all nine questions and all nine answers in French with lang="fr". Each now takes the form its class gives it,
+    # as on /ar/ but without hiding or captioning anything: a question and an informational answer (C-UI) read their
+    # Italian/English rendering with no lang; a substantive answer (C-SUBST-FR) its French source from the registry with
+    # lang="fr" and NO caption (the caption and the pointer are Arabic only) — every row held
+    from cms import locked_renderings
+
+    keys = registry.keys()
     for lang in ("it", "en"):
         soup = BeautifulSoup(client.get(f"/{lang}/faq/").content, "html.parser")
         questions = soup.select(".faq-lista h3.faq-item__question")
         assert len(questions) == 9
-        assert all(q.get("lang") == "fr" for q in questions), lang
+        for question in questions:
+            index = keys.index(question.find_parent("details")["id"])
+            assert question.get("lang") is None, (lang, index)
+            assert question.get_text().strip() == locked_renderings.rendering(f"p3.faq.items[{index}].question", lang)
         answers = soup.select(".faq-lista p.faq-risposta")
-        assert len(answers) == 9 and all(a.get("lang") == "fr" for a in answers), lang
+        assert len(answers) == 9
+        for answer in answers:
+            index = keys.index(answer.find_parent("details")["id"])
+            subkey = f"p3.faq.items[{index}].answer"
+            assert answer.find_previous_sibling("p", class_="locked-caption") is None, (lang, subkey)
+            if locked_renderings.treatment(subkey) == "C-UI":
+                assert answer.get("lang") is None, (lang, subkey)
+                assert answer.get_text().strip() == locked_renderings.rendering(subkey, lang), (lang, subkey)
+            else:
+                assert answer.get("lang") == "fr", (lang, subkey)
+                assert answer.get_text().strip() == registry.items()[index]["answer"], (lang, subkey)
+        assert sum(1 for answer in answers if answer.get("lang") == "fr") == 4, lang
     # V5.27 / FINAL_DELIVERY_V2 R7′ (V5.20, the steward's amendment at the v524-pub2 merge): on /ar/ the question is
     # compositional (C-UI) — the provisional Arabic, no lang of its own —, the answer substantive (C-SUBST-FR) on its
     # own page — French, lang="fr", and preceded by its identification caption (stronger than the lang alone it held)

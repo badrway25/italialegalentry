@@ -50,9 +50,13 @@ def start(request):
             return _too_many(request)
         session = services.start_session(request, ruleset)
         return redirect("orientation:step", session_id=session.id)
+    max_steps = services.spec_for(ruleset).max_depth if ruleset is not None else 0
     context = {
         "ruleset": ruleset,
         "available": ruleset is not None,
+        # ILE-7.2: the longest path of the ACTIVE ruleset, read from it — never typed
+        "max_steps": max_steps,
+        "segments_preview": [None] * max_steps,
         "disclaimer_locked_key": constants.DISCLAIMER_LOCKED_KEYS[constants.DISCLAIMER_KEY],
         "breadcrumbs": [{"label": _("Orientation"), "url": ""}],
         "phase3_open": gates.phase3_public(),
@@ -71,9 +75,15 @@ def _step_context(request, session, step: services.Step, form: AnswerForm | None
         "step_number": step.step_number,
         "progress": step.progress,
         "max_steps": step.max_steps,
+        # ILE-7.2: the stepper's segments — one per question at most; the answered filled, the current one marked
+        "segments": [
+            "done" if i < step.step_number - 1 else "current" if i == step.step_number - 1 else "todo"
+            for i in range(max(step.max_steps, step.step_number))
+        ],
         "can_go_back": step.can_go_back,
         "error": error,
         "step_url": reverse("orientation:step", kwargs={"session_id": session.id}),
+        "answers": services.answers_summary(session),
         "noindex": True,
         "breadcrumbs": _breadcrumbs({"label": _("Questionnaire"), "url": ""}),
     }
@@ -156,6 +166,7 @@ def result(request, session_id):
         "phase3_open": phase3_open,
         # V5.32 (lane B): the family's photograph beside it — the site's one pairing (pathways.services.pathway_frame)
         "pathway_frame": _pathway_frame(presentation) if phase3_open else None,
+        "answers": services.answers_summary(session),
         "disclaimer_version": res.disclaimer_version,
         "resume_url": request.build_absolute_uri(reverse("orientation:resume")),
         "noindex": True,

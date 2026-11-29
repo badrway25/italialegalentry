@@ -67,7 +67,10 @@ CEILINGS = {
     "ecosystem/ecosystem.css": 4_719,
     "pathways/pathways.css": 4_423,
     "ecosystem/pilot.css": 9_701,
-    "ecosystem/companies.css": 8_480,
+    # RESTATED for ILE-7.2 (the owner's directive of 29 Nov 2026, 18:15: «pages become interactive tools»). Was: 8 480. Now: 9 627 (the
+    # businesses' band is a tool: the shared filter's chips, the ticks, the selection panel and, at the integration, the
+    # phone's bar that keeps the count in view; measured at the build, gzip -9).
+    "ecosystem/companies.css": 9_627,
     # V5.30 §7 (stream A; V5.20, re-recorded at the measure — NOTES docs/design-v5/QA/v530/art/NOTES.md §6): the generalised
     # «intesa» (a stronger presence, the panel variant and the night modifier in the primitive), the bookend's rules paid
     "ecosystem/institutions.css": 9_041,

@@ -486,7 +486,14 @@ ROUTE_SHEETS = {
     "apps/cms/static/cms/faq.css": (["_faq-v2.css"], ["faq/index.html"]),
     # RESTATED under V5.20 for the owner's GLOBAL SITE + PLATFORM DESIGN COMPLETION directive of 12 Nov 2026: Le projet
     # draws no material recipe now (the incastro left) — its route sheet is its own rules alone
-    "apps/pages/static/pages/css/projet.css": (["_projet.css"], ["pages/project.html"]),
+    # RESTATED for ILE-7.2 (the owner's mandate of 28 Nov 2026 §12 «Chi siamo»: the four competences as the library's
+    # index). Was: its own partial alone. Now: the index's base partial (the tabs, v5/_sec-indice-base.css), then its
+    # own rules — still exactly its imports, never main.css, linked by its page only (the twin of
+    # tests/frontend/test_interior_w3_f1.py, restated with the page)
+    "apps/pages/static/pages/css/projet.css": (
+        ["../../css/v5/_sec-indice-base.css", "_projet.css"],
+        ["pages/project.html"],
+    ),
     "apps/cms/static/cms/lessico.css": (
         ["_lessico-v2.css"],
         ["glossary/index.html", "glossary/term.html", "living/index.html"],

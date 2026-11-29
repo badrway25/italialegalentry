@@ -3,9 +3,11 @@
    templates/enquiries/contact.html. After 21st.dev «Contact Form» (id 35258) and «Contact Page» (id 7139), adapted.
      1 · the head            label · h1 · lead, at the reading edge, no plate, no photograph
      2 · the desk            channels (5 parts) beside the form sheet (7 parts) from 64 rem; stacked below
-     3 · the channels        one row per channel: a quiet disc, the kind, the value, its note; hairlines between
+     3 · the channels        one row per channel: its glyph, the kind, the value, its note; hairlines between
+                             (ILE-7.2, the owner's mandate of 29 Nov 2026 §10: «not every icon inside a medallion or a
+                             frame» — the discs left; the glyph stands bare, in the accent ink)
      4 · the form sheet      a raised sheet: name and e-mail side by side from 40 rem, the rest full width
-     5 · the dedicated forms three rows on paper, the audience's tint on the disc only
+     5 · the dedicated forms three rows on paper, the audience's hue on the glyph only
    The two pages link this sheet alone (no interior sheet, no frontispiece): «0 · the trail» copies the breadcrumbs'
    and the consent link's rules of the shared page partial (css/v5, «pagina»: frozen, shared) so that the trail
    reads as on every page (copied, not imported: the sheets importing the partial are listed by
@@ -98,21 +100,19 @@
 
 .sportello-canale {
   display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr);
+  grid-template-columns: 1.5rem minmax(0, 1fr);
   gap: var(--s-4);
   padding-block: var(--s-5);
   border-block-end: 1px solid var(--line-rhythm);
 }
 
+/* the glyph, bare (the class keeps its name: the markup and its tests are unchanged) */
 .sportello-canale__disc,
 .sportello-porta__disc {
   display: grid;
   place-items: center;
-  inline-size: 2.5rem;
-  block-size: 2.5rem;
-  border: 1px solid var(--line-rhythm);
-  border-radius: var(--radius-full);
-  background: var(--surface-raised);
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
   color: var(--accent-text);
 }
 
@@ -200,13 +200,14 @@
 .sportello__modulo {
   padding: var(--s-6) var(--s-5);
   border: 1px solid var(--line-rhythm);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-2xl);
   background: var(--surface-raised);
   box-shadow: var(--shadow-2);
 }
 
-/* the public forms' controls (the formwork's family, DL54-173): fields and buttons at md, the letterhead's targa — with
-   the sheet's lg and the discs' full, the screen's three corners (tokens.css «at most three distinct radii») */
+/* the public forms' controls (the formwork's family, DL54-173): fields and buttons at md; the sheet and the dedicated
+   rows at 2xl (ILE-7.2) — two corners on the desk, the letterhead's pills the third (tokens.css «at most three
+   distinct radii») */
 .sportello-form { --field-radius: var(--radius-md); --btn-radius: var(--radius-md); }
 /* the two groups keep the sheet's own rhythm (the system's group margin is a page's, 48–64 px) */
 .sportello-form .form__group { margin: 0; }
@@ -259,12 +260,12 @@
 .sportello-porta {
   position: relative;
   display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--s-4);
   padding: var(--s-5);
   border: 1px solid var(--line-rhythm);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-2xl);
   background: var(--surface-raised);
 }
 
@@ -279,11 +280,7 @@
 .sportello-porta[data-audience="institution"] { --aud: var(--aud-istituzione); }
 .sportello-porta[data-audience="university"] { --aud: var(--aud-universita); }
 
-.sportello-porta .sportello-porta__disc {
-  border-color: var(--line-rhythm);
-  background: color-mix(in srgb, var(--aud, var(--accent-text)) 32%, var(--surface-raised));
-  color: var(--text-primary);
-}
+.sportello-porta .sportello-porta__disc { color: color-mix(in srgb, var(--aud, var(--accent-text)) 45%, var(--text-primary)); }
 
 .sportello-porta__link {
   font-size: var(--t-ui);

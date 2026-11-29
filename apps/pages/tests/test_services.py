@@ -53,9 +53,18 @@ def test_locked_helper_reports_the_effective_language():
     assert title.lang == "" and title.value != locked_content.text("p3.antifraud.title", "fr")
     assert body.value == locked_content.text("p3.antifraud.body", "fr")
     assert body.lang == "fr"
-    with translation.override("it"):
-        assert services.locked("p3.antifraud.title").value == locked_content.text("p3.antifraud.title", "fr")
-        assert services.locked("p3.antifraud.title").lang == "fr"
+    # RESTATED for the owner's decision of 29 Nov 2026 («Correggi progressivamente il problema delle pagine che mostrano
+    # testi francesi quando l'utente seleziona italiano, inglese o arabo. Predisponi traduzioni fedeli e
+    # professionali.»): the Italian title held its French, tagged «fr»; it now reads its Italian rendering, untagged —
+    # the body still its French, tagged «fr», on /it/ and /en/ alike
+    from cms import locked_renderings
+
+    for lang in ("it", "en"):
+        with translation.override(lang):
+            title = services.locked("p3.antifraud.title")
+            body = services.locked("p3.antifraud.body")
+        assert title.value == locked_renderings.rendering("p3.antifraud.title", lang) and title.lang == "", lang
+        assert body.value == locked_content.text("p3.antifraud.body", "fr") and body.lang == "fr", lang
     with translation.override("fr"):
         assert services.locked("p3.antifraud.title").lang == ""
 
