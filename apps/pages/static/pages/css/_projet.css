@@ -36,6 +36,279 @@
   font-feature-settings: var(--feat-caps);
 }
 
+/* ---- 0b · «Chi siamo» (ILE-6.2A): the editorial sequence after the frontispiece -----------------------------------------
+   presentazione (paper)  «Chi siamo» is the sequence's one h2 (the page's title step); a narrative split: the first
+                          paragraph large beside the two others, closing on a full-width hairline row — «les origines» in
+                          the statement's column, its paragraph in the text's
+   missione · visione (stone)  two facing panels: one on paper, one on the night — the home's two doors as statements: the
+                          statement is the content, the name a quiet line with its glyph
+   valori (paper)         a frieze: under its name, the seven values as medallions — a glyph in a double bronze ring, the
+                          value's name under it — four and three, centred (a register: all glyphs; never seven cards)
+   The home's hero gives the sequence its signs (ILE-DESIGN-02): the bronze rule that opens a statement, the plaque's
+   inner fillet on the two panels, the niche's double line around each medallion.
+   The four blocks under the h2 are h3s on ONE quiet step (--t-entry). Hierarchy by size, weight and ink (Host Grotesk;
+   the serif is the home's); tokens and logical properties only. */
+.chi-titolo { color: var(--text-1); }
+.chi-titolo::before, .chi-valori__titolo::before {   /* the rule that opens a statement, as on the home's stage */
+  content: "";
+  display: block;
+  inline-size: 3rem;
+  block-size: 1px;
+  margin-block-end: var(--s-5);
+  background: var(--he-bronze);
+}
+
+.chi-sottotitolo {
+  margin: 0;
+  font-size: var(--t-entry);
+  line-height: var(--t-entry-lh);
+  font-weight: var(--w-title);
+  color: var(--text-1);
+  text-wrap: balance;
+}
+
+.chi-presentazione,
+.chi-valori { --chi-gap: var(--s-16); }
+
+.chi-presentazione__split {
+  display: grid;
+  gap: var(--s-6);
+  min-inline-size: 0;
+}
+
+.chi-presentazione__enunciato {
+  max-inline-size: 28em;
+  margin: 0;
+  font-size: var(--t-band);
+  line-height: var(--t-band-lh);
+  font-weight: var(--w-body);
+  color: var(--text-1);
+  text-wrap: balance;
+}
+
+.chi-presentazione__testo {
+  display: grid;
+  align-content: start;
+  gap: var(--s-4);
+  padding-block-start: var(--s-5);
+  border-block-start: 1px solid var(--line-rhythm);
+}
+
+.chi-presentazione__testo > p {
+  max-inline-size: var(--measure-body);
+  margin: 0;
+  font-size: var(--t-body);
+  line-height: var(--t-body-lh);
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+
+/* the origins: a quieter block that closes the split on its own hairline row */
+.chi-origini {
+  display: grid;
+  gap: var(--s-3);
+  min-inline-size: 0;
+  margin-block-start: var(--s-4);
+  padding-block-start: var(--s-6);
+  border-block-start: 1px solid var(--line-rhythm);
+}
+
+.chi-origini__testo {
+  margin: 0;
+  max-inline-size: var(--measure-body);
+  font-size: var(--t-body);
+  line-height: var(--t-body-lh);
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+
+/* mission and vision: facing panels */
+.chi-intenti__coppia {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.chi-pannello {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--s-6);
+  min-inline-size: 0;
+  padding: var(--s-8) var(--s-6);
+  border-radius: var(--radius-md);
+}
+.chi-pannello::after {   /* the plaque's inner fillet */
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--line-rhythm);
+  border-radius: var(--radius-sm);
+  pointer-events: none;
+}
+
+.chi-pannello--carta {
+  background: var(--surface-raised);
+  border: 1px solid var(--line-structure);
+  color: var(--text-1);
+}
+
+.chi-pannello--notte {
+  background: var(--surface-night);
+  border: 1px solid color-mix(in srgb, var(--p-oro-300) 50%, transparent);
+  color: var(--text-on-night-1);
+}
+.chi-pannello--notte::after { border-color: color-mix(in srgb, var(--p-oro-300) 40%, transparent); }
+
+/* the name: a quiet line, its glyph bare before it, a hairline under it; the statement below is the content */
+.chi-pannello__titolo {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding-block-end: var(--s-4);
+  border-block-end: 1px solid var(--line-rhythm);
+  color: var(--text-2);
+}
+
+.chi-pannello--notte .chi-pannello__titolo {
+  border-block-end-color: var(--line-night-soft);
+  color: var(--text-on-night-2);
+}
+
+.chi-pannello__glifo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-full);
+  color: var(--he-bronze);
+}
+
+.chi-pannello--notte .chi-pannello__glifo { color: var(--p-oro-300); }
+
+.chi-pannello__glifo .icon {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+.chi-pannello__testo {
+  margin: 0;
+  max-inline-size: 32rem;
+  font-size: var(--t-band);
+  line-height: var(--t-band-lh);
+  font-weight: var(--w-body);
+  color: inherit;
+  text-wrap: pretty;
+}
+
+/* the values: a frieze of medallions under their name */
+.chi-valori__griglia {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-10);
+}
+
+.chi-valori__titolo {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.chi-valori__registro {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-8) var(--s-4);
+  inline-size: 100%;
+  max-inline-size: 60rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chi-valore {
+  display: grid;
+  flex: 0 1 calc(50% - var(--s-4));
+  justify-items: center;
+  align-content: start;
+  gap: var(--s-4);
+  min-inline-size: 0;
+  text-align: center;
+}
+
+.chi-valore__glifo {   /* the medallion: a bronze ring and, around it, the niche's second line */
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 4rem;
+  block-size: 4rem;
+  border: 1px solid var(--he-bronze);
+  border-radius: var(--radius-full);
+  background: var(--surface-raised);
+  color: var(--text-1);
+}
+.chi-valore__glifo::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 1px solid color-mix(in srgb, var(--he-bronze) 30%, transparent);
+  border-radius: var(--radius-full);
+}
+
+.chi-valore__glifo .icon {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+.chi-valore__nome {
+  max-inline-size: 12rem;
+  font-size: var(--t-body);
+  line-height: var(--t-body-lh);
+  font-weight: var(--w-title);
+  color: var(--text-1);
+  text-wrap: balance;
+}
+
+@media (min-width: 48rem) {
+  .chi-intenti__coppia {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-8);
+  }
+
+  .chi-pannello { padding: var(--s-10); }
+  .chi-valori__registro { gap: var(--s-10) var(--s-8); }
+  .chi-valore { flex-basis: 11rem; }
+}
+
+@media (min-width: 64rem) {
+  .chi-presentazione__split {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-areas:
+      "titolo titolo"
+      "enunciato testo"
+      "origini origini";
+    column-gap: var(--chi-gap);
+    row-gap: var(--s-8);
+    align-items: start;
+  }
+
+  .chi-presentazione__split > .chi-titolo { grid-area: titolo; }
+  .chi-presentazione__enunciato { grid-area: enunciato; }
+  .chi-presentazione__testo { grid-area: testo; padding-block-start: var(--s-3); }
+
+  /* the same two columns as the split above: the heading under the statement, the paragraph under the text */
+  .chi-origini {
+    grid-area: origini;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--chi-gap);
+    align-items: start;
+    margin-block-start: var(--s-4);
+    padding-block-start: var(--s-8);
+  }
+
+}
+
 /* ---- 1 · la tesi ---- */
 .projet-tesi__griglia {
   display: grid;
@@ -49,6 +322,15 @@
   inline-size: fit-content;
   color: var(--accent-text);
 }
+
+/* ILE-6.2A: «En bref» (G3 only) stands on the night, so the «Chi siamo» sequence's last band (paper) and «Pourquoi» (stone)
+   never touch a band of their own ground, in either gate state */
+.projet-tesi[data-ground="night"] .projet-tesi__etichetta {
+  border-block-start-color: var(--accent-night);
+  color: var(--accent-night);
+}
+
+.projet-tesi[data-ground="night"] .projet__enunciato { color: var(--text-on-night-1); }
 
 .projet__enunciato {
   max-inline-size: 34em;

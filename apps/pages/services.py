@@ -1100,6 +1100,9 @@ def home_sections(request) -> list[SectionView]:
                 data=data,
             )
         )
+    # ILE-6.3: the editorial chapters belong to the gate-closed home that opens on its hero (home_chapters)
+    if not ctx.phase3 and any(view.key == SectionKey.HERO for view in views):
+        views.extend(home_chapters(ctx.lang))
     views = _narrative(views, {row.key: row.order for row in rows})
     _say_once(views)
     _route_ends(views)
@@ -1114,23 +1117,95 @@ def home_sections(request) -> list[SectionView]:
 #: ecosystem and its promoter, the FAQ preview, the news when something is published, and the warning against frauds as
 #: the page's last word before the footer. A key this tuple does not name keeps its back-office place after them.
 FAQ_PREVIEW = "faq"  # not a back-office row: the trust chapter's four prescribed questions, a band of their own
+#: ILE-6.3 (the owner's mandate of 28 Nov 2026, §11: «a clear narrative path» — the hero, the access by audience, the
+#: pathways, the orientation, mobility for businesses, international cooperation, training and integration, the news,
+#: assistance and contacts). Three chapters the back office does not hold (home_chapters, content.HOME_CHAPTERS):
+#: the cooperation and its Veneto–Morocco pilot after the pathways, the businesses and the training beside each other,
+#: the assistance as the page's last invitation — drawn while gate G3 is closed (home_chapters says why).
+COOPERATION, AMBITI, ASSISTANCE = "cooperation", "ambiti", "assistance"
 HOME_NARRATIVE: tuple[str, ...] = (
     SectionKey.HERO,
     SectionKey.BANNER,
     SectionKey.ENTRANCES,
     SectionKey.ORIENTATION,
     SectionKey.PATHWAYS,
+    COOPERATION,
+    AMBITI,
     SectionKey.PILOT,
     SectionKey.TRUST,
     SectionKey.ECOSYSTEM,
     FAQ_PREVIEW,
     SectionKey.NEWS,
+    ASSISTANCE,
     SectionKey.ANTIFRAUD,
 )
 #: Sections the home's composition no longer draws, whatever the back office says (point 2: the reserved closing row
 #: repeated the header's «Espace réservé» and the pathways' Espace Personnes). The row, its builder, its partial and its
 #: prescribed texts stay: taking the key out of this set draws it again.
 HOME_OMITS: frozenset[str] = frozenset({SectionKey.RESERVED})
+
+
+def _say(message: Any, lang: str) -> Text:
+    """A code-level editorial string (a lazy French msgid of content.py) for `lang`, with the lang attribute it needs:
+    the msgid is read first (str_source) — str() of a lazy string is already its translation, and editorial() would
+    take a translated text for an untranslated French one."""
+    return editorial(str_source(message), lang)
+
+
+def _open_cta(label: Any, url_name: str, lang: str) -> dict | None:
+    """A call to the first of a route and its fallback (CTA_FALLBACKS) that is OPEN to the public now
+    (core.links.public_url): a gated route gives no link — a chapter keeps its text and loses its call, never a 404."""
+    url = next((u for u in (public_url(name) for name in (url_name, CTA_FALLBACKS.get(url_name, "")) if name) if u), "")
+    text = _say(label, lang)
+    return {"label": text, "url": url} if url and text else None
+
+
+def home_chapters(lang: str) -> list[SectionView]:
+    """The home's three editorial chapters (content.HOME_CHAPTERS; ILE-6.3): the cooperation, the two «ambiti»
+    (businesses, training), the assistance. A text the catalogue cannot show is left out with its chapter; a call whose
+    route is closed is left out alone (the chapter keeps its text).
+
+    They say, in the owner's editorial words, what gate G3 still withholds, and are drawn WHILE THE GATE IS CLOSED
+    (home_sections). Once it opens the prescribed sections speak — the pilot's band, the ecosystem's introduction and
+    its four entrances, the questions, the warning as the last word — and the home's grounds alternate on their own
+    parity: one more light band there would move the warning's plate off its paper."""
+    source = content.HOME_CHAPTERS
+    views: list[SectionView] = []
+
+    coop = source["cooperation"]
+    data = {
+        "title": _say(coop["title"], lang),
+        "lead": _say(coop["lead"], lang),
+        "pilot": _say(coop["pilot"], lang),
+        "shores": [text for text in (_say(name, lang) for name in coop["shores"]) if text],
+        "cta": _open_cta(*coop["cta"], lang),
+    }
+    if data["title"] and data["lead"]:
+        views.append(
+            SectionView(key=COOPERATION, template="pages/home/_cooperation.html", anchor="home-cooperation", data=data)
+        )
+
+    chapters = []
+    for key, title, text, label, url_name in source["ambiti"]:
+        entry = {"key": key, "title": _say(title, lang), "text": _say(text, lang)}
+        if entry["title"] and entry["text"]:
+            chapters.append({**entry, "cta": _open_cta(label, url_name, lang)})
+    if chapters:
+        data = {"chapters": chapters}
+        views.append(SectionView(key=AMBITI, template="pages/home/_ambiti.html", anchor="home-ambiti", data=data))
+
+    assist = source["assistance"]
+    data = {
+        "title": _say(assist["title"], lang),
+        "questions": [text for text in (_say(question, lang) for question in assist["questions"]) if text],
+        "text": _say(assist["text"], lang),
+        "cta": _open_cta(*assist["cta"], lang),
+    }
+    if data["title"] and data["text"] and data["cta"]:
+        views.append(
+            SectionView(key=ASSISTANCE, template="pages/home/_assistance.html", anchor="home-assistance", data=data)
+        )
+    return views
 
 
 def _narrative(views: list[SectionView], orders: dict[str, int] | None = None) -> list[SectionView]:
@@ -1185,6 +1260,9 @@ SECTION_GROUNDS: dict[str, str] = {
     SectionKey.ECOSYSTEM: "paper",
     SectionKey.RESERVED: "night",
     FAQ_PREVIEW: "stone",
+    COOPERATION: "night",  # ILE-6.3: a night band, as the hero's stage (the gold bridge of two arches)
+    AMBITI: "stone",  # between the cooperation's night and the trust's paper
+    ASSISTANCE: "stone",  # a raised plaque; the adjacency rule gives it the paper after the ecosystem's stone
 }
 
 #: The light grounds by KIND: stone and pietra are one kind for the adjacency rule (the same colour;
@@ -1398,6 +1476,23 @@ def space_links(lang: str, phase3: bool) -> list[dict]:
     return links
 
 
+def chi_siamo() -> dict:
+    """ILE-6.2A: the «Chi siamo» sequence of /le-projet/ — the owner's editorial texts (pages.content.CHI_SIAMO_*),
+    whole and in the page's language; editorial, never prescribed, so it shows in both gate states."""
+    return {
+        "title": content.CHI_SIAMO_TITLE,
+        "presentation": content.CHI_SIAMO_PRESENTATION,
+        "origins_title": content.CHI_SIAMO_ORIGINS_TITLE,
+        "origins": content.CHI_SIAMO_ORIGINS,
+        "mission_title": content.CHI_SIAMO_MISSION_TITLE,
+        "mission": content.CHI_SIAMO_MISSION,
+        "vision_title": content.CHI_SIAMO_VISION_TITLE,
+        "vision": content.CHI_SIAMO_VISION,
+        "values_title": content.CHI_SIAMO_VALUES_TITLE,
+        "values": content.CHI_SIAMO_VALUES,
+    }
+
+
 def project_context(request) -> dict:
     lang, phase3 = current_language(), gates.phase3_public()
     photo = photo_for_slot("workshop", lang)
@@ -1420,6 +1515,7 @@ def project_context(request) -> dict:
             else locked("p1.trademark.words_fr", lang)
         ),
         "spaces": space_links(lang, phase3),
+        "chi": chi_siamo(),
         "links": {
             "agami": safe_reverse("pages:agami"),
             "network": safe_reverse("pages:network"),

@@ -10,7 +10,7 @@ from django.utils.safestring import SafeString
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_GET
 
-from pathways import services
+from pathways import categories, services
 
 
 def _crumbs(*items: tuple) -> list[dict]:
@@ -70,6 +70,7 @@ def index(request):
     if not visible:
         context = {
             "links": links,
+            "categories": categories.families(),  # ILE-6.2B «Area privati»: the fourteen subjects, by family
             "breadcrumbs": _crumbs((_("Espace Personnes"), "")),
         }
         return render(request, "pathways/index_interim.html", context)
@@ -80,6 +81,8 @@ def index(request):
         "family_counts": services.family_counts(entries),
         "how": how,
         "links": links,
+        # ILE-6.2B «Area privati»: the fourteen subjects, by family; a sheet that is live is a link
+        "categories": categories.families({e.key: e.url for e in entries if e.url}),
         # V5.32 (lane B): «l'esploratore» — the families, each pathway its line, frame and actors (its own `lang`s)
         "families": services.explorer(entries, _page_lang()),
         "how_steps": services.how_steps(how, links),

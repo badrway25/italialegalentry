@@ -17,6 +17,16 @@ its three moments on «la linea».
 {% translate "Espace Personnes" as space_label %}{% translate "Orientation vers un parcours régulier" as page_title %}{% translate "Répondez à quelques questions sur votre projet : vous recevrez une pré-évaluation à caractère informatif indiquant la famille de parcours régulier vers l’Italie qui semble correspondre à votre situation, avec des étapes générales de préparation." as page_lead %}
 {% include "pages/partials/_ingresso.html" with label=space_label title=page_title lead=page_lead meta_template="orientation/_start_notice.html" aside_template="orientation/_start_action.html" phase3_public=gates.phase3_public disclaimer_locked_key=disclaimer_locked_key available=available csrf_token=csrf_token site=site only %}
 
+{% comment %} ILE-6.3 (the owner's mandate of 28 Nov 2026, §15 «Percorsi personalizzati»): the owner's title and text — the personalised orientation tools are IN DEVELOPMENT, and the text says so; nothing here promises an eligibility, a visa or an outcome. Editorial, through the catalogue (the Italian is the owner's wording). A chapter of its own before «how the questionnaire unfolds»: the title in the chapter's head, the text — a lead — in its body. {% endcomment %}
+<section class="chapter" aria-labelledby="personal-title" data-chapter="personalised">
+  <div class="container chapter__inner">
+    {% translate "Chaque personne, un parcours différent." as personal_title %}{% translate "Italy Legal Entry développe des outils numériques d’orientation personnalisée, destinés à aider les utilisateurs à comprendre les parcours possibles d’entrée et de séjour en Italie en fonction de leur situation." as personal_lead %}{% include "pages/partials/_chapter_head.html" with title_id="personal-title" title=personal_title only %}
+    <div class="chapter__body">
+      <p class="lead">{{ personal_lead }}</p>
+    </div>
+  </div>
+</section>
+
 <section class="chapter" aria-labelledby="how-title">
   <div class="container chapter__inner">
     {% translate "Comment se déroule le questionnaire" as how_title %}{% include "pages/partials/_chapter_head.html" with title_id="how-title" title=how_title only %}

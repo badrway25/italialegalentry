@@ -1,0 +1,26 @@
+{% load i18n %}{% comment %}
+THE HOME — «la cooperazione» (ILE-6.3, the owner's mandate of 28 Nov 2026 §17): international cooperation and its first
+territorial scope, the Veneto–Morocco pilot. A night band, as the hero's stage: the chapter's title, the owner's two
+paragraphs (the second — the pilot's scope — in the stage's gold) and one call to «Le réseau»; beside them THE
+BRIDGE, a drawing: two niches (the hero's arches) joined at their threshold by a gold line with its lit node — one
+territory's name in each. The drawing is decorative (aria-hidden): the paragraph beside it says the same in words.
+Two TERRITORIES, never two partners: no body's name, no logo, no meeting, no result is shown (the mandate, §17).
+Context: `d` (pages.services.home_chapters). Editorial texts through the catalogue; nothing prescribed.
+{% endcomment %}
+<section class="sez home-coop" id="{{ s.anchor }}" aria-labelledby="home-coop-title" data-section="cooperation" data-sec="ponte" data-ground="{{ s.ground|default:'night' }}" data-rhythm="band">
+  <div class="container home-coop__grid">
+    <div class="home-coop__testo">
+      <h2 class="home-coop__titolo" id="home-coop-title"{% if d.title.lang %} lang="{{ d.title.lang }}"{% endif %}>{{ d.title }}</h2>
+      <p class="home-coop__lead"{% if d.lead.lang %} lang="{{ d.lead.lang }}"{% endif %}>{{ d.lead }}</p>
+      {% if d.pilot %}<p class="home-coop__pilota"{% if d.pilot.lang %} lang="{{ d.pilot.lang }}"{% endif %}>{{ d.pilot }}</p>{% endif %}
+      {% if d.cta %}<a class="btn btn--invito" href="{{ d.cta.url }}"><span>{{ d.cta.label }}</span>{% svg_icon "arrow" "icon icon--flip-rtl" %}</a>{% endif %}
+    </div>
+    {% if d.shores|length == 2 %}
+    <div class="home-coop__ponte" aria-hidden="true">
+      <span class="home-coop__arco"><span class="home-coop__nome">{{ d.shores.0 }}</span></span>
+      <span class="home-coop__filo"><span class="home-coop__nodo"></span></span>
+      <span class="home-coop__arco"><span class="home-coop__nome">{{ d.shores.1 }}</span></span>
+    </div>
+    {% endif %}
+  </div>
+</section>

@@ -1,0 +1,48 @@
+/* ============================================================================================
+   «L'INVITO» — the invitation call (ILE-DESIGN-01, the owner's premium directive of 28 Nov 2026: «not a coloured rectangle
+   with a text»). A PATTERN PARTIAL of the button system (v5/buttons.css holds the slab, its property API and its
+   states): imported by the page sheets that draw the call — never by main.css, which stays under its ratchet.
+   (Not «Il varco»: that name is the sign-in stage's, v5/_varco.css.)
+   Imported today by: apps/pages/static/pages/css/pages.css (the home's chapters), apps/ecosystem/static/ecosystem/
+   companies.css («Area aziende»).
+   ============================================================================================ */
+/* The invitation of a public band — a pill, its label, and at its end the home's door sign, an arrow in a
+   satin-gold disc that leads under the pointer. Flat as every slab (no gradient, no glow, no shadow). On paper it is a
+   night pill; on a night ground an ivory one. An anchor's call, one per band: never a submit (the loader's busy key
+   lives in the end padding the disc takes), never the page's primary. Markup: label, then {% svg_icon "arrow" %}. */
+.btn--invito {
+  --btn-fill: var(--surface-night);
+  --btn-fill-hover: var(--surface-night-sheet);
+  --btn-fill-press: var(--surface-night-raised);
+  --btn-ink: var(--text-on-night-1);
+  --btn-edge: color-mix(in srgb, var(--p-oro-300) 55%, transparent);
+  --btn-edge-hover: var(--p-oro-300);
+  --btn-box-h: var(--btn-h-lg);
+  --btn-pad: var(--s-6);
+  --btn-pad-end: var(--s-2);
+  gap: var(--s-4);
+  border-radius: var(--radius-full);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: var(--w-title);
+}
+:is([data-ground="night"], .on-night) .btn--invito {
+  --btn-fill: var(--surface-raised);
+  --btn-fill-hover: var(--surface-hover);
+  --btn-fill-press: var(--surface-area);
+  --btn-ink: var(--text-1);
+}
+.btn--invito > .icon {
+  box-sizing: border-box;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  padding: 0.5rem;
+  border-radius: var(--radius-full);
+  background: var(--p-oro-300);
+  color: var(--surface-night);
+  transition: translate var(--motion-standard) var(--ease-enter);
+}
+@media (hover: hover) {
+  .btn--invito:where(:not([aria-disabled="true"], .is-disabled)):hover > .icon { translate: 0.25rem 0; }
+  [dir="rtl"] .btn--invito:where(:not([aria-disabled="true"], .is-disabled)):hover > .icon { translate: -0.25rem 0; }
+}

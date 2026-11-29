@@ -433,6 +433,28 @@ def company_moments() -> list[dict]:
     ]
 
 
+def company_areas() -> list[dict]:
+    """
+    ILE-6.2C (owner's mandate of 28 Nov 2026): the eleven areas the Espace Entreprises names, in the owner's order, each
+    with its registry glyph (icons.COMPANY_AREA). UI wording (French source, catalogue strings), never a prescribed
+    text: they are areas of work, not a sequence (no numeral) and not job offers.
+    """
+    labels = (
+        _("Embauches dans le cadre du « Decreto flussi », dans les quotas et hors quotas."),
+        _("Assistance à la préparation des demandes de nulla osta au travail."),
+        _("Vérification des conditions requises de l’entreprise et des documents."),
+        _("Travail saisonnier et non saisonnier."),
+        _("Carte bleue européenne et travailleurs hautement qualifiés."),
+        _("Formation professionnelle dans les pays d’origine."),
+        _("Mobilité internationale du personnel."),
+        _("Suivi des échéances et des procédures."),
+        _("Assistance en cas de rejets, de refus et de retards."),
+        _("Formalités postérieures à l’entrée."),
+        _("Internationalisation des entreprises."),
+    )
+    return [{"glyph": glyph, "label": label} for glyph, label in zip(icons.COMPANY_AREA, labels, strict=True)]
+
+
 # --------------------------------------------------------------------------------------------
 # Projet Pilote — the prescribed sequence
 # --------------------------------------------------------------------------------------------

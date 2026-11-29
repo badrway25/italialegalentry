@@ -922,3 +922,265 @@
     grid-column: 1 / -1;
   }
 }
+
+/* ====================================================================================================================
+   ILE-6.3 · THE HOME'S CHAPTERS (the owner's mandate of 28 Nov 2026, §11: «a clear narrative path»; §14, §17–§19)
+   pages/home/_cooperation.html · _ambiti.html · _assistance.html — code-defined sections (pages.services.home_chapters).
+   They speak the hero's language (ILE-DESIGN-02): the rule that opens a statement, the niche's arches, the plaque's
+   inner fillet, the medallion, the shared «invito» call. Tokens and the type scale only; logical properties; no
+   animation, no shadow, no script. Every selector starts with `.page-home `: the display role is the home's.
+   ==================================================================================================================== */
+
+/* a chapter's title: the institutional display role, opened by the stage's rule */
+.page-home .home-coop__titolo,
+.page-home .home-ambito__titolo,
+.page-home .home-assist__titolo {
+  margin: 0;
+  font-family: var(--f-display-inst);
+  font-weight: 400;
+  font-size: var(--t-title-2);
+  line-height: var(--t-title-2-lh);
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.page-home .home-coop__titolo::before,
+.page-home .home-ambito__titolo::before {
+  content: "";
+  display: block;
+  inline-size: 3rem;
+  block-size: 1px;
+  margin-block-end: var(--s-5);
+  background: var(--he-bronze);
+}
+
+/* ---- la cooperazione: a night band — the words, and beside them the bridge of two niches ---------------------------- */
+.page-home .home-coop__grid {
+  display: grid;
+  gap: var(--s-10);
+  align-items: center;
+}
+
+.page-home .home-coop__testo {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-5);
+  min-inline-size: 0;
+}
+
+.page-home .home-coop__titolo { color: var(--text-on-night-1); }
+.page-home .home-coop__titolo::before { background: var(--p-oro-300); }
+
+.page-home .home-coop__lead {
+  margin: 0;
+  max-inline-size: 36rem;
+  font-size: var(--t-lead);
+  line-height: var(--t-lead-lh);
+  color: var(--text-on-night-2);
+  text-wrap: pretty;
+}
+
+/* the pilot's scope — the sentence the chapter is for — in the stage's gold, as the hero's promise */
+.page-home .home-coop__pilota {
+  margin: 0 0 var(--s-3);
+  max-inline-size: 32rem;
+  font-family: var(--f-display-inst);
+  font-weight: 400;
+  font-size: var(--t-band);
+  line-height: var(--t-band-lh);
+  letter-spacing: 0;
+  color: var(--p-oro-300);
+  text-wrap: balance;
+}
+
+/* THE BRIDGE: two niches (the hero's arches, each with its second line), joined at their threshold by a gold line
+   with one lit node — the pilot. A drawing, hidden from assistive technology: the paragraph says it in words. */
+.page-home .home-coop__ponte {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(2rem, 0.5fr) minmax(0, 1fr);
+  align-items: end;
+  justify-self: center;
+  inline-size: min(100%, 31rem);
+}
+
+.page-home .home-coop__arco {
+  position: relative;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  aspect-ratio: 3 / 4;
+  padding: 0 var(--s-2) var(--s-6);
+  border: 1px solid color-mix(in srgb, var(--p-oro-300) 60%, transparent);
+  border-start-start-radius: 50% 37.5%;
+  border-start-end-radius: 50% 37.5%;
+  background: color-mix(in srgb, var(--surface-night-raised) 30%, transparent);
+}
+
+.page-home .home-coop__arco::after {
+  content: "";
+  position: absolute;
+  inset: 0.5rem 0.5rem 0;
+  border: 1px solid color-mix(in srgb, var(--p-oro-300) 24%, transparent);
+  border-block-end: 0;
+  border-start-start-radius: 50% 37.5%;
+  border-start-end-radius: 50% 37.5%;
+  pointer-events: none;
+}
+
+.page-home .home-coop__nome {
+  font-family: var(--f-display-inst);
+  font-weight: 400;
+  font-size: var(--t-band);
+  line-height: var(--t-band-lh);
+  letter-spacing: 0;
+  color: var(--text-on-night-1);
+  text-align: center;
+}
+
+.page-home .home-coop__filo {
+  position: relative;
+  block-size: 1px;
+  background: var(--p-oro-300);
+}
+
+.page-home .home-coop__nodo {   /* the lit node and its halo (a border, clipped out of the fill), centred ON the line */
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline: 0;   /* centred by its auto margins: no horizontal shift, so nothing to mirror in Arabic */
+  margin-inline: auto;
+  translate: 0 -50%;
+  box-sizing: content-box;
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  border: 4px solid color-mix(in srgb, var(--p-oro-300) 22%, transparent);
+  border-radius: var(--radius-full);
+  background: var(--p-oro-300);
+  background-clip: padding-box;
+}
+
+/* ---- gli ambiti: two chapters, never two cards — a hairline between them, unequal measures ------------------------- */
+.page-home .home-ambiti__grid {
+  display: grid;
+  gap: var(--s-10);
+}
+
+.page-home .home-ambito {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--s-5);
+  min-inline-size: 0;
+}
+
+.page-home .home-ambito + .home-ambito {
+  padding-block-start: var(--s-10);
+  border-block-start: 1px solid var(--line-structure);
+}
+
+.page-home .home-ambito__segno {   /* the medallion, as the categories of «Area privati» */
+  display: grid;
+  place-items: center;
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  border: 1px solid var(--he-bronze);
+  border-radius: var(--radius-full);
+  background: var(--surface-raised);
+  color: var(--text-1);
+}
+
+.page-home .home-ambito__segno .icon {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+.page-home .home-ambito__titolo {
+  max-inline-size: 16em;
+  color: var(--text-1);
+}
+
+.page-home .home-ambito__testo {
+  margin: 0;
+  max-inline-size: 34rem;
+  font-size: var(--t-entry);
+  line-height: var(--t-entry-lh);
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+
+.page-home .home-ambito__link { min-block-size: 2.75rem; }
+
+/* ---- l'assistenza: ONE raised plaque, centred — the hero's plate ---------------------------------------------------- */
+.page-home .home-assist__lastra {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--s-6);
+  max-inline-size: 58rem;
+  margin-inline: auto;
+  padding: var(--s-10) var(--s-6);
+  border: 1px solid var(--line-structure);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  text-align: center;
+}
+
+.page-home .home-assist__lastra::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid color-mix(in srgb, var(--he-bronze) 35%, transparent);
+  border-radius: var(--radius-sm);
+  pointer-events: none;
+}
+
+.page-home .home-assist__titolo { color: var(--text-1); }
+
+.page-home .home-assist__domande {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-entry);
+  line-height: var(--t-entry-lh);
+  font-weight: var(--w-title);
+  color: var(--text-1);
+}
+
+.page-home .home-assist__testo {
+  margin: 0;
+  max-inline-size: 42rem;
+  font-size: var(--t-body);
+  line-height: var(--t-body-lh);
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+
+.page-home .home-assist__lastra .btn { z-index: 1; }   /* above the fillet's box, so the whole pill takes the pointer */
+
+@media (min-width: 48rem) {
+  .page-home .home-assist__lastra { padding: var(--s-16) var(--s-12); }
+}
+
+@media (min-width: 64rem) {
+  .page-home .home-coop__grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    column-gap: var(--s-16);
+  }
+
+  .page-home .home-coop__ponte { justify-self: end; }
+
+  .page-home .home-ambiti__grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 0;
+  }
+
+  .page-home .home-ambito { padding-inline-end: var(--s-16); }
+
+  .page-home .home-ambito + .home-ambito {
+    padding-block-start: 0;
+    padding-inline: var(--s-16) 0;
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--line-structure);
+  }
+}

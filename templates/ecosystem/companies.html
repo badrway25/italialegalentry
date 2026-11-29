@@ -47,6 +47,16 @@ V5.32 (lane C, GLOBAL SITE + PLATFORM DESIGN COMPLETION): the form's side panel 
 («Faites connaître…», said once, in the entrance); it keeps where the request goes.
 V5.32 round 2: «Trois temps» leaves the shared flusso's «1 2 3» counter — ecosystem/partials/tempi.html, each moment
 opening on its concept glyph, a stop on one hairline that draws (no numeral, no tile, no tracker).
+ILE-6.2C (owner's mandate of 28 Nov 2026 — «Area aziende»): below the entrance, before the prescribed quotation, ONE new
+band, «les domaines d'intervention», on the night: the owner's statement (its title and text) at the reading edge with the
+one call to action under it, the eleven areas in ONE raised sheet beside it — two columns, one glyph each, no numeral (they
+are not a sequence), no card —, and under both the mandatory note, a formal paragraph (not an alert), always visible: the DOM order (statement, call, sheet,
+note) is the visual and the reading order at every width.
+The call to action leads to this page's own «Recueil des besoins» section (#formulaire), which says what to do while the form
+is closed: no second form, no gate opened. After 21st.dev «Cta 4» (shadcnblockscom/cta-4, id 2205: a call to action beside
+its statement) and «Services List» (balick/services-01, id 33903: a list of service areas beside it), adapted to the
+page's tokens — without their numbers, their prices and their React. The areas are never shown as job offers.
+The prescribed title (h1), introduction, quotation, the three moments, the form and the guarantee stay as they were.
 {% endcomment %}
 {% block space_header %}
 {% translate "Espace Entreprises" as space_label %}{% translate "Recueil des besoins" as way_label %}
@@ -61,6 +71,27 @@ a truncation of p3.entrances.company.text; the fr-fallback branch stays for a ca
 {% endblock %}
 
 {% block space_main %}
+{% translate "Mobilité internationale et solutions pour les entreprises." as areas_title %}{% translate "Domaines d’intervention" as areas_label %}
+{% translate "Italy Legal Entry s’adresse aux entreprises italiennes et étrangères intéressées par l’embauche de travailleurs étrangers, la mobilité internationale du personnel et le développement d’opportunités de coopération économique. L’objectif est de faciliter la compréhension des procédures, des formalités et des opportunités prévues par la réglementation italienne et européenne." as areas_lead %}
+<section id="aree" class="sez imprese-aree" data-sec="aree" data-ground="night" data-rhythm="band" aria-labelledby="aree-header">
+  <div class="container imprese-aree__grid">
+    <div class="imprese-aree__testa">
+      {% include "components/sezioni/_testa.html" with role="statement" title_id="aree-header" title=areas_title lead=areas_lead only %}
+    </div>
+    <div class="imprese-aree__invito">
+      <p class="imprese-aree__invito-testo">{% translate "Votre entreprise souhaite embaucher du personnel étranger ? Contactez-nous pour une évaluation de vos besoins." %}</p>
+      <a class="btn btn--invito" href="#formulaire"><span>{% translate "Contactez-nous" %}</span>{% svg_icon "arrow" "icon icon--flip-rtl" %}</a>
+    </div>
+    <div class="imprese-aree__foglio">
+      <ul class="imprese-aree__lista" role="list" data-registro aria-label="{{ areas_label }}">
+        {% for entry in areas %}<li class="imprese-aree__voce"><span class="imprese-aree__segno" aria-hidden="true">{% svg_icon entry.glyph "icon" %}</span><span class="imprese-aree__nome">{{ entry.label }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <p class="imprese-aree__nota" data-notice="company-areas">{% translate "Les prestations professionnelles réservées seront assurées par des professionnels habilités. Italy Legal Entry n’exerce pas directement d’activité de recherche, de sélection ou d’intermédiation de personnel ; ces activités pourront être développées dans le cadre de collaborations avec des opérateurs dûment autorisés." %}</p>
+  </div>
+</section>
+
 {% translate "Trois temps, une même démarche" as moments_title %}{% translate "Les trois temps de la démarche" as moments_label %}
 <section id="demarche" class="sez sez--apertura imprese-demarche" data-sec="apertura" data-ground="stone" data-rhythm="band" aria-label="{% translate 'La démarche' %}">
   <div class="container imprese-apertura">

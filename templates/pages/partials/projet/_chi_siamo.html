@@ -1,0 +1,58 @@
+{% load i18n %}{% comment %}
+Le projet — «Chi siamo» (ILE-6.2A, the owner's mandate of 28 Nov 2026): the editorial sequence after the frontispiece. The
+owner's texts, whole, from pages.services.chi_siamo (pages.content.CHI_SIAMO_*) — editorial, never prescribed, shown in
+both gate states; nothing here is typed in a template. «Chi siamo» is the one h2 (the page's title step); the four blocks
+under it are h3s on one quiet step. Three bands, none repeated:
+  presentazione  paper — a narrative split (the first paragraph large beside the two others) closing on a full-width
+                 hairline row: «Les origines du projet» in the statement's column, its paragraph in the text's column;
+  missione/visione  stone — two facing panels, one on paper and one on the night (the home's two doors, as statements:
+                 the statement is the content, the name a quiet line with its glyph);
+  valori         paper — a frieze: under «Valeurs», the seven values as medallions (a glyph in a double bronze ring, its
+                 name under it), four and three, centred (a register, data-registro: all glyphs; not seven cards).
+The home's hero gives the sequence its signs (ILE-DESIGN-02): the bronze rule that opens a statement, the plaque's inner
+fillet on the two panels, the niche's double line around each medallion.
+Patterns adapted (21st.dev, the PATTERN only — never the React code): «About Section» (uilayout.contact/about-section,
+id 6289) and «About 3» (shadcnblockscom/about-3, id 2202): a large statement beside supporting paragraphs.
+Context: `chi` (pages.services.chi_siamo).
+{% endcomment %}
+<section class="sez chi-presentazione" id="chi-siamo" data-ground="paper" data-rhythm="band" aria-labelledby="chi-siamo-title">
+  <div class="container">
+    <div class="chi-presentazione__split">
+      <h2 class="projet-titolo chi-titolo" id="chi-siamo-title">{{ chi.title }}</h2>
+      <p class="chi-presentazione__enunciato">{{ chi.presentation.0 }}</p>
+      <div class="chi-presentazione__testo">
+        <p>{{ chi.presentation.1 }}</p>
+        <p>{{ chi.presentation.2 }}</p>
+      </div>
+      <section class="chi-origini" id="chi-origini" aria-labelledby="chi-origini-title">
+        <h3 class="chi-sottotitolo chi-origini__titolo" id="chi-origini-title">{{ chi.origins_title }}</h3>
+        <p class="chi-origini__testo">{{ chi.origins }}</p>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section class="sez chi-intenti" id="chi-missione-visione" data-ground="stone" data-rhythm="band" aria-labelledby="chi-mission-title chi-vision-title">
+  <div class="container">
+    <div class="chi-intenti__coppia">
+      <div class="chi-pannello chi-pannello--carta" id="chi-mission">
+        <h3 class="chi-sottotitolo chi-pannello__titolo" id="chi-mission-title"><span class="chi-pannello__glifo" aria-hidden="true">{% svg_icon "compass" "icon" %}</span>{{ chi.mission_title }}</h3>
+        <p class="chi-pannello__testo">{{ chi.mission }}</p>
+      </div>
+      <div class="chi-pannello chi-pannello--notte" id="chi-vision">
+        <h3 class="chi-sottotitolo chi-pannello__titolo" id="chi-vision-title"><span class="chi-pannello__glifo" aria-hidden="true">{% svg_icon "waypoints" "icon" %}</span>{{ chi.vision_title }}</h3>
+        <p class="chi-pannello__testo">{{ chi.vision }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sez chi-valori" id="chi-valori" data-ground="paper" data-rhythm="band" aria-labelledby="chi-values-title">
+  <div class="container chi-valori__griglia">
+    <h3 class="chi-sottotitolo chi-valori__titolo" id="chi-values-title">{{ chi.values_title }}</h3>
+    <ul class="chi-valori__registro" role="list" data-registro>
+      {% for item in chi.values %}<li class="chi-valore" data-value="{{ item.key }}"><span class="chi-valore__glifo" aria-hidden="true">{% svg_icon item.icon "icon" %}</span><span class="chi-valore__nome">{{ item.label }}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

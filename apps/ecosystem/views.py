@@ -73,6 +73,7 @@ def companies(request):
             "intro": intro,
             "quote": services.locked_text("p1.companies.quote", lang),
             "moments": services.company_flow(),
+            "areas": services.company_areas(),
             "guarantee": guarantee,
             "guarantee_split": services.guarantee_split(guarantee),
         },

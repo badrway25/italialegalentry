@@ -405,7 +405,11 @@ def test_the_home_sheets_are_page_only_and_under_their_ceilings():
     # V5.30 §7 (stream A; V5.20, re-recorded at the measure with test_frontispiece_v515_c.py's SHEETS — NOTES
     # docs/design-v5/QA/v530/art/NOTES.md §6): the Italy + Morocco primitive on the cooperation moment, the arch's
     # rules paid
-    assert _gz(DIST / "pages" / "css" / "pages.css") <= 11_626
+    # RESTATED for the owner's mandate of 28 Nov 2026 (ILE-6.3, §11: the home's narrative gains three chapters — the
+    # cooperation and its bridge, the two «ambiti», the assistance's plaque — and the shared invitation call,
+    # v5/_invito.css): 12 060 B at the measure; the ceiling is the section system's own cap for the home's sheet
+    # (§7.1: pages.css ≤ 12 288), no longer a ratchet under it
+    assert _gz(DIST / "pages" / "css" / "pages.css") <= 12_288
     assert _gz(DIST / "pages" / "css" / "hero.css") <= 10_849
     assert _gz(DIST / "main.css") <= 32_105
     source = (ROOT / "apps" / "pages" / "static" / "pages" / "css" / "pages.css").read_text(encoding="utf-8")

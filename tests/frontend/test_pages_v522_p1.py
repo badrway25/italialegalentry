@@ -689,10 +689,16 @@ SEQUENCES = {
     # Parcours — the head, «l'esploratore» a paper strip under it, «Comment ça marche» on stone, the space's register
     # on «carta viva», the protection on pietra; a pathway sheet draws no band at all — its head, then ONE paper body
     # of chapters under a rule (test_a_pathway_sheet_draws_no_band_one_paper_body_under_its_head)
-    "/fr/parcours/": ["paper", "paper", "stone", "paper", "pietra"],
+    # RESTATED for the owner's mandate of 28 Nov 2026 (ILE-6.2B «Area privati»): the editorial statement and the fourteen
+    # categories (pathways/_categorie.html) stand on the stone between the head and the explorer's paper strip — the
+    # sequence alternates still, no two neighbours of one kind
+    "/fr/parcours/": ["paper", "stone", "paper", "stone", "paper", "pietra"],
     "/fr/parcours/salaried_work/": ["paper"],
     "/fr/projet-pilote/": ["night", "brand", "paper", "stone"],
-    "/fr/entreprises/": ["paper", "stone", "paper", "stone", "paper", "stone"],
+    # RESTATED for the owner's mandate of 28 Nov 2026 (ILE-6.2C, «Area aziende»): the areas' band — the owner's statement,
+    # the eleven areas, the note and the call to action — stands on the night between the head's paper and the
+    # quotation's stone (paper → night → stone: no two neighbours of one kind); the rest of the sequence is unchanged
+    "/fr/entreprises/": ["paper", "night", "stone", "paper", "stone", "paper", "stone"],
     "/fr/institutions/": ["paper", "night", "stone"],  # V5.30 VARIETY §7: the split's plate, its photograph beside it
     "/fr/universites-et-formation/": ["paper", "brand"],
     # RESTATED under V5.20 for the owner's GLOBAL SITE + PLATFORM DESIGN COMPLETION directive of 12 Nov 2026: the

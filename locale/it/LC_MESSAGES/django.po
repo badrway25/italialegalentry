@@ -16659,3 +16659,284 @@ msgstr "Scegli il tuo profilo"
 #: apps/pages/content.py
 msgid "Autres acteurs de l’écosystème"
 msgstr "Altri attori dell’ecosistema"
+
+#: apps/pages/content.py
+msgid "Qui sommes-nous"
+msgstr "Chi siamo"
+
+#: apps/pages/content.py
+msgid "Italy Legal Entry est un projet numérique italien à vocation internationale, né de la rencontre entre compétences juridiques, innovation technologique et coopération interculturelle."
+msgstr "Italy Legal Entry è un progetto digitale italiano a vocazione internazionale, nato dall’incontro tra competenze giuridiche, innovazione tecnologica e cooperazione interculturale."
+
+#: apps/pages/content.py
+msgid "L’initiative répond à la nécessité de dépasser la fragmentation des informations en matière de mobilité internationale, en offrant aux citoyens et aux entreprises un point de référence accessible, multilingue et orienté vers la compréhension des procédures prévues par l’ordre juridique italien."
+msgstr "L’iniziativa nasce dall’esigenza di superare la frammentazione delle informazioni in materia di mobilità internazionale, offrendo a cittadini e imprese un punto di riferimento accessibile, multilingue e orientato alla comprensione delle procedure previste dall’ordinamento italiano."
+
+#: apps/pages/content.py
+msgid "Le projet adopte une approche pluridisciplinaire, en valorisant les compétences juridiques, technologiques, de formation et interculturelles."
+msgstr "Il progetto adotta un approccio multidisciplinare, valorizzando le competenze giuridiche, tecnologiche, formative e interculturali."
+
+#: apps/pages/content.py
+msgid "Les origines du projet"
+msgstr "Le origini del progetto"
+
+#: apps/pages/content.py
+msgid "Italy Legal Entry naît d’une idée de Me Kaoutar Badrane, mûrie au fil d’une expérience professionnelle de plusieurs années dans le domaine du droit international, comparé et de l’immigration. De l’observation des difficultés rencontrées par les citoyens et les entreprises dans les procédures transnationales prend forme un projet qui intègre connaissance juridique, outils numériques et orientation personnalisée."
+msgstr "Italy Legal Entry nasce da un’idea dell’Avv. Kaoutar Badrane, maturata attraverso una pluriennale esperienza professionale nell’ambito del diritto internazionale, comparato e dell’immigrazione. Dall’osservazione delle difficoltà incontrate da cittadini e imprese nelle procedure transnazionali prende forma un progetto che integra conoscenza giuridica, strumenti digitali e orientamento personalizzato."
+
+#: apps/pages/content.py
+msgid "Mission"
+msgstr "Missione"
+
+#: apps/pages/content.py
+msgid "Rendre les informations accessibles, simplifier la compréhension des procédures et favoriser des parcours de mobilité internationale conscients, transparents et respectueux de la légalité."
+msgstr "Rendere le informazioni accessibili, semplificare la comprensione delle procedure e favorire percorsi di mobilità internazionale consapevoli, trasparenti e rispettosi della legalità."
+
+#: apps/pages/content.py
+msgid "Vision"
+msgstr "Visione"
+
+#: apps/pages/content.py
+msgid "Construire un écosystème numérique international capable d’orienter les personnes et les entreprises avant, pendant et après l’entrée en Italie, au moyen d’outils innovants et d’un réseau qualifié de compétences."
+msgstr "Costruire un ecosistema digitale internazionale capace di orientare persone e imprese prima, durante e dopo l’ingresso in Italia, attraverso strumenti innovativi e una rete qualificata di competenze."
+
+#: apps/pages/content.py
+msgid "Valeurs"
+msgstr "Valori"
+
+#: apps/pages/content.py
+msgid "Légalité"
+msgstr "Legalità"
+
+#: apps/pages/content.py
+msgid "Accessibilité de l’information"
+msgstr "Accessibilità delle informazioni"
+
+#: apps/pages/content.py
+msgid "Innovation technologique responsable"
+msgstr "Innovazione tecnologica responsabile"
+
+#: apps/pages/content.py
+msgid "Protection des droits"
+msgstr "Tutela dei diritti"
+
+#: apps/pages/content.py
+msgid "Coopération internationale"
+msgstr "Cooperazione internazionale"
+
+#: apps/pages/content.py
+msgid "Inclusion et respect des diversités culturelles"
+msgstr "Inclusione e rispetto delle diversità culturali"
+
+#: templates/pathways/_categorie.html
+msgid "Votre parcours vers l’Italie."
+msgstr "Il tuo percorso verso l’Italia."
+
+#: templates/pathways/_categorie.html
+msgid "Chaque personne a une histoire, des besoins et des objectifs différents. Italy Legal Entry est né pour aider les citoyens du monde entier à comprendre les possibilités d’entrée et de séjour légal en Italie, en repérant les informations pertinentes pour leur situation."
+msgstr "Ogni persona ha una storia, esigenze e obiettivi differenti. Italy Legal Entry nasce per aiutare i cittadini di tutto il mondo a comprendere le opportunità di ingresso e soggiorno legale in Italia, individuando le informazioni pertinenti alla propria situazione."
+
+#: templates/pathways/_categorie.html
+msgid "Les informations présentées ont un caractère général et ne constituent pas un conseil juridique individuel."
+msgstr "Le informazioni presentate hanno carattere generale e non costituiscono consulenza legale individuale."
+
+#: apps/pathways/categories.py
+msgid "Travail et entreprise"
+msgstr "Lavoro e impresa"
+
+#: apps/pathways/categories.py
+msgid "Études, famille et visites"
+msgstr "Studio, famiglia e visite"
+
+#: apps/pathways/categories.py
+msgid "Séjour et vie en Italie"
+msgstr "Soggiorno e vita in Italia"
+
+#: apps/pathways/categories.py
+msgid "Travail salarié et décret flux"
+msgstr "Lavoro subordinato e decreto flussi"
+
+#: apps/pathways/categories.py
+msgid "Travail indépendant"
+msgstr "Lavoro autonomo"
+
+#: apps/pathways/categories.py
+msgid "Regroupement familial"
+msgstr "Ricongiungimento familiare"
+
+#: apps/pathways/categories.py
+msgid "Tourisme et visites"
+msgstr "Turismo e visite"
+
+#: apps/pathways/categories.py
+msgid "Carte bleue européenne"
+msgstr "Carta Blu UE"
+
+#: apps/pathways/categories.py
+msgid "Nomades numériques"
+msgstr "Nomadi digitali"
+
+#: apps/pathways/categories.py
+msgid "Investissements et activités entrepreneuriales"
+msgstr "Investimenti e attività imprenditoriali"
+
+#: apps/pathways/categories.py
+msgid "Titres de séjour et renouvellements"
+msgstr "Permessi di soggiorno e rinnovi"
+
+#: apps/pathways/categories.py
+msgid "Citoyenneté"
+msgstr "Cittadinanza"
+
+#: apps/pathways/categories.py
+msgid "Reconnaissance des diplômes et des qualifications"
+msgstr "Riconoscimento dei titoli e delle qualifiche"
+
+#: apps/pathways/categories.py
+msgid "Rejets et refus"
+msgstr "Rigetti e dinieghi"
+
+#: apps/pathways/categories.py
+msgid "Vivre et s’intégrer en Italie"
+msgstr "Vivere e integrarsi in Italia"
+
+#: apps/pathways/categories.py
+msgctxt "categorie"
+msgid "Travail saisonnier"
+msgstr "Lavoro stagionale"
+
+#: templates/ecosystem/companies.html
+msgid "Mobilité internationale et solutions pour les entreprises."
+msgstr "Mobilità internazionale e soluzioni per le imprese."
+
+#: templates/ecosystem/companies.html
+msgid "Domaines d’intervention"
+msgstr "Aree di intervento"
+
+#: templates/ecosystem/companies.html
+msgid "Italy Legal Entry s’adresse aux entreprises italiennes et étrangères intéressées par l’embauche de travailleurs étrangers, la mobilité internationale du personnel et le développement d’opportunités de coopération économique. L’objectif est de faciliter la compréhension des procédures, des formalités et des opportunités prévues par la réglementation italienne et européenne."
+msgstr "Italy Legal Entry si rivolge alle imprese italiane ed estere interessate all’assunzione di lavoratori stranieri, alla mobilità internazionale del personale e allo sviluppo di opportunità di cooperazione economica. L’obiettivo è facilitare la comprensione delle procedure, degli adempimenti e delle opportunità previste dalla normativa italiana ed europea."
+
+#: templates/ecosystem/companies.html
+msgid "Les prestations professionnelles réservées seront assurées par des professionnels habilités. Italy Legal Entry n’exerce pas directement d’activité de recherche, de sélection ou d’intermédiation de personnel ; ces activités pourront être développées dans le cadre de collaborations avec des opérateurs dûment autorisés."
+msgstr "Le prestazioni professionali riservate saranno svolte da professionisti abilitati. Italy Legal Entry non svolge direttamente attività di ricerca, selezione o intermediazione del personale; tali attività potranno essere sviluppate attraverso collaborazioni con operatori debitamente autorizzati."
+
+#: templates/ecosystem/companies.html
+msgid "Votre entreprise souhaite embaucher du personnel étranger ? Contactez-nous pour une évaluation de vos besoins."
+msgstr "Sei un’azienda interessata ad assumere personale straniero? Contattaci per una valutazione delle tue esigenze."
+
+#: templates/ecosystem/companies.html
+msgid "Contactez-nous"
+msgstr "Contattaci"
+
+#: apps/ecosystem/services.py
+msgid "Embauches dans le cadre du « Decreto flussi », dans les quotas et hors quotas."
+msgstr "Assunzioni nell’ambito del decreto flussi, in quota e fuori quota."
+
+#: apps/ecosystem/services.py
+msgid "Assistance à la préparation des demandes de nulla osta au travail."
+msgstr "Assistenza nella predisposizione delle domande di nulla osta al lavoro."
+
+#: apps/ecosystem/services.py
+msgid "Vérification des conditions requises de l’entreprise et des documents."
+msgstr "Verifica dei requisiti aziendali e documentali."
+
+#: apps/ecosystem/services.py
+msgid "Travail saisonnier et non saisonnier."
+msgstr "Lavoro stagionale e non stagionale."
+
+#: apps/ecosystem/services.py
+msgid "Carte bleue européenne et travailleurs hautement qualifiés."
+msgstr "Carta Blu UE e lavoratori altamente qualificati."
+
+#: apps/ecosystem/services.py
+msgid "Formation professionnelle dans les pays d’origine."
+msgstr "Formazione professionale nei Paesi di origine."
+
+#: apps/ecosystem/services.py
+msgid "Mobilité internationale du personnel."
+msgstr "Mobilità internazionale del personale."
+
+#: apps/ecosystem/services.py
+msgid "Suivi des échéances et des procédures."
+msgstr "Monitoraggio delle scadenze e delle procedure."
+
+#: apps/ecosystem/services.py
+msgid "Assistance en cas de rejets, de refus et de retards."
+msgstr "Assistenza in caso di rigetti, dinieghi e ritardi."
+
+#: apps/ecosystem/services.py
+msgid "Formalités postérieures à l’entrée."
+msgstr "Adempimenti successivi all’ingresso."
+
+#: apps/ecosystem/services.py
+msgid "Internationalisation des entreprises."
+msgstr "Internazionalizzazione delle imprese."
+
+#: apps/pages/content.py
+msgid "Italy Legal Entry se développe à travers un parcours de dialogue et de coopération internationale, en valorisant les relations entre acteurs professionnels, économiques, de la formation et institutionnels. Le projet entend favoriser l’échange de compétences et la construction de modèles durables de mobilité internationale."
+msgstr "Italy Legal Entry si sviluppa attraverso un percorso di dialogo e cooperazione internazionale, valorizzando le relazioni tra realtà professionali, economiche, formative e istituzionali. Il progetto intende favorire lo scambio di competenze e la costruzione di modelli sostenibili di mobilità internazionale."
+
+#: apps/pages/content.py
+msgid "La Vénétie et le Maroc constituent le premier cadre territorial retenu pour le développement d’un projet pilote, dans le cadre d’une vision internationale plus large."
+msgstr "Il Veneto e il Marocco rappresentano il primo ambito territoriale individuato per lo sviluppo di un progetto pilota, nell’ambito di una visione internazionale più ampia."
+
+#: apps/pages/content.py
+msgid "Découvrir le réseau du projet"
+msgstr "Scopri la rete del progetto"
+
+#: apps/pages/content.py
+msgid "Italy Legal Entry s’adresse aux entreprises italiennes et étrangères intéressées par l’embauche de travailleurs étrangers, la mobilité internationale du personnel et le développement d’opportunités de coopération économique."
+msgstr "Italy Legal Entry si rivolge alle imprese italiane ed estere interessate all’assunzione di lavoratori stranieri, alla mobilità internazionale del personale e allo sviluppo di opportunità di cooperazione economica."
+
+#: apps/pages/content.py
+msgid "Découvrir l’espace entreprises"
+msgstr "Scopri l’area aziende"
+
+#: apps/pages/content.py
+msgid "Formation et intégration"
+msgstr "Formazione e integrazione"
+
+#: apps/pages/content.py
+msgid "La connaissance de la langue italienne, de ses droits et devoirs et du contexte culturel est un élément fondamental d’une mobilité internationale éclairée. Italy Legal Entry entend favoriser l’accès aux informations et aux opportunités de formation proposées par des organismes et des opérateurs qualifiés."
+msgstr "La conoscenza della lingua italiana, dei propri diritti e doveri e del contesto culturale rappresenta un elemento fondamentale per una mobilità internazionale consapevole. Italy Legal Entry intende favorire l’accesso alle informazioni e alle opportunità formative promosse da enti e operatori qualificati."
+
+#: apps/pages/content.py
+msgid "Besoin d’une évaluation personnalisée ?"
+msgstr "Hai bisogno di una valutazione personalizzata?"
+
+#: apps/pages/content.py
+msgid "Vous avez reçu un refus de visa ?"
+msgstr "Hai ricevuto il rigetto di un visto?"
+
+#: apps/pages/content.py
+msgid "Vous rencontrez des difficultés dans les démarches administratives ?"
+msgstr "Incontri difficoltà nelle procedure amministrative?"
+
+#: apps/pages/content.py
+msgid "Vous souhaitez approfondir votre situation juridique ?"
+msgstr "Desideri approfondire la tua situazione giuridica?"
+
+#: apps/pages/content.py
+msgid "Par l’intermédiaire d’Italy Legal Entry, il est possible de transmettre une demande d’assistance pour une évaluation individuelle par des professionnels habilités. Les éventuelles prestations juridiques seront assurées de manière autonome par les professionnels mandatés, dans le cadre d’un mandat professionnel spécifique."
+msgstr "Attraverso Italy Legal Entry è possibile inoltrare una richiesta di assistenza per una valutazione individuale da parte di professionisti abilitati. Le eventuali prestazioni legali saranno svolte autonomamente dai professionisti incaricati, mediante uno specifico incarico professionale."
+
+#: templates/pages/home/_ambiti.html
+msgid "Entreprises et formation"
+msgstr "Imprese e formazione"
+
+#: apps/pages/content.py
+msgid "Vénétie"
+msgstr "Veneto"
+
+#: templates/partials/footer.html
+msgid "Italy Legal Entry est une initiative privée, indépendante et complémentaire des services institutionnels. Elle ne constitue pas une autorité publique, ne se substitue pas aux administrations compétentes et ne garantit pas la délivrance de visas, de titres de séjour ou d’autres décisions administratives. Les informations générales et les outils automatisés d’orientation ne constituent pas un conseil juridique individuel."
+msgstr "Italy Legal Entry è un’iniziativa privata, indipendente e complementare ai servizi istituzionali. Non costituisce un’autorità pubblica, non sostituisce le amministrazioni competenti e non garantisce il rilascio di visti, permessi di soggiorno o altri provvedimenti amministrativi. Le informazioni generali e gli strumenti automatizzati di orientamento non costituiscono consulenza legale individuale."
+
+#: templates/orientation/start.html
+msgid "Chaque personne, un parcours différent."
+msgstr "Ogni persona, un percorso diverso."
+
+#: templates/orientation/start.html
+msgid "Italy Legal Entry développe des outils numériques d’orientation personnalisée, destinés à aider les utilisateurs à comprendre les parcours possibles d’entrée et de séjour en Italie en fonction de leur situation."
+msgstr "Italy Legal Entry sta sviluppando strumenti digitali di orientamento personalizzato, destinati ad aiutare gli utenti a comprendere i possibili percorsi di ingresso e soggiorno in Italia in funzione della propria situazione."

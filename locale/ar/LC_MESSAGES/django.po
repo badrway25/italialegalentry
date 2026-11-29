@@ -16584,3 +16584,284 @@ msgstr "اختر صفتك"
 #: apps/pages/content.py
 msgid "Autres acteurs de l’écosystème"
 msgstr "فاعلون آخرون في المنظومة"
+
+#: apps/pages/content.py
+msgid "Qui sommes-nous"
+msgstr "من نحن"
+
+#: apps/pages/content.py
+msgid "Italy Legal Entry est un projet numérique italien à vocation internationale, né de la rencontre entre compétences juridiques, innovation technologique et coopération interculturelle."
+msgstr "Italy Legal Entry مشروع رقمي إيطالي ذو توجّه دولي، وُلد من التقاء الكفاءات القانونية والابتكار التكنولوجي والتعاون بين الثقافات."
+
+#: apps/pages/content.py
+msgid "L’initiative répond à la nécessité de dépasser la fragmentation des informations en matière de mobilité internationale, en offrant aux citoyens et aux entreprises un point de référence accessible, multilingue et orienté vers la compréhension des procédures prévues par l’ordre juridique italien."
+msgstr "تنبع المبادرة من الحاجة إلى تجاوز تشتّت المعلومات المتعلقة بالتنقّل الدولي، عبر تقديم مرجع سهل الوصول ومتعدد اللغات للمواطنين والشركات، يساعد على فهم الإجراءات التي ينص عليها النظام القانوني الإيطالي."
+
+#: apps/pages/content.py
+msgid "Le projet adopte une approche pluridisciplinaire, en valorisant les compétences juridiques, technologiques, de formation et interculturelles."
+msgstr "يعتمد المشروع مقاربة متعددة التخصصات، مع تثمين الكفاءات القانونية والتكنولوجية والتكوينية والمتعددة الثقافات."
+
+#: apps/pages/content.py
+msgid "Les origines du projet"
+msgstr "أصول المشروع"
+
+#: apps/pages/content.py
+msgid "Italy Legal Entry naît d’une idée de Me Kaoutar Badrane, mûrie au fil d’une expérience professionnelle de plusieurs années dans le domaine du droit international, comparé et de l’immigration. De l’observation des difficultés rencontrées par les citoyens et les entreprises dans les procédures transnationales prend forme un projet qui intègre connaissance juridique, outils numériques et orientation personnalisée."
+msgstr "وُلد مشروع Italy Legal Entry من فكرة المحامية Kaoutar Badrane، نضجت عبر خبرة مهنية متعددة السنوات في مجال القانون الدولي والمقارن وقانون الهجرة. ومن ملاحظة الصعوبات التي يواجهها المواطنون والشركات في الإجراءات العابرة للحدود، يتشكّل مشروع يجمع بين المعرفة القانونية والأدوات الرقمية والتوجيه الشخصي."
+
+#: apps/pages/content.py
+msgid "Mission"
+msgstr "الرسالة"
+
+#: apps/pages/content.py
+msgid "Rendre les informations accessibles, simplifier la compréhension des procédures et favoriser des parcours de mobilité internationale conscients, transparents et respectueux de la légalité."
+msgstr "جعل المعلومات في متناول الجميع، وتبسيط فهم الإجراءات، وتشجيع مسارات تنقّل دولي واعية وشفافة تحترم المشروعية."
+
+#: apps/pages/content.py
+msgid "Vision"
+msgstr "الرؤية"
+
+#: apps/pages/content.py
+msgid "Construire un écosystème numérique international capable d’orienter les personnes et les entreprises avant, pendant et après l’entrée en Italie, au moyen d’outils innovants et d’un réseau qualifié de compétences."
+msgstr "بناء منظومة رقمية دولية قادرة على توجيه الأشخاص والشركات قبل الدخول إلى إيطاليا وأثناءه وبعده، عبر أدوات مبتكرة وشبكة مؤهلة من الكفاءات."
+
+#: apps/pages/content.py
+msgid "Valeurs"
+msgstr "القيم"
+
+#: apps/pages/content.py
+msgid "Légalité"
+msgstr "المشروعية"
+
+#: apps/pages/content.py
+msgid "Accessibilité de l’information"
+msgstr "سهولة الوصول إلى المعلومات"
+
+#: apps/pages/content.py
+msgid "Innovation technologique responsable"
+msgstr "الابتكار التكنولوجي المسؤول"
+
+#: apps/pages/content.py
+msgid "Protection des droits"
+msgstr "حماية الحقوق"
+
+#: apps/pages/content.py
+msgid "Coopération internationale"
+msgstr "التعاون الدولي"
+
+#: apps/pages/content.py
+msgid "Inclusion et respect des diversités culturelles"
+msgstr "الشمول واحترام التنوع الثقافي"
+
+#: templates/pathways/_categorie.html
+msgid "Votre parcours vers l’Italie."
+msgstr "طريقكم إلى إيطاليا."
+
+#: templates/pathways/_categorie.html
+msgid "Chaque personne a une histoire, des besoins et des objectifs différents. Italy Legal Entry est né pour aider les citoyens du monde entier à comprendre les possibilités d’entrée et de séjour légal en Italie, en repérant les informations pertinentes pour leur situation."
+msgstr "لكل شخص قصته واحتياجاته وأهدافه المختلفة. وُلد مشروع Italy Legal Entry لمساعدة المواطنين من مختلف أنحاء العالم على فهم فرص الدخول والإقامة القانونية في إيطاليا، من خلال تحديد المعلومات المتعلقة بوضعهم الخاص."
+
+#: templates/pathways/_categorie.html
+msgid "Les informations présentées ont un caractère général et ne constituent pas un conseil juridique individuel."
+msgstr "المعلومات المعروضة ذات طابع عام ولا تُعدّ استشارة قانونية فردية."
+
+#: apps/pathways/categories.py
+msgid "Travail et entreprise"
+msgstr "العمل والأعمال"
+
+#: apps/pathways/categories.py
+msgid "Études, famille et visites"
+msgstr "الدراسة والأسرة والزيارات"
+
+#: apps/pathways/categories.py
+msgid "Séjour et vie en Italie"
+msgstr "الإقامة والحياة في إيطاليا"
+
+#: apps/pathways/categories.py
+msgid "Travail salarié et décret flux"
+msgstr "العمل المأجور ومرسوم التدفقات"
+
+#: apps/pathways/categories.py
+msgid "Travail indépendant"
+msgstr "العمل المستقل"
+
+#: apps/pathways/categories.py
+msgid "Regroupement familial"
+msgstr "لمّ الشمل الأسري"
+
+#: apps/pathways/categories.py
+msgid "Tourisme et visites"
+msgstr "السياحة والزيارات"
+
+#: apps/pathways/categories.py
+msgid "Carte bleue européenne"
+msgstr "البطاقة الزرقاء الأوروبية"
+
+#: apps/pathways/categories.py
+msgid "Nomades numériques"
+msgstr "الرحّل الرقميون"
+
+#: apps/pathways/categories.py
+msgid "Investissements et activités entrepreneuriales"
+msgstr "الاستثمار والأنشطة الريادية"
+
+#: apps/pathways/categories.py
+msgid "Titres de séjour et renouvellements"
+msgstr "تصاريح الإقامة وتجديدها"
+
+#: apps/pathways/categories.py
+msgid "Citoyenneté"
+msgstr "الجنسية"
+
+#: apps/pathways/categories.py
+msgid "Reconnaissance des diplômes et des qualifications"
+msgstr "الاعتراف بالشهادات والمؤهلات"
+
+#: apps/pathways/categories.py
+msgid "Rejets et refus"
+msgstr "رفض الطلبات وقرارات عدم القبول"
+
+#: apps/pathways/categories.py
+msgid "Vivre et s’intégrer en Italie"
+msgstr "العيش والاندماج في إيطاليا"
+
+#: apps/pathways/categories.py
+msgctxt "categorie"
+msgid "Travail saisonnier"
+msgstr "العمل الموسمي"
+
+#: templates/ecosystem/companies.html
+msgid "Mobilité internationale et solutions pour les entreprises."
+msgstr "التنقّل الدولي وحلول للشركات."
+
+#: templates/ecosystem/companies.html
+msgid "Domaines d’intervention"
+msgstr "مجالات العمل"
+
+#: templates/ecosystem/companies.html
+msgid "Italy Legal Entry s’adresse aux entreprises italiennes et étrangères intéressées par l’embauche de travailleurs étrangers, la mobilité internationale du personnel et le développement d’opportunités de coopération économique. L’objectif est de faciliter la compréhension des procédures, des formalités et des opportunités prévues par la réglementation italienne et européenne."
+msgstr "تتوجّه Italy Legal Entry إلى الشركات الإيطالية والأجنبية المهتمة بتوظيف العمال الأجانب، وبالتنقّل الدولي للعاملين، وبتطوير فرص التعاون الاقتصادي. والهدف هو تيسير فهم الإجراءات والالتزامات والفرص التي تنص عليها الأنظمة الإيطالية والأوروبية."
+
+#: templates/ecosystem/companies.html
+msgid "Les prestations professionnelles réservées seront assurées par des professionnels habilités. Italy Legal Entry n’exerce pas directement d’activité de recherche, de sélection ou d’intermédiation de personnel ; ces activités pourront être développées dans le cadre de collaborations avec des opérateurs dûment autorisés."
+msgstr "سيتولى أداء الخدمات المهنية المحجوزة مهنيون مرخّص لهم. ولا تمارس Italy Legal Entry مباشرةً أنشطة البحث عن العاملين أو اختيارهم أو الوساطة في توظيفهم؛ ويمكن تطوير هذه الأنشطة من خلال التعاون مع جهات مرخّصة حسب الأصول."
+
+#: templates/ecosystem/companies.html
+msgid "Votre entreprise souhaite embaucher du personnel étranger ? Contactez-nous pour une évaluation de vos besoins."
+msgstr "هل شركتكم مهتمة بتوظيف عاملين أجانب؟ تواصلوا معنا لتقييم احتياجاتكم."
+
+#: templates/ecosystem/companies.html
+msgid "Contactez-nous"
+msgstr "تواصلوا معنا"
+
+#: apps/ecosystem/services.py
+msgid "Embauches dans le cadre du « Decreto flussi », dans les quotas et hors quotas."
+msgstr "التوظيف في إطار «Decreto flussi‎»، ضمن الحصص وخارجها."
+
+#: apps/ecosystem/services.py
+msgid "Assistance à la préparation des demandes de nulla osta au travail."
+msgstr "المساعدة في إعداد طلبات تصريح «Nulla osta‎» للعمل."
+
+#: apps/ecosystem/services.py
+msgid "Vérification des conditions requises de l’entreprise et des documents."
+msgstr "التحقق من متطلبات الشركة ومن الوثائق."
+
+#: apps/ecosystem/services.py
+msgid "Travail saisonnier et non saisonnier."
+msgstr "العمل الموسمي وغير الموسمي."
+
+#: apps/ecosystem/services.py
+msgid "Carte bleue européenne et travailleurs hautement qualifiés."
+msgstr "البطاقة الزرقاء الأوروبية والعمال ذوو المؤهلات العالية."
+
+#: apps/ecosystem/services.py
+msgid "Formation professionnelle dans les pays d’origine."
+msgstr "التكوين المهني في بلدان المنشأ."
+
+#: apps/ecosystem/services.py
+msgid "Mobilité internationale du personnel."
+msgstr "التنقّل الدولي للعاملين."
+
+#: apps/ecosystem/services.py
+msgid "Suivi des échéances et des procédures."
+msgstr "متابعة المواعيد النهائية والإجراءات."
+
+#: apps/ecosystem/services.py
+msgid "Assistance en cas de rejets, de refus et de retards."
+msgstr "المساعدة في حالات الرفض وقرارات عدم الموافقة والتأخير."
+
+#: apps/ecosystem/services.py
+msgid "Formalités postérieures à l’entrée."
+msgstr "الالتزامات اللاحقة للدخول."
+
+#: apps/ecosystem/services.py
+msgid "Internationalisation des entreprises."
+msgstr "تدويل الشركات."
+
+#: apps/pages/content.py
+msgid "Italy Legal Entry se développe à travers un parcours de dialogue et de coopération internationale, en valorisant les relations entre acteurs professionnels, économiques, de la formation et institutionnels. Le projet entend favoriser l’échange de compétences et la construction de modèles durables de mobilité internationale."
+msgstr "يتطوّر مشروع Italy Legal Entry عبر مسار من الحوار والتعاون الدولي، مع تثمين العلاقات بين الفاعلين المهنيين والاقتصاديين والتكوينيين والمؤسساتيين. ويهدف المشروع إلى تشجيع تبادل الكفاءات وبناء نماذج مستدامة للتنقل الدولي."
+
+#: apps/pages/content.py
+msgid "La Vénétie et le Maroc constituent le premier cadre territorial retenu pour le développement d’un projet pilote, dans le cadre d’une vision internationale plus large."
+msgstr "يمثّل إقليم فينيتو والمغرب أول نطاق ترابي تم تحديده لتطوير مشروع نموذجي، ضمن رؤية دولية أوسع."
+
+#: apps/pages/content.py
+msgid "Découvrir le réseau du projet"
+msgstr "اكتشف شبكة المشروع"
+
+#: apps/pages/content.py
+msgid "Italy Legal Entry s’adresse aux entreprises italiennes et étrangères intéressées par l’embauche de travailleurs étrangers, la mobilité internationale du personnel et le développement d’opportunités de coopération économique."
+msgstr "يتوجّه Italy Legal Entry إلى الشركات الإيطالية والأجنبية المهتمة بتشغيل عمال أجانب، وبالتنقل الدولي للعاملين، وبتطوير فرص التعاون الاقتصادي."
+
+#: apps/pages/content.py
+msgid "Découvrir l’espace entreprises"
+msgstr "اكتشف فضاء الشركات"
+
+#: apps/pages/content.py
+msgid "Formation et intégration"
+msgstr "التكوين والاندماج"
+
+#: apps/pages/content.py
+msgid "La connaissance de la langue italienne, de ses droits et devoirs et du contexte culturel est un élément fondamental d’une mobilité internationale éclairée. Italy Legal Entry entend favoriser l’accès aux informations et aux opportunités de formation proposées par des organismes et des opérateurs qualifiés."
+msgstr "تشكّل معرفة اللغة الإيطالية والحقوق والواجبات والسياق الثقافي عنصراً أساسياً لتنقّل دولي واعٍ. ويسعى Italy Legal Entry إلى تيسير الوصول إلى المعلومات وفرص التكوين التي تقترحها هيئات وفاعلون مؤهَّلون."
+
+#: apps/pages/content.py
+msgid "Besoin d’une évaluation personnalisée ?"
+msgstr "هل تحتاج إلى تقييم شخصي؟"
+
+#: apps/pages/content.py
+msgid "Vous avez reçu un refus de visa ?"
+msgstr "هل تلقيت رفضاً لطلب التأشيرة؟"
+
+#: apps/pages/content.py
+msgid "Vous rencontrez des difficultés dans les démarches administratives ?"
+msgstr "هل تواجه صعوبات في الإجراءات الإدارية؟"
+
+#: apps/pages/content.py
+msgid "Vous souhaitez approfondir votre situation juridique ?"
+msgstr "هل ترغب في التعمق في وضعيتك القانونية؟"
+
+#: apps/pages/content.py
+msgid "Par l’intermédiaire d’Italy Legal Entry, il est possible de transmettre une demande d’assistance pour une évaluation individuelle par des professionnels habilités. Les éventuelles prestations juridiques seront assurées de manière autonome par les professionnels mandatés, dans le cadre d’un mandat professionnel spécifique."
+msgstr "يمكن عبر Italy Legal Entry تقديم طلب مساعدة من أجل تقييم فردي يجريه مهنيون مؤهَّلون. أما الخدمات القانونية المحتملة فيقدّمها المهنيون المكلَّفون بصفة مستقلة، بموجب تكليف مهني خاص."
+
+#: templates/pages/home/_ambiti.html
+msgid "Entreprises et formation"
+msgstr "الشركات والتكوين"
+
+#: apps/pages/content.py
+msgid "Vénétie"
+msgstr "فينيتو"
+
+#: templates/partials/footer.html
+msgid "Italy Legal Entry est une initiative privée, indépendante et complémentaire des services institutionnels. Elle ne constitue pas une autorité publique, ne se substitue pas aux administrations compétentes et ne garantit pas la délivrance de visas, de titres de séjour ou d’autres décisions administratives. Les informations générales et les outils automatisés d’orientation ne constituent pas un conseil juridique individuel."
+msgstr "Italy Legal Entry مبادرة خاصة ومستقلة ومكمّلة للخدمات المؤسساتية. وهي ليست سلطة عمومية، ولا تحلّ محل الإدارات المختصة، ولا تضمن منح التأشيرات أو تصاريح الإقامة أو غيرها من القرارات الإدارية. ولا تشكّل المعلومات العامة وأدوات التوجيه الآلية استشارة قانونية فردية."
+
+#: templates/orientation/start.html
+msgid "Chaque personne, un parcours différent."
+msgstr "لكل شخص مسار مختلف."
+
+#: templates/orientation/start.html
+msgid "Italy Legal Entry développe des outils numériques d’orientation personnalisée, destinés à aider les utilisateurs à comprendre les parcours possibles d’entrée et de séjour en Italie en fonction de leur situation."
+msgstr "يعمل Italy Legal Entry على تطوير أدوات رقمية للتوجيه الشخصي، تهدف إلى مساعدة المستخدمين على فهم المسارات الممكنة للدخول إلى إيطاليا والإقامة فيها بحسب وضعية كل منهم."

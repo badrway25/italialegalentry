@@ -18,6 +18,9 @@ language, in the open page's order — the entrance with the questionnaire's pan
 _via_panel.html, the page's one primary); where the explorer will stand, a strip saying the sheets are coming, with the
 live help line; then «Comment ça marche» on the stone, its two moments on the open page's one rail (a ring each, no
 figure, no icon tile — pathways/_esplora.css).
+
+Design ILE-6.2B (owner's mandate of 28 Nov 2026, «Area privati»): under the entrance, the editorial statement «Il tuo percorso
+verso l’Italia.» and the fourteen categories (pathways/_categorie.html, shared with the open page); the rest is kept.
 {% endcomment %}
 {% block page_title %}{% translate "Espace Personnes" %}{% endblock %}
 {% block meta_description %}{% locked "p1.persons.replacement_1" as lead_text %}{% translate "Espace Personnes d’Italy Legal Entry™ :" %} {{ lead_text|striptags }}{% endblock %}
@@ -28,6 +31,8 @@ figure, no icon tile — pathways/_esplora.css).
 {% translate "Italy Legal Entry™ pour les personnes" as space_label %}{% translate "Espace Personnes" as space_title %}{% locked "p1.persons.replacement_1" as lead_html %}
 {% translate "Identifiez la voie régulière à explorer" as way_title %}{% translate "Le questionnaire d’orientation vous propose, en quelques questions progressives, une pré-évaluation à caractère informatif. Les décisions relèvent des autorités compétentes." as way_text %}{% translate "Commencer le questionnaire d’orientation" as way_label %}{% translate "Le questionnaire d’orientation sera disponible prochainement." as way_pending %}
 {% include "pages/partials/_ingresso.html" with label=space_label title=space_title lead=lead_html audience="person" aside_template="pathways/_via_panel.html" way_title=way_title way_title_id="orientation-title" way_text=way_text way_label=way_label way_url=links.orientation way_pending=way_pending motif="route" glyph="compass" compose="route" words_first=True fronte_linked=True only %}
+
+{% include "pathways/_categorie.html" with families=categories only %}
 
 {% translate "Fiches des parcours réguliers" as sheets_title %}
 <section class="sez esplora-attesa" data-sec="esplora" data-ground="paper" data-rhythm="strip" aria-labelledby="interim-notice-title">

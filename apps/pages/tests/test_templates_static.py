@@ -11,6 +11,7 @@ from django.contrib.staticfiles import finders
 
 from cms import locked_content
 from cms.forbidden import scan
+from core import icons
 
 pytestmark = pytest.mark.compliance
 
@@ -25,9 +26,16 @@ JS = (ROOT / "static" / "js" / "src" / "home.js", ROOT / "static" / "js" / "src"
 # scripts/build_icons.py and named by apps/core/icons.py; a literal that is not a symbol fails here and in
 # tests/frontend/test_icons.py.
 # V5.12 W2: two sprites — the chrome (icons.svg) and the domain concepts (icons-domain.svg).
+# RESTATED at the integration of ILE-6.2A (29 Nov 2026): the registry has had a THIRD sprite since V5.22 — the marks'
+# (icons-marks.svg, core.icons.SPRITE_MARKS; the icon tag resolves it through icons.SPRITE_OF) — and this list had
+# stayed at two: «Chi siamo» names `waypoints`, a symbol of the third, and was refused although the page draws it.
+# The sprites are now read from the registry itself (core.icons.SPRITES), so the list cannot fall behind it again; a
+# literal that is a symbol of NO sprite still fails here (stronger: every sprite the tag can resolve, no more).
+SPRITE_FILES = tuple(Path(sprite).name for sprite in icons.SPRITES)
+assert set(SPRITE_FILES) >= {"icons.svg", "icons-domain.svg"}
 AVAILABLE_ICONS = {
     name
-    for sprite in ("icons.svg", "icons-domain.svg")
+    for sprite in SPRITE_FILES
     for name in re.findall(
         r'<symbol id="icon-([a-z0-9-]+)"', (ROOT / "static" / "img" / sprite).read_text(encoding="utf-8")
     )

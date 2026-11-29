@@ -136,6 +136,73 @@ HERO_INTERIM = {
 # the key, the gateway statement, and the two doors — individuals and businesses. French sources; the Italian is the
 # owner's own wording (locale/it). «Your Legal Gateway to Italy» is English in every language: the template
 # writes it (templates/pages/home/_hero_brand.html).
+#: ILE-6.3 (the owner's mandate of 28 Nov 2026, §11 «a clear narrative path», §14, §17, §18, §19): the home's chapters
+#: that are NOT back-office rows — international cooperation (the Veneto–Morocco pilot), businesses and training,
+#: professional assistance. Editorial, never prescribed, shown in both states of gate G3. French sources (the
+#: catalogue's msgids); the Italian catalogue carries the owner's wording, character for character
+#: (apps/pages/tests/test_home_chapters_v63.py holds it). No partner, meeting, course or result is claimed.
+HOME_CHAPTERS = {
+    "cooperation": {
+        "title": _("Coopération internationale"),
+        "lead": _(
+            "Italy Legal Entry se développe à travers un parcours de dialogue et de coopération "
+            "internationale, en valorisant les relations entre acteurs professionnels, économiques, de la "
+            "formation et institutionnels. Le projet entend favoriser l’échange de compétences et la "
+            "construction de modèles durables de mobilité internationale."
+        ),
+        "pilot": _(
+            "La Vénétie et le Maroc constituent le premier cadre territorial retenu pour le développement "
+            "d’un projet pilote, dans le cadre d’une vision internationale plus large."
+        ),
+        # the pilot's first territorial scope, named by the owner's text: two territories, never two partners
+        "shores": (_("Vénétie"), _("Maroc")),
+        # the call leads to «Le réseau» — the ecosystem's actors, each in its role: a page that says the cooperation
+        # in the present. (Not to the Forum's page, which presents the event of 2 October 2026.)
+        "cta": (_("Découvrir le réseau du projet"), "pages:network"),
+    },
+    # (key, title, text, the link's label, url name)
+    "ambiti": (
+        (
+            "imprese",
+            _("Mobilité internationale et solutions pour les entreprises."),
+            _(
+            "Italy Legal Entry s’adresse aux entreprises italiennes et étrangères intéressées par l’embauche "
+            "de travailleurs étrangers, la mobilité internationale du personnel et le développement "
+            "d’opportunités de coopération économique."
+        ),
+            _("Découvrir l’espace entreprises"),
+            "ecosystem:companies",
+        ),
+        (
+            "formazione",
+            _("Formation et intégration"),
+            _(
+            "La connaissance de la langue italienne, de ses droits et devoirs et du contexte culturel est un "
+            "élément fondamental d’une mobilité internationale éclairée. Italy Legal Entry entend favoriser "
+            "l’accès aux informations et aux opportunités de formation proposées par des organismes et des "
+            "opérateurs qualifiés."
+        ),
+            _("Universités et organismes de formation"),  # the name of the page the link leads to, in both gate states
+            "ecosystem:universities",
+        ),
+    ),
+    "assistance": {
+        "title": _("Besoin d’une évaluation personnalisée ?"),
+        "questions": (
+            _("Vous avez reçu un refus de visa ?"),
+            _("Vous rencontrez des difficultés dans les démarches administratives ?"),
+            _("Vous souhaitez approfondir votre situation juridique ?"),
+        ),
+        "text": _(
+            "Par l’intermédiaire d’Italy Legal Entry, il est possible de transmettre une demande d’assistance "
+            "pour une évaluation individuelle par des professionnels habilités. Les éventuelles prestations "
+            "juridiques seront assurées de manière autonome par les professionnels mandatés, dans le cadre "
+            "d’un mandat professionnel spécifique."
+        ),
+        "cta": (_("Demander une assistance"), "pages:contact"),
+    },
+}
+
 HERO_BRAND = {
     "promise_fr": _("Votre porte d’entrée légale vers l’Italie."),
     "lead_fr": _("Information, orientation et innovation numérique pour une mobilité internationale éclairée."),
@@ -366,4 +433,62 @@ NETWORK_ACTORS: tuple[ActorDefault, ...] = (
         _("Contacter le projet"),
         url_name="pages:contact",
     ),
+)
+
+
+# --------------------------------------------------------------------------------------------
+# Le projet — «Chi siamo» (ILE-6.2A, the owner's mandate of 28 Nov 2026)
+# --------------------------------------------------------------------------------------------
+# The owner's wording is the Italian catalogue entry of each string below (French source here). Editorial and neutral:
+# it states who the project is, where it comes from, what it aims at and which values it holds — no promise, no
+# biography of the person named, no figure. None of it is a prescribed text.
+@dataclass(frozen=True)
+class ProjectValue:
+    key: str
+    label: object
+    icon: str
+
+
+CHI_SIAMO_TITLE = _("Qui sommes-nous")
+CHI_SIAMO_PRESENTATION: tuple[object, ...] = (
+    _(
+        "Italy Legal Entry est un projet numérique italien à vocation internationale, né de la rencontre entre "
+        "compétences juridiques, innovation technologique et coopération interculturelle."
+    ),
+    _(
+        "L’initiative répond à la nécessité de dépasser la fragmentation des informations en matière de mobilité "
+        "internationale, en offrant aux citoyens et aux entreprises un point de référence accessible, multilingue et "
+        "orienté vers la compréhension des procédures prévues par l’ordre juridique italien."
+    ),
+    _(
+        "Le projet adopte une approche pluridisciplinaire, en valorisant les compétences juridiques, technologiques, "
+        "de formation et interculturelles."
+    ),
+)
+CHI_SIAMO_ORIGINS_TITLE = _("Les origines du projet")
+CHI_SIAMO_ORIGINS = _(
+    "Italy Legal Entry naît d’une idée de Me Kaoutar Badrane, mûrie au fil d’une expérience professionnelle de "
+    "plusieurs années dans le domaine du droit international, comparé et de l’immigration. De l’observation des "
+    "difficultés rencontrées par les citoyens et les entreprises dans les procédures transnationales prend forme un "
+    "projet qui intègre connaissance juridique, outils numériques et orientation personnalisée."
+)
+CHI_SIAMO_MISSION_TITLE = _("Mission")
+CHI_SIAMO_MISSION = _(
+    "Rendre les informations accessibles, simplifier la compréhension des procédures et favoriser des parcours de "
+    "mobilité internationale conscients, transparents et respectueux de la légalité."
+)
+CHI_SIAMO_VISION_TITLE = _("Vision")
+CHI_SIAMO_VISION = _(
+    "Construire un écosystème numérique international capable d’orienter les personnes et les entreprises avant, "
+    "pendant et après l’entrée en Italie, au moyen d’outils innovants et d’un réseau qualifié de compétences."
+)
+CHI_SIAMO_VALUES_TITLE = _("Valeurs")
+CHI_SIAMO_VALUES: tuple[ProjectValue, ...] = (
+    ProjectValue("legality", _("Légalité"), "landmark"),
+    ProjectValue("transparency", _("Transparence"), "book-text"),
+    ProjectValue("accessibility", _("Accessibilité de l’information"), "languages"),
+    ProjectValue("innovation", _("Innovation technologique responsable"), "layers"),
+    ProjectValue("rights", _("Protection des droits"), "scale"),
+    ProjectValue("cooperation", _("Coopération internationale"), "handshake"),
+    ProjectValue("inclusion", _("Inclusion et respect des diversités culturelles"), "earth"),
 )

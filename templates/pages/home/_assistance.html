@@ -1,0 +1,18 @@
+{% load i18n %}{% comment %}
+THE HOME — «l'assistenza» (ILE-6.3, the owner's mandate of 28 Nov 2026 §19): the page's last invitation. ONE raised
+plaque (the hero's plate: the inner fillet), centred: the owner's question as the title, his three questions as a quiet
+list, his text — which says who performs any legal service: qualified professionals, independently, under their own
+mandate — and one call, the shared «invito», to the contact page (its channels are the owner's authorised ones; no form
+is opened here, no document or sensitive datum is asked: the mandate, §19).
+Context: `d` (pages.services.home_chapters). Editorial texts through the catalogue; nothing prescribed.
+{% endcomment %}
+<section class="sez home-assist" id="{{ s.anchor }}" aria-labelledby="home-assist-title" data-section="assistance" data-sec="assistenza" data-ground="{{ s.ground|default:'stone' }}" data-rhythm="band">
+  <div class="container">
+    <div class="home-assist__lastra">
+      <h2 class="home-assist__titolo" id="home-assist-title"{% if d.title.lang %} lang="{{ d.title.lang }}"{% endif %}>{{ d.title }}</h2>
+      {% if d.questions %}<ul class="home-assist__domande" role="list">{% for question in d.questions %}<li{% if question.lang %} lang="{{ question.lang }}"{% endif %}>{{ question }}</li>{% endfor %}</ul>{% endif %}
+      <p class="home-assist__testo"{% if d.text.lang %} lang="{{ d.text.lang }}"{% endif %}>{{ d.text }}</p>
+      <a class="btn btn--invito" href="{{ d.cta.url }}"><span>{{ d.cta.label }}</span>{% svg_icon "arrow" "icon icon--flip-rtl" %}</a>
+    </div>
+  </div>
+</section>

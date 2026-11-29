@@ -15,6 +15,8 @@ PLATFORM DESIGN COMPLETION, 12 Nov 2026): an exploration, not a catalogue.
   * «Comment ça marche»: the locked sentence cut on its own arrows into four moments on one rail (no figures), the
     whole sentence once for a screen reader, its caveat a quiet note;
   * the space's other pages as one line of links with the live help line; then the anti-fraud plate on the stone.
+Design ILE-6.2B (owner's mandate of 28 Nov 2026, «Area privati»): between the entrance and the explorer, the editorial statement
+«Il tuo percorso verso l’Italia.» and the fourteen categories (pathways/_categorie.html, shared with the interim page).
 Its sheet: css/dist/pathways/index.css (apps/pathways/static/pathways/index.css).
 {% endcomment %}
 {% block page_title %}{% locked "p3.persons.title" as title_text %}{% translate "Espace Personnes" %} · {{ title_text|striptags }}{% endblock %}
@@ -35,6 +37,8 @@ Its sheet: css/dist/pathways/index.css (apps/pathways/static/pathways/index.css)
 {% else %}
 {% include "pages/partials/_ingresso.html" with label=space_label title=title_html lead=intro_html audience="person" aside_template="pathways/_via_panel.html" way_title=way_title way_title_id="orientation-title" way_text=way_text way_label=way_label way_url=links.orientation way_pending=way_pending motif="route" glyph="compass" compose="route" words_first=True fronte_linked=True only %}
 {% endif %}
+
+{% include "pathways/_categorie.html" with families=categories only %}
 
 <section class="sez esplora-sez" data-sec="esplora" data-ground="paper" data-rhythm="strip" aria-labelledby="pathways-title">
   <div class="container">

@@ -46,7 +46,11 @@ GROUNDS = {
     # RESTATED under V5.20 for the owner's GLOBAL SITE + PLATFORM DESIGN COMPLETION directive of 12 Nov 2026: Le projet is «la carta» —
     # the thesis on paper, «Pourquoi» on stone, the bearer on paper, the spaces on night, the foot on paper (five
     # bands, still no two neighbours of one kind, now with no accepted touch: the story/panorama pair left)
-    "/fr/le-projet/": ["paper", "stone", "paper", "night", "paper"],
+    # RESTATED for the owner's mandate of 28 Nov 2026 (ILE-6.2A «Chi siamo»): the editorial sequence opens the body — the
+    # presentation and origins on paper, mission and vision facing on stone, the values on paper — «En bref» (G3, the page
+    # is rendered here with the gate open) moves to the night so it touches neither the values (paper) nor «Pourquoi»
+    # (stone); the kept bands follow: Pourquoi on stone, the bearer on paper, the spaces on night, the foot on paper
+    "/fr/le-projet/": ["paper", "stone", "paper", "night", "stone", "paper", "night", "paper"],
     # RESTATED under V5.20 for the owner's GLOBAL SITE + PLATFORM DESIGN COMPLETION directive of 12 Nov 2026 (lane D):
     # the audience band left the night for the paper (one night per page: the head's) — still no two neighbours alike
     "/fr/forum/": ["paper", "stone", "paper", "stone"],
@@ -342,7 +346,12 @@ def test_privacy_policy_is_an_isolated_english_run_in_the_faq_s_links(get, lang)
 #: 2 219 → 2 222 at the measure (NOTES «ceilings re-recorded»)
 # RESTATED under V5.20 for the owner's GLOBAL SITE + PLATFORM DESIGN COMPLETION directive of 12 Nov 2026: the sheet lost the material
 # partial and the story's figure — the ceiling ratchets DOWN to the new measure (1 341 B) + 3 %
-PROJET_CSS_CEILING = 1_382
+# RESTATED for the owner's mandate of 28 Nov 2026 (ILE-6.2A «Chi siamo»): the sheet now also draws the editorial sequence
+# (the presentation split, the origins block, the two facing panels, the values — 1 896 B at the lane's measure); and, the same
+# day, for the owner's premium directive (ILE-DESIGN, «every new page is a functional AND an aesthetic step»): the plaque's inner
+# fillet on the two panels, the ringed glyphs, the values as a frieze of medallions in place of the ledger — 2 117 B at the
+# measure. The ceiling is re-recorded ONCE for the two, at the final measure + 3 %
+PROJET_CSS_CEILING = 2_180
 FORM_SHEETS = {"css/dist/core/forms.css", "css/dist/core/steps.css", "css/dist/core/glyph.css"}
 STYLESHEET = re.compile(r'<link rel="stylesheet" href="/static/(css/dist/[^"?]+\.css)[^"]*"')
 

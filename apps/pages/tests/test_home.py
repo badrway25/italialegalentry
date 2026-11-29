@@ -31,7 +31,24 @@ pytestmark = pytest.mark.django_db
 # The gate-closed composition of the run-up to the Forum: the banner sits under the hero until
 # 2 Oct 2026, 00:00 Rome. A test comparing a page with it freezes the clock there
 # (``before_the_forum``) — on the real clock the banner is gone and the comparison fails.
-CLOSED_ORDER = ["hero", "banner", "entrances", "orientation", "pathways", "trust", "ecosystem"]
+# RESTATED for the owner's mandate of 28 Nov 2026 (ILE-6.3, §11 «a clear narrative path»): three chapters the back
+# office does not hold join the narrative (pages.services.home_chapters) — with the gate closed, the cooperation and its
+# Veneto–Morocco pilot and the two «ambiti» (businesses, training) after the pathways, and the assistance as the page's
+# last invitation. With the gate open the prescribed sections speak (the pilot, the ecosystem's introduction, the
+# warning as the last word) and the order is unchanged. Stronger: the whole closed order
+# (apps/pages/tests/test_home_chapters_v63.py holds the chapters themselves).
+CLOSED_ORDER = [
+    "hero",
+    "banner",
+    "entrances",
+    "orientation",
+    "pathways",
+    "cooperation",
+    "ambiti",
+    "trust",
+    "ecosystem",
+    "assistance",
+]
 OPEN_ORDER = [
     "hero",
     "entrances",
@@ -1185,7 +1202,10 @@ def test_black_and_white_rests_only_in_the_hero(request, page, seeded, state):
 def test_reordering_sections_changes_the_page(before_the_forum, page, seeded):
     HomeSection.objects.filter(key=SectionKey.TRUST).update(order=25)
     _response, html = page("/fr/")
-    assert section_order(html) == ["hero", "banner", "trust", "entrances", "orientation", "pathways", "ecosystem"]
+    # RESTATED for the owner's mandate of 28 Nov 2026 (ILE-6.3): the editorial chapters keep their narrative places
+    # around the row an editor moved (stronger: the whole order with them)
+    moved = ["hero", "banner", "trust", "entrances", "orientation", "pathways", "cooperation", "ambiti", "ecosystem"]
+    assert section_order(html) == [*moved, "assistance"]
 
 
 def test_disabling_a_section_removes_it(page, seeded):

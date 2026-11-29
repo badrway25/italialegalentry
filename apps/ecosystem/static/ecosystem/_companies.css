@@ -265,3 +265,164 @@
     background: CanvasText;
   }
 }
+
+/* ---- ILE-6.2C (owner's mandate of 28 Nov 2026, «Area aziende») · the areas' band, on the night — after 21st.dev «Cta 4»
+        (shadcnblockscom/cta-4, id 2205) and «Services List» (balick/services-01, id 33903), adapted: the statement (title and
+        text) with the one call to action under it, beside ONE raised sheet that lists the eleven areas — two columns read
+        down, one glyph each, a hairline between the rows; no number (they are not a sequence), no card, no price. The note
+        stands under the sheet as a formal paragraph on a hairline, never an alert. Host Grotesk by size, weight and ink; the
+        steps of the scale; logical properties. No animation of its own. ---- */
+.imprese-aree__grid {
+  display: grid;
+  gap: var(--s-8);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "testa" "invito" "foglio" "nota";
+}
+
+.imprese-aree__testa { grid-area: testa; min-inline-size: 0; }
+.imprese-aree__foglio { grid-area: foglio; min-inline-size: 0; }
+.imprese-aree__nota { grid-area: nota; }
+.imprese-aree__invito { grid-area: invito; }
+
+.imprese-aree__testa .testa { gap: var(--s-6); }
+
+.imprese-aree__testa .testa__lead { max-inline-size: 34rem; text-wrap: pretty; }
+
+/* the sheet: white on the night, the list's ink the page's own (the band's is the night's) */
+.imprese-aree__foglio {
+  position: relative;
+  padding: var(--s-3) var(--s-6);
+  border-radius: var(--card-radius);
+  background: var(--surface-raised);
+  color: var(--text-1);
+}
+.imprese-aree__foglio::after {   /* the plaque's inner fillet (the home hero's language, ILE-DESIGN-02) */
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid color-mix(in srgb, var(--he-bronze) 35%, transparent);
+  border-radius: var(--radius-sm);
+  pointer-events: none;
+}
+
+.imprese-aree__lista {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.imprese-aree__voce {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s-4);
+  padding-block: var(--s-3);
+}
+
+.imprese-aree__voce + .imprese-aree__voce {
+  border-block-start: 1px solid var(--line-rhythm);
+}
+
+.imprese-aree__segno {   /* a medallion, as the categories of «Area privati» and the values of «Chi siamo» */
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 1px solid var(--he-bronze);
+  border-radius: var(--radius-full);
+  color: var(--text-1);
+  line-height: 0;
+}
+
+.imprese-aree__segno .icon {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+.imprese-aree__nome {
+  font-size: var(--t-body);
+  line-height: var(--t-body-lh);
+  text-wrap: pretty;
+}
+
+/* the note: the formal paragraph that qualifies the areas, on a hairline of the night */
+.imprese-aree__nota {
+  margin: 0;
+  padding-block-start: var(--s-5);
+  padding-inline-end: max(0px, calc(100% - 32rem));
+  border-block-start: 1px solid var(--line-night);
+  font-size: var(--t-body);
+  line-height: var(--t-body-lh);
+  color: var(--text-on-night-2);
+  text-wrap: pretty;
+}
+
+.imprese-aree__invito {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--s-6);
+  padding-block-start: var(--s-6);
+  border-block-start: 1px solid var(--line-night);
+}
+
+/* the call is the shared «invito» (v5/_invito.css, imported by companies.css): an ivory pill on this night band, the door's gold disc at its end —
+   never the page's primary, which stays the form's submit this call leads to */
+
+.imprese-aree__invito-testo {
+  max-inline-size: 30rem;
+  margin: 0;
+  font-size: var(--t-entry);
+  line-height: var(--t-entry-lh);
+  font-weight: var(--w-title);
+  color: var(--text-on-night-1);
+  text-wrap: balance;
+}
+
+@media (max-width: 47.99rem) {
+  /* the phone's sheet is a short slab, not the page's longest element: tighter rows, a smaller glyph */
+  .imprese-aree__voce { padding-block: var(--s-2); gap: var(--s-3); }
+  .imprese-aree__segno { inline-size: 2.5rem; block-size: 2.5rem; }
+  .imprese-aree__segno .icon { inline-size: 1.25rem; block-size: 1.25rem; }
+}
+
+@media (min-width: 48rem) {
+  /* two columns read DOWN (6 and 5): the rows are shared, so the hairlines run across; the seventh opens the second column */
+  .imprese-aree__lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(6, auto);
+    grid-auto-flow: column;
+    column-gap: var(--s-10);
+  }
+
+  .imprese-aree__voce:nth-child(7) {
+    border-block-start: 0;
+  }
+
+  .imprese-aree__foglio { display: grid; padding-inline: var(--s-8); }
+}
+
+@media (min-width: 64rem) {
+  .imprese-aree__grid {
+    /* the statement on the reading edge, the call under it and flush with the sheet's base; the sheet is the wider
+       column so most areas stand on two lines; the note under both, on the reading edge */
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: "testa foglio" "invito foglio" "nota nota";
+    column-gap: var(--s-10);
+    row-gap: var(--s-8);
+  }
+
+  .imprese-aree__invito { align-self: end; }
+
+  /* the statement's column sets the band's height: the sheet's six rows share what its list does not need */
+  .imprese-aree__lista { grid-template-rows: repeat(6, 1fr); block-size: 100%; }
+  .imprese-aree__voce { align-content: center; }
+  .imprese-aree__foglio { padding-inline: var(--s-6); }
+}
+
+@media (forced-colors: active) {
+  .imprese-aree__foglio { border: 1px solid CanvasText; }
+  .imprese-aree__nota { border-block-start-color: CanvasText; }
+}

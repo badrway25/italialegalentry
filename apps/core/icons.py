@@ -821,6 +821,21 @@ PILOT_STATION: tuple[str, ...] = (
 #: The companies' three moments (§3.6 EN-1): the needs, the pathways built with the competent actors (`waypoints`, lane
 #: S's choice — never `users`, the family pathway's), the training.
 COMPANY_MOMENT: tuple[str, ...] = ("briefcase-business", "waypoints", "presentation")
+#: The eleven areas of the Espace Entreprises (ILE-6.2C, owner's mandate of 28 Nov 2026), in the owner's order: the
+#: hiring under the decreto flussi (`layers`, the quotas in and out of the quota; never `briefcase`, the appointed
+#: professional and a TWIN of the three moments' `briefcase-business` on the same page, never `users`, the family
+#: pathway's), the work-permit application (`file-badge`), the verification of the company's requirements
+#: (`file-search`, never `list-checks`: a check is no item of a list that is not a sequence), seasonal work
+#: (`sprout`: the land and its seasons; its register meaning, life after the arrival, is not drawn on this page), the
+#: EU Blue Card (`id-card`, the pathway's own glyph), training in the countries of origin (`school`), international
+#: mobility (`earth`; `globe` is a V4 alias of `languages`), the deadlines (`calendar-clock`, the register's own),
+#: rejections and delays (`scale`: the remedy, not an alarm), the formalities after entry (`stamp`: the competent
+#: authority's act, not `clipboard-list`, the departure's step) and the internationalisation (`handshake`). Eleven
+#: different glyphs, no two twins (TWINS), no check, no numeral: the areas are not a sequence.
+COMPANY_AREA: tuple[str, ...] = (
+    "layers", "file-badge", "file-search", "sprout", "id-card", "school",
+    "earth", "calendar-clock", "scale", "stamp", "handshake",
+)
 #: The six seats of the institutions' hemicycle (§3.7 IN-1), in the order of p3.institutions.recipients: the regions,
 #: the communes (`map-pinned`, lane S), the public bodies, the chambers of commerce, the labour bodies (`hard-hat`, lane
 #: S — never `users`), the diplomatic and consular representations and the partner countries' institutions (`earth`;

@@ -18,6 +18,9 @@ project the way a charter does, four bands, each its own composition, no drawn g
   spazi   on night: the four spaces as a two-by-two index of real links (the actor's disc, the space, its way in) — the
           five-actor figure that repeated them left with the sticky story;
   strip   the foot: the questionnaire, the network and the Forum, then the trademark line, quiet and always visible.
+ILE-6.2A (28 Nov 2026): «Chi siamo» — the owner's editorial sequence — opens the body, after the frontispiece
+(pages/partials/projet/_chi_siamo.html: presentation and origins on paper, mission and vision facing on stone, the values on
+paper); «En bref» (G3) now stands on the night, so no two neighbouring bands share a ground in either gate state.
 Each step keeps its chapter's anchor (#project-why-title still lands on «Pourquoi»). Route sheet pages/css/projet.css
 (_projet.css alone: the material partial left with the incastro). Views: apps/pages/views.py builds the steps.
 {% endcomment %}
@@ -29,9 +32,10 @@ Each step keeps its chapter's anchor (#project-why-title still lands on «Pourqu
 {% include "pages/partials/_ingresso.html" with label=page_label title=brand_html lead=lead lead_lang=lead.lang motif="mission" tone="night" slot="project.hall" fronte_linked=True only %}
 {% endblock %}
 {% block page_body %}
+{% include "pages/partials/projet/_chi_siamo.html" with chi=chi only %}
 {% for s in story %}
 {% if s.id == "project-presentation" %}
-<section class="sez projet-tesi" id="{{ s.id }}" data-ground="paper" data-rhythm="band" aria-labelledby="{{ s.id }}-title">
+<section class="sez projet-tesi" id="{{ s.id }}" data-ground="night" data-rhythm="band" aria-labelledby="{{ s.id }}-title">
   <div class="container projet-tesi__griglia">
     <h2 class="projet-tesi__etichetta t-label" id="{{ s.id }}-title"{% if s.heading_lang %} lang="{{ s.heading_lang }}"{% endif %}>{{ s.heading }}</h2>
     <div class="projet-tesi__testo">{{ s.body }}</div>

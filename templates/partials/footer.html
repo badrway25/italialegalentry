@@ -44,6 +44,12 @@
       </div>
     </div>
     <div class="site-footer__bottom">
+      {% comment %} ILE-6.3 (the owner's mandate of 28 Nov 2026, §22): the project's legal notice — a private, independent initiative, complementary to the institutional services; not a public authority; no guarantee of a visa, a permit or any administrative decision; general information and automated orientation are not individual legal advice. Editorial, through the catalogue (the Italian is the owner's wording): it ADDS to the published legal pages and replaces none of their approved texts. It is the colophon's fine print: the first line of the bottom bar, the page's width (in the «Le projet» column it stood 170 px tall and the colophon grew by 120). No rule of its own — the bar's (chrome.css) — so main.css keeps its ratchet. {% endcomment %}
+      <p data-notice="legal">{% blocktranslate trimmed %}
+        Italy Legal Entry est une initiative privée, indépendante et complémentaire des services institutionnels. Elle ne constitue pas une autorité publique,
+        ne se substitue pas aux administrations compétentes et ne garantit pas la délivrance de visas, de titres de séjour ou d’autres décisions
+        administratives. Les informations générales et les outils automatisés d’orientation ne constituent pas un conseil juridique individuel.
+      {% endblocktranslate %}</p>
       <p>© {% now "Y" %} {{ site.promoter }}</p>
       {% comment %} The project's phase, from the phase gate (S1 p. 1; V5.12 D-17) — never the release number, which is the page's metadata. {% endcomment %}
       <p class="site-footer__version">{% if gates.phase3_public %}{% translate "Phase 3" %}{% elif gates.forum_banner_visible or gates.forum_permanent_mode %}{% translate "Phase 2" %}{% else %}{% translate "Phase 1" %}{% endif %}{% if site.content_verified_on %} — {% translate "contenus vérifiés le" %} <time datetime="{{ site.content_verified_on|date:'Y-m-d' }}">{{ site.content_verified_on|date:"d.m.Y" }}</time>{% endif %}</p>

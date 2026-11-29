@@ -237,7 +237,10 @@ SHEETS = {
     # primitive «l'intesa» (v5/_intesa.css + _intesa-atmosfera.css) enters the home's sheet and Réseau's route sheet; paid
     # first with what the change made dead — the ecosystem's arch, its sill's light and its connector, the portico's
     # drawing, the closing band's bookend — the rest is the feature the owner asked for: 11 239 → 11 626, 1 761 → 2 384
-    "pages/css/pages.css": 11_626,
+    # RESTATED for the owner's mandate of 28 Nov 2026 (ILE-6.3): the home's three chapters and the invitation call —
+    # 12 060 B at the measure; the ceiling is the section system's cap (SECTION_SYSTEM_V2 §7.1: pages.css ≤ 12 288),
+    # recorded with apps/pages/tests/test_home_v522_h.py
+    "pages/css/pages.css": 12_288,
     "pages/css/interior.css": 7_842,
     "ecosystem/ecosystem.css": 4_719,
     "pathways/pathways.css": 4_423,

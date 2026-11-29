@@ -48,7 +48,9 @@ STATIC = ROOT / "static"
 CEILINGS = {
     # re-measured at integration (7ff0074d): the explorer plate's rule in cascade order, the closing band's one-measure
     # sentence flow — ceilings unchanged, each still measure + ≤ 3 %
-    "css/dist/pathways/index.css": 9_000,  # measured 8 928 (8 890 at lane B; 8 894 before the plate's flat tint; was 9 864)
+    # RESTATED for the owner's mandate of 28 Nov 2026 (ILE-6.2B): the «Area privati» ledger (_privati.css) joins the sheet;
+    # measure + <= 3 % again (was 9 000 over a measured 8 928)
+    "css/dist/pathways/index.css": 9_530,  # measured 9 254
     "css/dist/pathways/sheet.css": 8_648,  # measured 8 473 (8 420 at lane B; 8 470 before P2-3; was 9 186)
     "css/dist/pathways/diplomas.css": 8_229,  # measured 8 048 (7 990 at lane B; 8 232 before P2-3; was 8 717)
     "css/dist/pathways/training.css": 7_850,  # measured 7 677 (7 622 at lane B; 7 905 before P2-3; was 8 353)

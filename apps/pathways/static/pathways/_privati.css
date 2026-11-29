@@ -1,0 +1,227 @@
+/* ============================================================================================
+   PARCOURS — «Area privati» (ILE-6.2B, owner's mandate of 28 Nov 2026): the editorial statement «Il tuo percorso verso
+   l'Italia.» and the fourteen categories as grouped ledgers (pathways/_categorie.html, on both states of the page).
+   Pattern: 21st.dev «Tabbed Feature Categories» — the families by name, each its rows with one glyph; here a plain
+   ledger (no script): under 64rem each family is a band (its name, then its rows in one or two columns); from 64rem the
+   three families stand side by side under ONE hairline, each name over its own single column — never a grid of cards.
+   Calm and typographic: Host Grotesk by size, weight and ink only (no serif: licensed for the home), the page's
+   hairlines, the lagoon only where a row is a link, the bronze only for the closing line's short rule (the home hero's
+   quiet statement). Tokens of static/css/v5/tokens.css only; logical properties only (Arabic mirrors).
+   ============================================================================================ */
+
+.privati__testa {
+  display: grid;
+  gap: var(--s-4);
+  margin-block-end: clamp(var(--s-8), 5vw, var(--s-12));
+}
+
+.privati__titolo {
+  margin: 0;
+  max-inline-size: 22ch;
+  font-size: var(--t-title-2);
+  line-height: var(--t-title-2-lh);
+  font-weight: 500;
+  letter-spacing: var(--track-title-2);
+  color: var(--text-1);
+  text-wrap: balance;
+}
+.privati__titolo::before {   /* the rule that opens a statement, as on the home's stage */
+  content: "";
+  display: block;
+  inline-size: 3rem;
+  block-size: 1px;
+  margin-block-end: var(--s-5);
+  background: var(--he-bronze);
+}
+
+.privati__testo {
+  margin: 0;
+  max-inline-size: 36rem;
+  font-size: var(--t-entry);
+  line-height: var(--t-entry-lh);
+  font-weight: 400;
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+
+/* the ledger: under 64rem one band per family, a hairline over each */
+.privati__famiglia {
+  padding-block-start: var(--s-6);
+  border-block-start: 1px solid var(--line-structure);
+}
+
+.privati__famiglia + .privati__famiglia {
+  margin-block-start: var(--s-8);
+}
+
+.privati__nome {
+  margin: 0 0 var(--s-3);
+  font-size: var(--t-band);
+  line-height: var(--t-band-lh);
+  font-weight: 500;
+  color: var(--text-1);
+  text-wrap: balance;
+}
+
+.privati__voci {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  column-gap: clamp(var(--s-8), 5vw, var(--s-12));
+}
+
+/* a hairline BETWEEN rows only: none under the family's name, none under the last row (no double rule at a seam) */
+.privati__voce + .privati__voce {
+  border-block-start: 1px solid var(--line-rhythm);
+}
+
+.privati__riga {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--s-4);
+  min-block-size: 3.5rem;
+  padding-block: var(--s-3);
+  color: var(--text-1);
+  text-decoration: none;
+}
+
+/* the glyph is a medallion, as the values of «Chi siamo»: a bronze ring on the raised paper (ILE-DESIGN, the home
+   hero's language); the SVG itself carries the ring, so the markup stays one glyph and one name */
+.privati__icona {
+  box-sizing: border-box;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0.625rem;
+  border: 1px solid var(--he-bronze);
+  border-radius: var(--radius-full);
+  background: var(--surface-raised);
+  color: var(--text-1);
+}
+
+.privati__etichetta {
+  font-size: var(--t-body);
+  line-height: var(--t-body-lh);
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+/* a row that leads somewhere says so with the lagoon: its glyph, its end arrow (the explorer's sign, below it) */
+.privati__riga--link .privati__icona,
+.privati__vai {
+  color: var(--accent-text);
+}
+.privati__riga--link .privati__icona { border-color: var(--accent-text); }
+
+.privati__riga--link {
+  transition: color var(--motion-fast) var(--ease-enter);
+}
+
+.privati__riga--link:hover .privati__etichetta {
+  color: var(--accent-text-hover);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+
+/* the nudge moves the separate `translate` property, never `transform`: the arrow's RTL mirroring
+   (.icon--flip-rtl → transform: scaleX(-1)) must survive the hover */
+.privati__vai {
+  transition: translate var(--motion-fast) var(--ease-enter);
+}
+
+.privati__riga--link:hover .privati__vai {
+  translate: 0.25rem 0;
+}
+
+[dir="rtl"] .privati__riga--link:hover .privati__vai {
+  translate: -0.25rem 0;
+}
+
+.privati__riga--link:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+/* the quiet statement under the whole index: a short bronze rule, then a few balanced lines (as the home hero's) */
+.privati__nota {
+  margin: var(--s-8) 0 0;
+  max-inline-size: 46rem;
+  font-size: var(--t-body);
+  line-height: var(--t-body-lh);
+  color: var(--text-2);
+  text-wrap: balance;
+}
+
+.privati__nota::before {
+  content: "";
+  display: block;
+  inline-size: 3rem;
+  margin-block-end: var(--s-4);
+  border-block-start: 2px solid var(--he-bronze);
+}
+
+@media (min-width: 48rem) {
+  .privati__voci {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* two columns: the second row's first and second items both start a row — no rule over the first line */
+  .privati__voce:nth-child(2) {
+    border-block-start: 0;
+  }
+}
+
+@media (min-width: 64rem) {
+  /* the statement: the title and its text on ONE baseline, the title over the first columns, its text beside it */
+  .privati__testa {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(var(--s-8), 5vw, var(--s-16));
+    align-items: baseline;
+  }
+
+  /* the ledger: three families side by side under one hairline, each its name over ONE column of rows */
+  .privati__registro {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(var(--s-8), 4vw, var(--s-12));
+    align-items: start;
+    padding-block-start: var(--s-6);
+    border-block-start: 1px solid var(--line-structure);
+  }
+
+  .privati__famiglia,
+  .privati__famiglia + .privati__famiglia {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .privati__voci {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .privati__voce:nth-child(2) {
+    border-block-start: 1px solid var(--line-rhythm);
+  }
+
+  .privati__nota {
+    margin-block-start: var(--s-12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .privati__vai {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .privati__registro,
+  .privati__famiglia,
+  .privati__voce,
+  .privati__nota::before {
+    border-color: CanvasText;
+  }
+}

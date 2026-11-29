@@ -1,0 +1,21 @@
+{% load i18n %}{% comment %}
+THE HOME — «gli ambiti» (ILE-6.3, the owner's mandate of 28 Nov 2026 §11, §14, §18): mobility for businesses, training
+and integration. Two chapters side by side from 64 rem — never two cards: no box, a hairline between them, unequal
+measures (the first is the wider) —, each a medallion (the glyph in a bronze ring, as the categories of «Area privati»),
+its title (an h3 under the band's one quiet h2) in the display role, the owner's text and one quiet link to its area. A link whose route is closed is not
+drawn. Nothing is promised: no course, no certificate, no placement (the mandate, §14 and §18).
+Context: `d.chapters` (pages.services.home_chapters). Editorial texts through the catalogue; nothing prescribed.
+{% endcomment %}
+<section class="sez home-ambiti" id="{{ s.anchor }}" aria-labelledby="home-ambiti-title" data-section="ambiti" data-sec="ambiti" data-ground="{{ s.ground|default:'stone' }}" data-rhythm="band">
+  <h2 class="visually-hidden" id="home-ambiti-title">{% translate "Entreprises et formation" %}</h2>
+  <div class="container home-ambiti__grid">
+    {% for chapter in d.chapters %}
+    <div class="home-ambito home-ambito--{{ chapter.key }}" data-ambito="{{ chapter.key }}">
+      <span class="home-ambito__segno" aria-hidden="true">{% if chapter.key == "imprese" %}{% svg_icon "building" "icon" %}{% else %}{% svg_icon "university" "icon" %}{% endif %}</span>
+      <h3 class="home-ambito__titolo"{% if chapter.title.lang %} lang="{{ chapter.title.lang }}"{% endif %}>{{ chapter.title }}</h3>
+      <p class="home-ambito__testo"{% if chapter.text.lang %} lang="{{ chapter.text.lang }}"{% endif %}>{{ chapter.text }}</p>
+      {% if chapter.cta %}<a class="link-arrow home-ambito__link" href="{{ chapter.cta.url }}">{{ chapter.cta.label }} {% svg_icon "arrow" "icon icon--flip-rtl" %}</a>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>

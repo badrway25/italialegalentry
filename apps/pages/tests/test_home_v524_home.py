@@ -253,7 +253,14 @@ def test_the_home_total_holds_the_letter_with_the_material_in_it():
     with v5/_materia.css imported by pages.css (after the shell, before «la casa», never by main.css); pages.css ≤ 12
     288, hero.css ≤ 11 264, home.js unchanged ≤ 8 192. Never raised: the material's bytes were paid inside the home's
     sheets."""
-    sheets = ["main.css", "pages/css/pages.css", "pages/css/hero.css", "core/reveal.css", "core/portico.css"]
+    # RESTATED for the owner's directive of 28 Nov 2026 (ILE-6.1: the brand hero opens the home in both states of gate
+    # G3) and his mandate (ILE-6.3: the home's chapters): the letter is held on the five sheets the home LINKS — its
+    # hero's sheet is hero-brand.css since ILE-6.1 (templates/pages/home.html; the door hero's hero.css is linked by
+    # no page and keeps its own ceiling below). Stronger where it counts: the sum is what a visitor downloads — 53 417
+    # B at the measure, the letter's 61 440 never raised
+    sheets = ["main.css", "pages/css/pages.css", "pages/css/hero-brand.css", "core/reveal.css", "core/portico.css"]
+    home = (ROOT / "templates" / "pages" / "home.html").read_text(encoding="utf-8")
+    assert "css/dist/pages/css/hero-brand.css" in home and "css/dist/pages/css/hero.css" not in home
     total = sum(_gz(DIST / s) for s in sheets)
     assert total <= 61_440, total
     assert _gz(DIST / "pages" / "css" / "pages.css") <= 12_288

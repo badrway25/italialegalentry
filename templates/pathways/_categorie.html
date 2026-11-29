@@ -1,0 +1,30 @@
+{% load i18n %}{% comment %}
+«Area privati» — «Il tuo percorso verso l’Italia.» (ILE-6.2B, owner's mandate of 28 Nov 2026). ONE partial for BOTH states of
+/parcours/ (index_interim.html while gate G3 is closed, index.html when it is open): the page's editorial statement — a
+large title beside its text — then the fourteen categories as grouped ledgers (pathways/categories.py: key, label, icon,
+family), one quiet line under them. A category is a subject, not a sheet: nothing legal is stated, and a row is a link only
+where a page answers for it today (core.links.public_url), otherwise plain text — no dead link, no «coming soon» button.
+The questionnaire stays the page's one primary action (the head's panel): nothing here repeats it.
+Pattern adapted: 21st.dev «Tabbed Feature Categories» (olewandowski1/features-4, id 28166) — categories grouped by family,
+an icon and a name each; here as ledgers that need no script (the family's name over its rows; the three families side by side from 64rem),
+never a grid of identical cards. Its ground is the stone: the head is paper and the explorer / the notice under it is paper,
+and two neighbouring grounds never share a kind (tests/frontend/test_pages_v522_p1.py). Contract: `families` (pathways.categories.families()).
+{% endcomment %}<section class="sez privati" id="categorie" data-sec="privati" data-ground="stone" data-rhythm="band" aria-labelledby="privati-title">
+  <div class="container">
+    <div class="privati__testa">
+      <h2 class="privati__titolo" id="privati-title">{% translate "Votre parcours vers l’Italie." %}</h2>
+      <p class="privati__testo">{% translate "Chaque personne a une histoire, des besoins et des objectifs différents. Italy Legal Entry est né pour aider les citoyens du monde entier à comprendre les possibilités d’entrée et de séjour légal en Italie, en repérant les informations pertinentes pour leur situation." %}</p>
+    </div>
+    <div class="privati__registro" data-categories>
+      {% for family in families %}<div class="privati__famiglia" data-famiglia="{{ family.key }}">
+        <h3 class="privati__nome" id="privati-{{ family.key }}">{{ family.label }}</h3>
+        <ul class="privati__voci" role="list" aria-labelledby="privati-{{ family.key }}" data-registro>
+          {% for item in family.items %}<li class="privati__voce" data-categoria="{{ item.key }}">{% if item.url %}<a class="privati__riga privati__riga--link" href="{{ item.url }}">{% svg_icon item.icon "icon privati__icona" %}<span class="privati__etichetta">{{ item.label }}</span>{% svg_icon "arrow" "icon icon--sm icon--flip-rtl privati__vai" %}</a>{% else %}<span class="privati__riga">{% svg_icon item.icon "icon privati__icona" %}<span class="privati__etichetta">{{ item.label }}</span></span>{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="privati__nota">{% translate "Les informations présentées ont un caractère général et ne constituent pas un conseil juridique individuel." %}</p>
+  </div>
+</section>
