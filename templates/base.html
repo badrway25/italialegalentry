@@ -26,6 +26,8 @@ screen's faces cut the French home's first-render task from 350 to 221 ms). A La
 V2, v524-t), Host Grotesk for the Latin runs and the digits, and the wordmark. Two preloads on a Latin page,
 three on an Arabic one (TYPOGRAPHY_V2 §4.7). The hrefs are the files static/css/v5/fonts.css names, so the
 hashed URL of the preload and of the bundle's url() are one request under the manifest storage.
+ILE-7.0: a PUBLIC Latin page preloads one more, the display face its h1 is set in (Plus Jakarta Sans 600, 12 KB) — in
+the public pages' own block below, so the console never asks for it, and never on an Arabic page (Readex Pro there).
 {% endcomment %}
 {% if site.is_rtl %}<link rel="preload" href="{% static 'fonts/v5-readex-pro-var-400-700-arabic.woff2' %}" as="font" type="font/woff2" crossorigin>
 {% endif %}<link rel="preload" href="{% static 'fonts/v5-host-grotesk-var-400-700.woff2' %}" as="font" type="font/woff2" crossorigin>
@@ -39,7 +41,7 @@ Edit the sources, rebuild; tests/frontend/test_css_bundle_is_current.py refuses 
 <link rel="stylesheet" href="{% static 'css/dist/main.css' %}">
 {% comment %}The reading's motion (V5.12 §5; DECISIONS §2 M1–M5): a page-only sheet for the public pages, never in main.css
 (static/css/v5/_reveal.css) and the time-based rise of sections and rows, static/js/src/rise.js (review round 2, M-3: a
-scroll-linked rise finished off-screen). The console's base empties the block: its motion is the console's own partial.{% endcomment %}{% block reveal_sheet %}<link rel="stylesheet" href="{% static 'css/dist/core/reveal.css' %}"><link rel="stylesheet" href="{% static 'css/dist/core/portico.css' %}" media="(min-width: 64rem)"><script type="module" src="{% static 'js/dist/rise.js' %}" fetchpriority="low"></script>{% endblock %}
+scroll-linked rise finished off-screen). The console's base empties the block: its motion is the console's own partial.{% endcomment %}{% block reveal_sheet %}{% if not site.is_rtl %}<link rel="preload" href="{% static 'fonts/v5-jakarta-600.woff2' %}" as="font" type="font/woff2" crossorigin>{% endif %}<link rel="stylesheet" href="{% static 'css/dist/core/reveal.css' %}"><link rel="stylesheet" href="{% static 'css/dist/core/portico.css' %}" media="(min-width: 64rem)"><script type="module" src="{% static 'js/dist/rise.js' %}" fetchpriority="low"></script>{% endblock %}
 <script src="{% static 'js/head.js' %}"></script>
 {% block extra_head %}{% endblock %}
 {% block jsonld %}{% endblock %}

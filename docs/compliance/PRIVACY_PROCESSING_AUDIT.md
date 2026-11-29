@@ -83,7 +83,7 @@ Verified absent:
 | `mfa_trusted` | — | **not set** (`MFA_TRUST_ENABLED` defaults to False) | — | allauth `mfa/app_settings.py` |
 | localStorage `ile.rail` | console rail open or closed | until cleared | never sent | `static/js/rail-pref.js`, `static/js/src/console.js` |
 | sessionStorage `ile.lume` | page-transition mark, read within 5 s then removed | tab | never sent | `static/js/src/head/head.js:44-80` |
-| sessionStorage `ile.hero.discovered` | home hero plays once per tab | tab | never sent | `static/js/src/hero.js` |
+| sessionStorage `ile.hero.discovered` | home hero plays once per tab | tab | never sent | written by `static/js/src/hero.js`, read before the first paint by `static/js/src/head/head.js` (ILE-7.1) |
 | sessionStorage `ile.dismissed.<id>` | dismissed institutional notice | tab | never sent | `static/js/src/home.js` |
 | localStorage `adminTheme` (back office) | staff display theme: `light`, `dark` or `auto` (Alpine `$persist`) | until cleared | never sent | django-unfold `static/unfold/js/app.js:167` |
 | localStorage `sidebarOpen`, `sidebarWidth`, `commandHistory` (back office) | staff UI state and staff search history on the staff device; `commandHistory` holds the text staff typed, which can be a name or an e-mail address (the notice's §3 intro says so) | until cleared | never sent | django-unfold `static/unfold/js/app.js:139-156,395,524-536` |

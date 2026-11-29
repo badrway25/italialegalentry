@@ -112,13 +112,19 @@ def resolve_url(url_name: str, url: str = "") -> str:
 # ---------------------------------------------------------------------------------------------
 # (label, url_name, requires_gate, description, children)
 _FALLBACK_MAIN: tuple = (
+    # ILE-7.0 (the owner's decision of 29 Nov 2026: «Persone → Privati; Imprese → Aziende; Progetto → Chi siamo», the
+    # four languages; no URL changes): the two audiences' names and the project's, and — so that a door's panel is never
+    # one lonely entry while gate G3 is closed — the destination that is public today beside the area itself (the
+    # orientation questionnaire; the businesses' own area beside their needs). The contact page stays the project's
+    # entry alone: listed under a door too, it would light that door on the contact page.
     (
-        _("Personnes"),
+        _("Particuliers"),
         "pathways:index",
         "",
         _("Orientation, parcours réguliers et préparation avant le départ."),
         (
             (_("Votre parcours"), "pathways:index", ""),
+            (_("Questionnaire d’orientation"), "orientation:start", ""),
             (_("Diplômes et titres"), "pathways:diplomas", "phase3_public"),
             (_("Formation"), "pathways:training", "phase3_public"),
             (_("Vivre en Italie"), "living:index", "phase3_public"),
@@ -133,6 +139,7 @@ _FALLBACK_MAIN: tuple = (
         "",
         _("Faites connaître les métiers et les compétences dont votre entreprise a besoin."),
         (
+            (_("Espace Entreprises"), "ecosystem:companies", ""),
             (_("Besoins professionnels"), "enquiries:company_needs", ""),
             (_("Projet pilote"), "ecosystem:pilot", "phase3_public"),
         ),
@@ -144,7 +151,7 @@ _FALLBACK_MAIN: tuple = (
     (_("Forum Vénétie–Maroc"), "forum:index", "", "", ()),
     # D-U3: «Actualités» leaves the top row for the Projet panel, until it has a publishing cadence.
     (
-        _("Projet"),
+        _("À propos"),  # «Chi siamo» — the short French form: the bar is one row with six items from 80 rem
         "pages:project",
         "",
         _("Le projet, son promoteur et son réseau."),
@@ -152,6 +159,7 @@ _FALLBACK_MAIN: tuple = (
             (_("Italy Legal Entry"), "pages:project", ""),
             (_("AGAMI"), "pages:agami", ""),
             (_("Réseau"), "pages:network", ""),
+            (_("Coopération internationale"), "pages:cooperation", ""),
             (_("Actualités"), "news:index", "phase3_public"),
             (_("Contact"), "pages:contact", ""),
         ),
@@ -226,6 +234,8 @@ _SECOND_LINES: dict[tuple[str, str], tuple[str, object]] = {
     ),
     ("", "pages:agami"): ("ui", _("Le promoteur du projet")),  # the AGAMI page's first chapter head
     ("", "pages:network"): ("ui", _("Un projet construit avec les acteurs compétents, chacun dans son rôle.")),
+    # ILE-7.1: the cooperation page's own standfirst (templates/pages/cooperation.html, the model's title)
+    ("", "pages:cooperation"): ("ui", _("Trois dimensions, un même cadre : la mobilité régulière.")),
     ("", "pages:contact"): ("ui", _("Une adresse unique pour toutes les demandes relatives au projet.")),
 }
 _SECOND_LINE_MAX = 160  # cms.MenuItem.description_fr's own limit: a line the back-office could have written

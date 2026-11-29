@@ -1,0 +1,165 @@
+/* ============================================================================================
+   THE CONTACT PAGE — «à qui s'adresse votre demande ?» (ILE-7.1; the owner's mandate of 28 Nov 2026 §20): a partial of
+   pages/css/contatto.css. Markup: templates/pages/partials/_pubblici.html; behaviour: static/js/src/contatto.js.
+   Four audiences as tabs on one bar (a cursor glides under the chosen name on the snappy spring — a transition on two
+   custom properties the script writes; none without script, none under reduced motion: the duration token is zero),
+   one panel at a time. Without script every panel is listed in order. Tokens only; logical properties.
+   ============================================================================================ */
+.pubblici {
+  padding-block: var(--s-8) var(--s-12);
+  border-block-start: 1px solid var(--line-rhythm);
+}
+
+.pubblici__titolo {
+  margin: 0 0 var(--s-6);
+  font-size: var(--t-title-2);
+  line-height: var(--t-title-2-lh);
+  font-weight: var(--w-heading);
+  letter-spacing: var(--track-title-2);
+  color: var(--text-1);
+}
+
+/* the bar: the four names; below 48 rem it scrolls sideways inside its own box (the page never does) */
+.pubblici__barra {
+  position: relative;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-block-end: 1px solid var(--line-rhythm);
+}
+
+.pubblici__schede {
+  display: flex;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pubblici__scheda {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-block-size: 3rem;
+  padding-inline: var(--s-4);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  font-size: var(--t-ui);
+  font-weight: var(--w-control);
+  line-height: var(--t-ui-lh);
+  color: var(--text-2);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--motion-fast) var(--ease-enter), background-color var(--motion-fast) var(--ease-enter);
+}
+
+.pubblici__scheda .icon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.pubblici__scheda:hover { color: var(--text-1); background: var(--surface-hover); }
+.pubblici__scheda[aria-selected="true"] { color: var(--accent-text); }
+
+.pubblici__scheda:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: -2px;
+}
+
+/* the cursor: under the chosen name — its place and its width are the script's (--pubblici-x, --pubblici-w) */
+.pubblici__cursore {
+  --pubblici-x: 0px;
+  --pubblici-w: 0px;
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  inline-size: var(--pubblici-w);
+  block-size: 2px;
+  border-radius: var(--radius-full);
+  background: var(--accent-mark);
+  translate: var(--pubblici-x) 0;
+  transition:
+    translate var(--spring-snappy-duration) var(--spring-snappy),
+    inline-size var(--spring-snappy-duration) var(--spring-snappy);
+}
+
+.pubblici__pannelli { padding-block-start: var(--s-8); }
+
+.pubblici__pannello {
+  display: grid;
+  gap: var(--s-4);
+  max-inline-size: 46rem;
+}
+
+.pubblici__pannello + .pubblici__pannello { margin-block-start: var(--s-10); }
+.pubblici__pannello[hidden] { display: none; }
+.pubblici [data-pubblici-live] .pubblici__pannello + .pubblici__pannello { margin-block-start: 0; }
+
+/* the chosen panel arrives: a short rise (none under reduced motion; the keyboard's change is immediate) */
+.pubblici [data-pubblici-live] .pubblici__pannello:not([hidden]) {
+  animation: pubblici-in var(--motion-emphasized) var(--ease-out-expo) backwards;
+}
+
+html[data-input="key"] .pubblici [data-pubblici-live] .pubblici__pannello:not([hidden]) { animation: none; }
+
+@keyframes pubblici-in {
+  from { opacity: 0; translate: 0 0.75rem; }
+}
+
+.pubblici__nome {
+  margin: 0;
+  font-size: var(--t-band);
+  line-height: var(--t-band-lh);
+  font-weight: var(--w-title);
+  letter-spacing: var(--track-band);
+  color: var(--text-1);
+  text-wrap: balance;
+}
+
+.pubblici__testo {
+  margin: 0;
+  font-size: var(--t-body);
+  line-height: var(--t-body-lh);
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+
+.pubblici__azioni {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-6);
+  margin: var(--s-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pubblici__link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  font-size: var(--t-ui);
+  font-weight: var(--w-control);
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  transition: text-decoration-color var(--motion-fast) var(--ease-enter);
+}
+
+.pubblici__link:hover {
+  color: var(--accent-text-hover);
+  text-decoration-color: currentColor;
+}
+
+.pubblici__nota {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  max-inline-size: 40rem;
+  margin: var(--s-8) 0 0;
+  font-size: var(--t-small);
+  line-height: var(--t-small-lh);
+  color: var(--text-3);
+}
+
+.pubblici__nota .icon { flex: none; margin-block-start: 2px; }

@@ -141,6 +141,7 @@ def test_public_routes_are_registered_for_the_compliance_crawl():
         ("le-projet/", ""),
         ("agami/", ""),
         ("reseau/", ""),
+        ("cooperation-internationale/", ""),  # ILE-7.1 (the owner's mandate of 28 Nov 2026 §17): the cooperation page
         ("contact/", ""),
         ("attention-aux-fraudes/", "phase3_public"),
     }
@@ -155,5 +156,6 @@ def test_url_name_contract():
         assert reverse("pages:project") == "/fr/le-projet/"
         assert reverse("pages:agami") == "/fr/agami/"
         assert reverse("pages:network") == "/fr/reseau/"
+        assert reverse("pages:cooperation") == "/fr/cooperation-internationale/"
         assert reverse("pages:contact") == "/fr/contact/"
         assert reverse("pages:antifraud") == "/fr/attention-aux-fraudes/"

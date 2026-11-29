@@ -69,6 +69,10 @@
     // carries it is parsed. Storage refused: the light plays each time.
     var SURFACES = { passage: ".linea__step--current, .linea__step--done", journey: ".journey:not(.journey--descriptive)" };
     var seen = (sessionStorage.getItem("ile.seen") || "").split(" ").filter(function (token) { return SURFACES.hasOwnProperty(token); });
+    // the home's opening, shown once per tab (the published technical-storage information: «ile.hero.discovered»,
+    // sessionStorage, value «1», written by static/js/src/hero.js once the opening has played): html.is-seen-hero,
+    // set before the first paint, draws the hero at rest (pages/css/hero-brand.css)
+    if (sessionStorage.getItem("ile.hero.discovered")) seen.push("hero");
     seen.forEach(function (token) { root.classList.add("is-seen-" + token); });
     document.addEventListener("DOMContentLoaded", function () {
       var shown = Object.keys(SURFACES).filter(function (token) { return seen.indexOf(token) >= 0 || document.querySelector(SURFACES[token]); });

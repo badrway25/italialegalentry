@@ -565,7 +565,7 @@ msgstr "Glossary"
 #: .\apps\partners\models.py .\apps\portal\models.py
 #: .\templates\errors\base_error.html
 msgid "Entreprises"
-msgstr "Enterprises"
+msgstr "Businesses"
 
 #: .\apps\cms\templatetags\cms_nav.py
 msgid "Besoins professionnels"
@@ -1656,7 +1656,7 @@ msgstr "Stage (the eight prescribed stages come from the locked-text registry)"
 
 #: .\apps\ecosystem\models.py
 msgid "Espace Entreprises (Fase 1)"
-msgstr "Enterprises Area (Phase 1)"
+msgstr "Business Area (Phase 1)"
 
 #: .\apps\ecosystem\models.py
 msgid "Espace Institutions (Fase 3)"
@@ -1857,7 +1857,7 @@ msgstr "Transparency"
 #: .\templates\ecosystem\companies.html
 #: .\templates\enquiries\company_needs.html
 msgid "Espace Entreprises"
-msgstr "Enterprises Area"
+msgstr "Business Area"
 
 #: .\apps\ecosystem\views.py .\apps\enquiries\views.py .\apps\pages\content.py
 #: .\templates\ecosystem\institutions.html
@@ -4427,7 +4427,7 @@ msgid ""
 "Personnes, entreprises, institutions, universités et organismes de "
 "formation : chaque acteur dispose de son espace."
 msgstr ""
-"Individuals, enterprises, institutions, universities and training bodies: "
+"Individuals, businesses, institutions, universities and training bodies: "
 "each stakeholder has its own area."
 
 #: .\apps\pages\content.py
@@ -17189,7 +17189,7 @@ msgstr "Step to come"
 
 #: apps/enquiries/views.py
 msgid "Retour à l’espace Entreprises"
-msgstr "Back to the Enterprises Area"
+msgstr "Back to the Business Area"
 
 #: apps/enquiries/views.py
 msgid "Retour à l’espace Institutions"
@@ -17601,3 +17601,151 @@ msgstr "Every person, a different path."
 #: templates/orientation/start.html
 msgid "Italy Legal Entry développe des outils numériques d’orientation personnalisée, destinés à aider les utilisateurs à comprendre les parcours possibles d’entrée et de séjour en Italie en fonction de leur situation."
 msgstr "Italy Legal Entry is developing digital tools for personalised orientation, designed to help users understand the possible paths of entry and stay in Italy according to their own situation."
+
+#: templates/forum/partials/programme.html
+msgid "La rencontre de lancement"
+msgstr "The launch meeting"
+
+#: templates/forum/partials/programme.html
+msgid "Programme annoncé"
+msgstr "Announced programme"
+
+#: apps/pages/content.py
+msgid "Explorer par objectif"
+msgstr "Explore by goal"
+
+#: apps/pages/content.py
+msgid "Particuliers"
+msgstr "Individuals"
+
+#: apps/pages/content.py
+msgid "Recrutement et mobilité du personnel"
+msgstr "Hiring and staff mobility"
+
+#: apps/pages/imagery.py
+msgid "Une personne assise en ville consulte son téléphone, au soleil."
+msgstr "A person sitting in the city looks at their phone in the sun."
+
+#: apps/pages/imagery.py
+msgid "Plusieurs personnes travaillent autour d’une table, un carnet et un ordinateur devant elles."
+msgstr "Several people work around a table, with a notebook and a computer in front of them."
+
+#: apps/pages/imagery.py
+msgid "Une personne marche dans l’allée d’un atelier textile moderne."
+msgstr "A person walks down the aisle of a modern textile plant."
+
+#: apps/pages/imagery.py
+msgid "Une personne étudie à une table dans une bibliothèque lumineuse."
+msgstr "A person studies at a table in a bright library."
+
+#: apps/pages/imagery.py
+msgid "Deux mains tiennent un téléphone à l’écran vide."
+msgstr "Two hands hold a phone with a blank screen."
+
+#: apps/cms/templatetags/cms_nav.py
+msgid "À propos"
+msgstr "About us"
+
+#: templates/pages/contact.html
+msgid "Organismes et institutions"
+msgstr "Bodies and institutions"
+
+#: templates/pages/contact.html
+msgid "À qui s’adresse votre demande ?"
+msgstr "Who is your request for?"
+
+#: templates/pages/contact.html
+msgid "Vous préparez un projet d’entrée ou de séjour en Italie."
+msgstr "You are preparing a plan to enter or stay in Italy."
+
+#: templates/pages/contact.html
+msgid "Commencez par le questionnaire d’orientation : il indique les voies régulières à explorer. Pour une question sur le projet, écrivez-nous."
+msgstr "Start with the orientation questionnaire: it shows the regular routes to explore. For a question about the project, write to us."
+
+#: templates/pages/contact.html
+msgid "Votre entreprise recrute ou organise la mobilité de son personnel."
+msgstr "Your business is hiring or organising the mobility of its staff."
+
+#: templates/pages/contact.html
+msgid "Avocats, consultants et professionnels habilités."
+msgstr "Lawyers, consultants and qualified professionals."
+
+#: templates/pages/contact.html
+msgid "Pour proposer une collaboration au projet, écrivez-nous en présentant votre activité."
+msgstr "To propose a collaboration with the project, write to us and introduce your practice."
+
+#: templates/pages/contact.html
+msgid "Institutions, universités et organismes de formation."
+msgstr "Institutions, universities and training bodies."
+
+#: templates/pages/contact.html
+msgid "Pour un échange institutionnel ou une proposition de coopération, écrivez-nous."
+msgstr "For an institutional exchange or a cooperation proposal, write to us."
+
+#: templates/pages/contact.html
+msgid "Écrire à cette adresse"
+msgstr "Write to this address"
+
+#: templates/pages/contact.html
+msgid "N’envoyez ni documents ni données sensibles par e-mail : une première prise de contact suffit."
+msgstr "Do not send documents or sensitive data by e-mail: a first contact is enough."
+
+#: templates/pages/cooperation.html
+msgid "Le modèle de coopération"
+msgstr "The cooperation model"
+
+#: templates/pages/cooperation.html
+msgid "Trois dimensions, un même cadre : la mobilité régulière."
+msgstr "Three dimensions, one framework: regular mobility."
+
+#: templates/pages/cooperation.html
+msgid "Coopération professionnelle"
+msgstr "Professional cooperation"
+
+#: templates/pages/cooperation.html
+msgid "Favoriser le dialogue entre professionnels habilités, chacun dans le respect de son cadre juridique."
+msgstr "Fostering dialogue between qualified professionals, each within their own legal framework."
+
+#: templates/pages/cooperation.html
+msgid "Coopération économique"
+msgstr "Economic cooperation"
+
+#: templates/pages/cooperation.html
+msgid "Rapprocher les besoins des entreprises et les parcours de mobilité régulière."
+msgstr "Bringing businesses’ needs and regular mobility pathways closer together."
+
+#: templates/pages/cooperation.html
+msgid "Coopération en matière de formation"
+msgstr "Cooperation in training"
+
+#: templates/pages/cooperation.html
+msgid "Faciliter l’accès à l’information et aux possibilités de formation proposées par des organismes qualifiés."
+msgstr "Easing access to information and to training opportunities offered by qualified bodies."
+
+#: templates/pages/cooperation.html
+msgid "Les lieux de la coopération"
+msgstr "Where the cooperation takes place"
+
+#: templates/pages/cooperation.html
+msgid "Un espace de dialogue institutionnel entre les deux territoires."
+msgstr "A space for institutional dialogue between the two territories."
+
+#: apps/pages/content.py
+msgid "Découvrir la coopération internationale"
+msgstr "Discover the international cooperation"
+
+#: templates/pages/cooperation.html
+msgid "Aucun partenaire, aucune rencontre et aucun accord n’est présenté sans autorisation écrite."
+msgstr "No partner, meeting or agreement is presented without written authorisation."
+
+#: apps/pages/views.py
+msgid "La coopération internationale d’Italy Legal Entry : son modèle, ses dimensions et ses lieux."
+msgstr "Italy Legal Entry’s international cooperation: its model, its dimensions and its places."
+
+#: apps/pages/content.py
+msgid "Le projet pilote Vénétie–Maroc"
+msgstr "The Vénétie–Maroc pilot project"
+
+#: apps/pages/imagery.py
+msgid "Des tours d’habitation contemporaines sous un ciel dégagé, au crépuscule."
+msgstr "Contemporary residential towers under a clear sky at dusk."

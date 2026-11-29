@@ -74,7 +74,7 @@
 | 3 | storage values carry no identifier, stay on the device and are never sent | AUD §3; the scripts set and read them locally only |
 | 3 `ile.rail` | rail open or closed; until cleared; «open»/«closed» | `static/js/rail-pref.js`; `static/js/src/console.js` |
 | 3 `ile.lume` | transition mark, read within 5 s then removed | `static/js/src/head/head.js:44-80` |
-| 3 `ile.hero.discovered` | home opening once per tab; «1» | `static/js/src/hero.js` |
+| 3 `ile.hero.discovered` | home opening once per tab; «1» | `static/js/src/hero.js` (write), `static/js/src/head/head.js` (read) |
 | 3 `ile.dismissed.<id>` | dismissed notice per tab; «1» | `static/js/src/home.js`; `templates/pages/home/_banner.html` |
 | 3 back office | `sidebarOpen`, `sidebarWidth`, `commandHistory` | django-unfold `static/unfold/js/app.js` (installed package) |
 | 4 | browser settings; disabling technical cookies may impair features | ANX cookie section, last paragraph |

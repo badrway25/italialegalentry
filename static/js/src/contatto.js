@@ -36,3 +36,68 @@ for (const button of document.querySelectorAll("[data-copia]")) {
     }, 2000);
   });
 }
+
+/* ---- ILE-7.1 · «à qui s'adresse votre demande ?» — the audiences as tabs (templates/pages/partials/_pubblici.html) ----
+   Progressive enhancement: without this the four panels are listed in order and the names are links to them. With it,
+   the ARIA tabs pattern — roving tabindex, the arrows (mirrored on a right-to-left page), Home and End, activation on
+   focus — one panel at a time, and a cursor under the chosen name: its place and width are written as two custom
+   properties and the sheet moves it on the snappy spring (zero under reduced motion: the token is). The address
+   chooses the first tab when it names a panel (#pubblici-entreprises). No motion is started here: nothing to gate. */
+function initAudiences(root) {
+  const list = root.querySelector("[data-pubblici-tabs]");
+  const tabs = [...root.querySelectorAll("[data-pubblici-tab]")];
+  const panels = tabs.map((tab) => root.querySelector(tab.hash));
+  const cursor = root.querySelector("[data-pubblici-cursor]");
+  if (!list || tabs.length < 2 || panels.includes(null)) return;
+  const rtl = getComputedStyle(root).direction === "rtl";
+  list.setAttribute("role", "tablist");
+  list.setAttribute("aria-labelledby", "contact-audiences-title");
+  tabs.forEach((tab, i) => {
+    tab.parentElement.setAttribute("role", "none");
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", panels[i].id);
+    panels[i].setAttribute("role", "tabpanel");
+    panels[i].setAttribute("tabindex", "0");
+  });
+  list.closest(".pubblici__barra").parentElement.querySelector(".pubblici__pannelli").setAttribute("data-pubblici-live", "");
+
+  const place = (tab) => {
+    if (!cursor) return;
+    const bar = cursor.parentElement.getBoundingClientRect();
+    const box = tab.getBoundingClientRect();
+    const start = rtl ? bar.right - box.right : box.left - bar.left;
+    cursor.style.setProperty("--pubblici-x", `${(rtl ? -1 : 1) * (start + cursor.parentElement.scrollLeft * (rtl ? -1 : 1))}px`);
+    cursor.style.setProperty("--pubblici-w", `${box.width}px`);
+  };
+  const show = (i, focus) => {
+    tabs.forEach((tab, k) => {
+      tab.setAttribute("aria-selected", String(k === i));
+      tab.tabIndex = k === i ? 0 : -1;
+      panels[k].hidden = k !== i;
+    });
+    place(tabs[i]);
+    if (focus) tabs[i].focus();
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", (event) => {
+      event.preventDefault();
+      show(i, true);
+    });
+    tab.addEventListener("keydown", (event) => {
+      const step = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 }[event.key];
+      let next = null;
+      if (step) next = (i + step + tabs.length) % tabs.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = tabs.length - 1;
+      if (next === null) return;
+      event.preventDefault();
+      show(next, true);
+    });
+  });
+  const named = tabs.findIndex((tab) => tab.hash && tab.hash === window.location.hash);
+  show(named >= 0 ? named : 0, false);
+  window.addEventListener("resize", () => place(tabs.find((tab) => tab.getAttribute("aria-selected") === "true") || tabs[0]));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => place(tabs.find((tab) => tab.getAttribute("aria-selected") === "true") || tabs[0]));
+}
+
+document.querySelectorAll("[data-pubblici]").forEach(initAudiences);

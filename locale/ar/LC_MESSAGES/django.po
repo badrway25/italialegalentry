@@ -16865,3 +16865,151 @@ msgstr "لكل شخص مسار مختلف."
 #: templates/orientation/start.html
 msgid "Italy Legal Entry développe des outils numériques d’orientation personnalisée, destinés à aider les utilisateurs à comprendre les parcours possibles d’entrée et de séjour en Italie en fonction de leur situation."
 msgstr "يعمل Italy Legal Entry على تطوير أدوات رقمية للتوجيه الشخصي، تهدف إلى مساعدة المستخدمين على فهم المسارات الممكنة للدخول إلى إيطاليا والإقامة فيها بحسب وضعية كل منهم."
+
+#: templates/forum/partials/programme.html
+msgid "La rencontre de lancement"
+msgstr "لقاء الانطلاق"
+
+#: templates/forum/partials/programme.html
+msgid "Programme annoncé"
+msgstr "البرنامج المعلن"
+
+#: apps/pages/content.py
+msgid "Explorer par objectif"
+msgstr "استكشف حسب هدفك"
+
+#: apps/pages/content.py
+msgid "Particuliers"
+msgstr "الأفراد"
+
+#: apps/pages/content.py
+msgid "Recrutement et mobilité du personnel"
+msgstr "التوظيف وتنقّل العاملين"
+
+#: apps/pages/imagery.py
+msgid "Une personne assise en ville consulte son téléphone, au soleil."
+msgstr "شخص جالس في المدينة يتصفّح هاتفه تحت أشعة الشمس."
+
+#: apps/pages/imagery.py
+msgid "Plusieurs personnes travaillent autour d’une table, un carnet et un ordinateur devant elles."
+msgstr "عدة أشخاص يعملون حول طاولة وأمامهم دفتر وحاسوب."
+
+#: apps/pages/imagery.py
+msgid "Une personne marche dans l’allée d’un atelier textile moderne."
+msgstr "شخص يسير في ممرّ مصنع نسيج حديث."
+
+#: apps/pages/imagery.py
+msgid "Une personne étudie à une table dans une bibliothèque lumineuse."
+msgstr "شخص يدرس على طاولة في مكتبة مضيئة."
+
+#: apps/pages/imagery.py
+msgid "Deux mains tiennent un téléphone à l’écran vide."
+msgstr "يدان تمسكان هاتفاً شاشته فارغة."
+
+#: apps/cms/templatetags/cms_nav.py
+msgid "À propos"
+msgstr "من نحن"
+
+#: templates/pages/contact.html
+msgid "Organismes et institutions"
+msgstr "الهيئات والمؤسسات"
+
+#: templates/pages/contact.html
+msgid "À qui s’adresse votre demande ?"
+msgstr "إلى من تتوجّه بطلبك؟"
+
+#: templates/pages/contact.html
+msgid "Vous préparez un projet d’entrée ou de séjour en Italie."
+msgstr "تُعدّ مشروعاً للدخول إلى إيطاليا أو الإقامة فيها."
+
+#: templates/pages/contact.html
+msgid "Commencez par le questionnaire d’orientation : il indique les voies régulières à explorer. Pour une question sur le projet, écrivez-nous."
+msgstr "ابدأ باستبيان التوجيه: يبيّن المسارات النظامية الممكن استكشافها. ولأي سؤال عن المشروع، راسلنا."
+
+#: templates/pages/contact.html
+msgid "Votre entreprise recrute ou organise la mobilité de son personnel."
+msgstr "شركتك توظّف أو تنظّم تنقّل موظفيها."
+
+#: templates/pages/contact.html
+msgid "Avocats, consultants et professionnels habilités."
+msgstr "المحامون والمستشارون والمهنيون المؤهَّلون."
+
+#: templates/pages/contact.html
+msgid "Pour proposer une collaboration au projet, écrivez-nous en présentant votre activité."
+msgstr "لاقتراح تعاون مع المشروع، راسلنا مع تقديم نشاطك."
+
+#: templates/pages/contact.html
+msgid "Institutions, universités et organismes de formation."
+msgstr "المؤسسات والجامعات وهيئات التكوين."
+
+#: templates/pages/contact.html
+msgid "Pour un échange institutionnel ou une proposition de coopération, écrivez-nous."
+msgstr "لتبادل مؤسسي أو لاقتراح تعاون، راسلنا."
+
+#: templates/pages/contact.html
+msgid "Écrire à cette adresse"
+msgstr "راسل هذا العنوان"
+
+#: templates/pages/contact.html
+msgid "N’envoyez ni documents ni données sensibles par e-mail : une première prise de contact suffit."
+msgstr "لا ترسل وثائق ولا بيانات حساسة عبر البريد الإلكتروني: يكفي اتصال أول."
+
+#: templates/pages/cooperation.html
+msgid "Le modèle de coopération"
+msgstr "نموذج التعاون"
+
+#: templates/pages/cooperation.html
+msgid "Trois dimensions, un même cadre : la mobilité régulière."
+msgstr "ثلاثة أبعاد وإطار واحد: التنقّل النظامي."
+
+#: templates/pages/cooperation.html
+msgid "Coopération professionnelle"
+msgstr "التعاون المهني"
+
+#: templates/pages/cooperation.html
+msgid "Favoriser le dialogue entre professionnels habilités, chacun dans le respect de son cadre juridique."
+msgstr "تعزيز الحوار بين المهنيين المؤهَّلين، كلٌّ في إطاره القانوني."
+
+#: templates/pages/cooperation.html
+msgid "Coopération économique"
+msgstr "التعاون الاقتصادي"
+
+#: templates/pages/cooperation.html
+msgid "Rapprocher les besoins des entreprises et les parcours de mobilité régulière."
+msgstr "التقريب بين احتياجات الشركات ومسارات التنقّل النظامي."
+
+#: templates/pages/cooperation.html
+msgid "Coopération en matière de formation"
+msgstr "التعاون في مجال التكوين"
+
+#: templates/pages/cooperation.html
+msgid "Faciliter l’accès à l’information et aux possibilités de formation proposées par des organismes qualifiés."
+msgstr "تيسير الوصول إلى المعلومات وفرص التكوين التي تقدّمها هيئات مؤهَّلة."
+
+#: templates/pages/cooperation.html
+msgid "Les lieux de la coopération"
+msgstr "فضاءات التعاون"
+
+#: templates/pages/cooperation.html
+msgid "Un espace de dialogue institutionnel entre les deux territoires."
+msgstr "فضاء للحوار المؤسسي بين الإقليمين."
+
+#: apps/pages/content.py
+msgid "Découvrir la coopération internationale"
+msgstr "اكتشف التعاون الدولي"
+
+#: templates/pages/cooperation.html
+msgid "Aucun partenaire, aucune rencontre et aucun accord n’est présenté sans autorisation écrite."
+msgstr "لا يُعرض أي شريك أو لقاء أو اتفاق من دون إذن كتابي."
+
+#: apps/pages/views.py
+msgid "La coopération internationale d’Italy Legal Entry : son modèle, ses dimensions et ses lieux."
+msgstr "التعاون الدولي لـ Italy Legal Entry: نموذجه وأبعاده وفضاءاته."
+
+#: apps/pages/content.py
+msgid "Le projet pilote Vénétie–Maroc"
+msgstr "المشروع التجريبي Vénétie–Maroc"
+
+#: apps/pages/imagery.py
+msgid "Des tours d’habitation contemporaines sous un ciel dégagé, au crépuscule."
+msgstr "أبراج سكنية معاصرة تحت سماء صافية عند الغسق."

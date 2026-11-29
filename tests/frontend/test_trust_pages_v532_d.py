@@ -39,9 +39,11 @@ STATIC = ROOT / "static"
 
 #: the lane's new bundles: dist file → ceiling in bytes (gzip -9), measured on 12 Nov 2026 and rounded up (≤ + 3 %)
 NEW_BUNDLES = {
-    "css/dist/pages/css/contatto.css": 1_870,  # measured 1 854 — «lo sportello» + the trail's rules copied from _pagina
+    # ILE-7.1 (the owner's mandate of 28 Nov 2026 §20): + the contacts by audience (_pubblici.css) — was 1 870
+    "css/dist/pages/css/contatto.css": 2_540,  # measured 2 475 — «lo sportello», the trail's rules, the four audiences
     "css/dist/forum/pubblico.css": 5_680,  # measured 5 540 — the public Forum's own sheet (pagina, interior, sezioni, page)
-    "js/dist/contatto.js": 418,  # measured 406 — the address's copy action
+    # ILE-7.1: + the audiences' tabs (the ARIA pattern, the cursor) — was 418
+    "js/dist/contatto.js": 1_130,  # measured 1 097 — the address's copy action, the four audiences' tabs
 }
 STYLESHEET = re.compile(r'<link rel="stylesheet" href="/static/(css/dist/[^"?]+\.css)[^"]*"')
 SCRIPT = re.compile(r'<script type="module" src="/static/(js/dist/[^"?]+\.js)[^"]*"')
@@ -86,7 +88,7 @@ def test_the_lane_s_new_bundles_hold_their_measured_ceilings():
     main_css = (STATIC / "css" / "main.css").read_text(encoding="utf-8")
     assert "_contatto-v532.css" not in main_css and "_forum-pubblico.css" not in main_css
     entry = (ROOT / "apps" / "pages" / "static" / "pages" / "css" / "contatto.css").read_text(encoding="utf-8")
-    assert re.findall(r'@import url\("([^"]+)"\);', entry) == ["_contatto-v532.css"]
+    assert re.findall(r'@import url\("([^"]+)"\);', entry) == ["_contatto-v532.css", "_pubblici.css"]
     public = (ROOT / "apps" / "forum" / "static" / "forum" / "pubblico.css").read_text(encoding="utf-8")
     assert "_forum.css" not in public, "the platform's sheet (lane E's) is never pulled into the public one"
 

@@ -16,7 +16,12 @@
  * a 0 s transition never fires its event, so a script waiting on one would hang exactly under reduced
  * motion. `settled()` waits on the animations really running, and gives up after a timeout.
  *
- * THE PLATFORM, NO LIBRARY (W4-B; plan §1.5 «Engine», §2.3): the Web Animations API through `play()`,
+ * THE ENGINE (ILE-7.0): Motion (motion.dev) is back for the public pages' richer motion — in its OWN module,
+ * static/js/src/moto/engine.js, which imports the library and asks this gate before anything moves. It is not imported
+ * here: measured with esbuild, the library's modules cannot be split from the module that imports them, so here they
+ * would ride in the chunk every entry loads (+10.7 KB gzip on every page, the console included).
+ *
+ * THE PLATFORM STILL FIRST (W4-B; plan §1.5 «Engine», §2.3): the Web Animations API through `play()`,
  * CSS transitions on the tokens, an IntersectionObserver where something must wait to be seen, and a
  * stagger written as a computed delay (`i * durationToken("--motion-stagger")`). Motion (motion.dev),
  * re-exported here until its last callers — shell.js's reveal, «Ma situation»'s question — moved off it,

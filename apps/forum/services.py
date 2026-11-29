@@ -236,6 +236,7 @@ def page_context(request, event: ForumEvent | None) -> dict:
             {
                 "mode": ForumMode.EVENT,
                 "is_permanent": False,
+                "event_is_past": False,
                 "registration_open": False,
                 "page_title": locked_content.text("p2.forum.header.title", lang),
                 "meta_description": locked_content.text("p2.forum.header.subtitle", lang),
@@ -244,6 +245,13 @@ def page_context(request, event: ForumEvent | None) -> dict:
         return ctx
     mode = event.effective_mode(now)
     is_permanent = mode == ForumMode.PERMANENT
+    # ILE-6.4 (the owner's decision of 29 Nov 2026: «an event of 2 October 2026 must not be presented as future»): while
+    # gate G4 is closed, an edition whose end has passed is no longer announced — the page presents the Forum as the
+    # permanent space the prescribed texts describe, the launch meeting as a past fact (its date, its place and its
+    # patronage in the hero's card, its ANNOUNCED programme: what was announced, never what was said), and the next
+    # appointments an editor has published. No registration, no «are expected», no announced speaker, no event markup.
+    # Gate G4 is not opened by this: outcomes, interventions, media, documents, agreements and partners stay its own.
+    event_is_past = not is_permanent and event.has_ended(now)
     event_title = event.locked_text("header.title", lang)
     permanent_title = _(PERMANENT_TITLE)
     # the name stays in French where the translators have not given it yet (B2): the page then says which language
@@ -253,6 +261,7 @@ def page_context(request, event: ForumEvent | None) -> dict:
         {
             "mode": mode,
             "is_permanent": is_permanent,
+            "event_is_past": event_is_past,
             "permanent_title": permanent_title,
             "permanent_title_lang": permanent_title_lang,
             "page_title": permanent_title if is_permanent else event_title,
@@ -264,11 +273,13 @@ def page_context(request, event: ForumEvent | None) -> dict:
             "speakers": public_speakers(event, lang),
             "patron_partners": public_partners(event, PartnerKind.PATRON),
             "hero_image_alt": event.hero_image.alt(lang) if event.hero_image_id else "",
-            "jsonld": "" if is_permanent else jsonld_event(event, request),
+            "jsonld": "" if is_permanent or event_is_past else jsonld_event(event, request),
         }
     )
     if is_permanent:
         ctx.update(permanent_sections(event, now))
+    elif event_is_past:
+        ctx["next_events"] = list(event.next_events.live(now))
     return ctx
 
 

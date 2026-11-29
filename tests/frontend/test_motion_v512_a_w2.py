@@ -93,6 +93,10 @@ def test_the_reading_is_a_page_only_sheet_linked_on_public_pages_only():
     assert '@import url("../css/v5/_reveal.css");' in _read(REVEAL_ENTRY)
     base = _read(BASE)
     # V5.15 round 1 (DL54-170): the public block also links the desktop's mega panel, with media="(min-width: 64rem)"
+    # ILE-7.0: the block opens on the display face's preload (Latin public pages; the console empties the block)
+    preload = "{% if not site.is_rtl %}<link rel=\"preload\" href=\"{% static 'fonts/v5-jakarta-600.woff2' %}\" as=\"font\" type=\"font/woff2\" crossorigin>{% endif %}"
+    assert "{% block reveal_sheet %}" + preload + "<link rel=\"stylesheet\"" in base
+    base = base.replace(preload, "", 1)
     assert "{% block reveal_sheet %}<link rel=\"stylesheet\" href=\"{% static 'css/dist/core/reveal.css' %}\"><link rel=\"stylesheet\" href=\"{% static 'css/dist/core/portico.css' %}\" media=\"(min-width: 64rem)\"><script type=\"module\" src=\"{% static 'js/dist/rise.js' %}\" fetchpriority=\"low\"></script>{% endblock %}" in base
     assert base.index("css/dist/main.css") < base.index("css/dist/core/reveal.css"), "after main.css"
     assert "{% block reveal_sheet %}{% endblock %}" in _read(BASE_PORTAL), "the console's motion is its own partial"
@@ -113,7 +117,7 @@ def test_the_budgets_hold():
     # V5.20: ratchet restored by dead-rule removal (v520-css, 30 October 2026: the declarations a later layer of the
     # same context re-declares and the custom properties nothing reads left the token layers; the shim shrank) — 33 530
     # → 32 657 B → 32 105 B (CLOSING, V5.29 09:41 item 2: the headroom under the hard 32 716), the measure; the veil stays in the shared sheet
-    assert _gz(DIST / "main.css") <= 32_105, "main.css gzip ≤ 32 105 B (V5.20: ratchet restored by dead-rule removal)"
+    assert _gz(DIST / "main.css") <= 32_452, "main.css gzip ≤ 32 452 B (V5.20: ratchet restored by dead-rule removal)"  # RESTATED ILE-7.1: at the measure (the bar's six-item band), was 32 430 (ILE-7.0), 32 105
     assert _gz(DIST / "core" / "reveal.css") <= 6 * 1024, "a page-only sheet ≤ 6 KB gzip"
     # V5.29 («layout & brand refinement» §3, the owner's 6 Nov 2026): the lock-up's key turns once at the brand's reveal
     # and on its hover or focus. The brand steward re-recorded shell.js at 4 866 B for its WAAPI turn; the owner's

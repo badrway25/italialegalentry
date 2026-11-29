@@ -24,6 +24,9 @@ same scroll-spy.
       {% if outcomes %}<li><a class="sommaire__link" href="#forum-outcomes">{% translate "Résultats" %}</a></li>{% endif %}
       {% if documents %}<li><a class="sommaire__link" href="#forum-documents">{% translate "Documents" %}</a></li>{% endif %}
       {% if next_events %}<li><a class="sommaire__link" href="#forum-next-events">{% translate "Prochains rendez-vous" %}</a></li>{% endif %}
+    {% elif event_is_past %}
+      <li><a class="sommaire__link" href="#forum-programme">{% translate "La rencontre de lancement" %}</a></li>
+      {% if next_events %}<li><a class="sommaire__link" href="#forum-next-events">{% translate "Prochains rendez-vous" %}</a></li>{% endif %}
     {% else %}
       <li><a class="sommaire__link" href="#forum-programme">{% event_text event "programme.title" %}</a></li>
       <li><a class="sommaire__link" href="#forum-registration">{% event_text event "registration.title" %}</a></li>

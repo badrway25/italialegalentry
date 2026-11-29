@@ -265,7 +265,14 @@ def test_the_home_total_holds_the_letter_with_the_material_in_it():
     assert total <= 61_440, total
     assert _gz(DIST / "pages" / "css" / "pages.css") <= 12_288
     assert _gz(DIST / "pages" / "css" / "hero.css") <= 11_264
-    assert _gz(ROOT / "static" / "js" / "dist" / "home.js") <= 8_192
+    # RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026: «choose one main animation engine», new free
+    # frontend dependencies authorised): home.js is no longer «unchanged ≤ 8 192» — it now carries the Motion engine
+    # (static/js/src/moto/engine.js: animate, inView, scroll, spring, stagger; 9.2 KB gzip, esbuild) and the new
+    # hero; no other entry and no shared chunk carries the library (tests/frontend/test_frontend_bundle_is_current.py).
+    # The ceiling is recorded at its measure, only down. ILE-7.1: + 38 B, measured 10 824 — the hero writes the one key
+    # the published technical-storage information names («ile.hero.discovered»: the opening once per tab;
+    # test_hero_once_per_tab_v71.py); a deliberate addition, recorded at its measure again.
+    assert _gz(ROOT / "static" / "js" / "dist" / "home.js") <= 10_824
     source = PAGES.read_text(encoding="utf-8")
     imports = re.findall(r'@import url\("\.\./\.\./css/v5/(_[a-z0-9-]+)\.css"\);', source)
     assert imports.index("_sezioni") < imports.index("_materia") < imports.index("_casa"), imports

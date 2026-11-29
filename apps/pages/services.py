@@ -490,7 +490,7 @@ def hero_brand(lang: str, legend: list[dict], phase3: bool = False) -> dict[str,
             words = {"gloss": said["text"], "gloss_lang": said.get("text_lang", "")}
         else:
             words = {"gloss": editorial(gloss, lang), "gloss_lang": ""}
-        doors.append({"key": key, "photo": photo, **words, **cta})
+        doors.append({"key": key, "photo": photo, "icon": DOOR_ICONS.get(key, "arrow"), **words, **cta})
     links = [cta for label, url_name in source["links"] if (cta := _cta(label, url_name, lang))]
     return {
         "promise": editorial(source["promise_fr"], lang),
@@ -500,7 +500,26 @@ def hero_brand(lang: str, legend: list[dict], phase3: bool = False) -> dict[str,
         "links": links,
         "partners": [entry for entry in legend if entry["actor"] in ("institution", "university") and entry.get("url")],
         "partners_label": editorial(source["partners_fr"], lang),
+        "finder": hero_finder(lang),
     }
+
+
+#: the two accesses' glyphs (core.icons): the individual, the business
+DOOR_ICONS = {"person": "person", "company": "building"}
+
+
+def hero_finder(lang: str) -> dict[str, Any] | None:
+    """ILE-7.0 — the hero's explorer (content.HERO_FINDER): each row is a link to the section of a public page that
+    answers for it. A row whose page is closed, or whose words the catalogue cannot show, is left out; with fewer than
+    two rows the explorer is not drawn at all — it never shows a destination that does not exist."""
+    source = content.HERO_FINDER
+    rows = []
+    for label, tag, url_name, fragment, icon in source["rows"]:
+        url, text = public_url(url_name), _say(label, lang)
+        if url and text:
+            rows.append({"label": text, "tag": _say(tag, lang), "url": f"{url}#{fragment}", "icon": icon})
+    title = _say(source["title_fr"], lang)
+    return {"title": title, "rows": rows} if title and len(rows) >= 2 else None
 
 
 # ---- 2b. The stage of the hero (design V4, docs/design-v4/CREATIVE_DIRECTION.md §4) ----------
@@ -1431,6 +1450,7 @@ INSTITUTIONAL_NAV: tuple[tuple[str, Any, str], ...] = (
     ("pages:project", _("Le projet"), ""),
     ("pages:agami", _("AGAMI, le promoteur"), ""),
     ("pages:network", _("Le réseau"), ""),
+    ("pages:cooperation", _("Coopération internationale"), ""),
     ("pages:contact", _("Contact"), ""),
     ("pages:antifraud", _("Attention aux fraudes"), "phase3_public"),
 )

@@ -3,7 +3,7 @@ from django.urls import reverse
 
 from core import gates
 
-ALWAYS_PUBLIC = ("pages:home", "pages:project", "pages:agami", "pages:network", "pages:contact")
+ALWAYS_PUBLIC = ("pages:home", "pages:project", "pages:agami", "pages:network", "pages:cooperation", "pages:contact")
 PHASE3_ONLY = ("pages:antifraud",)
 
 

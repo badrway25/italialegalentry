@@ -196,7 +196,10 @@ def test_script_is_cookie_free_and_network_free(path):
     assert "localStorage" not in code
     for network in ("fetch(", "XMLHttpRequest", "sendBeacon", "WebSocket", "import("):
         assert network not in code, network
-    assert "sessionStorage" in code  # tab-scoped, never sent to the server
+    # ILE-7.1 restores the rule as it stood before ILE-7.0 (which had restated it to «the new hero keeps no state»):
+    # the published technical-storage information names «ile.hero.discovered» — the opening is shown once per tab —
+    # so the hero writes that one key again (apps/pages/tests/test_hero_once_per_tab_v71.py); tab-scoped, never sent
+    assert "sessionStorage" in code and "indexedDB" not in code  # tab-scoped, never sent to the server
     assert not re.search(r"https?://", js)
     assert scan(js) == []
 

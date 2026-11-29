@@ -177,7 +177,10 @@ def test_every_line_height_is_a_multiple_of_four():
 
 #: TYPOGRAPHY_V2 §4.2 (approved: V5.24 §11–§14, FINAL_DELIVERY_V2 R1): the four fluid steps — the display line and the
 #: three title steps; every other step is fixed.
-FLUID_STEPS = ["--t-band", "--t-display", "--t-title-1", "--t-title-2"]
+#: RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026: a contemporary display face and a larger hero):
+#: the home's hero gets ONE more fluid step, --t-hero (clamp(2.75rem, 1.55rem + 4.9vw, 5.25rem) in tokens.css, read by
+#: hero-brand.css only); the prose steps below stay fixed at every width, and every other step is still fixed.
+FLUID_STEPS = ["--t-band", "--t-display", "--t-hero", "--t-title-1", "--t-title-2"]
 #: the prose: running text, the same size and line at every width
 PROSE_STEPS = ("--t-prose-size", "--t-prose-lh", "--t-body", "--t-body-lh")
 

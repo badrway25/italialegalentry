@@ -156,7 +156,12 @@ def _console(browser, live_server, user, path, lang="fr", width=1440, height=900
     return context, page, errors
 
 
-def test_the_home_loads_no_motion_library_and_its_script_fits_the_budget(browser, live_server, seeded):
+def test_the_home_alone_carries_the_motion_library_and_its_script_fits_the_budget(browser, live_server, seeded):
+    """RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026, §5, §6 and §8: a motion engine is authorised
+    where it adds value). Was «the home loads no motion library» — W4-B had removed Motion because nothing called it any
+    more. Now the engine is back for the hero's hand (the explorer's plate, the statement's words), in the home's OWN
+    bundle only — static/js/src/moto/engine.js is imported by hero.js alone — and no script that every page loads (the
+    shell, main, head, rise, the shared chunks) carries it. The 45 KB budget and the eight requests hold as they were."""
     context = browser.new_context(viewport={"width": 1440, "height": 900})
     scripts = []
     try:
@@ -166,9 +171,12 @@ def test_the_home_loads_no_motion_library_and_its_script_fits_the_budget(browser
         bodies = {r.url.rsplit("/", 1)[-1]: r.body() for r in scripts if r.ok}
         assert {"shell.js", "home.js", "main.js", "head.js"} <= set(bodies), sorted(bodies)
         assert "nav.js" not in bodies and "hero.js" not in bodies, "inlined into their importers, no stub of their own"
-        for name, body in bodies.items():
-            text = body.decode("utf-8", "replace")
-            assert not [s for s in MOTION_SIGNATURES if s in text], f"{name} carries the Motion library"
+        carriers = sorted(
+            name
+            for name, body in bodies.items()
+            if [s for s in MOTION_SIGNATURES if s in body.decode("utf-8", "replace")]
+        )
+        assert carriers == ["home.js"], f"the Motion library is the home's bundle's alone: {carriers}"
         weight = sum(len(gzip.compress(body, 9)) for body in bodies.values())
         assert weight <= 46080, f"the home's script is {weight} B gzip, over plan §2.6's 45 KB"
         assert len(scripts) <= 8, f"{len(scripts)} script requests, over the before set's eight: {sorted(bodies)}"

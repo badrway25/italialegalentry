@@ -25,14 +25,7 @@
   color: var(--text-1);
   text-wrap: balance;
 }
-.privati__titolo::before {   /* the rule that opens a statement, as on the home's stage */
-  content: "";
-  display: block;
-  inline-size: 3rem;
-  block-size: 1px;
-  margin-block-end: var(--s-5);
-  background: var(--he-bronze);
-}
+/* (ILE-7.0: no opening rule before a statement) */
 
 .privati__testo {
   margin: 0;
@@ -89,15 +82,11 @@
 
 /* the glyph is a medallion, as the values of «Chi siamo»: a bronze ring on the raised paper (ILE-DESIGN, the home
    hero's language); the SVG itself carries the ring, so the markup stays one glyph and one name */
-.privati__icona {
+.privati__icona {   /* ILE-7.0: the glyph bare, in the accent ink — no medallion, no ring */
   box-sizing: border-box;
-  inline-size: 2.75rem;
-  block-size: 2.75rem;
-  padding: 0.625rem;
-  border: 1px solid var(--he-bronze);
-  border-radius: var(--radius-full);
-  background: var(--surface-raised);
-  color: var(--text-1);
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  color: var(--accent-text);
 }
 
 .privati__etichetta {
@@ -159,7 +148,7 @@
   display: block;
   inline-size: 3rem;
   margin-block-end: var(--s-4);
-  border-block-start: 2px solid var(--he-bronze);
+  border-block-start: 1px solid var(--line-structure);
 }
 
 @media (min-width: 48rem) {

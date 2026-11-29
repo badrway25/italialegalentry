@@ -25,10 +25,12 @@ EXPECTED = {
         "skip": "Vai al contenuto principale",
         "nav_label": "Navigazione principale",
         "menu_button": "Menu",
+        # RESTATED for ILE-7.0 (the owner's decision of 29 Nov 2026 on the navigation words: «Persone → Privati; Imprese →
+        # Aziende; Progetto → Chi siamo», the four languages): the three doors of the bar in the page's language
         "nav": [
-            "Persone",
-            "Imprese",
-            "Progetto",
+            "Privati",
+            "Aziende",
+            "Chi siamo",
             "Il proprio percorso",
             "Fabbisogni professionali",
             "Rete",
@@ -54,7 +56,8 @@ EXPECTED = {
         "skip": "Skip to main content",
         "nav_label": "Main navigation",
         "menu_button": "Menu",
-        "nav": ["Individuals", "Enterprises", "Project", "Your pathway", "Professional needs", "Network", "Contact"],
+        # RESTATED for ILE-7.0 (the owner's decision of 29 Nov 2026): Businesses, About us
+        "nav": ["Individuals", "Businesses", "About us", "Your pathway", "Professional needs", "Network", "Contact"],
         "forum": "Forum Vénétie–Maroc",
         "footer_headings": ["Legal information", "Navigation", "The project"],
         "footer_links": ["Legal notice", "Privacy Policy", "Cookie Policy", "Terms of use", "Disclaimer"],
@@ -75,7 +78,8 @@ EXPECTED = {
         "skip": "الانتقال إلى المحتوى الرئيسي",
         "nav_label": "التنقل الرئيسي",
         "menu_button": "القائمة",
-        "nav": ["الأفراد", "الشركات", "المشروع", "مساركم", "الاحتياجات المهنية", "الشبكة", "اتصل بنا"],
+        # RESTATED for ILE-7.0 (the owner's decision of 29 Nov 2026): «من نحن» for the project's door
+        "nav": ["الأفراد", "الشركات", "من نحن", "مساركم", "الاحتياجات المهنية", "الشبكة", "اتصل بنا"],
         "forum": "منتدى Vénétie–Maroc",
         "footer_headings": ["المعلومات القانونية", "التنقل", "المشروع"],
         "footer_links": ["الإشعارات القانونية", "Privacy Policy", "Cookie Policy", "شروط الاستخدام", "تنبيه"],
@@ -97,8 +101,12 @@ EXPECTED = {
 #: French interface strings that must never be visible in the Arabic header / footer.
 FRENCH_UI = [
     "Personnes",
+    "Particuliers",  # ILE-7.0: the door's new French name (the owner's decision of 29 Nov 2026) is never seen in Arabic either
     "Entreprises",
     "Projet",
+    "À propos",
+    "Questionnaire d’orientation",
+    "Espace Entreprises",
     "Votre parcours",
     "Besoins professionnels",
     "Réseau",

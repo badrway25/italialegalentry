@@ -521,7 +521,7 @@ msgstr "redirect"
 #: .\apps\cms\templatetags\cms_nav.py .\apps\pages\content.py
 #: .\apps\portal\models.py .\templates\errors\base_error.html
 msgid "Personnes"
-msgstr "Persone"
+msgstr "Privati"
 
 #: .\apps\cms\templatetags\cms_nav.py
 msgid "Orientation, parcours réguliers et préparation avant le départ."
@@ -567,7 +567,7 @@ msgstr "Glossario"
 #: .\apps\partners\models.py .\apps\portal\models.py
 #: .\templates\errors\base_error.html
 msgid "Entreprises"
-msgstr "Imprese"
+msgstr "Aziende"
 
 #: .\apps\cms\templatetags\cms_nav.py
 msgid "Besoins professionnels"
@@ -1668,7 +1668,7 @@ msgstr ""
 
 #: .\apps\ecosystem\models.py
 msgid "Espace Entreprises (Fase 1)"
-msgstr "Area Imprese (Fase 1)"
+msgstr "Area aziende (Fase 1)"
 
 #: .\apps\ecosystem\models.py
 msgid "Espace Institutions (Fase 3)"
@@ -1873,7 +1873,7 @@ msgstr "Trasparenza"
 #: .\templates\ecosystem\companies.html
 #: .\templates\enquiries\company_needs.html
 msgid "Espace Entreprises"
-msgstr "Area Imprese"
+msgstr "Area aziende"
 
 #: .\apps\ecosystem\views.py .\apps\enquiries\views.py .\apps\pages\content.py
 #: .\templates\ecosystem\institutions.html
@@ -4462,7 +4462,7 @@ msgid ""
 "Personnes, entreprises, institutions, universités et organismes de "
 "formation : chaque acteur dispose de son espace."
 msgstr ""
-"Persone, imprese, istituzioni, università e organismi di formazione: ogni "
+"Privati, aziende, istituzioni, università e organismi di formazione: ogni "
 "soggetto dispone di un proprio spazio."
 
 #: .\apps\pages\content.py
@@ -4644,7 +4644,7 @@ msgstr ""
 #: .\templates\pathways\index.html .\templates\pathways\index_interim.html
 #: .\templates\pathways\training.html
 msgid "Espace Personnes"
-msgstr "Area Persone"
+msgstr "Area privati"
 
 #: .\apps\pages\content.py
 msgid ""
@@ -4838,7 +4838,7 @@ msgstr ""
 
 #: .\apps\pages\services.py
 msgid "Entreprises : signaler vos besoins professionnels"
-msgstr "Imprese: segnalare i fabbisogni professionali"
+msgstr "Aziende: segnalare i fabbisogni professionali"
 
 #: .\apps\pages\services.py
 msgid "Institutions : proposer une collaboration"
@@ -6363,7 +6363,7 @@ msgid ""
 "Entreprises : signalez vos besoins professionnels. Institutions : proposez "
 "une collaboration."
 msgstr ""
-"Imprese: segnalare i fabbisogni professionali. Istituzioni: proporre una "
+"Aziende: segnalare i fabbisogni professionali. Istituzioni: proporre una "
 "collaborazione."
 
 #: .\templates\ecosystem\universities.html
@@ -6380,7 +6380,7 @@ msgstr "Formazione: prima della partenza e dopo l’arrivo"
 
 #: .\templates\ecosystem\universities.html
 msgid "Deux temps d’un même parcours, dans l’Espace Personnes."
-msgstr "Due momenti di uno stesso percorso, nell’Area Persone."
+msgstr "Due momenti di uno stesso percorso, nell’Area privati."
 
 #: .\templates\enquiries\collaboration_proposal.html
 msgid ""
@@ -7206,7 +7206,7 @@ msgid ""
 msgstr ""
 "È stato indicato un interesse per la formazione prima della partenza. Questi "
 "percorsi di preparazione (professionali, linguistici, civici) sono "
-"presentati nell’Area Persone."
+"presentati nell’Area privati."
 
 #: .\templates\orientation\result.html
 msgid "En savoir plus sur la formation avant le départ"
@@ -7376,7 +7376,7 @@ msgstr "Questionario non disponibile"
 
 #: .\templates\orientation\start.html
 msgid "Découvrir les parcours réguliers présentés dans l’Espace Personnes"
-msgstr "Scopri i percorsi regolari presentati nell’Area Persone"
+msgstr "Scopri i percorsi regolari presentati nell’Area privati"
 
 #: .\templates\orientation\step.html
 msgid "Questionnaire d’orientation — pré-évaluation à caractère informatif."
@@ -7429,7 +7429,7 @@ msgstr "Informarsi sulle vie regolari"
 
 #: .\templates\pages\antifraud.html
 msgid "Espace Personnes : les parcours réguliers"
-msgstr "Area Persone: i percorsi regolari"
+msgstr "Area privati: i percorsi regolari"
 
 #: .\templates\pages\antifraud.html
 msgid "Glossaire des termes officiels"
@@ -7507,11 +7507,11 @@ msgid ""
 "l’Espace Personnes."
 msgstr ""
 "Le schede dettagliate dei percorsi saranno pubblicate progressivamente "
-"nell’Area Persone."
+"nell’Area privati."
 
 #: .\templates\pages\home\_pathways.html
 msgid "Voir l’Espace Personnes"
-msgstr "Vedi l’Area Persone"
+msgstr "Vedi l’Area privati"
 
 #: .\templates\pages\home\_pilot.html
 msgid "Séquence du projet pilote"
@@ -7647,7 +7647,7 @@ msgstr "Il questionario di orientamento sarà disponibile prossimamente."
 
 #: .\templates\pathways\_side_links.html
 msgid "Dans l’Espace Personnes"
-msgstr "Nell’Area Persone"
+msgstr "Nell’Area privati"
 
 #: .\templates\pathways\_side_links.html
 msgid "avant le départ et après l’arrivée"
@@ -7739,7 +7739,7 @@ msgstr "Come funziona"
 
 #: .\templates\pathways\index_interim.html
 msgid "Espace Personnes d’Italy Legal Entry™ :"
-msgstr "Area Persone di Italy Legal Entry™:"
+msgstr "Area privati di Italy Legal Entry™:"
 
 #: .\templates\pathways\index_interim.html
 msgid "Italy Legal Entry™ pour les personnes"
@@ -10112,7 +10112,7 @@ msgstr "Si spegne da sé il 2 ottobre tramite la finestra di attivazione. Un ban
 
 #: .\apps\core\phases.py
 msgid "Spazio Persone, elenco dei percorsi, questionario di orientamento, pagina Progetto pilota, FAQ, glossario, Vivere in Italia."
-msgstr "Spazio Persone, elenco dei percorsi, questionario di orientamento, pagina Progetto pilota, FAQ, glossario, Vivere in Italia."
+msgstr "Area privati, elenco dei percorsi, questionario di orientamento, pagina Progetto pilota, FAQ, glossario, Vivere in Italia."
 
 #: .\apps\core\phases.py
 msgid "Un form raccoglie dati personali. Aprirlo prima delle pagine legali significa raccoglierli senza informativa, che è esattamente ciò che il gate impedisce."
@@ -16528,7 +16528,7 @@ msgstr "Fase a venire"
 
 #: apps/enquiries/views.py
 msgid "Retour à l’espace Entreprises"
-msgstr "Torna all’Area Imprese"
+msgstr "Torna all’Area aziende"
 
 #: apps/enquiries/views.py
 msgid "Retour à l’espace Institutions"
@@ -16923,7 +16923,7 @@ msgstr "Attraverso Italy Legal Entry è possibile inoltrare una richiesta di ass
 
 #: templates/pages/home/_ambiti.html
 msgid "Entreprises et formation"
-msgstr "Imprese e formazione"
+msgstr "Aziende e formazione"
 
 #: apps/pages/content.py
 msgid "Vénétie"
@@ -16940,3 +16940,151 @@ msgstr "Ogni persona, un percorso diverso."
 #: templates/orientation/start.html
 msgid "Italy Legal Entry développe des outils numériques d’orientation personnalisée, destinés à aider les utilisateurs à comprendre les parcours possibles d’entrée et de séjour en Italie en fonction de leur situation."
 msgstr "Italy Legal Entry sta sviluppando strumenti digitali di orientamento personalizzato, destinati ad aiutare gli utenti a comprendere i possibili percorsi di ingresso e soggiorno in Italia in funzione della propria situazione."
+
+#: templates/forum/partials/programme.html
+msgid "La rencontre de lancement"
+msgstr "L’incontro di lancio"
+
+#: templates/forum/partials/programme.html
+msgid "Programme annoncé"
+msgstr "Programma annunciato"
+
+#: apps/pages/content.py
+msgid "Explorer par objectif"
+msgstr "Esplora per obiettivo"
+
+#: apps/pages/content.py
+msgid "Particuliers"
+msgstr "Privati"
+
+#: apps/pages/content.py
+msgid "Recrutement et mobilité du personnel"
+msgstr "Assunzioni e mobilità del personale"
+
+#: apps/pages/imagery.py
+msgid "Une personne assise en ville consulte son téléphone, au soleil."
+msgstr "Una persona seduta in città consulta il telefono, al sole."
+
+#: apps/pages/imagery.py
+msgid "Plusieurs personnes travaillent autour d’une table, un carnet et un ordinateur devant elles."
+msgstr "Più persone lavorano intorno a un tavolo, con un taccuino e un computer davanti a loro."
+
+#: apps/pages/imagery.py
+msgid "Une personne marche dans l’allée d’un atelier textile moderne."
+msgstr "Una persona cammina nella corsia di uno stabilimento tessile moderno."
+
+#: apps/pages/imagery.py
+msgid "Une personne étudie à une table dans une bibliothèque lumineuse."
+msgstr "Una persona studia a un tavolo in una biblioteca luminosa."
+
+#: apps/pages/imagery.py
+msgid "Deux mains tiennent un téléphone à l’écran vide."
+msgstr "Due mani tengono un telefono dallo schermo vuoto."
+
+#: apps/cms/templatetags/cms_nav.py
+msgid "À propos"
+msgstr "Chi siamo"
+
+#: templates/pages/contact.html
+msgid "Organismes et institutions"
+msgstr "Enti e istituzioni"
+
+#: templates/pages/contact.html
+msgid "À qui s’adresse votre demande ?"
+msgstr "A chi si rivolge la tua richiesta?"
+
+#: templates/pages/contact.html
+msgid "Vous préparez un projet d’entrée ou de séjour en Italie."
+msgstr "Stai preparando un progetto di ingresso o di soggiorno in Italia."
+
+#: templates/pages/contact.html
+msgid "Commencez par le questionnaire d’orientation : il indique les voies régulières à explorer. Pour une question sur le projet, écrivez-nous."
+msgstr "Inizia dal questionario di orientamento: indica le vie regolari da esplorare. Per una domanda sul progetto, scrivici."
+
+#: templates/pages/contact.html
+msgid "Votre entreprise recrute ou organise la mobilité de son personnel."
+msgstr "La tua azienda assume o organizza la mobilità del proprio personale."
+
+#: templates/pages/contact.html
+msgid "Avocats, consultants et professionnels habilités."
+msgstr "Avvocati, consulenti e professionisti abilitati."
+
+#: templates/pages/contact.html
+msgid "Pour proposer une collaboration au projet, écrivez-nous en présentant votre activité."
+msgstr "Per proporre una collaborazione al progetto, scrivici presentando la tua attività."
+
+#: templates/pages/contact.html
+msgid "Institutions, universités et organismes de formation."
+msgstr "Istituzioni, università e organismi di formazione."
+
+#: templates/pages/contact.html
+msgid "Pour un échange institutionnel ou une proposition de coopération, écrivez-nous."
+msgstr "Per un confronto istituzionale o una proposta di cooperazione, scrivici."
+
+#: templates/pages/contact.html
+msgid "Écrire à cette adresse"
+msgstr "Scrivi a questo indirizzo"
+
+#: templates/pages/contact.html
+msgid "N’envoyez ni documents ni données sensibles par e-mail : une première prise de contact suffit."
+msgstr "Non inviare documenti né dati sensibili per e-mail: basta un primo contatto."
+
+#: templates/pages/cooperation.html
+msgid "Le modèle de coopération"
+msgstr "Il modello di cooperazione"
+
+#: templates/pages/cooperation.html
+msgid "Trois dimensions, un même cadre : la mobilité régulière."
+msgstr "Tre dimensioni, un unico quadro: la mobilità regolare."
+
+#: templates/pages/cooperation.html
+msgid "Coopération professionnelle"
+msgstr "Cooperazione professionale"
+
+#: templates/pages/cooperation.html
+msgid "Favoriser le dialogue entre professionnels habilités, chacun dans le respect de son cadre juridique."
+msgstr "Favorire il dialogo tra professionisti abilitati, ciascuno nel rispetto del proprio quadro giuridico."
+
+#: templates/pages/cooperation.html
+msgid "Coopération économique"
+msgstr "Cooperazione economica"
+
+#: templates/pages/cooperation.html
+msgid "Rapprocher les besoins des entreprises et les parcours de mobilité régulière."
+msgstr "Avvicinare i fabbisogni delle imprese e i percorsi di mobilità regolare."
+
+#: templates/pages/cooperation.html
+msgid "Coopération en matière de formation"
+msgstr "Cooperazione formativa"
+
+#: templates/pages/cooperation.html
+msgid "Faciliter l’accès à l’information et aux possibilités de formation proposées par des organismes qualifiés."
+msgstr "Agevolare l’accesso alle informazioni e alle opportunità formative promosse da enti qualificati."
+
+#: templates/pages/cooperation.html
+msgid "Les lieux de la coopération"
+msgstr "I luoghi della cooperazione"
+
+#: templates/pages/cooperation.html
+msgid "Un espace de dialogue institutionnel entre les deux territoires."
+msgstr "Uno spazio di dialogo istituzionale tra i due territori."
+
+#: apps/pages/content.py
+msgid "Découvrir la coopération internationale"
+msgstr "Scopri la cooperazione internazionale"
+
+#: templates/pages/cooperation.html
+msgid "Aucun partenaire, aucune rencontre et aucun accord n’est présenté sans autorisation écrite."
+msgstr "Nessun partner, incontro o accordo è presentato senza autorizzazione scritta."
+
+#: apps/pages/views.py
+msgid "La coopération internationale d’Italy Legal Entry : son modèle, ses dimensions et ses lieux."
+msgstr "La cooperazione internazionale di Italy Legal Entry: il modello, le dimensioni e i luoghi."
+
+#: apps/pages/content.py
+msgid "Le projet pilote Vénétie–Maroc"
+msgstr "Il progetto pilota Vénétie–Maroc"
+
+#: apps/pages/imagery.py
+msgid "Des tours d’habitation contemporaines sous un ciel dégagé, au crépuscule."
+msgstr "Torri residenziali contemporanee sotto un cielo sereno, al crepuscolo."

@@ -1,0 +1,25 @@
+{% load i18n %}{% comment %}
+The Forum's next appointments — published rows only (forum.services: `next_events`); without one the section is not
+drawn: the page never announces «to be defined». Drawn by the permanent Forum (gate G4) and, since ILE-6.4, by the page
+of an edition that is over (forum.services.page_context: `event_is_past`). Moved out of permanent_sections.html
+unchanged.
+{% endcomment %}
+{% if next_events %}
+<section class="chapter forum-section forum-section--next" id="forum-next-events" aria-labelledby="forum-next-events-title">
+  <div class="container chapter__inner">
+    {% translate "Prochains rendez-vous" as next_title %}{% include "pages/partials/_chapter_head.html" with title_id="forum-next-events-title" title=next_title only %}
+    <div class="chapter__body">
+      <ul class="registro forum-cards">
+        {% for next in next_events %}
+          <li class="registro__row forum-card">
+            <p class="registro__text forum-card__eyebrow"><time datetime="{{ next.date|date:'Y-m-d' }}">{{ next.date|date:"d.m.Y" }}</time>{% if next.place %} · {{ next.place }}{% endif %}</p>
+            <h3 class="registro__title forum-card__title">{% if next.internal_url %}<a href="{{ next.internal_url }}">{{ next.title }}</a>{% else %}{{ next.title }}{% endif %}</h3>
+            {% if next.description %}<div class="registro__text forum-card__body">{{ next.description|linebreaks }}</div>{% endif %}
+            {% if next.url and not next.internal_url %}<p class="registro__text forum-card__meta"><span class="forum-card__url">{{ next.url }}</span></p>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+{% endif %}

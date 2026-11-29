@@ -560,7 +560,8 @@ def test_the_pathway_sheet_has_one_local_index_naming_exactly_its_drawn_chapters
         # RESTATED under V5.20 for the owner's GLOBAL SITE + PLATFORM DESIGN COMPLETION directive of 12 Nov 2026 (lane
         # D): the flags left Réseau and the primitive with them; the lane's two new bundles join the list (stronger)
         ("apps/pages/static/pages/css/rete.css", ["_rete.css"]),
-        ("apps/pages/static/pages/css/contatto.css", ["_contatto-v532.css"]),
+        # ILE-7.1 (the owner's mandate of 28 Nov 2026 §20): the contacts by audience, the page's second partial
+        ("apps/pages/static/pages/css/contatto.css", ["_contatto-v532.css", "_pubblici.css"]),
         (
             "apps/forum/static/forum/pubblico.css",
             ["../css/v5/_pagina.css", "../css/v5/_interior.css", "../css/v5/_sezioni.css", "_forum-pubblico.css"],

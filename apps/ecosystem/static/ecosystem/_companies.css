@@ -292,18 +292,11 @@
 .imprese-aree__foglio {
   position: relative;
   padding: var(--s-3) var(--s-6);
-  border-radius: var(--card-radius);
+  border-radius: var(--radius-2xl);
   background: var(--surface-raised);
   color: var(--text-1);
 }
-.imprese-aree__foglio::after {   /* the plaque's inner fillet (the home hero's language, ILE-DESIGN-02) */
-  content: "";
-  position: absolute;
-  inset: 6px;
-  border: 1px solid color-mix(in srgb, var(--he-bronze) 35%, transparent);
-  border-radius: var(--radius-sm);
-  pointer-events: none;
-}
+/* (ILE-7.0: no inner fillet) */
 
 .imprese-aree__lista {
   display: grid;
@@ -324,14 +317,9 @@
   border-block-start: 1px solid var(--line-rhythm);
 }
 
-.imprese-aree__segno {   /* a medallion, as the categories of «Area privati» and the values of «Chi siamo» */
+.imprese-aree__segno {   /* ILE-7.0: the glyph bare, in the accent ink — no medallion, no ring */
   display: grid;
-  place-items: center;
-  inline-size: 2.75rem;
-  block-size: 2.75rem;
-  border: 1px solid var(--he-bronze);
-  border-radius: var(--radius-full);
-  color: var(--text-1);
+  color: var(--accent-text);
   line-height: 0;
 }
 

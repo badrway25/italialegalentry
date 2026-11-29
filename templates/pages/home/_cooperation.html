@@ -1,26 +1,23 @@
-{% load i18n %}{% comment %}
-THE HOME — «la cooperazione» (ILE-6.3, the owner's mandate of 28 Nov 2026 §17): international cooperation and its first
-territorial scope, the Veneto–Morocco pilot. A night band, as the hero's stage: the chapter's title, the owner's two
-paragraphs (the second — the pilot's scope — in the stage's gold) and one call to «Le réseau»; beside them THE
-BRIDGE, a drawing: two niches (the hero's arches) joined at their threshold by a gold line with its lit node — one
-territory's name in each. The drawing is decorative (aria-hidden): the paragraph beside it says the same in words.
-Two TERRITORIES, never two partners: no body's name, no logo, no meeting, no result is shown (the mandate, §17).
+{% load i18n pages_imagery %}{% comment %}
+THE HOME — the cooperation (ILE-6.3, the owner's mandate of 28 Nov 2026 §17; recomposed by ILE-7.0 «LegalTech 2027»,
+the corrective mandate of 29 Nov 2026 §3 and §14: «no bridges, no ornamental arches»; «photographs, a functional
+representation of the cooperation model»). A night band under two of the aurora's lights: the chapter's title, the
+owner's two paragraphs (the second — the pilot's scope — at the reading size of a statement) and one call to «La
+rete»; beside them a PHOTOGRAPH (hands at work around a table, the slot home.cooperation) and, on it, one small tile
+that names the pilot's two TERRITORIES — never two partners: no body's name, no logo, no meeting, no result is shown.
 Context: `d` (pages.services.home_chapters). Editorial texts through the catalogue; nothing prescribed.
 {% endcomment %}
-<section class="sez home-coop" id="{{ s.anchor }}" aria-labelledby="home-coop-title" data-section="cooperation" data-sec="ponte" data-ground="{{ s.ground|default:'night' }}" data-rhythm="band">
+<section class="sez home-coop" id="{{ s.anchor }}" aria-labelledby="home-coop-title" data-section="cooperation" data-sec="cooperazione" data-ground="{{ s.ground|default:'night' }}" data-rhythm="band">
   <div class="container home-coop__grid">
-    <div class="home-coop__testo">
+    <div class="home-coop__testo" data-enter="1">
       <h2 class="home-coop__titolo" id="home-coop-title"{% if d.title.lang %} lang="{{ d.title.lang }}"{% endif %}>{{ d.title }}</h2>
       <p class="home-coop__lead"{% if d.lead.lang %} lang="{{ d.lead.lang }}"{% endif %}>{{ d.lead }}</p>
       {% if d.pilot %}<p class="home-coop__pilota"{% if d.pilot.lang %} lang="{{ d.pilot.lang }}"{% endif %}>{{ d.pilot }}</p>{% endif %}
       {% if d.cta %}<a class="btn btn--invito" href="{{ d.cta.url }}"><span>{{ d.cta.label }}</span>{% svg_icon "arrow" "icon icon--flip-rtl" %}</a>{% endif %}
     </div>
-    {% if d.shores|length == 2 %}
-    <div class="home-coop__ponte" aria-hidden="true">
-      <span class="home-coop__arco"><span class="home-coop__nome">{{ d.shores.0 }}</span></span>
-      <span class="home-coop__filo"><span class="home-coop__nodo"></span></span>
-      <span class="home-coop__arco"><span class="home-coop__nome">{{ d.shores.1 }}</span></span>
+    <div class="home-coop__scena" data-enter="2">
+      {% photo "home.cooperation" "home-coop__foto" %}
+      {% if d.shores|length == 2 %}<p class="home-coop__ambito"><span class="home-coop__etichetta">{% translate "Projet pilote" %}</span><span class="home-coop__terre"><span>{{ d.shores.0 }}</span><span class="home-coop__tratto" aria-hidden="true"></span><span>{{ d.shores.1 }}</span></span></p>{% endif %}
     </div>
-    {% endif %}
   </div>
 </section>

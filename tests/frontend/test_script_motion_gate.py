@@ -125,15 +125,35 @@ def test_inside_motion_js_every_animate_and_frame_call_asks_the_gate_first():
     assert covered == total, "an .animate( or a requestAnimationFrame sits outside an exported, gated helper"
 
 
-def test_motion_is_imported_through_motion_js_and_its_animations_consult_the_gate():
+ENGINE = SRC / "moto" / "engine.js"
+LIBRARY_IMPORT = r"""from\s+["']motion(?:/[^"']*)?["']"""
+
+
+def test_motion_is_imported_through_the_engine_only_and_its_animations_consult_the_gate():
+    # RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026: «choose one main animation engine»; new free
+    # frontend dependencies are authorised): the Motion library (motion 14.14.0, MIT) is back, imported by ONE module,
+    # static/js/src/moto/engine.js, which asks the gate (`reducedMotion()` of motion.js) before `animate`, `inView` and
+    # `scroll`; motion.js itself imports no library; a module that animates with the engine consults the gate too.
+    importers = [p for p in _modules() if re.search(LIBRARY_IMPORT, _code(p))]
+    assert importers == [ENGINE], [p.relative_to(SRC).as_posix() for p in importers]
+    gate_lines = [line for line in _code(MOTION).splitlines() if line.lstrip().startswith("import")]
+    assert not gate_lines, "motion.js imports nothing: the gate is library-free"
+    engine = _code(ENGINE)
+    assert re.search(r"""import\s*\{[^}]*reducedMotion[^}]*\}\s*from\s*["']\.\./motion\.js["']""", engine), (
+        "the engine takes its gate from motion.js"
+    )
+    bodies = _exported_functions(engine)
+    assert {"animate", "inView", "scroll"} <= set(bodies), sorted(bodies)
+    for name in ("animate", "inView", "scroll"):
+        body = bodies[name]
+        library = re.search(r"motion(?:Animate|InView|Scroll)\(", body)
+        assert library, f"engine {name}(): it calls the library"
+        gate = body.find("reducedMotion()")
+        assert 0 <= gate < library.start(), f"engine {name}(): ask reducedMotion() before the library moves anything"
     for path in _modules():
         code = _code(path)
-        if path != MOTION:
-            assert not re.search(r"""from\s+["']motion(?:/[^"']*)?["']""", code), (
-                f"{path.name}: import Motion from ./motion.js"
-            )
-        imported = re.search(r"""import\s*\{([^}]*)\}\s*from\s*["']\./motion\.js["']""", code)
-        if path == MOTION or not imported:
+        imported = re.search(r"""import\s*\{([^}]*)\}\s*from\s*["']\./(?:moto/engine|motion)\.js["']""", code)
+        if path in (MOTION, ENGINE) or not imported:
             continue
         names = {name.split(" as ")[0].strip() for name in imported.group(1).split(",")}
         if names & {"animate", "scroll", "inView"}:

@@ -237,14 +237,19 @@ def test_arabic_typefaces_are_applied_and_loaded(browser, site):
         assert any("readex" in f for f in loaded_files) and not any("vazirmatn" in f for f in loaded_files), loaded_files
         for retired in ("Noto Naskh Arabic", "IBM Plex Sans Arabic", "Vazirmatn"):
             assert retired not in loaded, retired
-        # RESTATED under V5.20 for the owner's FINAL HOMEPAGE ART-DIRECTION + TYPOGRAPHY PASS of 11 Nov 2026 (stronger:
-        # the home's new serif): on the Arabic home the institutional statement is Readex Pro, and the serif's file is
-        # never fetched — the Arabic page's ceiling below is unchanged
+        # RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026: the serif goes, Plus Jakarta Sans is the
+        # display face of the Latin public pages; stronger: the Arabic page still never fetches it): on the Arabic home
+        # the sections' h2 statements are Readex Pro and the English gateway line (lang="en") takes Host Grotesk back —
+        # neither is Plus Jakarta Sans — and the display file is never fetched; the Arabic ceiling below is unchanged.
+        # Not run here: edited by reading, the browser lane runs it.
         statements = page.evaluate(
-            "[...document.querySelectorAll('.page-home .sez .testa__title')].map((e) => getComputedStyle(e).fontFamily)"
+            "[...document.querySelectorAll('.page-home h2')].map((e) => getComputedStyle(e).fontFamily)"
         )
         assert statements and all(stack(f)[0] == "Readex Pro" for f in statements), statements
-        assert not any("serif" in f for f in loaded_files) and "ILE Serif" not in loaded, (loaded_files, loaded)
+        gateway = page.evaluate("getComputedStyle(document.querySelector('.page-home .hb__title')).fontFamily")
+        assert stack(gateway)[0] == "Host Grotesk", gateway
+        assert not any("jakarta" in f or "serif" in f for f in loaded_files), loaded_files
+        assert "Plus Jakarta Sans" not in loaded and "ILE Serif" not in loaded, (loaded_files, loaded)
         # one leading system (TYPOGRAPHY_V2 §4.5): the Arabic body on the Latin 17/28, and at the same size
         assert page.evaluate("getComputedStyle(document.body).lineHeight") == "28px"
         assert page.evaluate("getComputedStyle(document.body).fontSize") == "17px"
@@ -260,8 +265,8 @@ def test_arabic_typefaces_are_applied_and_loaded(browser, site):
         assert fetched <= 38_000 or any("mono" in f for f in loaded_files), (fetched, loaded_files)
     finally:
         context.close()
-    # RESTATED under V5.20 for the owner's FINAL CLOSURE PASS of 12 Nov 2026 (stronger: the route-aware font budget,
-    # docs/design-v5/FONTS_V5.md §1 bis — every Arabic page, not the home alone, never fetches the home's serif)
+    # RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026; stronger: the route-aware font budget,
+    # docs/design-v5/FONTS_V5.md §1 bis — every Arabic page, not the home alone, never fetches the display file)
     for path in ("/ar/parcours/", "/ar/faq/"):
         context, page = _open(browser, 1440)
         try:
@@ -269,8 +274,8 @@ def test_arabic_typefaces_are_applied_and_loaded(browser, site):
             files = page.evaluate(
                 "performance.getEntriesByType('resource').filter(e => e.name.endsWith('.woff2')).map(e => e.name.split('/').pop())"
             )
-            assert files and not any("serif" in f for f in files), (path, files)
-            assert "ILE Serif" not in page.evaluate("[...document.fonts].filter(f => f.status === 'loaded').map(f => f.family)")
+            assert files and not any("serif" in f or "jakarta" in f for f in files), (path, files)
+            assert "Plus Jakarta Sans" not in page.evaluate("[...document.fonts].filter(f => f.status === 'loaded').map(f => f.family)")
         finally:
             context.close()
 

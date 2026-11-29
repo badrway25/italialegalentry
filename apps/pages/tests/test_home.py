@@ -169,7 +169,9 @@ def test_interim_hero_before_phase3(page, seeded):
     assert "hb-partner__gloss" not in hero and "he-stations" not in hero, "the gate's words wait for the gate"
     doors = re.findall(r'<a class="hb-door__link" href="([^"]+)" data-aud="[a-z]+" data-cta>', hero)
     assert doors == ["/fr/orientation/", "/fr/entreprises/"]
-    links = re.findall(r'<a class="btn btn--link hb__link" href="([^"]+)">', hero)
+    # RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026): the two quieter calls are plain text links
+    # (`hb__link`, an arrow) in the page's hb__links line; the institutions' and universities' entries carry data-aud
+    links = re.findall(r'<a class="hb__link" href="([^"]+)">', hero)
     assert links == ["/fr/parcours/", "/fr/contact/"]
     # the hero still shows the FOUR audiences (the register under it is not drawn on the home): the two doors, then
     # the institutions' and the universities' own entrances as two quieter links
@@ -199,7 +201,10 @@ def test_the_brand_hero_keeps_the_gateway_line_english_and_says_the_rest_in_the_
     _response, html = page(f"/{lang}/")
     hero = html.split('data-section="hero"', 1)[1].split("</section>", 1)[0]
     assert html.count("<h1") == 1
-    assert '<h1 class="hb__title" id="hero-title" lang="en" dir="ltr">Your Legal Gateway to Italy</h1>' in hero
+    # RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026: a contemporary composition whose gateway line
+    # rises word by word): the same one h1, the same English words, each in its own mask — five word spans
+    words = "".join(f'<span class="hb__w"><span>{w}</span></span> ' for w in "Your Legal Gateway to Italy".split())
+    assert f'<h1 class="hb__title" id="hero-title" lang="en" dir="ltr">{words.rstrip()}</h1>' in hero
     if promise is None:
         assert "hb__promise" not in hero
     else:
@@ -215,28 +220,31 @@ def test_the_brand_hero_keeps_the_gateway_line_english_and_says_the_rest_in_the_
 
 def test_the_brand_hero_carries_the_official_logo_unaltered(page, seeded):
     """ILE-6.1 (§10): the hero shows the owner's official logo in place of the monument and the key. The served files
-    are a lossless crop of the original raster — the same pixels, never redrawn, recoloured or resized; it is the hero's
-    one high-priority image and the preload names the very file the <picture> then picks. It is not a <figure>: a
-    mark has no caption. Its text alternative is the name: the tagline is a detail of the picture, and the register of
-    forbidden formulations (cms.forbidden) still keeps its words out of the page's text. The doors' photographs are
-    paired with their audiences as the door hero pairs them, and exist — a missing file is a 500 under the
-    production storage."""
+    are a lossless crop of the original raster — the same pixels, never redrawn, recoloured or resized. It is not a
+    <figure>: a mark has no caption. Its text alternative is the name: the tagline is a detail of the picture, and the
+    register of forbidden formulations (cms.forbidden) still keeps its words out of the page's text.
+
+    RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026: the official logo on a tile, a photograph as
+    the hero's image, a glyph on each access): the logo is no longer the hero's high-priority image — the photograph
+    (home.hero) is, so the logo `<img>` carries no fetchpriority and nothing preloads it; the doors carry glyphs and no
+    photograph."""
     from PIL import Image
 
     _response, html = page("/fr/")
     hero = html.split('data-section="hero"', 1)[1].split("</section>", 1)[0]
     logo = re.search(
         r'<div class="hb__mark">\s*<picture><source type="image/webp" srcset="([^"]+)">'
-        r'<img class="hb__logo" src="([^"]+)" alt="([^"]*)" width="454" height="236" fetchpriority="high"',
+        r'<img class="hb__logo" src="([^"]+)" alt="([^"]*)" width="454" height="236" decoding="async"'
+        r' lang="en" dir="ltr">',
         hero,
     )
     assert logo, "the official logo"
     assert logo.group(1) == "/static/brand/official/ile-logo.webp"
     assert logo.group(2) == "/static/brand/official/ile-logo.png"
     assert logo.group(3) == "Italy Legal Entry"
-    assert hero.count('fetchpriority="high"') == 1 and "<figure" not in hero
-    preload = re.search(r'<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="([^"]+)">', html)
-    assert preload and preload.group(1) == logo.group(1), "the preload names the file the picture picks"
+    assert hero.count('fetchpriority="high"') == 1 and hero.count("<figure") == 1, "the photograph, not the logo"
+    assert not re.search(r'<link rel="preload" as="image"', html), "nothing preloads the logo any more"
+    assert 'data-slot="home.hero"' in hero and "<figure" not in hero.split("hb__mark", 1)[1].split("</picture>", 1)[0]
     assert 'href="/static/css/dist/pages/css/hero-brand.css"' in html
     assert 'href="/static/css/dist/pages/css/hero.css"' not in html and "doorway-arch" not in html
     folder = settings.BASE_DIR / "static" / "brand" / "official"
@@ -244,12 +252,17 @@ def test_the_brand_hero_carries_the_official_logo_unaltered(page, seeded):
     for name in ("ile-logo.png", "ile-logo.webp"):
         served = Image.open(folder / name).convert("RGB")
         assert served.size == (454, 236) and served.tobytes() == crop.tobytes(), f"{name} is the original's own pixels"
-    pairs = re.findall(r'<li class="hb-door hb-door--([a-z]+)">.*?/he-([a-z-]+)-1x1-256\.webp"', hero, flags=re.S)
-    assert pairs == [("person", "lectrice-bibliotheque-dos"), ("company", "chai-cuve-chene")]
-    photos = settings.BASE_DIR / "static" / "img" / "photos" / "hero"
-    for _key, slug in pairs:
-        for suffix in ("-1x1-128.avif", "-1x1-256.avif", "-1x1-256.webp"):
-            assert (photos / f"he-{slug}{suffix}").is_file(), (slug, suffix)
+    doors = hero.split('class="hb__doors"', 1)[1].split("</nav>", 1)[0]
+    assert re.findall(r'<li class="hb-door hb-door--([a-z]+)">', doors) == ["person", "company"]
+    assert doors.count('class="hb-door__glyph" aria-hidden="true"') == 2 and "<img" not in doors, (
+        "a glyph, no photograph"
+    )
+    # the hero photograph's own files exist — a missing file is a 500 under the production storage
+    img = re.search(r'<img class="foto__img" src="/static/([^"]+)" srcset="([^"]+)"', hero)
+    assert img, "the hero photograph"
+    served = [img.group(1)] + [part.split()[0].removeprefix("/static/") for part in img.group(2).split(",")]
+    for name in served:
+        assert (settings.BASE_DIR / "static" / name).is_file(), name
 
 
 def test_phase3_hero_renders_exact_prescribed_texts(page, seeded, phase3_open):
@@ -325,43 +338,69 @@ def gate_state(request):
 
 def test_the_hero_carries_the_official_logo_and_nothing_of_the_door_in_both_states(page, seeded, gate_state):
     """RESTATED for the owner's directive of 28 Nov 2026 (ILE-6.1; it replaces «the hero carries the owner's doorway»:
-    the arch, the photograph inside it, the key and the steps of the door hero). In both states of the gate the
-    hero's one high-priority image is the official logo — a mark, not a <figure>: nothing to caption — and nothing of
-    the door hero is drawn: no stage, no doorway, no niche, no origin tile, no replay control. Its only other pictures
-    are the two doors' photographs; no <image> element, no control."""
+    the arch, the photograph inside it, the key and the steps of the door hero).
+
+    RESTATED AGAIN for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026: no stone wall, no plaque; the hero shows
+    «a refined light, editorial photography»): in both states of the gate the official logo is still carried unaltered
+    — a mark on a tile, not a <figure>: nothing to caption — and nothing of the door hero is drawn: no stage, no
+    doorway, no niche, no origin tile, no replay control; but the hero's one high-priority image is now its
+    PHOTOGRAPH (slot home.hero, the page's LCP), the logo carries no fetchpriority, and the two accesses draw a glyph,
+    not a picture. Its pictures are the logo and the photograph; no <image> element, no control."""
     _response, html = page("/fr/")
     hero = html.split('data-section="hero"', 1)[1].split("</section>", 1)[0]
     variant = "phase3" if gate_state == "open" else "interim"
     assert "data-hero-brand" in hero and f'data-hero-variant="{variant}"' in hero
     assert 'class="hb__logo" src="/static/brand/official/ile-logo.png" alt="Italy Legal Entry"' in hero
-    for gone in ("door-stage", "doorway", "he-niche", "he-origin", "he-path", "data-replay", "data-door"):
+    for gone in (
+        "door-stage",
+        "doorway",
+        "he-niche",
+        "he-origin",
+        "he-path",
+        "data-replay",
+        "data-door",
+        "hb__stage",
+        "hb__wall",
+        "hb__niche",
+        "pierre-appareillee",
+    ):
         assert gone not in hero, (gate_state, gone)
     assert "doorway-arch" not in html, "the door's photograph is neither drawn nor preloaded"
-    assert "<figure" not in hero and hero.count("<image ") == 0
-    assert hero.count('fetchpriority="high"') == 1, "the logo, nothing else"
-    assert hero.count("<picture") == 4, "the stone wall, the logo and the two doors"
-    assert hero.count("<button") == 0, "no control: the brand hero has no script"
+    assert hero.count("<figure") == 1 and 'data-slot="home.hero"' in hero and hero.count("<image ") == 0
+    assert hero.count('fetchpriority="high"') == 1, "the photograph, nothing else"
+    photo = re.search(r'<img class="foto__img"[^>]*>', hero).group(0)
+    logo = re.search(r'<img class="hb__logo"[^>]*>', hero).group(0)
+    assert 'fetchpriority="high"' in photo and "fetchpriority" not in logo, "the LCP is the photograph, not the logo"
+    assert hero.count("<picture") == 2, "the logo and the photograph"
+    assert hero.count("<button") == 0, "no control: two accesses, a few links"
 
 
-def test_the_hero_is_a_night_stage_with_the_plaque_in_its_niche(page, seeded, gate_state):
-    """ILE-DESIGN-02 (the owner's premium directive of 28 Nov 2026: «the logo must not look like an image laid on a
-    page»). In both states of the gate the hero is a night stage: a wall of dressed stone — the home's own stone frame,
-    decorative, hidden from assistive technology, never the high-priority image, never lazy (it is the first screen) —
-    and, in a niche on it, the plaque that carries the official logo. The statement, the niche and the doors stand in
-    the stage; the two quieter calls, the two other audiences and the description stand under it, on the paper."""
+def test_the_hero_is_an_aurora_composition_with_the_logo_on_a_tile_a_photograph_and_the_explorer(
+    page, seeded, gate_state
+):
+    """RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026: «remove the look of a plaque set in stone»,
+    no arches, no stone walls, no niche, no gold; «a contemporary composition»; it replaces ILE-DESIGN-02's «night stage
+    with the plaque in its niche»). In both states of the gate the hero stands on an AURORA — three soft lights,
+    decorative, hidden from assistive technology — with no stone picture, no niche and no plaque; the official logo
+    stands on a tile (.hb__mark) at the scene's corner; the scene (.hb__scene) holds the photograph (home.hero) and the
+    explorer — a nav of real destinations, each row a link marked data-finder-row, built by pages.services.hero_finder
+    from pages.content.HERO_FINDER. The statement and the two accesses stand in the grid; the two quieter calls, the two
+    other audiences and the description stand under it, on the paper."""
     _response, html = page("/fr/")
     hero = html.split('data-section="hero"', 1)[1].split("</section>", 1)[0]
-    stage, under = hero.split('<div class="container hb__ways">', 1)
-    assert '<div class="hb__stage">' in stage and '<div class="hb__wall" aria-hidden="true">' in stage
-    wall = stage.split('<div class="hb__wall" aria-hidden="true">', 1)[1].split("</div>", 1)[0]
-    assert wall.count("<picture") == 1 and wall.count("pierre-appareillee-") >= 6 and ' alt=""' in wall
-    assert "fetchpriority" not in wall and 'loading="lazy"' not in wall and 'width="640" height="800"' in wall
-    assert 'type="image/avif" media="(min-width: 64rem)"' in wall and 'type="image/webp"' in wall
-    folder = settings.BASE_DIR / "static" / "img" / "v5" / "accueil"
-    for name in re.findall(r"pierre-appareillee-[0-9a-z]+-[0-9]+[.](?:avif|webp)", wall):
-        assert (folder / name).is_file(), name
-    assert stage.index('<div class="hb__niche">') < stage.index('<div class="hb__mark">') < stage.index("hb__logo")
-    assert 'class="hb__doors"' in stage and "hb-door__link" in stage and "hb-door__link" not in under
+    grid, under = hero.split('<div class="container hb__ways">', 1)
+    assert '<div class="hb__aurora" aria-hidden="true">' in grid and grid.count('class="hb__light ') == 3
+    for gone in ("hb__stage", "hb__wall", "hb__niche", "pierre-appareillee"):
+        assert gone not in hero, gone
+    assert not re.search(r'(?:class|id)="[^"]*(?:arch|medal|plaque|targa)', hero), "no arch, medallion or plaque"
+    assert grid.index('<div class="hb__mark">') < grid.index("hb__logo") < grid.index('class="hb__scene"')
+    scene = grid.split('<div class="hb__scene" data-hero-scene>', 1)[1]
+    assert 'data-slot="home.hero"' in scene and '<nav class="hb-finder"' in scene
+    rows = re.findall(r'<a class="hb-finder__row" href="([^"]+)" data-finder-row>', scene)
+    assert len(rows) >= 3 and all(url.startswith("/fr/") for url in rows), rows
+    for url in rows:
+        assert page(url.split("#")[0])[0].status_code == 200, url
+    assert 'class="hb__doors"' in grid and "hb-door__link" in grid and "hb-door__link" not in under
     assert 'class="hb__partners-list"' in under and 'class="container hb__about"' in under
 
 
@@ -370,11 +409,23 @@ def test_the_two_doors_pair_with_their_audiences_and_the_hero_shows_the_four(pag
     hero's four origins). The two doors keep the pairing the door hero gave their audiences — the reader in the
     library for individuals, the cellar for businesses (static/img/photos/hero/PROVENANCE.json names them) — and the
     hero shows the four audiences in the order of pages.content.ENTRANCES: the two doors, then the institutions' and
-    the universities' own entrances. Every one of the four is a link that answers."""
+    the universities' own entrances. Every one of the four is a link that answers.
+
+    RESTATED AGAIN for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026: «a glyph instead of a photograph»): the
+    two accesses pair with their audiences by a GLYPH (.hb-door__glyph, decorative: aria-hidden, an icon of the sprite)
+    — the individuals' person, the businesses' own — and no longer by a photograph; the doors draw no picture."""
     _response, html = page("/fr/")
     hero = html.split('data-section="hero"', 1)[1].split("</section>", 1)[0]
-    pairs = re.findall(r'<li class="hb-door hb-door--([a-z]+)">.*?/he-([a-z-]+)-1x1-256\.webp"', hero, flags=re.S)
-    assert pairs == [("person", "lectrice-bibliotheque-dos"), ("company", "chai-cuve-chene")]
+    pairs = re.findall(
+        r'<li class="hb-door hb-door--([a-z]+)">.*?<span class="hb-door__glyph" aria-hidden="true">'
+        r'<svg class="icon"[^>]*><use href="[^"#]*#icon-([a-z-]+)"',
+        hero,
+        flags=re.S,
+    )
+    assert [key for key, _icon in pairs] == ["person", "company"], pairs
+    assert pairs[0][1] == "person" and pairs[1][1] != pairs[0][1], pairs
+    doors = hero.split('class="hb__doors"', 1)[1].split("</nav>", 1)[0]
+    assert "<picture" not in doors and "<img" not in doors and "he-1x1" not in doors, "no photograph in a door"
     audiences = re.findall(r'href="([^"]+)" data-aud="([a-z]+)"', hero)
     assert [aud for _url, aud in audiences] == ["person", "company", "institution", "university"], gate_state
     for url, aud in audiences:
@@ -382,16 +433,20 @@ def test_the_two_doors_pair_with_their_audiences_and_the_hero_shows_the_four(pag
         assert page(url)[0].status_code == 200, (gate_state, aud, url)
 
 
-def test_the_logos_preload_names_the_file_its_picture_picks(page, seeded, gate_state):
-    """RESTATED for ILE-6.1 (it replaces «the door's preload and sources are character identical», CD C-9). The same
-    promise for the hero's new high-priority image: the one image preload of home.html names the very file the logo's
-    <picture> offers first, in both states of the gate — and nothing preloads the door any more."""
+def test_the_home_preloads_no_image_and_the_hero_photograph_is_its_one_high_priority_image(page, seeded, gate_state):
+    """RESTATED for ILE-6.1 (it replaces «the door's preload and sources are character identical», CD C-9), and AGAIN
+    for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026): the home no longer preloads the logo — the hero
+    photograph ({% photo "home.hero" %}, the page's LCP) is the one `fetchpriority="high"` image and carries its own
+    srcset, so a preload would fetch a second file — and the logo `<img>` in the hero has no fetchpriority. The only
+    preloads are the three fonts of a Latin public page (Host Grotesk, the wordmark, the display face). The logo's
+    <picture> still offers the lossless webp first, in both states of the gate."""
     _response, html = page("/fr/")
-    preloads = re.findall(r'<link rel="preload" as="image"[^>]*>', html)
-    assert preloads == [
-        '<link rel="preload" as="image" type="image/webp" fetchpriority="high" '
-        'href="/static/brand/official/ile-logo.webp">'
-    ], (gate_state, preloads)
+    assert re.findall(r'<link rel="preload" as="image"[^>]*>', html) == [], (gate_state, "no image preload")
+    assert html.count('fetchpriority="high"') == 1, "the hero photograph, nothing else"
+    assert re.search(r'<img class="foto__img"[^>]*fetchpriority="high"', html) and 'data-slot="home.hero"' in html
+    assert not re.search(r'<img class="hb__logo"[^>]*fetchpriority', html)
+    fonts = re.findall(r'<link rel="preload" href="/static/fonts/([^"]+)" as="font"', html)
+    assert fonts == ["v5-host-grotesk-var-400-700.woff2", "v5-ile-wordmark-600.woff2", "v5-jakarta-600.woff2"], fonts
     source = re.search(r'<div class="hb__mark">\s*<picture><source type="image/webp" srcset="([^"]+)">', html)
     assert source and source.group(1) == "/static/brand/official/ile-logo.webp", gate_state
 
@@ -452,7 +507,8 @@ def test_the_route_is_a_named_list_and_the_hero_hides_nothing_a_reader_needs(pag
     # the mark draws the name at every width, so the h1 keeps no box at any (the brand hero's sheet; main.css gives it
     # none from 20.51 rem, where the header reads the name)
     sheet = (settings.BASE_DIR / "static" / "css" / "dist" / "pages" / "css" / "hero-brand.css").read_text("utf-8")
-    assert ".hb .he__title--name{block-size:0;margin:0;overflow:hidden}" in sheet
+    # ILE-7.0: it also leaves the statement's rhythm (out of flow: no row, no gap before the gateway line)
+    assert ".hb .he__title--name{position:absolute;block-size:0;margin:0;overflow:hidden}" in sheet
 
 
 @pytest.mark.parametrize("lang", ["fr", "it", "ar"])
@@ -483,8 +539,9 @@ def test_interim_hero_draws_no_station_and_nothing_of_the_door_hero(page, seeded
     hero = html.split('data-section="hero"', 1)[1].split("</section>", 1)[0]
     assert 'data-hero-variant="interim"' in hero
     assert "data-station=" not in hero and "he-stations" not in hero
-    assert hero.count("<picture") == 4, "the stone wall, the logo and the two doors"
-    for gone in ("door-stage", "doorway", "he-niche", "he-origin", "he-path", "he__eyebrow", "data-replay"):
+    # RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026: no stone wall, glyphs on the doors)
+    assert hero.count("<picture") == 2, "the logo and the photograph"
+    for gone in ("door-stage", "doorway", "he-niche", "he-origin", "he-path", "he__eyebrow", "data-replay", "hb__wall"):
         assert gone not in hero, gone
     assert hero.count("<button") == 0, "the brand hero has no script and no control: two doors and two links"
 
@@ -1172,8 +1229,22 @@ def test_black_and_white_rests_only_in_the_hero(request, page, seeded, state):
     # image»): the introduction draws its OWN frame (home.intro: two people over the same file), no longer the Réseau
     # page's table — same invariant, stronger: the home borrows no other page's head frame here, and the frame is in
     # colour, never graded
-    allowed = {"home.pilot.cedar", "home.pilot.marble", "home.ecosystem", "home.integrity.stone", "home.intro"}
+    # RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026: the three chapters are recomposed with
+    # photographs): the four chapter frames (home.cooperation, home.business, home.training, home.assistance) join the
+    # set — in colour, never graded (asserted below with the others); the invariant stands: black and white rests only
+    # in the hero
+    chapters = {"home.cooperation", "home.business", "home.training", "home.assistance"}
+    allowed = {
+        "home.pilot.cedar",
+        "home.pilot.marble",
+        "home.ecosystem",
+        "home.integrity.stone",
+        "home.intro",
+    } | chapters
     assert slots <= allowed, slots
+    assert not [attrs for slot, attrs in pictures if slot in chapters and "data-grade" in attrs], (
+        "chapter frames: colour"
+    )
     assert "network.table" not in slots
     assert not [
         attrs for slot, attrs in pictures if slot in ("home.integrity.stone", "home.intro") and "data-grade" in attrs

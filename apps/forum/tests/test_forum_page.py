@@ -46,7 +46,12 @@ def test_page_200_all_languages(client, event, lang):
         assert 'lang="fr"' in html, "fallback texts must carry lang=fr"
 
 
-def test_header_texts(client, event):
+# RESTATED for the owner's decision of 29 Nov 2026 (ILE-6.4: «an event of 2 October 2026 must not be presented as
+# future»): the page now reads the clock — once the edition is over it is no longer announced
+# (forum.services.page_context, `event_is_past`; apps/forum/tests/test_forum_after_the_meeting.py). The tests below
+# describe the page that ANNOUNCES the meeting, so they freeze the clock before it (`before_the_forum`): stronger, each
+# says which state it holds.
+def test_header_texts(before_the_forum, client, event):
     html = _page(client)
     for key in ("header.title", "header.subtitle", "header.meta", "header.patronage"):
         assert _text(f"p2.forum.{key}") in html
@@ -54,7 +59,7 @@ def test_header_texts(client, event):
     assert 'datetime="2026-10-02T15:00:00+02:00"' in html
 
 
-def test_sections_present_in_prescribed_order(client, event):
+def test_sections_present_in_prescribed_order(before_the_forum, client, event):
     html = _page(client)
     body = html[html.index('class="forum-sections"') :]
     positions = []
@@ -66,7 +71,7 @@ def test_sections_present_in_prescribed_order(client, event):
     assert positions == sorted(positions)
 
 
-def test_who_why_objectives_audience_bodies(client, event):
+def test_who_why_objectives_audience_bodies(before_the_forum, client, event):
     """V5.22 (SECTION_SYSTEM_V2 §3.16 FO1, FO2a, FO2b; strict rule V5.20): the four bodies are re-composed at render —
     the opening clause and the last sentence set in place, the objectives cut on their own « ; » into stations, the
     audience's actors set on a ring — each stays ONE element carrying its key, its text the registry's, whole, once."""
@@ -90,7 +95,7 @@ def test_what_three_paragraphs(client, event):
         assert f"<p>{escape(p)}</p>" in html
 
 
-def test_programme_seed_order_and_note(client, event):
+def test_programme_seed_order_and_note(before_the_forum, client, event):
     html = _page(client)
     start = html.index('id="forum-programme"')
     section = html[start : html.index('id="forum-speakers"')]
@@ -115,7 +120,7 @@ def test_programme_is_editable_and_reflected(client, event):
     assert "14h30" in html
 
 
-def test_speakers_functions_only(client, event):
+def test_speakers_functions_only(before_the_forum, client, event):
     html = _page(client)
     section = html[html.index('id="forum-speakers"') : html.index('id="forum-registration"')]
     for role in locked_content.get("p2.forum.speakers.roles", "fr")[0]:
@@ -123,7 +128,7 @@ def test_speakers_functions_only(client, event):
     assert "forum-speakers__name" not in section
 
 
-def test_no_person_names_public_without_both_authorisations(client, event, speaker_names_flag):
+def test_no_person_names_public_without_both_authorisations(before_the_forum, client, event, speaker_names_flag):
     role = event.speaker_roles.first()
     role.person_name = "Mario Rossi Test"
     role.organisation = "Organisation Test"
@@ -208,7 +213,7 @@ def test_form_rendered_when_forms_gate_open(before_the_forum, client, event, for
     assert 'data-gate="forms-closed"' not in html
 
 
-def test_jsonld_only_in_event_mode(client, event):
+def test_jsonld_only_in_event_mode(before_the_forum, client, event):
     html = _page(client)
     assert 'type="application/ld+json"' in html
     assert '"@type": "Event"' in html

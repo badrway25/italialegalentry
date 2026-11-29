@@ -108,6 +108,11 @@
      Concentric nesting (the thumb 4 inside a 6 track, 2 px apart); 21:9 bands at 0; the arch is the only
      large curve; at most three distinct radii on a screen at rest. */
   --radius-xs: 2px; --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px; --radius-xl: 12px; --radius-full: 999px;
+  /* ILE-7.0 «LegalTech 2027»: the soft radii of a product surface (a tile, a panel, a photograph), the aurora's
+     lights (brand hues, mixed down where they are read) and the hero's type step; a floating layer is --shadow-3 */
+  --radius-2xl: 20px; --radius-3xl: 28px;
+  --aurora-1: var(--p-laguna-400); --aurora-2: var(--p-registro-400); --aurora-3: var(--brand-red); --aurora-4: var(--brand-green);
+  --t-hero: clamp(2.75rem, 1.55rem + 4.9vw, 5rem); --t-hero-lh: 1.02; --track-hero: -0.04em; --w-heading: 600;
 }
 
 /* ==============================================================================================
@@ -323,8 +328,8 @@ body.console {
   --f-sans-ar: "Readex Pro", "Host Grotesk", "ILE Arabic Fallback", "Segoe UI", "Geeza Pro", "Noto Sans Arabic", sans-serif;
   --f-sans: var(--f-sans-lat);
   --f-serif: var(--f-sans-lat);
-  --f-inst-lat: "ILE Serif", Georgia, serif; /* V5.31 art pass: Source Serif 4 (fonts.css), the institutional display */
-  --f-display-inst: var(--f-inst-lat);
+  --f-display-lat: "Plus Jakarta Sans", "ILE Display Fallback", "ILE Display Fallback Arial", "Segoe UI", Roboto, "Helvetica Neue", Arial, system-ui, sans-serif; /* ILE-7.0: the display role (fonts.css) */
+  --f-display: var(--f-display-lat);
   --f-mono: "ILE Mono", "ILE Mono Fallback", ui-monospace, "Cascadia Mono", Consolas, monospace; /* references only:
      code, kbd, pre, .t-ref, .ctx__ref, .ws-case__ref, .error-page__ref, .db-ref, .reg-ref — never a label, a
      numeral or a kicker (TYPOGRAPHY_V2 F-3) */
@@ -428,7 +433,7 @@ body.console { --f-serif: var(--f-sans); } /* the serif never reaches the consol
 :root:lang(ar), :lang(ar) {
   --f-sans: var(--f-sans-ar);
   --f-serif: var(--f-sans-ar);
-  --f-display-inst: var(--f-sans-ar);
+  --f-display: var(--f-sans-ar);
   --ar-lh-plus: 0.1;
   --t-display-lh: 1.1; --t-title-1-lh: 1.18; --t-title-2-lh: 1.25; --t-band-lh: 1.35;
   --t-entry-lh: 2rem; --t-lead-lh: 2rem;
@@ -440,7 +445,7 @@ body.console { --f-serif: var(--f-sans); } /* the serif never reaches the consol
 /* a French, Italian or English run on an Arabic page takes the Latin type back at its boundary (gate-0 A6 bis;
    TYPOGRAPHY_V2 F-7): the stacks, the Latin leadings and the tracking — base.css re-resolves the family there */
 :where(:root:lang(ar)) :where([lang="fr"], [lang="it"], [lang="en"]) {
-  --f-sans: var(--f-sans-lat); --f-serif: var(--f-sans-lat); --f-display-inst: var(--f-inst-lat);
+  --f-sans: var(--f-sans-lat); --f-serif: var(--f-sans-lat); --f-display: var(--f-sans-lat);
   --ar-lh-plus: 0;
   --t-display-lh: 1; --t-title-1-lh: 1.08; --t-title-2-lh: 1.15; --t-band-lh: 1.25;
   --t-entry-lh: 1.75rem; --t-lead-lh: 1.75rem;
@@ -504,6 +509,11 @@ body.console { --f-serif: var(--f-sans); } /* the serif never reaches the consol
   --motion-luce: 2200ms;
   --motion-wait: 400ms;          /* a threshold, not a duration */
   --motion-reduced: 80ms;        /* MS-O4: under reduced motion, overlays use one opacity and nothing else */
+  /* ILE-7.0 «LegalTech 2027» — the entrance vocabulary (the hero's sequence, a group entering the view, a layer
+     settling): one long ease-out and its stagger; zeroed with the others under reduced motion */
+  --motion-enter: 720ms;
+  --motion-enter-stagger: 70ms;
+  --motion-drift: 4200ms;        /* the hero's lights glide into place ONCE, under five seconds (WCAG 2.2.2) */
   --lume-still: 1200ms;          /* V5.12 §4: the lit still of the loader under reduced motion — a hold, kept there */
   --lume-t: 0ms;                 /* V5.15: the time a leaving page already spent on the veil's clock — head.js writes it on <html> */
   --reveal-shift: 8px;           /* V5.12 §5 (DECISIONS §2): a reveal's travel — a mark, a list's glyph, a notice's entry */
@@ -518,6 +528,7 @@ body.console { --f-serif: var(--f-sans); } /* the serif never reaches the consol
   --ease-exit: cubic-bezier(0.7, 0, 0.3, 1);
   --ease-layout: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-sine: cubic-bezier(0.37, 0, 0.63, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); /* ILE-7.0: an entrance lands — fast first, long settle */
   --ease-turn: cubic-bezier(0.77, 0, 0.175, 1); /* the one key-turn curve: loader, login, hero (DL54-05) */
 
   /* springs, sampled as linear() curves (SOFT 260/30 ζ .93 · SNAPPY 400/40 ζ 1 · SHEET 200/27 ζ .955); their JS twins
@@ -542,6 +553,7 @@ body.console { --f-serif: var(--f-sans); } /* the serif never reaches the consol
     --motion-route-light: 0ms; --motion-route-stagger: 0ms; --motion-stagger: 0ms;
     --motion-key: 0ms; --motion-door: 0ms; --motion-luce: 0ms;
     --spring-soft-duration: 0ms; --spring-snappy-duration: 0ms; --spring-sheet-duration: 0ms;
+    --motion-enter: 0ms; --motion-enter-stagger: 0ms; --motion-drift: 0ms;
   }
 }
 /* the preview's flag is the same state (MS7, RM-2): html.rm declares exactly the list of the media block above
@@ -553,6 +565,7 @@ html.rm {
   --motion-route-light: 0ms; --motion-route-stagger: 0ms; --motion-stagger: 0ms;
   --motion-key: 0ms; --motion-door: 0ms; --motion-luce: 0ms;
   --spring-soft-duration: 0ms; --spring-snappy-duration: 0ms; --spring-sheet-duration: 0ms;
+  --motion-enter: 0ms; --motion-enter-stagger: 0ms; --motion-drift: 0ms;
 }
 
 /* §3.6 Layout, controls (plan §1.8), icons, layers. THE SHELL (V5.29 «layout & brand refinement»): ONE horizontal system

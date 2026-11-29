@@ -49,14 +49,7 @@
    The four blocks under the h2 are h3s on ONE quiet step (--t-entry). Hierarchy by size, weight and ink (Host Grotesk;
    the serif is the home's); tokens and logical properties only. */
 .chi-titolo { color: var(--text-1); }
-.chi-titolo::before, .chi-valori__titolo::before {   /* the rule that opens a statement, as on the home's stage */
-  content: "";
-  display: block;
-  inline-size: 3rem;
-  block-size: 1px;
-  margin-block-end: var(--s-5);
-  background: var(--he-bronze);
-}
+/* (ILE-7.0: no opening rule before a statement) */
 
 .chi-sottotitolo {
   margin: 0;
@@ -135,16 +128,9 @@
   gap: var(--s-6);
   min-inline-size: 0;
   padding: var(--s-8) var(--s-6);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-2xl);
 }
-.chi-pannello::after {   /* the plaque's inner fillet */
-  content: "";
-  position: absolute;
-  inset: 6px;
-  border: 1px solid var(--line-rhythm);
-  border-radius: var(--radius-sm);
-  pointer-events: none;
-}
+/* (ILE-7.0: no inner fillet — a panel is a soft surface) */
 
 .chi-pannello--carta {
   background: var(--surface-raised);
@@ -154,10 +140,9 @@
 
 .chi-pannello--notte {
   background: var(--surface-night);
-  border: 1px solid color-mix(in srgb, var(--p-oro-300) 50%, transparent);
+  border: 1px solid var(--surface-night);
   color: var(--text-on-night-1);
 }
-.chi-pannello--notte::after { border-color: color-mix(in srgb, var(--p-oro-300) 40%, transparent); }
 
 /* the name: a quiet line, its glyph bare before it, a hairline under it; the statement below is the content */
 .chi-pannello__titolo {
@@ -174,18 +159,13 @@
   color: var(--text-on-night-2);
 }
 
-.chi-pannello__glifo {
+.chi-pannello__glifo {   /* ILE-7.0: the glyph bare, in the accent ink — no ring */
   display: grid;
-  place-items: center;
   flex: none;
-  inline-size: 2.75rem;
-  block-size: 2.75rem;
-  border: 1px solid currentColor;
-  border-radius: var(--radius-full);
-  color: var(--he-bronze);
+  color: var(--accent-text);
 }
 
-.chi-pannello--notte .chi-pannello__glifo { color: var(--p-oro-300); }
+.chi-pannello--notte .chi-pannello__glifo { color: var(--accent-night); }
 
 .chi-pannello__glifo .icon {
   inline-size: 1.5rem;
@@ -237,28 +217,17 @@
   text-align: center;
 }
 
-.chi-valore__glifo {   /* the medallion: a bronze ring and, around it, the niche's second line */
-  position: relative;
+.chi-valore__glifo {   /* ILE-7.0: the glyph bare, in the accent ink — no medallion, no ring */
   display: grid;
   place-items: center;
-  inline-size: 4rem;
-  block-size: 4rem;
-  border: 1px solid var(--he-bronze);
-  border-radius: var(--radius-full);
-  background: var(--surface-raised);
-  color: var(--text-1);
-}
-.chi-valore__glifo::after {
-  content: "";
-  position: absolute;
-  inset: -6px;
-  border: 1px solid color-mix(in srgb, var(--he-bronze) 30%, transparent);
-  border-radius: var(--radius-full);
+  block-size: 2.5rem;
+  color: var(--accent-text);
 }
 
+
 .chi-valore__glifo .icon {
-  inline-size: 1.5rem;
-  block-size: 1.5rem;
+  inline-size: 2rem;
+  block-size: 2rem;
 }
 
 .chi-valore__nome {

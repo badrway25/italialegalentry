@@ -160,6 +160,69 @@ SLOTS: tuple[Slot, ...] = (
         role="body",
         sizes="(min-width: 100rem) 45rem, (min-width: 64rem) 52vw, (min-width: 48rem) calc(100vw - 5rem), 100vw",
     ),
+    # ILE-7.0 (the owner's mandate of 29 Nov 2026 §13: new photographs — people, technology, today's work): the home's
+    # five frames, each in one slot. The hero's photograph is the home's only «lcp» slot; the home's template still
+    # draws the hero logo with fetchpriority=high (test_home.py), so the template that adopts {% photo "home.hero" %}
+    # must take that attribute off the logo, or draw the frame as a body variant (Variant(role="body")).
+    Slot(
+        "home.hero",
+        "accueil",
+        "telephone-en-main-ville",
+        "4x5",
+        _("Une personne assise en ville consulte son téléphone, au soleil."),
+        role="lcp",
+        # the width really drawn, measured at every breakpoint of hero-brand.css: 86 % of the scene — 30 rem from
+        # 80 rem, the second column between 64 and 80 rem (the page's pad below 75 rem), 30 rem again between 40 and
+        # 64 rem (the scene under the words), 28 rem from 30 rem, the phone's column below
+        sizes=(
+            "(min-width: 80rem) 25.8rem, (min-width: 75rem) 24.79rem, (min-width: 64rem) calc(37.84vw - 42.4px), "
+            "(min-width: 40rem) 25.8rem, (min-width: 30rem) 24.08rem, calc(86vw - 27.5px)"
+        ),
+    ),
+    Slot(
+        "home.cooperation",
+        "accueil",
+        "mains-carnets-ordinateur",
+        "4x3",
+        _("Plusieurs personnes travaillent autour d’une table, un carnet et un ordinateur devant elles."),
+        narrow="3x2",
+        sizes="(min-width: 64rem) 34rem, 100vw",
+    ),
+    Slot(
+        "home.business",
+        "accueil",
+        "atelier-textile-allee",
+        "3x2",
+        _("Une personne marche dans l’allée d’un atelier textile moderne."),
+        sizes="(min-width: 64rem) 36rem, 100vw",
+    ),
+    Slot(
+        "home.training",
+        "accueil",
+        "etude-bibliotheque-claire",
+        "3x2",
+        _("Une personne étudie à une table dans une bibliothèque lumineuse."),
+        sizes="(min-width: 64rem) 36rem, 100vw",
+    ),
+    Slot(
+        "home.assistance",
+        "accueil",
+        "telephone-ecran-vierge-mains",
+        "3x2",
+        _("Deux mains tiennent un téléphone à l’écran vide."),
+        narrow="4x5",
+        sizes="(min-width: 64rem) 28rem, 100vw",
+    ),
+    # ILE-7.1 (the owner's mandate of 28 Nov 2026 §17): the cooperation page's head — today's Italy, one frame
+    Slot(
+        "cooperation.city",
+        "projet",
+        "tours-quartier-contemporain",
+        "3x2",
+        _("Des tours d’habitation contemporaines sous un ciel dégagé, au crépuscule."),
+        role="lcp",
+        sizes="(min-width: 64rem) 32rem, 100vw",
+    ),
     # the four landings: the LCP photograph beside the lead
     Slot(
         "pathways.hero",

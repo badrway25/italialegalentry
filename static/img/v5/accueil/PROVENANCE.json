@@ -4,6 +4,131 @@
  "policy": "Self-hosted only. Pexels License: free use and modification, no endorsement implied; the author is recorded anyway. Nobody identifiable (O55); no arcade, step, vault, door or gridded window as the subject (O54); stock is never documentary.",
  "photos": [
   {
+   "slug": "atelier-textile-allee",
+   "pexels_id": 8246488,
+   "photographer": "RAJESH KUMAR VERMA",
+   "photographer_url": "https://www.pexels.com/@rajeshverma",
+   "page": "https://www.pexels.com/photo/a-man-in-blue-long-sleeves-working-in-the-factory-8246488/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "pexels_alt": "A worker walks through a wide hallway in an industrial textile plant, India.",
+   "original_px": [
+    6240,
+    4160
+   ],
+   "original_sha256": "72c1e6824359dfc1cb6efa6c2668db2c9278492d956dd90f43f0a3b19ac17152",
+   "role": "body",
+   "crops": [
+    {
+     "ratio": "3x2",
+     "crop_fraction": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "crop_px": [
+      0,
+      0,
+      6240,
+      4160
+     ],
+     "master_px": [
+      6240,
+      4160
+     ]
+    }
+   ],
+   "redactions": [
+    {
+     "box_fraction": [
+      0.505,
+      0.295,
+      0.548,
+      0.35
+     ],
+     "radius_px": 14,
+     "reason": "the two red LED counters' digits"
+    },
+    {
+     "box_fraction": [
+      0.598,
+      0.295,
+      0.64,
+      0.35
+     ],
+     "radius_px": 14,
+     "reason": "the two red LED counters' digits"
+    }
+   ],
+   "treatment": "the one V5 grade (contrast +8 %, saturation -15 %, S-curve a = 0.08, blacks toward notte-900, highlights +4 % warm); Lanczos; unsharp 0.5; AVIF (speed 4, 4:2:0) + WebP (method 6); metadata and ICC stripped",
+   "note": "a worker seen from behind in a long, clean, modern textile hall, rows of spindles either side; nobody is identifiable (back view, cap); the two red LED counters' digits in the distance are blurred in the file; generic modern industry",
+   "files": [
+    {
+     "file": "atelier-textile-allee-3x2-480.avif",
+     "ratio": "3x2",
+     "width": 480,
+     "height": 320,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 15247,
+     "budget": 46080,
+     "sha256": "4cb13261aeac07c843145584254ae0e1078b9be2ae06a6a55fff2708c74b9672"
+    },
+    {
+     "file": "atelier-textile-allee-3x2-480.webp",
+     "ratio": "3x2",
+     "width": 480,
+     "height": 320,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 26070,
+     "budget": 46080,
+     "sha256": "a8584820613a0aa9807b25c18fc12207a03f2531deaad44f43fa0ec59aee57c6"
+    },
+    {
+     "file": "atelier-textile-allee-3x2-800.avif",
+     "ratio": "3x2",
+     "width": 800,
+     "height": 533,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 33260,
+     "budget": 46080,
+     "sha256": "e856ace76458eb5037d1a2b2b3b927707d423cb790535affd233be1c83eda354"
+    },
+    {
+     "file": "atelier-textile-allee-3x2-800.webp",
+     "ratio": "3x2",
+     "width": 800,
+     "height": 533,
+     "format": "webp",
+     "quality": 56,
+     "bytes": 45144,
+     "budget": 46080,
+     "sha256": "4f821dab9f9890404e4273f85a2f6e2d1f94cb8301b213fd3f9da3f2acfce88f"
+    },
+    {
+     "file": "atelier-textile-allee-3x2-1200.avif",
+     "ratio": "3x2",
+     "width": 1200,
+     "height": 800,
+     "format": "avif",
+     "quality": 43,
+     "bytes": 40670,
+     "budget": 46080,
+     "sha256": "d5145ca2b16c9c287e506cc418cf1f90d329b51e2647c73c3d879b28a8a58d91"
+    }
+   ],
+   "ceilings": {
+    "3x2": 46080
+   },
+   "webp_floor": 40,
+   "webp_not_built": [
+    "atelier-textile-allee-3x2-1200.webp"
+   ],
+   "label": "ile70-photos"
+  },
+  {
    "slug": "dossier-feuillete-a-deux",
    "pexels_id": 8453943,
    "photographer": "cottonbro studio",
@@ -132,6 +257,350 @@
     }
    ],
    "label": "v531-precision"
+  },
+  {
+   "slug": "etude-bibliotheque-claire",
+   "pexels_id": 6281132,
+   "photographer": "Yaroslav Shuraev",
+   "photographer_url": "https://www.pexels.com/@yaroslav-shuraev",
+   "page": "https://www.pexels.com/photo/a-man-drafting-while-in-the-library-6281132/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "pexels_alt": "A student studying at a desk in a modern library with bookshelves and open space.",
+   "original_px": [
+    6720,
+    4480
+   ],
+   "original_sha256": "cc2ba231937a3e5283e22263a598a923b6127986900e06181873c01e12e61740",
+   "role": "body",
+   "crops": [
+    {
+     "ratio": "3x2",
+     "crop_fraction": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "crop_px": [
+      0,
+      0,
+      6720,
+      4480
+     ],
+     "master_px": [
+      6720,
+      4480
+     ]
+    }
+   ],
+   "redactions": [
+    {
+     "box_fraction": [
+      0.57,
+      0.42,
+      0.615,
+      0.515
+     ],
+     "radius_px": 18,
+     "reason": "the glasses' temple and the cheek's edge: no face, not even in profile"
+    }
+   ],
+   "treatment": "the one V5 grade (contrast +8 %, saturation -15 %, S-curve a = 0.08, blacks toward notte-900, highlights +4 % warm); Lanczos; unsharp 0.5; AVIF (speed 4, 4:2:0) + WebP (method 6); metadata and ICC stripped",
+   "note": "a student seen from behind studying a large sheet at a wooden table in a bright, open library; the head is turned away, and the glasses' temple and the cheek's edge are blurred in the file, so no face shows; the drawing is blank line work, the screen behind is switched off",
+   "files": [
+    {
+     "file": "etude-bibliotheque-claire-3x2-480.avif",
+     "ratio": "3x2",
+     "width": 480,
+     "height": 320,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 11218,
+     "budget": 46080,
+     "sha256": "d878c7cb2aa167714c1625a5bec3f86cc74ba6cf30c3f4a1c13a6e751ce07880"
+    },
+    {
+     "file": "etude-bibliotheque-claire-3x2-480.webp",
+     "ratio": "3x2",
+     "width": 480,
+     "height": 320,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 17350,
+     "budget": 46080,
+     "sha256": "5715688d909975b880da18d42bf9f2da5cdaadc44efc8a3c2cca8358623530e3"
+    },
+    {
+     "file": "etude-bibliotheque-claire-3x2-800.avif",
+     "ratio": "3x2",
+     "width": 800,
+     "height": 533,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 21368,
+     "budget": 46080,
+     "sha256": "2b92caacfd2b30e1bf73fb1edf38c317860704a8e7a6ce2b4ae9c7d33aa1ea3d"
+    },
+    {
+     "file": "etude-bibliotheque-claire-3x2-800.webp",
+     "ratio": "3x2",
+     "width": 800,
+     "height": 533,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 30218,
+     "budget": 46080,
+     "sha256": "b81a8f77f7faeb51262661df038fb7e64f702a46e0245f01d23786c72acd4d44"
+    },
+    {
+     "file": "etude-bibliotheque-claire-3x2-1200.avif",
+     "ratio": "3x2",
+     "width": 1200,
+     "height": 800,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 34383,
+     "budget": 46080,
+     "sha256": "088caca1c0141cb7a9ae27eabb235ceeaa2e9e8ddddd93d4b64b5a3d49abc2fb"
+    },
+    {
+     "file": "etude-bibliotheque-claire-3x2-1200.webp",
+     "ratio": "3x2",
+     "width": 1200,
+     "height": 800,
+     "format": "webp",
+     "quality": 71,
+     "bytes": 44886,
+     "budget": 46080,
+     "sha256": "28ca343393715e1f2d3a0552a7d7068ad26a47a33982ced4dc71ee7aef8ac3c8"
+    }
+   ],
+   "ceilings": {
+    "3x2": 46080
+   },
+   "webp_floor": 40,
+   "webp_not_built": [],
+   "label": "ile70-photos"
+  },
+  {
+   "slug": "mains-carnets-ordinateur",
+   "pexels_id": 6140702,
+   "photographer": "William Fortunato",
+   "photographer_url": "https://www.pexels.com/@william-fortunato",
+   "page": "https://www.pexels.com/photo/crop-multiethnic-friends-working-on-startup-using-laptops-in-office-6140702/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "pexels_alt": "Crop faceless young diverse male and female colleagues using laptops and taking notes in planner while working together on new project",
+   "original_px": [
+    6000,
+    4000
+   ],
+   "original_sha256": "8fa85a86cc1df5181189f2922bdc0b6dadbe93b5d143dff46455a2ef316b56e6",
+   "role": "body",
+   "crops": [
+    {
+     "ratio": "4x3",
+     "crop_fraction": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "crop_px": [
+      333,
+      0,
+      5667,
+      4000
+     ],
+     "master_px": [
+      5334,
+      4000
+     ]
+    },
+    {
+     "ratio": "3x2",
+     "crop_fraction": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "crop_px": [
+      0,
+      0,
+      6000,
+      4000
+     ],
+     "master_px": [
+      6000,
+      4000
+     ]
+    }
+   ],
+   "redactions": [
+    {
+     "box_fraction": [
+      0.5,
+      0.48,
+      0.76,
+      0.64
+     ],
+     "radius_px": 20,
+     "reason": "the printed sheet's small type, unreadable by design"
+    },
+    {
+     "box_fraction": [
+      0.33,
+      0.5,
+      0.45,
+      0.58
+     ],
+     "radius_px": 16,
+     "reason": "the notebook's handwriting"
+    }
+   ],
+   "treatment": "the one V5 grade (contrast +8 %, saturation -15 %, S-curve a = 0.08, blacks toward notte-900, highlights +4 % warm); Lanczos; unsharp 0.5; AVIF (speed 4, 4:2:0) + WebP (method 6); metadata and ICC stripped",
+   "note": "hands and forearms of several people around one table, a pen over an open notebook, a dark laptop; no head in frame, faceless by composition; the laptop carries no visible mark; the printed sheet's small type and the notebook's handwriting are blurred in the file",
+   "files": [
+    {
+     "file": "mains-carnets-ordinateur-4x3-480.avif",
+     "ratio": "4x3",
+     "width": 480,
+     "height": 360,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 7988,
+     "budget": 46080,
+     "sha256": "4006109a626523c08b5440e16f29280511b138a2565f03c04dd339282b0707e3"
+    },
+    {
+     "file": "mains-carnets-ordinateur-4x3-480.webp",
+     "ratio": "4x3",
+     "width": 480,
+     "height": 360,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 11528,
+     "budget": 46080,
+     "sha256": "7a8f02a1e4d45db449d0ec55e22470064646ba24b1fd7536e152e37802a09e5f"
+    },
+    {
+     "file": "mains-carnets-ordinateur-4x3-800.avif",
+     "ratio": "4x3",
+     "width": 800,
+     "height": 600,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 14435,
+     "budget": 46080,
+     "sha256": "b220fd6487a6e33913ef4c048d0d2b68a9cb7c259f4966087f29a6747662f921"
+    },
+    {
+     "file": "mains-carnets-ordinateur-4x3-800.webp",
+     "ratio": "4x3",
+     "width": 800,
+     "height": 600,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 20906,
+     "budget": 46080,
+     "sha256": "3634887f56e01442d61be860c60ad5f70b47796f38d82aaf657d24f5f0aa1b6a"
+    },
+    {
+     "file": "mains-carnets-ordinateur-4x3-1200.avif",
+     "ratio": "4x3",
+     "width": 1200,
+     "height": 900,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 24237,
+     "budget": 46080,
+     "sha256": "aa8aeaa9c02215a77fdc4aba5dcc81904c5528d555d21e26e76d9b66d6356565"
+    },
+    {
+     "file": "mains-carnets-ordinateur-4x3-1200.webp",
+     "ratio": "4x3",
+     "width": 1200,
+     "height": 900,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 34644,
+     "budget": 46080,
+     "sha256": "e3c263ee36dea1e57839336c1c9bff17d1476ad0e53ca8c438247198b8c4fe9f"
+    },
+    {
+     "file": "mains-carnets-ordinateur-3x2-480.avif",
+     "ratio": "3x2",
+     "width": 480,
+     "height": 320,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 7206,
+     "budget": 46080,
+     "sha256": "20870544f8642b15153387b5df6783d993053b9e594e67fcbf731b03e160b2ab"
+    },
+    {
+     "file": "mains-carnets-ordinateur-3x2-480.webp",
+     "ratio": "3x2",
+     "width": 480,
+     "height": 320,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 10274,
+     "budget": 46080,
+     "sha256": "ec628294f4267ff13a715fcdf6e70f465c86e4f365e042c97e96a8383cf702e6"
+    },
+    {
+     "file": "mains-carnets-ordinateur-3x2-800.avif",
+     "ratio": "3x2",
+     "width": 800,
+     "height": 533,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 13264,
+     "budget": 46080,
+     "sha256": "2506e359fa010c0cb754ba1249fd8417620166dbd679eabb4115f51a7cfc1c81"
+    },
+    {
+     "file": "mains-carnets-ordinateur-3x2-800.webp",
+     "ratio": "3x2",
+     "width": 800,
+     "height": 533,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 18904,
+     "budget": 46080,
+     "sha256": "07210bfe8b84f7ecef46e58eb6ac6508079b4ca75c3a071c4397b35bccd7c90d"
+    },
+    {
+     "file": "mains-carnets-ordinateur-3x2-1200.avif",
+     "ratio": "3x2",
+     "width": 1200,
+     "height": 800,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 21465,
+     "budget": 46080,
+     "sha256": "d5fccc29e56f554c76d4e993a167c73be4fd46c38b6d90e177964b5ac5599188"
+    },
+    {
+     "file": "mains-carnets-ordinateur-3x2-1200.webp",
+     "ratio": "3x2",
+     "width": 1200,
+     "height": 800,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 31246,
+     "budget": 46080,
+     "sha256": "e6633c6fe8e1c55e8e26891de451dd19c9e9d2ba308eb43387408f4d3557823b"
+    }
+   ],
+   "ceilings": {
+    "4x3": 46080,
+    "3x2": 46080
+   },
+   "webp_floor": 40,
+   "webp_not_built": [],
+   "label": "ile70-photos"
   },
   {
    "slug": "pierre-appareillee",
@@ -324,6 +793,296 @@
     "pierre-appareillee-4x5-800.webp"
    ],
    "label": "v522-m-build"
+  },
+  {
+   "slug": "telephone-ecran-vierge-mains",
+   "pexels_id": 8217420,
+   "photographer": "MART PRODUCTION",
+   "photographer_url": "https://www.pexels.com/@mart-production",
+   "page": "https://www.pexels.com/photo/a-person-holding-an-iphone-with-blank-screen-8217420/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "pexels_alt": "Person in hoodie interacting with a modern smartphone screen.",
+   "original_px": [
+    6000,
+    4000
+   ],
+   "original_sha256": "7223aa0d8a5096c807f1180ff63ac4ce59ea1bb2b80f12b9e92b1269956ca0a6",
+   "role": "body",
+   "crops": [
+    {
+     "ratio": "3x2",
+     "crop_fraction": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "crop_px": [
+      0,
+      0,
+      6000,
+      4000
+     ],
+     "master_px": [
+      6000,
+      4000
+     ]
+    },
+    {
+     "ratio": "4x5",
+     "crop_fraction": [
+      0.2,
+      0.0,
+      0.733,
+      1.0
+     ],
+     "crop_px": [
+      1200,
+      1,
+      4398,
+      3999
+     ],
+     "master_px": [
+      3198,
+      3998
+     ]
+    }
+   ],
+   "redactions": [],
+   "treatment": "the one V5 grade (contrast +8 %, saturation -15 %, S-curve a = 0.08, blacks toward notte-900, highlights +4 % warm); Lanczos; unsharp 0.5; AVIF (speed 4, 4:2:0) + WebP (method 6); metadata and ICC stripped",
+   "note": "two hands holding and tapping a phone in a plain white case, its screen blank white, no mark; a sage-green sleeve, a pale grey ground; no face",
+   "files": [
+    {
+     "file": "telephone-ecran-vierge-mains-3x2-480.avif",
+     "ratio": "3x2",
+     "width": 480,
+     "height": 320,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 4233,
+     "budget": 46080,
+     "sha256": "805a2e7dfe1a6db2220668f26ff87ae5414417e6b7839d8bd6809cc719489210"
+    },
+    {
+     "file": "telephone-ecran-vierge-mains-3x2-480.webp",
+     "ratio": "3x2",
+     "width": 480,
+     "height": 320,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 5494,
+     "budget": 46080,
+     "sha256": "dee160e2ad5187da6726b72d7c6080b20e2ee3df146a23e7a388943c5aeb897c"
+    },
+    {
+     "file": "telephone-ecran-vierge-mains-3x2-800.avif",
+     "ratio": "3x2",
+     "width": 800,
+     "height": 533,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 8159,
+     "budget": 46080,
+     "sha256": "a07e4508b4409bfdcad1c15124fa387d02a4ab2b392c5434d23af3b655327185"
+    },
+    {
+     "file": "telephone-ecran-vierge-mains-3x2-800.webp",
+     "ratio": "3x2",
+     "width": 800,
+     "height": 533,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 10982,
+     "budget": 46080,
+     "sha256": "3b4c608e93507a0d237d9e83e7ef62847b6051198354ca9cb06928c98b219025"
+    },
+    {
+     "file": "telephone-ecran-vierge-mains-3x2-1200.avif",
+     "ratio": "3x2",
+     "width": 1200,
+     "height": 800,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 13693,
+     "budget": 46080,
+     "sha256": "13d4dc0bfdb18fa90269b0942dd0accb9d23653202062a0caa304d21d0df9277"
+    },
+    {
+     "file": "telephone-ecran-vierge-mains-3x2-1200.webp",
+     "ratio": "3x2",
+     "width": 1200,
+     "height": 800,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 18582,
+     "budget": 46080,
+     "sha256": "905520834a60d005168541cba70b5cc2cd6a874e3153697073d695f9ba3762f2"
+    },
+    {
+     "file": "telephone-ecran-vierge-mains-4x5-480.avif",
+     "ratio": "4x5",
+     "width": 480,
+     "height": 600,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 7254,
+     "budget": 46080,
+     "sha256": "fcafb2b8366d70733580e752ba33511199bcde21d4ab0d3a4e22a959d5f9afe1"
+    },
+    {
+     "file": "telephone-ecran-vierge-mains-4x5-480.webp",
+     "ratio": "4x5",
+     "width": 480,
+     "height": 600,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 9684,
+     "budget": 46080,
+     "sha256": "294fe2e63f0ed27701e2cc48367f841842241af5b0c44fd7298190a7aab4ad47"
+    },
+    {
+     "file": "telephone-ecran-vierge-mains-4x5-800.avif",
+     "ratio": "4x5",
+     "width": 800,
+     "height": 1000,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 14626,
+     "budget": 46080,
+     "sha256": "2addd96991c2f4b68070ab73cfe1388b1f00555d97f5635db97f67e854c4f011"
+    },
+    {
+     "file": "telephone-ecran-vierge-mains-4x5-800.webp",
+     "ratio": "4x5",
+     "width": 800,
+     "height": 1000,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 19036,
+     "budget": 46080,
+     "sha256": "87a884aae6bab1b2f71423340b3519ad3b4d2a368e3a6ac60560e18ec7f1f112"
+    }
+   ],
+   "ceilings": {
+    "3x2": 46080,
+    "4x5": 46080
+   },
+   "webp_floor": 40,
+   "webp_not_built": [],
+   "label": "ile70-photos"
+  },
+  {
+   "slug": "telephone-en-main-ville",
+   "pexels_id": 7129174,
+   "photographer": "Michael Burrows",
+   "photographer_url": "https://www.pexels.com/@michael-burrows",
+   "page": "https://www.pexels.com/photo/crop-man-chatting-on-smartphone-on-urban-road-7129174/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "pexels_alt": "Side view of crop unrecognizable male with raised leg surfing internet on cellphone on roadway in sunny city",
+   "original_px": [
+    6000,
+    4000
+   ],
+   "original_sha256": "eada0c6a9576e0e20bad94d6a843c887aaaa1eb31468d247a22755a1c14df640",
+   "role": "lcp",
+   "crops": [
+    {
+     "ratio": "4x5",
+     "crop_fraction": [
+      0.467,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "crop_px": [
+      2802,
+      1,
+      6000,
+      3999
+     ],
+     "master_px": [
+      3198,
+      3998
+     ]
+    }
+   ],
+   "redactions": [],
+   "treatment": "the one V5 grade (contrast +8 %, saturation -15 %, S-curve a = 0.08, blacks toward notte-900, highlights +4 % warm); Lanczos; unsharp 0.5; AVIF (speed 4, 4:2:0) + WebP (method 6); metadata and ICC stripped",
+   "note": "a person seen from the side at the torso, one knee raised, scrolling a phone in a sunlit city street; the head is above the frame, so nobody is identifiable; the phone is in a dark case with no mark and its screen is turned away; the blurred background (a building, a van) carries no legible text or plate",
+   "files": [
+    {
+     "file": "telephone-en-main-ville-4x5-480.avif",
+     "ratio": "4x5",
+     "width": 480,
+     "height": 600,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 9657,
+     "budget": 61440,
+     "sha256": "62bcd049e9d77c8506137e11b21eefaf197aa30a381890aa79631326a162ac16"
+    },
+    {
+     "file": "telephone-en-main-ville-4x5-480.webp",
+     "ratio": "4x5",
+     "width": 480,
+     "height": 600,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 11838,
+     "budget": 61440,
+     "sha256": "edbcef8b8d44ba19a20dc08c0591c6d2e71defcc5aad930e0911a4cc00faec0f"
+    },
+    {
+     "file": "telephone-en-main-ville-4x5-800.avif",
+     "ratio": "4x5",
+     "width": 800,
+     "height": 1000,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 17580,
+     "budget": 61440,
+     "sha256": "9ef1812ea0741ee38df44bfd4c20512839c28feb20dbc7a4b67e69f746cb3ca7"
+    },
+    {
+     "file": "telephone-en-main-ville-4x5-800.webp",
+     "ratio": "4x5",
+     "width": 800,
+     "height": 1000,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 21822,
+     "budget": 61440,
+     "sha256": "ac99adab2a2d804da7926b4193a8bd11e8c7e2dee076abdc9fefe4c1c194ce11"
+    },
+    {
+     "file": "telephone-en-main-ville-4x5-1200.avif",
+     "ratio": "4x5",
+     "width": 1200,
+     "height": 1500,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 28923,
+     "budget": 61440,
+     "sha256": "69cb38b12ad6e636506763e91f59b58d0ac04a112780223bf2ad0a6ac4d02bee"
+    },
+    {
+     "file": "telephone-en-main-ville-4x5-1200.webp",
+     "ratio": "4x5",
+     "width": 1200,
+     "height": 1500,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 36802,
+     "budget": 61440,
+     "sha256": "ff0daaaf6ce32c6ec76c9aed327ba3096c257e54c7a9c93cd03d47a711dda78e"
+    }
+   ],
+   "ceilings": {
+    "4x5": 61440
+   },
+   "webp_floor": 40,
+   "webp_not_built": [],
+   "label": "ile70-photos"
   }
  ]
 }

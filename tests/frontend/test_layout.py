@@ -78,8 +78,16 @@ def test_html_lang_and_dir_attributes(client, seeded):
     # preloads; an Arabic page Readex Pro (Typography V2, v524-t — V5.24 §11–§14, TYPOGRAPHY_V2 §4.6, FINAL_DELIVERY_V2
     # R1; Vazirmatn before it), Host Grotesk for the Latin runs and the digits, and the wordmark — three
     # (TYPOGRAPHY_V2 §4.7). Every preloaded file is one static/css/v5/fonts.css declares.
+    # RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026: a contemporary display typeface on every
+    # public page's h1 and h2): a Latin PUBLIC page preloads one more — the display face, Plus Jakarta Sans 600 — three;
+    # an Arabic page still three and never the display face (its role is Readex Pro; the invariant stays).
     preload = r'<link rel="preload" href="/static/fonts/([a-z0-9-]+\.woff2)" as="font" type="font/woff2" crossorigin>'
-    assert re.findall(preload, fr) == ["v5-host-grotesk-var-400-700.woff2", "v5-ile-wordmark-600.woff2"]
+    assert re.findall(preload, fr) == [
+        "v5-host-grotesk-var-400-700.woff2",
+        "v5-ile-wordmark-600.woff2",
+        "v5-jakarta-600.woff2",
+    ]
+    assert "jakarta" not in ar, "an Arabic page never fetches the display face"
     assert re.findall(preload, ar) == [
         "v5-readex-pro-var-400-700-arabic.woff2",
         "v5-host-grotesk-var-400-700.woff2",
@@ -261,14 +269,16 @@ def test_static_css_and_js_are_served_and_referenced(client, seeded):
 
 
 def test_fonts_css_references_only_local_files_that_exist():
-    """Type «Una voce» (design V5, V5.4 plan §1.1, §2.3): five self-hosted faces, six files (ILE Mono in two
-    unicode-range halves), in static/css/v5/fonts.css,
-    each with its SIL OFL 1.1 text in static/fonts/licenses/; the V4 faces and static/css/fonts.css are gone."""
+    """Type «Una voce» (design V5, V5.4 plan §1.1, §2.3): self-hosted faces (ILE Mono in two unicode-range halves), in
+    static/css/v5/fonts.css, each with its SIL OFL 1.1 text in static/fonts/licenses/; the V4 faces and
+    static/css/fonts.css are gone. ILE-7.0 (the owner's corrective mandate of 29 Nov 2026): the display face is Plus
+    Jakarta Sans, in the serif's place."""
     css = (ROOT / "static" / "css" / "v5" / "fonts.css").read_text(encoding="utf-8")
     urls = re.findall(r'url\("([^"]+)"\)', css)
-    # RESTATED under V5.20 for the owner's FINAL HOMEPAGE ART-DIRECTION + TYPOGRAPHY PASS of 11 Nov 2026: the owner's
-    # decision adds one face, «ILE Serif» (Source Serif 4 renamed, the home's statements only), with its OFL text —
-    # seven files, each local, swapped and licensed; the retired names (Source Serif among them) are still never a family
+    # RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026: «Abbandona il linguaggio dominante introdotto
+    # con "la targa sul palazzo"» — the systematic serif goes): «Plus Jakarta Sans» (the publisher's own Latin subset,
+    # 600) takes «ILE Serif»'s place, with its OFL text — still seven files, each local, swapped and licensed; the
+    # retired names (Source Serif among them) are still never a family
     assert len(urls) == 7, urls
     for url in urls:
         assert url.startswith("../../fonts/v5-"), url
@@ -279,9 +289,9 @@ def test_fonts_css_references_only_local_files_that_exist():
     assert "googleapis" not in css and "gstatic" not in css and "http" not in css
     assert css.count("font-display: swap") == 7
     assert "unicode-range" in css
-    for family in ("Host Grotesk", "ILE Wordmark", "ILE Mono", "Readex Pro", "ILE Serif"):  # Typography V2 (v524-t); ILE Serif V5.31
+    for family in ("Host Grotesk", "ILE Wordmark", "ILE Mono", "Readex Pro", "Plus Jakarta Sans"):  # Typography V2; ILE-7.0
         assert f'font-family: "{family}"' in css, family
-    for retired in ("IBM Plex", "Newsreader", "Noto Naskh", "Fira", "Source Serif", "Markazi", "Vazirmatn"):
+    for retired in ("IBM Plex", "Newsreader", "Noto Naskh", "Fira", "Source Serif", "Markazi", "Vazirmatn", "ILE Serif"):
         assert f'font-family: "{retired}' not in css, retired
     licences = ROOT / "static" / "fonts" / "licenses"
     for name, holder in (
@@ -289,7 +299,7 @@ def test_fonts_css_references_only_local_files_that_exist():
         ("OFL-Newsreader.txt", "The Newsreader Project Authors"),
         ("OFL-IBMPlexMono.txt", 'IBM Corp. with Reserved Font Name "Plex"'),
         ("OFL-ReadexPro.txt", "The Readex Pro Project Authors"),
-        ("OFL-SourceSerif4.txt", "Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name 'Source'"),
+        ("OFL-PlusJakartaSans.txt", "The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)"),
     ):
         text = (licences / name).read_text(encoding="utf-8")
         assert holder in text and "SIL OPEN FONT LICENSE Version 1.1" in text, name

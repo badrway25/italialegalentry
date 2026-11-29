@@ -37,144 +37,203 @@ FILE_CEILINGS = {
 MONO_FILES = ("v5-ile-mono-400.woff2", "v5-ile-mono-400-ext.woff2")
 #: CLOSING (FINAL_DELIVERY_V2 §3.9 c; V5.20, a ratchet): the values below recorded at their measure on v524-closing — only down.
 SET_CEILING = 61_140
-#: RESTATED under V5.20 for the owner's FINAL HOMEPAGE ART-DIRECTION + TYPOGRAPHY PASS of 11 Nov 2026: the owner's
-#: decision gives the home's statements an institutional serif, so the shipped set gains ONE face, «ILE Serif» (Source
-#: Serif 4 400, opsz 48, renamed; docs/design-v5/FONTS_V5.md §1). The six files above, every per-file ceiling and the
-#: six-file SET_CEILING stay as they were; the seventh file is held apart, at its measure (18 732 B), only down; it is
-#: licensed (OFL-SourceSerif4.txt), read only under .page-home, never preloaded and Readex Pro on an Arabic run
-#: (test_the_home_serif_is_the_seventh_file_licensed_home_only_never_preloaded below).
-HOME_SERIF = "v5-ile-serif-400.woff2"
-HOME_SERIF_CEILING = 18_732
+#: RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026: «Abbandona il linguaggio dominante introdotto con
+#: "la targa sul palazzo"» — the systematic serif goes): «ILE Serif» (v5-ile-serif-400.woff2, 18 732 B, home only) is
+#: deleted and the display role is «Plus Jakarta Sans», ONE static weight 600, the publisher's own Latin subset copied
+#: unmodified from @fontsource/plus-jakarta-sans 5.3.0 (12 188 B; docs/design-v5/FONTS_V5.md §1). The six files above,
+#: every per-file ceiling and the six-file SET_CEILING stay as they were; the seventh file is held apart, at its measure,
+#: only down; it is licensed (OFL-PlusJakartaSans.txt, no Reserved Font Name), read by every PUBLIC Latin page's h1 and h2,
+#: preloaded there, and never fetched on an Arabic page or in the console
+#: (test_the_display_face_is_the_seventh_file_licensed_public_latin_never_arabic below).
+DISPLAY = "v5-jakarta-600.woff2"
+DISPLAY_CEILING = 12_188
+DISPLAY_SHA256 = "8872bb5c9111df9bd3162c2394aee6354d782b13408a4dd5bbf65c48207206e6"
 #: Per-page encoded bytes the browser fetches: Latin public, Latin console, Arabic public, Arabic console — the
 #: TYPOGRAPHY_V2 §4.7 letters 22 000 · 24 000 · 38 000 · 40 000. CLOSING (FINAL_DELIVERY_V2 §3.9 c; V5.20, a ratchet —
 #: the review's minor): measured in Chromium on v524-closing (headless; the woff2 resources' encoded bytes, as the two
-#: browser tests read them; /fr/ /fr/parcours/ /fr/faq/ /fr/entreprises/ /fr/collaboration/institutions/
-#: /fr/glossaire/ and their Arabic twins, a person's /espace-reserve/ in both) and recorded at the measure, only down:
-#: a public page fetches Host Grotesk and the wordmark, an Arabic one Readex Pro too, a console page the mono as well.
+#: browser tests read them) and recorded at the measure, only down: a public page fetches Host Grotesk and the wordmark,
+#: an Arabic one Readex Pro too, a console page the mono as well. These are the SHARED figures: ILE-7.0 adds the display
+#: file on top of the Latin public figure only (LATIN_PUBLIC_CEILING below).
 PAGE_CEILINGS = {"latin_public": 20_956, "latin_console": 23_644, "arabic_public": 37_084, "arabic_console": 39_772}
-#: RESTATED under V5.20 for the owner's FINAL HOMEPAGE ART-DIRECTION + TYPOGRAPHY PASS of 11 Nov 2026: the Latin HOME
-#: alone draws the serif, so it has its own ceiling at its measure — the Latin public page's two files plus the serif
-#: (19 208 + 1 748 + 18 732); PAGE_CEILINGS above, every other page's, unchanged (test_browser.py holds both)
-HOME_LATIN_CEILING = 39_688
+#: RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026): EVERY Latin public page (the home included —
+#: it has no file of its own any more, 6 544 B lighter than with the serif) fetches the display file, so its ceiling is
+#: the shared Latin figure plus the display file: 20 956 + 12 188 = 33 144 (test_browser.py holds it)
+LATIN_PUBLIC_CEILING = PAGE_CEILINGS["latin_public"] + DISPLAY_CEILING
 
 
-#: RESTATED under V5.20 for the owner's FINAL CLOSURE PASS of 12 Nov 2026: the font budget is ROUTE-AWARE
-#: (docs/design-v5/FONTS_V5.md §1 bis, «Route-aware font budget (owner, 12 Nov 2026)») — two separate invariants and never
-#: one sum: the SHARED set (the six files every route may fetch) under SET_CEILING with each per-file ceiling unchanged, and
-#: the serif a declared HOMEPAGE-ONLY addition under its own file ceiling. Per route: the Latin home (fr, it, en) at its
-#: measure, every other Latin public page at the shared figure and no serif, every Arabic page never the serif.
+#: RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026: the serif leaves, the display role is a
+#: contemporary sans): the font budget stays ROUTE-AWARE (docs/design-v5/FONTS_V5.md §1 bis, «Route-aware font budget
+#: (ILE-7.0, 29 Nov 2026)») — two separate invariants and never one sum: the SHARED set (the six files every route may
+#: fetch) under SET_CEILING with each per-file ceiling unchanged, and the display file under its own ceiling for Latin
+#: public pages only. Per route: a Latin public page at the shared figure plus the display file, a Latin console page and
+#: every Arabic page at the shared figures, never the display file.
 SHARED_FILES = (*FILE_CEILINGS, *MONO_FILES)
-HOME_ONLY_FILES = {HOME_SERIF: HOME_SERIF_CEILING}
+DISPLAY_ONLY_FILES = {DISPLAY: DISPLAY_CEILING}
 ROUTE_CEILINGS = {
-    "home_latin": HOME_LATIN_CEILING,   # /fr/ /it/ /en/ — the shared files a public page draws, plus the serif
-    "latin_public": PAGE_CEILINGS["latin_public"],   # every other Latin public page: never the serif
-    "arabic_public": PAGE_CEILINGS["arabic_public"],   # every Arabic page, the home included: never the serif
+    "latin_public": LATIN_PUBLIC_CEILING,  # /fr/ /it/ /en/ and every other Latin public page: shared + the display file
+    "latin_console": PAGE_CEILINGS["latin_console"],  # the console keeps Host Grotesk: never the display file
+    "arabic_public": PAGE_CEILINGS["arabic_public"],  # every Arabic page, the home included: never the display file
 }
 
 
 def test_the_font_budget_is_route_aware_never_one_sum():
-    """RESTATED under V5.20 for the owner's FINAL CLOSURE PASS of 12 Nov 2026 (stronger: the route-aware budget made
-    explicit): the shared set's ceiling and every per-file ceiling are the CLOSING figures, unchanged; the serif is the one
-    home-only file, under its own ceiling; no ceiling of the shared set, of a page or of the record covers the shared set and
-    the serif together (the former «61 140 + 18 732» sum is gone from FONTS_V5.md); the home's route ceiling is exactly the
-    Latin page's plus the serif's file, and no other route's ceiling moved."""
+    """RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026: «Abbandona il linguaggio dominante …» — the
+    serif is replaced by one contemporary display weight; stronger, the budget is still two invariants and never one sum):
+    the shared set's ceiling and every per-file ceiling are the CLOSING figures, unchanged; the display file is the one
+    extra file, under its own ceiling; no ceiling of the shared set, of a page or of the record covers the shared set and
+    the display file together; a Latin public page's route ceiling is exactly the shared Latin figure plus the display
+    file (33 144), and no other route's ceiling moved."""
     assert SET_CEILING == 61_140 and FILE_CEILINGS == {
         "v5-host-grotesk-var-400-700.woff2": 19_208,
         "v5-host-grotesk-400-italic.woff2": 14_096,
         "v5-readex-pro-var-400-700-arabic.woff2": 16_128,
         "v5-ile-wordmark-600.woff2": 1_748,
     }
-    assert HOME_ONLY_FILES == {"v5-ile-serif-400.woff2": 18_732} and HOME_SERIF not in SHARED_FILES
-    assert PAGE_CEILINGS == {"latin_public": 20_956, "latin_console": 23_644, "arabic_public": 37_084, "arabic_console": 39_772}
-    assert ROUTE_CEILINGS["home_latin"] == 39_688 == ROUTE_CEILINGS["latin_public"] + HOME_SERIF_CEILING
+    assert DISPLAY_ONLY_FILES == {"v5-jakarta-600.woff2": 12_188} and DISPLAY not in SHARED_FILES
+    assert PAGE_CEILINGS == {
+        "latin_public": 20_956,
+        "latin_console": 23_644,
+        "arabic_public": 37_084,
+        "arabic_console": 39_772,
+    }
+    assert ROUTE_CEILINGS["latin_public"] == 33_144 == PAGE_CEILINGS["latin_public"] + DISPLAY_CEILING
     assert max(ROUTE_CEILINGS.values()) < SET_CEILING, "a route fetches a part of the set, never the whole"
-    combined = SET_CEILING + HOME_SERIF_CEILING
+    combined = SET_CEILING + DISPLAY_CEILING
     doc = FONTS_DOC.read_text(encoding="utf-8")
-    assert f"{combined:,}".replace(",", " ") not in doc and str(combined) not in doc, "no sum of the shared set and the serif"
-    section = doc[doc.index("## 1 bis. Route-aware font budget (owner, 12 Nov 2026)") : doc.index("## 2. ")]
-    for figure in ("61 140", "18 732", "39 688", "20 956", "37 084"):
+    assert f"{combined:,}".replace(",", " ") not in doc and str(combined) not in doc, (
+        "no sum of the shared set and the display file"
+    )
+    section = doc[doc.index("## 1 bis. Route-aware font budget (ILE-7.0, 29 Nov 2026)") : doc.index("## 2. ")]
+    assert "ILE Serif" not in section, "the serif is gone from the budget"
+    for figure in ("61 140", "12 188", "33 144", "20 956", "37 084", "39 772", "23 644"):
         assert figure in section, figure
-    for words in ("HOMEPAGE-ONLY", "its own owner decision", "never normalised"):
+    for words in ("never normalised", "never one sum", "Latin public pages ONLY"):
         assert words in section, words
 
 
 def test_the_page_ceilings_stand_under_the_letters_of_typography_v2():
     assert PAGE_CEILINGS["latin_public"] <= 22_000 and PAGE_CEILINGS["latin_console"] <= 24_000
     assert PAGE_CEILINGS["arabic_public"] <= 38_000 and PAGE_CEILINGS["arabic_console"] <= 40_000
-    # RESTATED (V5.31 art pass, above): the home's own ceiling is exactly the Latin page's plus the serif's file ceiling
-    assert HOME_LATIN_CEILING == PAGE_CEILINGS["latin_public"] + HOME_SERIF_CEILING
+    # RESTATED for ILE-7.0 (above): a Latin public page's own ceiling is the shared Latin figure plus the display file
+    assert LATIN_PUBLIC_CEILING == PAGE_CEILINGS["latin_public"] + DISPLAY_CEILING == 33_144
 
 
 def test_the_shipped_set_is_six_files_under_62_kb_and_each_file_under_its_ceiling():
-    # RESTATED under V5.20 for the owner's FINAL HOMEPAGE ART-DIRECTION + TYPOGRAPHY PASS of 11 Nov 2026: the disk
-    # holds the six files AND the home's serif — exactly those seven; the six keep every ceiling and SET_CEILING; the
-    # serif has its own ceiling at its measure (HOME_SERIF above)
+    # RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026): the disk holds the six files AND the display
+    # face — exactly those seven (the serif's file is gone); the six keep every ceiling and SET_CEILING; the display
+    # file has its own ceiling at its measure (DISPLAY above)
     files = {p.name: p.stat().st_size for p in FONTS.glob("*.woff2")}
     six = set(FILE_CEILINGS) | set(MONO_FILES)
-    assert set(files) == six | {HOME_SERIF}, sorted(files)
+    assert set(files) == six | {DISPLAY}, sorted(files)
+    assert not list(FONTS.glob("*serif*")), "no serif file is left"
     for name, ceiling in FILE_CEILINGS.items():
         assert files[name] <= ceiling, (name, files[name], ceiling)
     assert sum(files[name] for name in MONO_FILES) <= 9_960
     assert sum(files[name] for name in six) <= SET_CEILING, sum(files[name] for name in six)
-    assert files[HOME_SERIF] <= HOME_SERIF_CEILING, (HOME_SERIF, files[HOME_SERIF], HOME_SERIF_CEILING)
+    assert files[DISPLAY] <= DISPLAY_CEILING, (DISPLAY, files[DISPLAY], DISPLAY_CEILING)
 
 
 def _uncommented(path: Path) -> str:
-    return re.sub(r"/\*.*?\*/|\{% comment %\}.*?\{% endcomment %\}|\{#.*?#\}", "", path.read_text(encoding="utf-8"), flags=re.S)
+    return re.sub(
+        r"/\*.*?\*/|\{% comment %\}.*?\{% endcomment %\}|\{#.*?#\}", "", path.read_text(encoding="utf-8"), flags=re.S
+    )
 
 
-def test_the_home_serif_is_the_seventh_file_licensed_home_only_never_preloaded():
-    """RESTATED under V5.20 for the owner's FINAL HOMEPAGE ART-DIRECTION + TYPOGRAPHY PASS of 11 Nov 2026 (the seventh
-    file's conditions): its OFL text travels with it and its Reserved Font Name «Source» is not the family's; one
-    @font-face (400, swap, the Latin range); the role token is consumed by a rule whose every selector is under
-    .page-home, and by no other rule of any source sheet; no template preloads it; on an Arabic run the role is Readex
-    Pro and a Latin run inside it takes the serif back; FONTS_V5.md records its bytes and hash."""
-    text = (FONTS / "licenses" / "OFL-SourceSerif4.txt").read_bytes()
+def test_the_display_face_is_the_seventh_file_licensed_public_latin_never_arabic():
+    """RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026: a contemporary display typeface instead of the
+    systematic serif; the seventh file's conditions, held at least as strongly): its OFL text travels with it and declares
+    no Reserved Font Name, so the family keeps its name; one @font-face (600, swap, the Latin range, the publisher's file
+    unmodified); the role token is --f-display, Readex Pro on an Arabic run and Host Grotesk for a Latin run inside it, so an
+    Arabic page never fetches the file; its consumers are named (base.css for every public h1 and h2, never the console);
+    base.html preloads it in the public block and never on a right-to-left page; FONTS_V5.md records its bytes and hash."""
+    text = (FONTS / "licenses" / "OFL-PlusJakartaSans.txt").read_bytes()
     assert b"\r" not in text, "LF line ends"
+    assert not (FONTS / "licenses" / "OFL-SourceSerif4.txt").exists()
     text = text.decode("utf-8")
-    assert "Adobe" in text and "SIL OPEN FONT LICENSE Version 1.1" in text and "Reserved Font Name 'Source'" in text
+    assert "Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)" in text
+    assert "SIL OPEN FONT LICENSE Version 1.1" in text
+    assert not re.search(r"with Reserved Font Names?\s+[\"'“]", text), "the licence file declares no Reserved Font Name"
+    data = (FONTS / DISPLAY).read_bytes()
+    assert hashlib.sha256(data).hexdigest() == DISPLAY_SHA256, "the publisher's own subset, copied unmodified"
     css = re.sub(r"/\*.*?\*/", "", FONTS_CSS.read_text(encoding="utf-8"), flags=re.S)
-    faces = re.findall(r'@font-face\s*\{[^}]*font-family:\s*"ILE Serif";[^}]*\}', css)
+    faces = re.findall(r'@font-face\s*\{[^}]*font-family:\s*"Plus Jakarta Sans";[^}]*\}', css)
     assert len(faces) == 1, faces
     face = faces[0]
-    assert f'url("../../fonts/{HOME_SERIF}")' in face and "font-weight: 400;" in face and "font-display: swap" in face
+    assert f'url("../../fonts/{DISPLAY}")' in face and "font-weight: 600;" in face and "font-display: swap" in face
     assert "unicode-range: U+0000-00FF" in face and "U+0600" not in face, "Latin only"
-    assert 'font-family: "Source' not in css, "the Reserved Font Name is never a family"
+    assert "ILE Serif" not in css, "no serif face is left"
+    for name in ("ILE Display Fallback", "ILE Display Fallback Arial"):
+        fallback = re.search(r'@font-face\s*\{[^}]*font-family:\s*"' + name + r'";[^}]*\}', css)
+        assert fallback and "local(" in fallback.group(0) and "url(" not in fallback.group(0), name
     tokens = _uncommented(ROOT / "static" / "css" / "v5" / "tokens.css")
-    assert re.search(r'--f-inst-lat:\s*"ILE Serif", Georgia, serif;', tokens)
-    assert re.search(r":root:lang\(ar\), :lang\(ar\) \{[^}]*--f-display-inst: var\(--f-sans-ar\);", tokens), "Readex Pro in Arabic"
-    assert re.search(r'\[lang="en"\]\) \{[^}]*--f-display-inst: var\(--f-inst-lat\);', tokens), "a Latin run takes it back"
-    consumers = {}
+    assert re.search(r'--f-display-lat:\s*"Plus Jakarta Sans",', tokens) and re.search(
+        r"--f-display:\s*var\(--f-display-lat\);", tokens
+    )
+    assert not re.search(r"--f-inst-lat|--f-display-inst", tokens), "the serif's tokens are gone"
+    assert re.search(r":root:lang\(ar\), :lang\(ar\) \{[^}]*--f-display: var\(--f-sans-ar\);", tokens), (
+        "Readex Pro in Arabic"
+    )
+    assert re.search(r'\[lang="en"\]\) \{[^}]*--f-display: var\(--f-sans-lat\);', tokens), (
+        "a Latin run takes Host Grotesk back"
+    )
+    consumers = set()
     sheets = [p for p in (ROOT / "static" / "css").rglob("*.css") if "dist" not in p.parts]
     sheets += list((ROOT / "apps").glob("*/static/**/*.css"))
     for sheet in sheets:
         source = _uncommented(sheet)
         for selector, body in re.findall(r"([^{}]+)\{([^{}]*)\}", source):
-            if re.search(r"var\(--f-(?:display-inst|inst-lat)\)|ILE Serif", body) and not selector.strip().startswith(("@font-face", ":root", ":where(:root", "body")):
-                consumers.setdefault(sheet.relative_to(ROOT).as_posix(), []).append(selector.strip())
-    assert set(consumers) == {"static/css/v5/_home-a.css"}, consumers
-    for selector in consumers["static/css/v5/_home-a.css"]:
-        parts = [part.strip() for part in re.split(r",(?![^(]*\))", selector)]
-        assert all(part.startswith(".page-home ") for part in parts), selector
+            if re.search(r"var\(--f-display\)|Plus Jakarta", body) and not selector.strip().startswith(
+                ("@font-face", ":root", ":where(:root", "body")
+            ):
+                consumers.add(sheet.relative_to(ROOT).as_posix())
+    # ILE-7.1 (the cooperation page): a PUBLIC page's own sheet may read the role too — never a console sheet
+    assert consumers == {
+        "static/css/v5/base.css",
+        "static/css/v5/_home-a.css",
+        "apps/pages/static/pages/css/hero-brand.css",
+        "apps/pages/static/pages/css/cooperazione.css",
+    }, consumers
+    assert not [sheet for sheet in consumers if "/portal/" in sheet or "/console" in sheet], (
+        "the console never reads it"
+    )
+    base = _uncommented(ROOT / "static" / "css" / "v5" / "base.css")
+    assert re.search(r":where\(body:not\(\.console\)\) :is\(h1, h2\) \{ font-family: var\(--f-display\); \}", base), (
+        "the console keeps Host Grotesk"
+    )
+    layout = (ROOT / "templates" / "base.html").read_text(encoding="utf-8")
+    start = layout.index("{% block reveal_sheet %}")
+    block = layout[start : layout.index("{% endblock %}", start)]
+    assert "{% if not site.is_rtl %}" in block and "fonts/v5-jakarta-600.woff2" in block, (
+        "public pages only, never right-to-left"
+    )
+    assert layout.count("v5-jakarta-600") == 1
     for template in (ROOT / "templates").rglob("*.html"):
-        assert "ile-serif" not in template.read_text(encoding="utf-8"), f"{template}: the serif is never preloaded"
-    # RESTATED under V5.20 for the owner's FINAL CLOSURE PASS of 12 Nov 2026 (stronger: the route-aware budget, held in
-    # what the browser loads too): of the built bundles only main.css declares the face and the role (fonts.css, tokens.css:
-    # every var() of the role there is the value of a role token), and only the home's pages.css consumes it
+        assert "ile-serif" not in template.read_text(encoding="utf-8"), f"{template}: no serif is left"
+    # held in what the browser loads too: of the built bundles main.css declares the face and the role; the pages and
+    # hero-brand bundles only read the role
     dist = ROOT / "static" / "css" / "dist"
     carriers = {
         p.relative_to(dist).as_posix()
         for p in dist.rglob("*.css")
-        if re.search(r"ILE Serif|--f-display-inst|--f-inst-lat", p.read_text(encoding="utf-8"))
+        if re.search(r"Plus Jakarta Sans|--f-display\b", p.read_text(encoding="utf-8"))
     }
-    assert carriers == {"main.css", "pages/css/pages.css"}, carriers
-    main = (dist / "main.css").read_text(encoding="utf-8")
-    uses = re.findall(r"([\w-]+):\s*var\(--f-(?:display-inst|inst-lat)\)", main)
-    assert uses and set(uses) == {"--f-display-inst"}, uses
+    assert carriers == {
+        "main.css",
+        "pages/css/pages.css",
+        "pages/css/hero-brand.css",
+        "pages/css/cooperazione.css",  # ILE-7.1: the cooperation page's own sheet (a public page)
+    }, carriers
+    assert not [
+        p
+        for p in dist.rglob("*.css")
+        if re.search(r"ILE Serif|--f-display-inst|--f-inst-lat", p.read_text(encoding="utf-8"))
+    ]
     doc = FONTS_DOC.read_text(encoding="utf-8")
-    data = (FONTS / HOME_SERIF).read_bytes()
-    assert hashlib.sha256(data).hexdigest() in doc and f"{len(data):,}".replace(",", " ") in doc
-    assert "OFL-SourceSerif4.txt" in doc
+    assert DISPLAY_SHA256 in doc and f"{len(data):,}".replace(",", " ") in doc
+    assert (
+        "OFL-PlusJakartaSans.txt" in doc
+        and "OFL-SourceSerif4.txt" not in doc.split("## 3. Licences")[1].split("## 4.")[0]
+    )
 
 
 def test_readex_pro_replaced_vazirmatn_with_its_licence():
@@ -183,9 +242,15 @@ def test_readex_pro_replaced_vazirmatn_with_its_licence():
     licence, face or stack is left in the product's sources."""
     assert not list(FONTS.glob("*vazirmatn*")) and not (FONTS / "licenses" / "OFL-Vazirmatn.txt").exists()
     licences = {p.name for p in (FONTS / "licenses").glob("*.txt")}
-    # RESTATED under V5.20 for the owner's FINAL HOMEPAGE ART-DIRECTION + TYPOGRAPHY PASS of 11 Nov 2026: the home's
-    # serif adds its own OFL text — the set of licences is exact, one per family, and still no Vazirmatn
-    assert licences == {"OFL-HostGrotesk.txt", "OFL-Newsreader.txt", "OFL-IBMPlexMono.txt", "OFL-ReadexPro.txt", "OFL-SourceSerif4.txt"}
+    # RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026: the serif leaves, a contemporary display face
+    # comes): the display face's OFL text replaces the serif's — the set of licences is exact, one per family, no Vazirmatn
+    assert licences == {
+        "OFL-HostGrotesk.txt",
+        "OFL-Newsreader.txt",
+        "OFL-IBMPlexMono.txt",
+        "OFL-ReadexPro.txt",
+        "OFL-PlusJakartaSans.txt",
+    }
     text = (FONTS / "licenses" / "OFL-ReadexPro.txt").read_bytes()
     assert b"\r" not in text, "LF line ends"
     text = text.decode("utf-8")

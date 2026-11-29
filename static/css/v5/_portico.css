@@ -143,7 +143,7 @@
   .portico__glyph .icon { inline-size: 20px; block-size: 20px; }
   .portico__glyph .icon:has(use[href$="handshake"]) { inline-size: 24px; block-size: 24px; } /* its floor */
   @media (hover: hover) and (pointer: fine) {
-    .portico .portico__link:hover .portico__glyph { background: var(--surface-night); color: var(--p-oro-300); scale: 1.06; }
+    .portico .portico__link:hover .portico__glyph { background: var(--surface-night); color: var(--accent-night); scale: 1.06; }
   }
   /* the notice of the door's own space, whole, beside the anti-fraud foot */
   .portico__notice {
@@ -237,9 +237,10 @@
     .main-nav.is-first .main-nav__door[aria-expanded="true"] + .portico .portico__entry { opacity: 0; transform: translateY(4px); }
   }
 
-  /* ---- «la lunetta»: the door's night plate — the portico's three arches drawn in gold, the door's glyph lit in the
-     inner arch, its highlighted destination at the foot; the whole plate is the link. Solid night (review round 1: a
-     glass plate over white read as a disabled grey bar at 1024). The door's accent warms the light at its foot ---- */
+  /* ---- the door's feature plate (ILE-7.0 «LegalTech 2027»: no arch, no gold, no disc) — a night surface under two
+     of the aurora's lights, the door's glyph bare at its head, its highlighted destination at the foot; the whole
+     plate is the link. Solid night (review round 1: a glass plate over white read as a disabled grey bar at 1024) ---- */
+  /* a door's own accent: the tint of its entries' glyphs and tiles (the audience's hue) */
   .portico[data-audience="person"] { --field-tint: var(--aud-persona); }
   .portico[data-audience="company"] { --field-tint: var(--aud-impresa); }
   .portico[data-audience="institution"] { --field-tint: var(--aud-istituzione); }
@@ -255,50 +256,35 @@
     padding: var(--s-6);
     overflow: hidden;
     background:
-      radial-gradient(90% 60% at 50% 100%, color-mix(in oklab, var(--field-tint, var(--p-oro-300)) 26%, transparent), transparent 70%),
-      linear-gradient(180deg, var(--surface-night-sheet), var(--surface-night) 55%, var(--surface-night-deep));
+      radial-gradient(80% 70% at 100% 0%, color-mix(in oklab, var(--aurora-1) 30%, transparent), transparent 70%),
+      radial-gradient(70% 60% at 0% 100%, color-mix(in oklab, var(--aurora-2) 34%, transparent), transparent 70%),
+      var(--surface-night);
     color: var(--text-on-night-1);
     text-decoration: none;
   }
-  .portico__arches {
-    position: absolute;
-    inset-inline: 6%;
-    inset-block: var(--s-6) 0;
-    z-index: -1;
-    inline-size: 88%;
-    block-size: calc(100% - var(--s-6));
-    fill: none;
-    stroke: color-mix(in oklab, var(--p-oro-300) 34%, transparent);
-    stroke-width: 1;
-    vector-effect: non-scaling-stroke;
-    transition: stroke var(--motion-slow) var(--ease-enter);
-  }
-  .portico__arches path:first-child { stroke: color-mix(in oklab, var(--p-oro-300) 14%, transparent); }
-  .portico__arches path:nth-child(2) { stroke: color-mix(in oklab, var(--p-oro-300) 22%, transparent); }
   .portico__lunetta .portico__disc {
     position: absolute;
-    inset-inline-start: calc(50% - 28px);
-    inset-block-start: 38%;
-    inline-size: 56px;
-    block-size: 56px;
-    background: var(--surface-night-sheet);
-    color: var(--p-oro-300);
-    box-shadow: 0 0 0 1px color-mix(in oklab, var(--p-oro-300) 45%, transparent), 0 0 40px 6px color-mix(in oklab, var(--p-oro-300) 16%, transparent);
-    transition: box-shadow var(--motion-slow) var(--ease-enter), translate var(--motion-slow) var(--ease-enter);
+    inset-inline-start: var(--s-6);
+    inset-block-start: var(--s-6);
+    inline-size: auto;
+    block-size: auto;
+    background: none;
+    box-shadow: none;
+    color: var(--accent-night);
+    transition: translate var(--spring-soft-duration) var(--spring-soft);
   }
-  .portico__lunetta .portico__disc .icon { inline-size: 26px; block-size: 26px; }
+  .portico__lunetta .portico__disc .icon { inline-size: 32px; block-size: 32px; }
   .portico__lunetta-text { position: relative; z-index: 1; display: grid; gap: 2px; }
-  .portico__kicker { font: var(--w-control) var(--t-caption) / var(--t-caption-lh) var(--f-sans); letter-spacing: var(--track-eyebrow); text-transform: uppercase; color: var(--p-oro-300); }
+  .portico__kicker { font: var(--w-control) var(--t-caption) / var(--t-caption-lh) var(--f-sans); letter-spacing: var(--track-eyebrow); text-transform: uppercase; color: var(--accent-night); }
   .portico__kicker:lang(ar) { letter-spacing: 0; text-transform: none; }
   .portico__feature-title { display: block; font: var(--w-title) var(--t-body) / 1.4 var(--f-sans); text-wrap: balance; }
   .portico__feature-title .icon { display: inline-block; vertical-align: -0.15em; margin-inline-start: var(--s-2); inline-size: var(--icon-sm); block-size: var(--icon-sm); transition: translate var(--motion-standard) var(--ease-enter); }
   @media (hover: hover) and (pointer: fine) {
-    .portico__feature:hover .portico__arches { stroke: color-mix(in oklab, var(--p-oro-300) 60%, transparent); }
-    .portico__feature:hover .portico__disc { translate: 0 -4px; box-shadow: 0 0 0 1px var(--p-oro-300), 0 0 56px 10px color-mix(in oklab, var(--p-oro-300) 26%, transparent); }
+    .portico__feature:hover .portico__disc { translate: 0 -4px; }
     .portico__feature:hover .portico__feature-title .icon { translate: 4px 0; }
     [dir="rtl"] .portico__feature:hover .portico__feature-title .icon { translate: -4px 0; }
   }
-  .portico__feature:focus-visible { outline: 2px solid var(--p-oro-300); outline-offset: -4px; }
+  .portico__feature:focus-visible { outline: 2px solid var(--accent-night); outline-offset: -4px; }
   /* a frame of the menu's own (lane C, `menu_only`): under the plate's light, unmasked as the panel opens (M2) */
   .portico__photo {
     position: absolute;

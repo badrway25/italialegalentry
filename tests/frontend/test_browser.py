@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pytest
 
-from tests.frontend.test_fonts_budget_v2 import HOME_LATIN_CEILING, PAGE_CEILINGS
+from tests.frontend.test_fonts_budget_v2 import LATIN_PUBLIC_CEILING, PAGE_CEILINGS
 
 os.environ.setdefault("DJANGO_ALLOW_ASYNC_UNSAFE", "true")
 
@@ -244,27 +244,27 @@ def test_fonts_are_self_hosted_and_loaded(browser, live_server, seeded):
         # files: 30 916 B. TYPOGRAPHY_V2 F-3's burn-down (LIB, HOME) took the labels to the sans, and CLOSING (FINAL_DELIVERY_V2
         # §3.9 c; V5.20, a ratchet) measured the home in Chromium: Host Grotesk and the wordmark only, 20 956 B — the
         # figure recorded (test_fonts_budget_v2.PAGE_CEILINGS["latin_public"]), and no mono file on the home any more
-        # RESTATED under V5.20 for the owner's FINAL HOMEPAGE ART-DIRECTION + TYPOGRAPHY PASS of 11 Nov 2026: the
-        # owner's decision draws the home's statements in «ILE Serif» (the seventh file, home only, never preloaded), so
-        # the LATIN HOME has its own ceiling at its measure — Host Grotesk 19 208 + the wordmark 1 748 + the serif 18 732
-        # = 39 688 B (test_fonts_budget_v2.HOME_LATIN_CEILING) — and every other Latin public page keeps 20 956 and
-        # never fetches the serif (held below on /fr/parcours/)
-        assert 0 < fetched <= HOME_LATIN_CEILING, (fetched, fonts)
-        assert sorted(fonts) == ["v5-host-grotesk-var-400-700.woff2", "v5-ile-serif-400.woff2", "v5-ile-wordmark-600.woff2"], fonts
+        # RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026: «Abbandona il linguaggio dominante
+        # introdotto con "la targa sul palazzo"» — the serif goes, a contemporary display face comes): EVERY Latin public
+        # page, the home included, fetches the display file (Plus Jakarta Sans 600, 12 188 B, preloaded) beside Host
+        # Grotesk 19 208 + the wordmark 1 748 = 33 144 B (test_fonts_budget_v2.LATIN_PUBLIC_CEILING); the home has no file
+        # of its own any more. Not run here: edited by reading, the browser lane runs it.
+        assert 0 < fetched <= LATIN_PUBLIC_CEILING, (fetched, fonts)
+        assert sorted(fonts) == ["v5-host-grotesk-var-400-700.woff2", "v5-ile-wordmark-600.woff2", "v5-jakarta-600.woff2"], fonts
         statements = page.evaluate(
-            "[...document.querySelectorAll('.page-home .sez .testa__title')].map((e) => getComputedStyle(e).fontFamily)"
+            "[...document.querySelectorAll('.page-home h1, .page-home h2')].map((e) => getComputedStyle(e).fontFamily)"
         )
-        assert statements and all(f.startswith('"ILE Serif"') for f in statements), statements
-        assert "ILE Serif" in page.evaluate("[...document.fonts].filter(f => f.status === 'loaded').map(f => f.family)")
+        assert statements and all(f.startswith('"Plus Jakarta Sans"') for f in statements), statements
+        assert "Plus Jakarta Sans" in page.evaluate("[...document.fonts].filter(f => f.status === 'loaded').map(f => f.family)")
         assert not any("mono" in name for name in fonts), "the home draws no mono: a reference seat came back"
     finally:
         context.close()
-    # RESTATED under V5.20 for the owner's FINAL CLOSURE PASS of 12 Nov 2026 (stronger: the route-aware font budget,
-    # docs/design-v5/FONTS_V5.md §1 bis): the Latin home in all three Latin languages stays under ITS measure, and every
-    # other Latin public page probed (not one any more) stays under the shared 20 956 and fetches no serif — each in a
-    # fresh context, nothing from another page's cache
-    routes = [(path, HOME_LATIN_CEILING, True) for path in ("/it/", "/en/")]
-    routes += [(path, PAGE_CEILINGS["latin_public"], False) for path in ("/fr/parcours/", "/fr/faq/", "/fr/entreprises/")]
+    # RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026; stronger: the route-aware font budget,
+    # docs/design-v5/FONTS_V5.md §1 bis): the Latin home in the other Latin languages and every other Latin public page
+    # probed stay under 33 144 (the shared 20 956 + the display file) and EACH fetches the display file — each in a fresh
+    # context, nothing from another page's cache
+    assert PAGE_CEILINGS["latin_public"] == 20_956
+    routes = [(path, LATIN_PUBLIC_CEILING, True) for path in ("/it/", "/en/", "/fr/parcours/", "/fr/faq/", "/fr/entreprises/")]
     for path, ceiling, home in routes:
         context, page = _page(browser, 1280, 800)
         others: list[str] = []
@@ -273,9 +273,8 @@ def test_fonts_are_self_hosted_and_loaded(browser, live_server, seeded):
             page.goto(live_server.url + path, wait_until="networkidle")
             if home:
                 page.evaluate("document.fonts.ready")
-                assert any("serif" in name for name in others), (path, others)
-            else:
-                assert others and not any("serif" in name for name in others), ("the serif is the home's alone", path, others)
+                assert "v5-jakarta-600.woff2" in others, ("every Latin public page fetches the display file", path, others)
+                assert not any("serif" in name or "readex" in name for name in others), (path, others)
             fetched = page.evaluate(
                 "performance.getEntriesByType('resource').filter(e => e.name.endsWith('.woff2'))"
                 ".reduce((n, e) => n + (e.encodedBodySize || e.transferSize || 0), 0)"

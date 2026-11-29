@@ -529,6 +529,106 @@ RECIPES: list[dict] = [
         "under the chin (y 0.235; the face ends at 0.215), so no face (O55); the lit phone's screen is erased by a "
         "median filter; another trade, scale and angle than the Entreprises calliper",
     },
+    {
+        # ILE-7.1 (the owner's mandate of 28 Nov 2026 §17 and of 29 Nov 2026 §13, «today's Italy»): the cooperation
+        # page's head. Original outside the repository (release/ILE-7.0/photos)
+        "family": "projet",
+        "slug": "tours-quartier-contemporain",
+        "pexels_id": 3260627,
+        "role": "lcp",
+        # 3:2 only, the UPPER part of the frame: the towers and the sky. The crop starts right of the bank's sign on
+        # the low building at the frame's start edge and ends above the pool's edge, where the passers-by stand
+        "crops": {"3x2": (0.27, 0.0, 1.0, 0.72)},
+        "redact": [],
+        "label": "ile71-cooperation",
+        "note": "contemporary residential towers with planted balconies against a clear sky at dusk; the crop keeps "
+        "the towers and the sky only: the passers-by on the pool's edge and the bank's sign on the low building "
+        "at the frame's start are outside it; nobody in frame, no legible text or mark; the alt names no city",
+    },
+    {
+        # ILE-7.0 (the owner's mandate of 29 Nov 2026 §13: new photographs - people, technology, today's work): the five
+        # photographs of the home's people-and-today set. Originals outside the repository (release/ILE-7.0/photos)
+        "family": "accueil",
+        "slug": "telephone-en-main-ville",
+        "pexels_id": 7129174,
+        "role": "lcp",
+        # 4:5 only (the home hero's frame): the torso, the hand and the phone in the upper two thirds; no head
+        "crops": {"4x5": (0.467, 0.0, 1.0, 1.0)},
+        "ceilings": {"4x5": 60 * 1024},
+        "widths": {"4x5": (480, 800, 1200)},
+        "redact": [],
+        "label": "ile70-photos",
+        "note": "a person seen from the side at the torso, one knee raised, scrolling a phone in a sunlit city street; "
+        "the head is above the frame, so nobody is identifiable; the phone is in a dark case with no "
+        "mark and its screen "
+        "is turned away; the blurred background (a building, a van) carries no legible text or plate",
+    },
+    {
+        "family": "accueil",
+        "slug": "mains-carnets-ordinateur",
+        "pexels_id": 6140702,
+        "role": "body",
+        "crops": {"4x3": (0.0, 0.0, 1.0, 1.0), "3x2": (0.0, 0.0, 1.0, 1.0)},
+        "ceilings": {"4x3": 45 * 1024, "3x2": 45 * 1024},
+        "widths": {"4x3": (480, 800, 1200), "3x2": (480, 800, 1200)},
+        "redact": [
+            (0.50, 0.48, 0.76, 0.64, 20, "the printed sheet's small type, unreadable by design"),
+            (0.33, 0.50, 0.45, 0.58, 16, "the notebook's handwriting"),
+        ],
+        "label": "ile70-photos",
+        "note": "hands and forearms of several people around one table, a pen over an open notebook, a dark laptop; "
+        "no head in frame, faceless by composition; the laptop carries no visible mark; the printed "
+        "sheet's small type and the "
+        "notebook's handwriting are blurred in the file",
+    },
+    {
+        "family": "accueil",
+        "slug": "atelier-textile-allee",
+        "pexels_id": 8246488,
+        "role": "body",
+        "crops": {"3x2": (0.0, 0.0, 1.0, 1.0)},
+        "ceilings": {"3x2": 45 * 1024},
+        "widths": {"3x2": (480, 800, 1200)},
+        "redact": [
+            (0.505, 0.295, 0.548, 0.350, 14, "the two red LED counters' digits"),
+            (0.598, 0.295, 0.640, 0.350, 14, "the two red LED counters' digits"),
+        ],
+        "label": "ile70-photos",
+        "note": "a worker seen from behind in a long, clean, modern textile hall, rows of spindles either side; "
+        "nobody is identifiable (back view, cap); the two red LED counters' digits in the distance are "
+        "blurred in the file; "
+        "generic modern industry",
+    },
+    {
+        "family": "accueil",
+        "slug": "etude-bibliotheque-claire",
+        "pexels_id": 6281132,
+        "role": "body",
+        "crops": {"3x2": (0.0, 0.0, 1.0, 1.0)},
+        "ceilings": {"3x2": 45 * 1024},
+        "widths": {"3x2": (480, 800, 1200)},
+        "redact": [
+            (0.570, 0.420, 0.615, 0.515, 18, "the glasses' temple and the cheek's edge: no face, not even in profile"),
+        ],
+        "label": "ile70-photos",
+        "note": "a student seen from behind studying a large sheet at a wooden table in a bright, open "
+        "library; the head is turned "
+        "away, and the glasses' temple and the cheek's edge are blurred in the file, so no face shows; the drawing is "
+        "blank line work, the screen behind is switched off",
+    },
+    {
+        "family": "accueil",
+        "slug": "telephone-ecran-vierge-mains",
+        "pexels_id": 8217420,
+        "role": "body",
+        "crops": {"3x2": (0.0, 0.0, 1.0, 1.0), "4x5": (0.2, 0.0, 0.733, 1.0)},
+        "ceilings": {"3x2": 45 * 1024, "4x5": 45 * 1024},
+        "widths": {"3x2": (480, 800, 1200), "4x5": (480, 800)},
+        "redact": [],
+        "label": "ile70-photos",
+        "note": "two hands holding and tapping a phone in a plain white case, its screen blank white, no mark; a "
+        "sage-green sleeve, a pale grey ground; no face",
+    },
 ]
 
 

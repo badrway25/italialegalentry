@@ -76,11 +76,16 @@ def test_a_fresh_deployment_shows_no_past_call_to_action(client, seeded):
             assert 'data-banner="forum"' not in home.content.decode(), (name, "the banner of a past event")
 
             forum = client.get("/fr/forum/").content.decode()
-            # The page's index keeps its «INSCRIPTION» entry (a link to the chapter that says it is closed); what must
-            # be gone is the button that invites to register — in the entrance and in the page's one action.
+            # RESTATED for the owner's decision of 29 Nov 2026 (ILE-6.4a: «an event of 2 October 2026 must not be
+            # presented as future»): after the meeting the page draws neither the registration chapter nor its index
+            # entry (apps/forum/tests/test_forum_after_the_meeting.py) — stronger than a chapter that said «closed».
+            # The registration's own address, below, still answers and says it is closed.
             assert not REGISTER_BUTTON.search(forum), (name, "a registration call to action after the event")
             assert 'id="forum-registration-form"' not in forum, name
-            assert 'data-registration="closed"' in forum, (name, "the registration chapter says it is closed")
+            assert "data-registration" not in forum and "#forum-registration" not in forum, (
+                name,
+                "no registration chapter and no index entry after the meeting",
+            )
             assert 'data-gate="virtual-forum"' not in forum, name
 
             register = client.get("/fr/forum/inscription/").content.decode()

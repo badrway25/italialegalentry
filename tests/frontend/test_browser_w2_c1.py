@@ -106,7 +106,7 @@ def test_the_keyboard_model_of_the_portico(browser, live_server, seeded, four_do
     try:
         page.goto(live_server.url + "/fr/", wait_until="networkidle")
         doors = page.locator(DOOR)
-        assert doors.count() == 5, "four doors and «Projet» as sections"
+        assert doors.count() == 5, "four doors and «À propos» as sections"
         history = page.evaluate("history.length")
         labels = [doors.nth(i).text_content().strip() for i in range(doors.count())]
         # ← → move without opening; Home / End reach the ends of the bar
@@ -114,7 +114,8 @@ def test_the_keyboard_model_of_the_portico(browser, live_server, seeded, four_do
         page.keyboard.press("ArrowRight")
         assert _active(page) == labels[1] and not _open_door(page)
         page.keyboard.press("End")
-        assert _active(page) == "Projet"
+        # ILE-7.0 (the owner's decision of 29 Nov 2026, 08:55: «Progetto → Chi siamo»; in French «À propos»)
+        assert _active(page) == "À propos"
         page.keyboard.press("Home")
         assert _active(page) == labels[0]
         # ↓ opens and enters, instantly, with the scrim (a keyboard open)

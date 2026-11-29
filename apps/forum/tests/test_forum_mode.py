@@ -67,7 +67,8 @@ def test_manual_override_switches_immediately(client, permanent_event):
     assert "en cours de définition" not in html and "seront publiés" not in html
 
 
-def test_event_mode_keeps_the_programme_and_the_speakers(client, event):
+# RESTATED for ILE-6.4 (29 Nov 2026): the page that announces the meeting — the clock is frozen before it
+def test_event_mode_keeps_the_programme_and_the_speakers(before_the_forum, client, event):
     html = _page(client)
     assert 'id="forum-programme"' in html and 'href="#forum-programme"' in html
     assert 'id="forum-speakers"' in html

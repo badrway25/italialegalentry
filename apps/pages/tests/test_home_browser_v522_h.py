@@ -303,17 +303,21 @@ def test_the_phone_doors_are_one_rail_the_keyboard_crosses_plate_by_plate(browse
         # disclosure: each door's sentence is drawn at rest inside the door and is part of its link's name, and the two
         # quieter entries carry theirs under their names. Tab crosses the hero in reading order — the two doors, the
         # two calls, the two other audiences — each stop a link focused whole inside the page with its ring, a target
-        # a thumb reaches; six stops are six ways; the four sentences are drawn; the page never scrolls sideways
+        # a thumb reaches; six stops are six ways; the four sentences are drawn; the page never scrolls sideways.
+        # RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026, §7: the hero's explorer «explore by
+        # goal»): its four REAL destinations are four more stops, in reading order between the two calls and the two
+        # other audiences — ten stops, ten ways, every invariant above kept for each of them
         page.locator(".hb-door__link").first.focus()
         page.keyboard.press("Shift+Tab")
         page.keyboard.press("Tab")
         page.wait_for_timeout(150)
         stops = []
-        for _n in range(6):
+        for _n in range(10):
             stop = page.evaluate(
                 """() => { const a = document.activeElement, r = a.getBoundingClientRect(), cs = getComputedStyle(a);
                    return {tag: a.tagName, aud: a.dataset.aud || '', href: a.getAttribute('href'),
                            name: a.textContent.trim().length, hero: !!a.closest('[data-hero-brand]'),
+                           finder: a.hasAttribute('data-finder-row'),
                            left: r.left, right: r.right, w: r.width, h: r.height,
                            ring: cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 2,
                            vw: document.documentElement.clientWidth}; }"""
@@ -324,8 +328,9 @@ def test_the_phone_doors_are_one_rail_the_keyboard_crosses_plate_by_plate(browse
             stops.append(stop)
             page.keyboard.press("Tab")
             page.wait_for_timeout(150)
-        assert [stop["aud"] for stop in stops] == ["person", "company", "", "", "institution", "university"], stops
-        assert len({stop["href"] for stop in stops}) == 6, (lang, "six stops, each its own way", stops)
+        assert [stop["aud"] for stop in stops] == ["person", "company", *[""] * 6, "institution", "university"], stops
+        assert [stop["finder"] for stop in stops] == [False] * 4 + [True] * 4 + [False] * 2, stops
+        assert len({stop["href"] for stop in stops}) == 10, (lang, "ten stops, each its own way", stops)
         said = page.evaluate(
             """() => [...document.querySelectorAll('.hb-door__gloss, .hb-partner__gloss')].map((g) => {
                  const r = g.getBoundingClientRect(), vw = document.documentElement.clientWidth;

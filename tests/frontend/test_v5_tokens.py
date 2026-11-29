@@ -212,10 +212,11 @@ def test_the_five_faces_are_self_hosted_with_their_licences():
     fonts = _strip_comments(_read(V5 / "fonts.css"))
     faces = re.findall(r"@font-face\s*\{([^}]*)\}", fonts)
     web = [f for f in faces if "url(" in f]
-    # RESTATED under V5.20 for the owner's FINAL HOMEPAGE ART-DIRECTION + TYPOGRAPHY PASS of 11 Nov 2026: the owner's
-    # decision adds ONE face, «ILE Serif» (the home's institutional statements; Source Serif 4 renamed, one file) —
-    # six faces, seven files; every other assertion of the five stands, and the sixth is named and licensed exactly
-    assert len(web) == 7, "six faces, seven files: ILE Mono's reference core and the rest, and the home's serif"
+    # RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026: «Abbandona il linguaggio dominante …» — the
+    # systematic serif goes): the owner's decision replaces «ILE Serif» by ONE contemporary display face, «Plus Jakarta
+    # Sans» (the publisher's static Latin subset, 600, one file, no Reserved Font Name) — still six faces, seven files;
+    # every other assertion of the five stands, and the sixth is named and licensed exactly
+    assert len(web) == 7, "six faces, seven files: ILE Mono's reference core and the rest, and the display face"
     declared = {}
     for face in web:
         family = re.search(r'font-family:\s*"([^"]+)"', face).group(1)
@@ -223,8 +224,8 @@ def test_the_five_faces_are_self_hosted_with_their_licences():
         assert (STATIC / "fonts" / url).exists(), url
         assert "font-display: swap" in face and "unicode-range" in face, family
         declared.setdefault(family, []).append(url)
-    assert sorted(declared) == ["Host Grotesk", "ILE Mono", "ILE Serif", "ILE Wordmark", "Readex Pro"]  # Typography V2 (v524-t); ILE Serif: V5.31 art pass (RESTATED, above)
-    assert declared["ILE Serif"] == ["v5-ile-serif-400.woff2"], "one roman 400, no italic, no bold"
+    assert sorted(declared) == ["Host Grotesk", "ILE Mono", "ILE Wordmark", "Plus Jakarta Sans", "Readex Pro"]  # Typography V2 (v524-t); Plus Jakarta Sans: ILE-7.0 (RESTATED, above)
+    assert declared["Plus Jakarta Sans"] == ["v5-jakarta-600.woff2"], "one roman 600, no italic, no other weight"
     assert len(declared["Host Grotesk"]) == 2, "roman variable 400–700 and italic 400"
     assert sorted(declared["ILE Mono"]) == ["v5-ile-mono-400-ext.woff2", "v5-ile-mono-400.woff2"]
     assert {p.name for p in (STATIC / "fonts").glob("*.woff2")} == {u for urls in declared.values() for u in urls}
@@ -235,9 +236,9 @@ def test_the_five_faces_are_self_hosted_with_their_licences():
         if "url(" not in face:
             assert "local(" in face and "size-adjust" in face and "ascent-override" in face, face
     licences = {p.name for p in (STATIC / "fonts" / "licenses").glob("*.txt")}
-    assert licences == {"OFL-HostGrotesk.txt", "OFL-Newsreader.txt", "OFL-IBMPlexMono.txt", "OFL-ReadexPro.txt", "OFL-SourceSerif4.txt"}
+    assert licences == {"OFL-HostGrotesk.txt", "OFL-Newsreader.txt", "OFL-IBMPlexMono.txt", "OFL-ReadexPro.txt", "OFL-PlusJakartaSans.txt"}
     assert 'Reserved Font Name "Plex"' in _read(STATIC / "fonts" / "licenses" / "OFL-IBMPlexMono.txt")
-    assert "Reserved Font Name 'Source'" in _read(STATIC / "fonts" / "licenses" / "OFL-SourceSerif4.txt")
+    assert "The Plus Jakarta Sans Project Authors" in _read(STATIC / "fonts" / "licenses" / "OFL-PlusJakartaSans.txt")
     assert '"Source' not in fonts, "the Reserved Font Name is never a family of the cascade"
     assert (ROOT / "docs" / "design-v5" / "FONTS_V5.md").exists()
 
@@ -1057,9 +1058,9 @@ def test_fonts_v5_md_records_every_shipped_face_with_its_bytes_and_hash():
         ("IBM Plex Mono", "OFL-IBMPlexMono.txt"),
         ("Newsreader", "OFL-Newsreader.txt"),
         ("Readex Pro", "OFL-ReadexPro.txt"),  # Typography V2 (v524-t)
-        # RESTATED under V5.20 for the owner's FINAL HOMEPAGE ART-DIRECTION + TYPOGRAPHY PASS of 11 Nov 2026: the
-        # home's serif («ILE Serif», a renamed Source Serif 4 subset) is recorded with its licence's hash like the others
-        ("Source Serif 4", "OFL-SourceSerif4.txt"),
+        # RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026): the display face («Plus Jakarta Sans»,
+        # the publisher's own subset) replaces the serif and is recorded with its licence's hash like the others
+        ("Plus Jakarta Sans", "OFL-PlusJakartaSans.txt"),
     ):
         prefix = re.search(re.escape(family) + r"\s+`([0-9a-f]{8})…`", doc)
         digest = hashlib.sha256((STATIC / "fonts" / "licenses" / text).read_bytes()).hexdigest()

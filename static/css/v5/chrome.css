@@ -105,13 +105,12 @@
   align-items: center;
   gap: 6px;
   min-block-size: 40px;
-  padding-inline: 10px 8px;
+  padding-inline: 12px 10px;
   border: 1px solid var(--line-rhythm);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-full);
   background: var(--surface-raised);
   color: var(--text-1);
-  font: var(--w-title) var(--t-small) / 1 var(--f-sans);
-  letter-spacing: 0.06em;
+  font: var(--w-control) var(--t-ui) / 1 var(--f-sans);
   text-transform: uppercase;   /* the code is written lowercase (it, fr, en, ar) and drawn in capitals */
   cursor: pointer;
   transition: background-color var(--motion-fast) var(--ease-enter), border-color var(--motion-fast) var(--ease-enter);
@@ -121,8 +120,27 @@
 .lang-switch:has(+ .lang-menu:popover-open) .icon { transform: rotate(180deg); }
 @media (hover: hover) and (pointer: fine) { .lang-switch:hover { background: var(--surface-hover); border-color: var(--line-structure); } }
 @media (min-width: 48rem) { .lang-switch { display: inline-flex; } }
-.lang-menu { --overlay-closed-scale: 0.96; min-inline-size: 12.5rem; padding: 6px; border-radius: var(--radius-xl); }
-.lang-menu__item { min-block-size: 40px; border-radius: var(--radius-md); }
+/* ILE-7.0 («an evident language selector»): the control SAYS the language — its own name, in its own script — wherever
+   the bar is drawn (from 64 rem); only where six items fill the row (gate G3 open; measured in French) does it fall
+   back, below 100 rem, to the flag and the code in capitals (written lowercase: it, fr, en, ar) */
+.lang-switch__name { display: none; text-transform: none; }
+.lang-switch__code { font-size: var(--t-small); font-weight: var(--w-title); letter-spacing: 0.06em; }
+@media (min-width: 64rem) {
+  .lang-switch__name { display: inline; }
+  .lang-switch__code { display: none; }
+}
+@media (min-width: 64rem) and (max-width: 99.999rem) {
+  /* ILE-7.1 (measured, fr: the six items beside the pill left -3.8 px at 1216 and -33 px at 1280 under a finger, two
+     rows): there the pill is the flag and the code alone, without its chevron, and (below) the bar's words stay 15 px
+     under a coarse pointer too */
+  .site-header:has(.main-nav__item:nth-child(5)) :is(.lang-switch__name, .lang-switch__chevron) { display: none; }
+  .site-header:has(.main-nav__item:nth-child(5)) .lang-switch__code { display: inline; }
+}
+@media (min-width: 80rem) and (max-width: 99.999rem) {
+  .site-header:has(.main-nav__item:nth-child(5)) .main-nav__link { font-size: 0.9375rem; }
+}
+.lang-menu { --overlay-closed-scale: 0.96; min-inline-size: 13.5rem; padding: 6px; border-radius: var(--radius-2xl); }
+.lang-menu__item { min-block-size: 44px; border-radius: var(--radius-xl); }
 :is(.lang-menu__item, .lang-seg__list--flags .lang-seg__link)[aria-current] { background: var(--surface-selected); font-weight: var(--w-title); }
 :is(.lang-menu__item, .lang-seg__list--flags .lang-seg__link) .icon { margin-inline-start: auto; color: var(--accent-text); }
 /* the sheet's four plates (`flags`): the flag always on the page's start side — the link's own `dir` is its name's */
@@ -572,7 +590,7 @@ html.no-js .main-nav[data-portico] .main-nav__link:is([aria-current], :hover, :f
 .site-header__end > .targa,
 .targa-seat .account-menu__summary { background: var(--surface-night); border-color: var(--surface-night); color: var(--text-on-night-1); }
 .targa-seat .account-menu__summary .icon { color: inherit; }
-.site-header__end > .targa .targa__key { color: var(--identity-key-night-text); }
+.site-header__end > .targa .targa__key { color: var(--accent-night); }
 @media (hover: hover) and (pointer: fine) {
   .site-header__end > .targa:hover,
   .targa-seat .account-menu__summary:hover { background: var(--surface-night-sheet); border-color: var(--surface-night-sheet); }
@@ -586,9 +604,9 @@ html.no-js .main-nav[data-portico] .main-nav__link:is([aria-current], :hover, :f
   align-items: center;
   gap: var(--s-2);
   min-block-size: 40px;
-  padding-inline: var(--s-3);
+  padding-inline: var(--s-4);
   border: 1px solid var(--line-structure);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-full);
   background: transparent;
   color: var(--text-1);
   font-family: var(--f-sans);
@@ -886,7 +904,7 @@ html.no-js .main-nav[data-portico] .main-nav__link:is([aria-current], :hover, :f
 .nav-sheet__item--door .nav-sheet__row { font-size: 1.25rem; line-height: 1.75rem; font-weight: var(--w-control); letter-spacing: -0.01em; }
 .nav-sheet__item--door .nav-sheet__row:lang(ar) { letter-spacing: 0; }
 .nav-sheet__item--door .portico__disc { box-shadow: var(--shadow-1-dark); }
-[open] > .nav-sheet__row .portico__disc { background: var(--brand-gold); color: var(--surface-night); }
+[open] > .nav-sheet__row .portico__disc { background: var(--accent-mark); color: var(--text-on-accent); }
 .nav-sheet__photo {
   display: block;
   inline-size: 100%;

@@ -159,7 +159,7 @@ Test: `tests/i18n/test_catalogues.py::test_audit_script_succeeds_with_full_cover
 | Lingua | Registro |
 |---|---|
 | Italiano | istituzionale, forme impersonali («È possibile…», «Inserire…») o infinito; niente anglicismi evitabili («Accedi», «Carica», «Pannello di riepilogo»); restano «account», «password», «e-mail», «partner» come nell'uso della PA |
-| Inglese | britannico istituzionale sobrio (`organisation`, `authorised`, `anonymised`), «Individuals» per *Personnes*, «Enterprises» per *Entreprises* |
+| Inglese | britannico istituzionale sobrio (`organisation`, `authorised`, `anonymised`), «Individuals» per *Personnes* e *Particuliers*, «Businesses» per *Entreprises*, «About us» per *À propos* (decisione del titolare del 29 novembre 2026, ILE-7.0: «Persone → Privati; Imprese → Aziende; Progetto → Chi siamo», quattro lingue, nessun URL cambia) |
 | Arabo | arabo standard moderno, registro istituzionale con lessico amministrativo marocchino (`التكوين`, `المسطرة`, `التوصل`), plurale di cortesia (`كم`), cifre occidentali, nomi propri latini invariati |
 
 Non si traducono: `Italy Legal Entry™`, `AGAMI — Dialogo Giuridico Interculturale APS`, `Privacy Policy`,
@@ -186,13 +186,16 @@ i termini fondamentali sono anche in `tests/i18n/test_catalogues.py::test_glossa
 | Français (source) | Italiano | English | العربية |
 |---|---|---|---|
 | Accueil | Pagina iniziale | Home | الرئيسية |
-| Personnes | Persone | Individuals | الأفراد |
-| Entreprises | Imprese | Enterprises | الشركات |
+| Personnes | Privati | Individuals | الأفراد |
+| Particuliers | Privati | Individuals | الأفراد |
+| Entreprises | Aziende | Businesses | الشركات |
+| À propos | Chi siamo | About us | من نحن |
+| Qui sommes-nous | Chi siamo | About us | من نحن |
 | Institutions | Istituzioni | Institutions | المؤسسات |
 | Universités & Formation | Università e Formazione | Universities & Training | الجامعات والتكوين |
 | Universités et organismes de formation | Università e organismi di formazione | Universities and training bodies | الجامعات وهيئات التكوين |
-| Espace Personnes | Area Persone | Individuals Area | فضاء الأفراد |
-| Espace Entreprises | Area Imprese | Enterprises Area | فضاء الشركات |
+| Espace Personnes | Area privati | Individuals Area | فضاء الأفراد |
+| Espace Entreprises | Area aziende | Business Area | فضاء الشركات |
 | Espace réservé | Area riservata | Reserved area | الفضاء الخاص |
 | Actualités | Notizie | News | الأخبار |
 | Projet | Progetto | Project | المشروع |

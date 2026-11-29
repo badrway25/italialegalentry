@@ -254,7 +254,8 @@ SHEETS = {
     # empty search — every rule is named by faq/index.html or the library's indice.html)
     # RESTATED under V5.20 for the owner's GLOBAL SITE + PLATFORM DESIGN COMPLETION directive of 12 Nov 2026 (lane D):
     # the ratchet, down — re-recorded at the measure (+ 3 %) after the desk replaced the head's search and the rimando's
-    # third tile: 2 207 → 1 634 (measured 1 587; 1 612 with the press states of the chips, questions and suggestions)
+    # third tile: 2 207 → 1 634 (measured 1 587; 1 612 with the press states of the chips, questions and suggestions;
+    # ILE-7.1: 1 634, at the ceiling, with the help card's guard below 64 rem — tests/frontend/test_faq_help_card_v71.py)
     "cms/faq.css": 1_634,
     # RESTATED under V5.20 for the owner's GLOBAL SITE + PLATFORM DESIGN COMPLETION directive of 12 Nov 2026 (lane D):
     # the ratchet, down — the living head's seal rules left the sheet (the seal left the head with FINAL MICRO-PASS §5 A3;
@@ -320,7 +321,7 @@ def test_the_new_sheets_are_page_only_and_inside_their_own_budgets():
     assert "_fronte.css" not in main and "_compose.css" not in main
     for partial in ("_sezioni.css", "_sigillo.css", "_sec-"):
         assert partial not in main, f"{partial}: a V2 sheet is page-only, never in main.css"
-    assert _gz("css/dist/main.css") <= 32_105, "main.css never rises above 32 105 B (the V5.20 ratchet, recorded at the measure by CLOSING, FINAL_DELIVERY_V2 §3.9 c)"
+    assert _gz("css/dist/main.css") <= 32_452, "main.css never rises above 32 452 B (the V5.20 ratchet, recorded at the measure by CLOSING, FINAL_DELIVERY_V2 §3.9 c)"  # RESTATED ILE-7.1: at the measure (the bar's six-item band), was 32 430 (ILE-7.0), 32 105
     for sheet, ceiling in SHEETS.items():
         assert _gz(f"css/dist/{sheet}") <= ceiling, (sheet, _gz(f"css/dist/{sheet}"), ceiling)
 
@@ -451,9 +452,18 @@ def test_the_trust_pages_open_on_a_head_of_their_own_that_draws_nothing(get, pat
         assert needle in body, (path, needle)
     assert body.count("<svg") == glyphs, (path, body.count("<svg"))
     if path == "/fr/contact/":
-        # the address the drawn head held: the first link after the head, and once on the page
-        first = re.search(r'<a [^>]*href="([^"]+)"', main.split("</header>", 1)[1]).group(1)
-        assert first == "mailto:contact@agamieuromed.org" and main.count('href="mailto:') == 1, first
+        # RESTATED for ILE-7.1 (the owner's mandate of 28 Nov 2026 §20: «organise the contacts for individuals,
+        # businesses, professionals, bodies and institutions»). Was: the address is the first link after the head, and
+        # once on the page. Now the four audiences come first, and each offers the SAME address with a subject that
+        # names it: one recipient on the whole page (never a second address); the desk's own link — the address without
+        # a subject — is still once on the page
+        after = main.split("</header>", 1)[1]
+        first = re.search(r'<a [^>]*href="([^"]+)"', after).group(1)
+        assert first == "#pubblici-particuliers", first
+        mails = re.findall(r'href="(mailto:[^"]+)"', main)
+        assert {href.split("?", 1)[0] for href in mails} == {"mailto:contact@agamieuromed.org"}, mails
+        assert [href for href in mails if "?" not in href] == ["mailto:contact@agamieuromed.org"], mails
+        assert len([href for href in mails if "?subject=" in href]) == 4, mails
 
 
 @pytest.mark.django_db
@@ -529,7 +539,12 @@ def test_the_promoter_name_reads_ltr_in_arabic(get):
 @pytest.mark.django_db
 @pytest.mark.parametrize(
     "path, section",
-    [("/fr/projet-pilote/", "Projet"), ("/fr/formation/", "Personnes"), ("/fr/attention-aux-fraudes/", "Personnes")],
+    # ILE-7.0 (the owner's decision of 29 Nov 2026, 08:55): the sections' French names are «À propos» and «Particuliers»
+    [
+        ("/fr/projet-pilote/", "À propos"),
+        ("/fr/formation/", "Particuliers"),
+        ("/fr/attention-aux-fraudes/", "Particuliers"),
+    ],
 )
 def test_a_page_linked_from_two_panels_marks_one_section(get, path, section):
     nav = get(path).split('<main id="main-content"', 1)[0]

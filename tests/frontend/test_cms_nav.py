@@ -224,29 +224,53 @@ def test_portico_gives_every_door_its_panel_from_live_content(seeded, legal_publ
         for child in door.children:
             assert child.url_name != cms_nav._FOOT_ROUTE
             assert len(child.description) <= cms_nav._SECOND_LINE_MAX
-    assert items["Personnes"].foot_url.endswith("/attention-aux-fraudes/")
+    # RESTATED for ILE-7.0 (the owner's decision of 29 Nov 2026: «Persone → Privati; Imprese → Aziende; Progetto → Chi
+    # siamo», no URL changes): the persons' door is «Particuliers» (it: Privati) and its panel is never one lonely entry
+    # while gate G3 is closed — «Votre parcours» and «Questionnaire d’orientation» (orientation:start) stand beside the
+    # gated entries; the project's door is «À propos» (it: Chi siamo)
+    person = items["Particuliers"]
+    assert "Personnes" not in items and person.audience == "person"
+    assert person.foot_url.endswith("/attention-aux-fraudes/")
+    assert [c.label for c in person.children][:2] == ["Votre parcours", "Questionnaire d’orientation"]
+    assert person.children[1].url_name == "orientation:start"
     # the door's own space's line is its legal notice, in the foot, not a second line (finishing round F1, M-2)
-    # its six entries are titles alone, all alike (V5.18, P-4: two of them have no short live sentence)
-    assert [bool(c.description) for c in items["Personnes"].children] == [False] * 6
-    assert items["Personnes"].notice and items["Personnes"].notice_lang == ""
-    # the needs form's line repeated the door's gloss, word for word (V5.18 §2, B3): the entry is its title alone
-    assert [bool(c.description) for c in items["Entreprises"].children] == [False, True]
+    # its entries are titles alone, all alike (V5.18, P-4: two of them have no short live sentence)
+    assert [bool(c.description) for c in person.children] == [False] * len(person.children) == [False] * 7
+    assert person.notice and person.notice_lang == ""
+    # the needs form's line repeated the door's gloss, word for word (V5.18 §2, B3): the entry is its title alone;
+    # ILE-7.0 puts the businesses' own area first, so the panel is never one lonely entry either
+    assert [c.label for c in items["Entreprises"].children] == [
+        "Espace Entreprises",
+        "Besoins professionnels",
+        "Projet pilote",
+    ]
+    assert items["Entreprises"].children[0].url_name == "ecosystem:companies"
+    assert [bool(c.description) for c in items["Entreprises"].children] == [False, False, True]
     assert items["Entreprises"].gloss.startswith("Signalez les besoins professionnels de votre entreprise")
     assert [c.url_name for c in items["Institutions"].children] == ["enquiries:institution_proposal", "forum:index"]
     assert [c.label for c in items["Universités & Formation"].children] == [
         "Proposer un partenariat",
         "Formation : avant le départ et après l’arrivée",
     ]
-    forum, project = items["Forum Vénétie–Maroc"], items["Projet"]
+    forum, project = items["Forum Vénétie–Maroc"], items["À propos"]
+    assert "Projet" not in items
     assert forum.after_doors is True and not forum.is_section and not forum.audience
     assert project.is_section and not project.photo and not project.audience
     assert project.gloss == "Le projet, son promoteur et son réseau." and project.gloss_lang == ""
     # V5.12 §8 (the hide gates, W1-C): «Actualités» leaves the panel while no article is live (core.gates.news_public)
-    assert [c.label for c in project.children] == ["Italy Legal Entry", "AGAMI", "Réseau", "Contact"]
+    # ILE-7.1 (the owner's mandate of 28 Nov 2026 §17): the cooperation page is an entry of this panel, before the contact
+    assert [c.label for c in project.children] == [
+        "Italy Legal Entry",
+        "AGAMI",
+        "Réseau",
+        "Coopération internationale",
+        "Contact",
+    ]
     # the pages' own standfirsts, where one is short enough; AGAMI: its page's first chapter head (finishing round F1)
-    assert [bool(c.description) for c in project.children] == [True, True, True, True]
+    assert [bool(c.description) for c in project.children] == [True, True, True, True, True]
     assert project.children[1].description == "Le promoteur du projet"
-    assert project.children[3].description == "Une adresse unique pour toutes les demandes relatives au projet."
+    assert project.children[3].description == "Trois dimensions, un même cadre : la mobilité régulière."
+    assert project.children[4].description == "Une adresse unique pour toutes les demandes relatives au projet."
 
 
 def test_portico_glosses_and_second_lines_carry_their_language(seeded, legal_published, phase3_open):

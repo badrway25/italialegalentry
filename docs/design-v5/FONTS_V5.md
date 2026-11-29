@@ -9,7 +9,7 @@ every Arabic role** in Vazirmatn's place — measured against Host Grotesk, Vazi
 the bytes. This file records where each shipped face comes from, how it was built and renamed, its hash, its licence, how it
 loads and what it costs. The stylesheet is `static/css/v5/fonts.css`; the licences are in `static/fonts/licenses/`.
 
-## 1. The six faces, in seven files (ILE Serif since V5.31)
+## 1. The six faces, in seven files (Plus Jakarta Sans since ILE-7.0)
 
 | File (`static/fonts/`) | CSS family · style · weights | Code points | Bytes | SHA-256 |
 |---|---|---|---|---|
@@ -19,39 +19,39 @@ loads and what it costs. The stylesheet is `static/css/v5/fonts.css`; the licenc
 | `v5-ile-mono-400.woff2` | ILE Mono · normal · 400 — the reference core | 46 | 2 688 | `699d02a2741c5540656f073a0ed8c28a4b8d8bd9aaf2156d6d279960ac4addff` |
 | `v5-ile-mono-400-ext.woff2` | ILE Mono · normal · 400 — the rest of the subset | 179 | 7 272 | `00c1f05ab30eda2fe0f858c247400292ebe03069b3b9437c19deb51c54e89a67` |
 | `v5-readex-pro-var-400-700-arabic.woff2` | Readex Pro · normal · variable `wght` 400–700 | 222 glyphs (the Arabic blocks, the presentation forms, U+0020, U+00A0) | 16 128 | `9669ea48c988dd5b008349eb499b948ac5f3ee33f19aef001eca576bf956ec0e` |
-| `v5-ile-serif-400.woff2` | ILE Serif · normal · 400 (Source Serif 4 Regular, `opsz` 48, renamed) — the home's institutional display role only | 278 glyphs (Latin-1, Œ œ Ÿ ı, the general punctuation block, € ™ № − ∕) | 18 732 | `f2593faaa15a9e45f2e3cd2e64d4cdf3c0a62e0940f7eb7d2f0415d414ddf75d` |
+| `v5-jakarta-600.woff2` | Plus Jakarta Sans · normal · 600 (the publisher's own static Latin subset of `@fontsource/plus-jakarta-sans` 5.3.0, unmodified) — the display role of every Latin public page | the Latin subset (Latin-1, Œ œ ı, the general punctuation block, € ™, − ∕ and the diacritic marks listed in `unicode-range`) | 12 188 | `8872bb5c9111df9bd3162c2394aee6354d782b13408a4dd5bbf65c48207206e6` |
 
 Shipped set: **61 140 B** (77 240 before V2; ceiling 62 000, §5). Upstream versions, read from each file's name ID 5: Host
-Grotesk 1.003 · Newsreader 1.003 · IBM Plex Mono 2.3 · Readex Pro 1.205 · Source Serif 4 4.004.
+Grotesk 1.003 · Newsreader 1.003 · IBM Plex Mono 2.3 · Readex Pro 1.205 · Plus Jakarta Sans (fontsource package 5.3.0).
 
-**V5.31 FINAL ART PASS (owner, 11 November 2026, A2): «ILE Serif».** The owner's decision gives the home's statements (the
-hero's opening phrase, the sections' H2 statements) an institutional serif: Source Serif 4, 400 roman, from the typography
-council's folder (`council/typography/fonts/v5-SourceSerif4-400-opsz48-nosc.woff2`, the static `opsz` 48 cut without small
-capitals). Built with `fontTools.subset` on that file: `--unicodes` = the Host Grotesk italic range above, `--layout-features
-=kern,liga,ccmp,locl,mark,mkmk` (the figure and fraction features left: a statement never sets a table), `--no-hinting`,
-`--drop-tables+=BASE,STAT`, `--name-IDs=*` — 25 820 B → 18 732 B; then name IDs 1, 3, 4, 6 rewritten to «ILE Serif» /
-`4.004;ILE;ILESerif-Regular` / «ILE Serif Regular» / `ILESerif-Regular`, because Adobe declares «Source» a Reserved Font Name
-and a subset is a Modified Version (the «ILE Mono» rule). Name ID 0 keeps Adobe's copyright. The 400 italic the council also
-holds is **not** shipped (a statement is never italic). Public Sans, evaluated once against Host Grotesk for the text and UI
-roles (FR 1440 and 390, Chrome), is **not** shipped either: 6–9 % wider, it broke the hero's columns, the station labels and
-the pathway rail into extra lines and read generic. The serif is not added to the shared set and no ceiling covers the
-two together: the budget is route-aware (§1 bis).
+**ILE-7.0 (owner's corrective mandate of 29 November 2026, «PREMIUM LEGALTECH 2027»): «Plus Jakarta Sans», and «ILE Serif» leaves.**
+The owner asked to abandon the dominant language introduced with «la targa sul palazzo» and, with it, the systematic serif:
+`v5-ile-serif-400.woff2` (18 732 B) and `OFL-SourceSerif4.txt` are deleted, with the tokens `--f-inst-lat` and `--f-display-inst`.
+The display role is now **Plus Jakarta Sans 600**, ONE static weight, the publisher's own Latin subset copied UNMODIFIED from
+the dev dependency `@fontsource/plus-jakarta-sans` 5.3.0 (`v5-jakarta-600.woff2`, 12 188 B, SHA-256 in §1); its licence is SIL
+OFL 1.1, «Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)», with NO Reserved
+Font Name, so the family keeps its name and the file needs no renaming. The role tokens are `--f-display-lat` and `--f-display`
+(`static/css/v5/tokens.css`); on an Arabic page `--f-display` is Readex Pro (`--f-sans-ar`) and a Latin run inside an Arabic page
+takes `--f-sans-lat`, so an Arabic page NEVER fetches the display file. Who reads the role: `static/css/v5/base.css`
+(every PUBLIC page's h1 and h2; the console keeps Host Grotesk and never fetches the file), `static/css/v5/_home-a.css` and
+`apps/pages/static/pages/css/hero-brand.css`. Two metric-matched fallbacks keep the swap still: «ILE Display Fallback»
+(Segoe UI) and «ILE Display Fallback Arial» (§4). `templates/base.html` preloads the file in `{% block reveal_sheet %}`, public
+pages only and only when the page is not right-to-left.
 
-## 1 bis. Route-aware font budget (owner, 12 Nov 2026)
+## 1 bis. Route-aware font budget (ILE-7.0, 29 Nov 2026)
 
-An intentional design-performance decision: the owner approved «ILE Serif» for the home's institutional statements, and its
-cost is paid by the home alone. Two separate invariants, never one sum (`tests/frontend/test_fonts_budget_v2.py`):
+An intentional design-performance decision: the display face is read by every Latin PUBLIC page (its h1 and h2), no longer by
+the home alone, and its cost is paid there. Two separate invariants, never one sum (`tests/frontend/test_fonts_budget_v2.py`):
 
 - **The shared set** — the six files every route may fetch — stays at its ceiling, **61 140 B**, with every per-file ceiling
   unchanged (the variable sans 19 208, the italic 14 096, Readex Pro 16 128, the wordmark 1 748, the two mono files 9 960).
-- **The serif is a declared HOMEPAGE-ONLY addition** with its own file ceiling, **18 732 B** (its measure, only down): read
-  only under `.page-home` (the one consuming rule in `static/css/v5/_home-a.css`; the built bundles hold it the same way),
-  never preloaded, Readex Pro on an Arabic run.
+- **The display file** — `v5-jakarta-600.woff2`, its own file ceiling **12 188 B** (its measure, only down) — is fetched by
+  Latin public pages ONLY: never by an Arabic page, never by the console (Host Grotesk).
 
-Per route (Chromium, encoded bytes): the Latin home (fr, it, en) **≤ 39 688 B** — Host Grotesk + the wordmark + ILE Serif,
-its current measure; every other Latin public page **≤ 20 956 B** and fetches no serif; every Arabic page, the home
-included, **≤ 37 084 B** and never fetches the serif. Any other route adopting the serif requires its own owner decision and
-its own measured ceiling; growth of either budget is never normalised — a ceiling only goes down.
+Per route (Chromium, encoded bytes): a Latin public page, the home included, **≤ 33 144 B** (20 956 + 12 188 — the home has no
+file of its own any more and is 6 544 B lighter than with the serif); a Latin console page **≤ 23 644 B**; an Arabic public page
+**≤ 37 084 B** and an Arabic console page **≤ 39 772 B**, unchanged, and never fetching the display file. Growth of either budget
+is never normalised — a ceiling only goes down.
 
 Not carried (§1.1): Markazi Text, Source Serif 4 under its own name,
 every V4 face (IBM Plex Sans, IBM Plex Sans Arabic, IBM Plex Mono's fontsource files, Newsreader's full variable files, Noto
@@ -126,7 +126,7 @@ What it does, file by file:
 | `OFL-Newsreader.txt` | `v5-ile-wordmark-600.woff2` | Copyright 2020 The Newsreader Project Authors | none | Newsreader `fdfad381…` |
 | `OFL-IBMPlexMono.txt` | `v5-ile-mono-400.woff2`, `v5-ile-mono-400-ext.woff2` | Copyright © 2017 IBM Corp. with Reserved Font Name "Plex" | «Plex» — honoured by the rename | IBM Plex Mono `37784b44…` |
 | `OFL-ReadexPro.txt` | `v5-readex-pro-var-400-700-arabic.woff2` | Copyright 2018 The Readex Pro Project Authors (https://github.com/ThomasJockin/readexpro), with Reserved Font Name “RevReading Lexend” | «RevReading Lexend» — never used: the subset keeps «Readex Pro» | Readex Pro `b41267a3…` |
-| `OFL-SourceSerif4.txt` | `v5-ile-serif-400.woff2` | Copyright 2014 - 2021 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name 'Source' | «Source» — honoured by the rename to «ILE Serif» | Source Serif 4 `de2e1a9a…` |
+| `OFL-PlusJakartaSans.txt` | `v5-jakarta-600.woff2` | Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans) | none — the family keeps its name | Plus Jakarta Sans `e07fd116…` |
 
 Each is the SIL Open Font License 1.1 text shipped with the family (the gate-0 folder for the first three, `google/fonts`
 `ofl/readexpro/OFL.txt` for Readex Pro), LF line ends. The header of `static/css/v5/fonts.css` points to them.
@@ -135,7 +135,7 @@ Each is the SIL Open Font License 1.1 text shipped with the family (the gate-0 f
 
 - `font-display: swap` on every face; `unicode-range` as the council set it, so the Arabic file never loads on a Latin page
   and the Latin files never draw Arabic. A face downloads only when text needs it.
-- **Preloads** (`templates/base.html`, plan §1.1 «Loading»; PFR §0): a Latin page preloads Host Grotesk and the wordmark
+- **Preloads** (`templates/base.html`, plan §1.1 «Loading»; PFR §0; ILE-7.0): a Latin public page preloads Host Grotesk, the wordmark and the display file (3); a Latin console page the first two (2); an Arabic page Readex Pro, Host Grotesk for the Latin runs and the digits, and the wordmark (3), and never the display file. The preload hrefs are
   (2); an Arabic page Readex Pro, Host Grotesk for the Latin runs and the digits, and the wordmark (3). The preload hrefs are
   the files the bundle's `url()` names, so under the manifest storage they are one request. The standalone error page
   (`templates/errors/standalone.html`) preloads the same three.
@@ -155,6 +155,8 @@ Each is the SIL Open Font License 1.1 text shipped with the family (the gate-0 f
 | Readex Pro | ILE Arabic Fallback = Segoe UI | 107.1 % | 93.3 % | 23.3 % | Windows (Vazirmatn's were 97.1 / 105.6 / 55.3) |
 | ILE Wordmark | ILE Wordmark Fallback = Georgia | 103.4 % | 71.1 % | 25.6 % | Windows, macOS |
 | ILE Mono | ILE Mono Fallback = Consolas | 109.1 % | 93.9 % | 25.2 % | Windows |
+| Plus Jakarta Sans | ILE Display Fallback = Segoe UI | 104.7 % | 99.3 % | 21 % | Windows (ILE-7.0) |
+| Plus Jakarta Sans | ILE Display Fallback Arial = Arial | 99.6 % | 104.4 % | 22.1 % | macOS, iOS, Android (ILE-7.0) |
 
   Not computed, because the fonts are not on this machine: Apple's own system faces (SF, Helvetica, Geeza Pro) — before the
   integration milestone (plan §7) — and the Android Arabic face (Noto Naskh / Noto Sans Arabic).
@@ -170,6 +172,7 @@ Each is the SIL Open Font License 1.1 text shipped with the family (the gate-0 f
 | Page | Before V2 (W1-A, 5 Oct) | Typography V2 | Ceiling (TYPOGRAPHY_V2 §4.7) |
 |---|---|---|---|
 | a Latin public page (login, contact, Le projet, glossary, forum, institutions, fraudes) | 20 956 B | 20 956 B (Host Grotesk + the wordmark) | ≤ 22 000 |
+| ILE-7.0: a Latin public page, the home included (Host Grotesk + the wordmark + Plus Jakarta Sans) | — | 33 144 B (20 956 + 12 188) | ≤ 33 144 |
 | a Latin public page that still draws a label in the mono (home, parcours, FAQ, AGAMI, entreprises) | 23 644 – 30 916 B | 23 644 – 30 916 B (+ the mono files) — the lanes' burn-down (F-3); 20 956 once the label role lands | ≤ 22 000 (recorded at 30 916 in `tests/frontend/test_browser.py` until then, never up) |
 | a Latin console page (dashboard, case file, documents, the company's space and need form) | 23 644 B | 20 956 B | ≤ 24 000 |
 | an Arabic public page | 53 184 B | 37 084 B (Readex Pro + Host Grotesk + the wordmark) | ≤ 38 000 |
@@ -185,9 +188,9 @@ Performance Lead, never here.
 ## 6. What holds this file
 
 - `tests/frontend/test_fonts_budget_v2.py::test_the_font_budget_is_route_aware_never_one_sum` — §1 bis: the shared set's
-  and the serif's ceilings stand apart, no figure of this file adds them, and the home's route ceiling is the Latin page's
-  plus the serif's file; `::test_the_home_serif_is_the_seventh_file_licensed_home_only_never_preloaded` — the serif's one
-  consuming rule, under `.page-home`, in the sources and in the built bundles.
+  and the display file's ceilings stand apart, no figure of this file adds them, and a Latin public page's route ceiling is the
+  shared figure plus the display file; `::test_the_display_face_is_the_seventh_file_licensed_public_latin_never_arabic` — the
+  display face's licence, its one `@font-face`, the role tokens, the rules that read it and the preload.
 
 - `tests/frontend/test_v5_tokens.py::test_fonts_v5_md_records_every_shipped_face_with_its_bytes_and_hash` — every woff2
   in `static/fonts/` is in the table of §1 with its size and SHA-256, and each licence text with the opening of its hash

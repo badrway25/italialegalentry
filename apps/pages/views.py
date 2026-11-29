@@ -14,7 +14,7 @@ from django.http import Http404
 from django.shortcuts import render
 from django.template.loader import render_to_string
 from django.urls import reverse
-from django.utils import translation
+from django.utils import timezone, translation
 from django.utils.cache import add_never_cache_headers
 from django.utils.html import format_html
 from django.utils.translation import gettext as _
@@ -266,11 +266,74 @@ def network(request):
     return render(request, "pages/network.html", context)
 
 
+def _contact_audiences() -> list[dict]:
+    """«À qui s'adresse votre demande ?» on /contact/ (ILE-7.1; pages.content.CONTACT_AUDIENCES): each audience with
+    the ways forward that are PUBLIC today — an action whose page is closed is left out (never a dead link); the first
+    one left is the panel's primary. The address itself is the template's (site.contact_email); `subject` names the
+    audience in the page's language."""
+    audiences = []
+    for key, label, title, text, concept, actions in content.CONTACT_AUDIENCES:
+        open_actions = [
+            {"label": str(action_label), "url": url}
+            for action_label, url_name in actions
+            if (url := services.public_url(url_name))
+        ]
+        for i, action in enumerate(open_actions):
+            action["primary"] = i == 0
+        audiences.append(
+            {
+                "key": key,
+                "label": str(label),
+                "title": str(title),
+                "text": str(text),
+                "icon": _audience_glyph(concept),
+                "actions": open_actions,
+                "subject": f"Italy Legal Entry — {label}",
+            }
+        )
+    return audiences
+
+
+@require_safe
+def cooperation(request):
+    """/cooperation-internationale/ (ILE-7.1; the owner's mandate of 28 Nov 2026 §17): the cooperation's MODEL — the
+    owner's two paragraphs, the pilot's two territories, the three dimensions — and the real pages that answer for it
+    today. Nothing that has not happened is shown: no partner, no logo, no meeting held, no agreement, no result. The
+    agenda lists the next appointments an editor has PUBLISHED (forum.ForumNextEvent), and is not drawn without one."""
+    from forum import services as forum_services  # the Forum's own reading of its event: never duplicated here
+
+    lang = translation.get_language() or "fr"
+    source = content.HOME_CHAPTERS["cooperation"]
+    places = [
+        {"title": str(title), "text": str(text), "url": url, "icon": icon}
+        for title, text, url_name, icon in content.COOPERATION_PLACES
+        if (url := services.public_url(url_name))
+    ]
+    event = forum_services.current_event()
+    description = _("La coopération internationale d’Italy Legal Entry : son modèle, ses dimensions et ses lieux.")
+    context = {
+        "nav": services.institutional_nav("pages:cooperation"),
+        "lead": services.editorial(services.str_source(source["lead"]), lang),
+        "pilot": services.editorial(services.str_source(source["pilot"]), lang),
+        "shores": [str(name) for name in source["shores"]],
+        "lanes": [{"title": str(t), "text": str(x), "icon": icon} for t, x, icon in content.COOPERATION_LANES],
+        "places": places,
+        "appointments": list(event.next_events.live(timezone.now())) if event else [],
+        "meta_description": str(description),
+        "seo": services._page_seo(str(_("Coopération internationale")), str(description)),
+        "breadcrumbs": _crumbs(
+            (_("Le projet"), services.safe_reverse("pages:project")), (_("Coopération internationale"), "")
+        ),
+    }
+    return render(request, "pages/cooperation.html", context)
+
+
 @require_safe
 def contact(request):
     context = services.contact_context(request)
     context["breadcrumbs"] = _crumbs((_("Contact"), ""))
     context["dedicated_doors"] = _dedicated_doors(context)
+    context["audiences"] = _contact_audiences()
     # V5.32 (lane D): the contact form stands on the page itself — an unbound ContactForm posting to the enquiries app's
     # own view (enquiries:contact keeps the validation, consent, honeypot, throttle and the G2 gate; its errors
     # render on its page). Gate G2 closed → no form, the design-system notice in its place.

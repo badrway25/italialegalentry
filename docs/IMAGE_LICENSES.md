@@ -267,6 +267,23 @@ scena della home). Autore: solo nel `PROVENANCE.json` della famiglia (§3.4).
 | `cordonnier-etabli-vue-haut` | Pexels 5894283 | PROVENANCE.json | `pathways.independent` | 3:2 | lo schermo acceso di un telefono sul banco, cancellato con un filtro mediano | visto dall'alto tra due travi sfocate: un calzolaio al suo banco allaccia un paio di scarpe nere, il grembiule e gli attrezzi intorno; il ritaglio parte sotto il mento (y 0,235; il volto finisce a 0,215), nessun volto (O55); `soft` 0,5 (la trama fitta del grembiule e del pavimento) |
 | `microscopes-rangee` (spostato) | Pexels 15290006 | §3.3 | `pathways.research` (era `training.after`) | 3:2 | — | gli stessi file e la stessa alt del §3.3; disegnato soltanto dal percorso «Recherche scientifique», a colori, senza trattamento |
 
+### 3.7 ILE-7.0 — cinque fotografie nuove: persone, tecnologia, lavoro di oggi (label ile70-photos, 29 nov 2026)
+
+Mandato del committente del 29 nov 2026 §13. Stessa pipeline e stesse regole del §3.4 (un fotogramma = un solo slot, anche
+per impronta sha256 dell'originale; O54, O55; nessun testo o marchio leggibile; lo stock non è mai documentario; mai
+hotlink). Gli originali restano fuori dal repository (`release/ILE-7.0/photos/originals`, scelti in `selection.json`).
+Licenza di tutte: Pexels License. Autore e pagina Pexels: solo nel `PROVENANCE.json` della famiglia `accueil` (§3.4).
+Nessuna alt nomina un luogo o un'identità.
+
+| Slug | Fonte | Autore | Slot | Rapporti | Oscuramenti | Nota |
+|---|---|---|---|---|---|---|
+| `telephone-en-main-ville` | Pexels 7129174 | PROVENANCE.json | `home.hero` | 4:5 | — | una persona vista di lato al busto, il ginocchio sollevato, scorre un telefono in una strada soleggiata; la testa resta fuori dal ritaglio (nessuno riconoscibile, O55); custodia scura senza marchio, schermo non visibile; lo sfondo sfocato (un edificio, un furgone) non porta testo né targa; il telefono e la mano sono nel terzo superiore, il terzo inferiore resta libero per la scheda dell'interfaccia; slot `lcp` |
+| `mains-carnets-ordinateur` | Pexels 6140702 | PROVENANCE.json | `home.cooperation` | 4:3 (stretto 3:2) | i caratteri minuti del foglio stampato e la scrittura a mano del quaderno, sfocati nel file (testo da non rendere leggibile) | solo mani e avambracci attorno a un tavolo, una penna sopra un quaderno aperto, un portatile scuro senza marchio; nessuna testa nel ritaglio |
+| `atelier-textile-allee` | Pexels 8246488 | PROVENANCE.json | `home.business` | 3:2 | le cifre dei due contatori LED rossi in fondo alla sala, sfocate | un lavoratore di spalle, con il berretto, in una sala tessile moderna lunga e pulita; nessuno riconoscibile; industria moderna generica, senza luogo nominato |
+| `etude-bibliotheque-claire` | Pexels 6281132 | PROVENANCE.json | `home.training` | 3:2 | la stanghetta degli occhiali e il bordo della guancia, sfocati: nessun volto, nemmeno di profilo (O55) | uno studente di spalle, la testa girata, studia un grande foglio a un tavolo di legno in una biblioteca luminosa; il disegno è tratto bianco illeggibile, lo schermo sullo sfondo è spento |
+| `tours-quartier-contemporain` | Pexels 3260627 | PROVENANCE.json | `cooperation.city` | 3:2 | — | torri residenziali contemporanee con balconi verdi contro un cielo sereno al crepuscolo; il ritaglio tiene solo le torri e il cielo: i passanti sul bordo della vasca e l'insegna di una banca sull'edificio basso restano fuori; nessuna persona, nessun testo leggibile; l'alt non nomina la città (ILE-7.1) |
+| `telephone-ecran-vierge-mains` | Pexels 8217420 | PROVENANCE.json | `home.assistance` | 3:2 (stretto 4:5) | — | due mani tengono e toccano un telefono in custodia bianca, schermo bianco vuoto, nessun marchio; manica verde salvia, fondo grigio chiaro; nessun volto |
+
 ## 4. Candidate scartate (verificate visivamente il 17/09/2026)
 
 | Photo id | Motivo |

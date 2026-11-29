@@ -104,12 +104,16 @@ def test_homepage_loads_nothing_outside_the_site(browser, live_server, seeded):
         assert photos and len(others) == 1 and "/static/img/photos/orientation-ecran-" in others[0], photos
         manifest = (Path(settings.BASE_DIR) / "static" / "img" / "photos" / "manifest.json").read_text("utf-8")
         assert '"orientation-ecran' in manifest, "the frame's provenance is recorded"
-        # RESTATED for the owner's mandate of 28 Nov 2026 (ILE-6.1; it replaces «the door, once»): with gate G3 closed
-        # the home opens on the brand hero — the official logo is asked for once (the preload and the <picture> name
-        # one file), the door's photograph not at all, and the hero's own photographs are the two doors'
+        # RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026 §7, §13: «a contemporary composition»,
+        # «people, technology»): the hero asks for the official logo once, for ONE photograph of its own — the
+        # registry's frame home.hero, static/img/v5/accueil/, licensed, its provenance beside it — and for no door
+        # photograph any more (the two accesses carry a glyph); no stone, no door behind it
         assert len([u for u in requests if "/static/brand/official/ile-logo." in u]) == 1, "the logo, once"
-        assert not [u for u in requests if "/static/brand/v5/doorway-arch-" in u], "no door behind the brand hero"
-        assert len([u for u in photos if "/static/img/photos/hero/he-" in u]) == 2, "the two doors' photographs"
+        assert not [u for u in requests if "/static/brand/v5/doorway-arch-" in u], "no door behind the hero"
+        assert not [u for u in photos if "/static/img/photos/hero/he-" in u], "the accesses carry no photograph"
+        hero_frames = [u for u in requests if "/static/img/v5/accueil/telephone-en-main-ville-" in u]
+        assert len(hero_frames) == 1, ("the hero's photograph, one file", hero_frames)
+        assert not [u for u in requests if "pierre-appareillee" in u], "no stone wall is fetched at load"
     finally:
         context.close()
 
@@ -376,16 +380,23 @@ _BRAND_GEOMETRY = """() => {
             hidden: el.closest('[aria-hidden="true"]') !== null};
   };
   const doors = all('.hb-door__link'), body = q('.hb .he__body') || q('.hb__body');
+  const photo = q('.hb__photo img');
   return {
     vw, vh: innerHeight, rtl, variant: hero.dataset.heroVariant, over: document.documentElement.scrollWidth - vw,
-    header: R(q('.site-header')).b, stage: R(q('.hb__stage')), plaque: R(q('.hb__mark')),
+    header: R(q('.site-header')).b, hero: R(hero), scene: R(q('.hb__scene')), plaque: R(q('.hb__mark')),
+    photo: {...R(photo), alt: photo.getAttribute('alt') || '', inside: R(q('.hb__layer--photo'))},
+    finder: q('.hb-finder')
+      ? {...R(q('.hb-finder')), rows: all('[data-finder-row]').map((a) => a.getAttribute('href'))}
+      : null,
+    ornaments: all('.hb__stage, .hb__wall, .hb__stone, .hb__niche').length,
     h1: all('h1').map((h) => ({h: R(h).h, hidden: h.closest('[aria-hidden="true"]') !== null})),
     logo: R(q('.hb__logo')), natural: q('.hb__logo').naturalWidth, title: R(q('.hb__title')),
+    words: all('.hb__title .hb__w').map((w) => w.textContent.trim()),
     face: getComputedStyle(q('.hb__title')).fontFamily.split(',')[0].replace(/"/g, '').trim(),
     edges: {
       letterhead: start(q('.site-header .brand')), title: start(q('.hb__title')), route: start(q('.hb__route')),
       door: start(doors[0]), body: start(body), chapter: start(q('.sez:not(.home-entrances) .testa__title')),
-      markEnd: end(q('.hb__niche')), doorEnd: end(doors[doors.length - 1]),
+      sceneEnd: end(q('.hb__scene')), columnEnd: end(body),
     },
     doors: doors.map(R), glosses: all('.hb-door__gloss').map(said), lead: q('.hb__lead') && said(q('.hb__lead')),
     nodes: all('.hb .he-station__node').map(R), labels: all('.hb .he-station__label').map(R), body: R(body),
@@ -399,7 +410,7 @@ _BRAND_GEOMETRY = """() => {
 
 
 def _brand_still(browser, live_server, width, height, lang="fr"):
-    """The brand hero's measures on the settled still (reduced motion: no movement to wait for)."""
+    """The hero's measures on the settled still (reduced motion: no movement to wait for)."""
     context = browser.new_context(
         viewport={"width": width, "height": height}, device_scale_factor=1, reduced_motion="reduce"
     )
@@ -416,24 +427,23 @@ def test_the_hero_holds_its_geometry(browser, live_server, phase3_live):
     """
     The hero's geometry, on the settled still (reduced motion: no movement to wait for), Phase 3 (the route drawn).
 
-    RESTATED for the owner's directive of 28 Nov 2026 (ILE-6.1: «the official logo in every public configuration,
-    whatever gate G3 says»; it replaces the door hero's geometry — the wall, the niche, the door on its floor, the path
-    on the door's springing, the four plates). What that test protected is held for the brand hero, which now opens the
-    home in both states of the gate:
-    - ONE reading edge: the gateway line, the route, the first door and the description start where the chapter under
-      the hero starts — the page's pad below 75 rem, the container's content edge from there (the review's M1) — and
-      the letterhead keeps its own shell (V5.29);
-    - the page has one h1, the locked name, kept without a box: the mark beside it draws the name at every width;
-    - the mark is never drawn wider than its own pixels; from 64 rem the niche that holds its plaque ends on the
-      column's end edge (ILE-DESIGN-02: the plaque stands in the niche, the logo on the plaque), and at 1440 the logo
-      is drawn at its own size, never resampled;
-    - the night stage (ILE-DESIGN-02): the plaque stands on the wall with the logo's air around it; from 64 rem the
-      doors stand across the stage's threshold, below it inside the stage;
-    - the route is six stations on one line, in their prescribed order: across the page from 64 rem (the origin on
-      the reading edge, each label under its node), down the reading edge below it (each label beside its node) — in
-      both directions;
-    - the two doors are one height side by side from 64 rem, one over the other below it; the description closes the
-      hero; the two quieter entries carry their prescribed sentences.
+    RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026, §3, §4, §7: «remove the look of a plaque set in
+    stone», no arch, no stone, no gold fillet; «a contemporary composition» — photography, an integrated product
+    interface, contents on several levels). It replaces the night stage's geometry (the wall, the niche, the plaque on
+    the wall, the doors across the threshold). What that test protected is held for the new composition:
+    - ONE reading edge: the gateway line, the route, the first access and the description start where the chapter
+      under the hero starts, and the letterhead keeps its own shell (V5.29);
+    - the page has one h1, the locked name, kept without a box: the logo's tile draws the name at every width;
+    - the gateway line is five words, each in its mask, in the display face (the Latin sans on the Arabic home);
+    - the official logo is never drawn wider than its own pixels and stands on its tile with air around it; from
+      64 rem the tile stands on the scene's corner and the scene ends on the column's end edge; below 64 rem the tile
+      opens the hero, whole, over the gateway line, the logo at 200 px or more (the mandate of 28 Nov 2026 §10);
+    - the scene holds ONE photograph (it says what it shows) and the explorer, whose every row is a link;
+    - none of the removed ornaments is in the document (no stage, wall, stone picture or niche);
+    - the route is six stations in their prescribed order, each label beside its node: three columns from 40 rem,
+      one column below — in both directions; the origin stands on the reading edge;
+    - the two accesses are one height side by side from 40 rem, one over the other below it; the description closes
+      the hero; the two quieter entries carry their prescribed sentences, their names on one line from 40 rem.
     """
     cells = (
         (1440, 900, "fr"),
@@ -447,58 +457,84 @@ def test_the_hero_holds_its_geometry(browser, live_server, phase3_live):
     )
     for width, height, lang in cells:
         g, cell = _brand_still(browser, live_server, width, height, lang), (width, height, lang)
-        edges, wide = g["edges"], width >= 1024
+        edges, wide, columns = g["edges"], width >= 1024, 3 if width >= 640 else 1
         assert g["variant"] == "phase3" and g["over"] <= 0, cell
+        assert g["ornaments"] == 0, (cell, "no stage, wall, stone picture or niche")
         assert len(g["h1"]) == 1 and g["h1"][0]["h"] == 0 and not g["h1"][0]["hidden"], (cell, g["h1"])
+        assert g["words"] == ["Your", "Legal", "Gateway", "to", "Italy"], (cell, g["words"])
         for part in ("title", "route", "door", "body"):
             assert abs(edges[part] - edges["chapter"]) <= 1.5, (cell, part, "one reading edge", edges)
         assert g["logo"]["w"] <= g["natural"] + 0.5 and g["natural"] == 454, (cell, g["logo"])
-        if wide:
-            assert abs(edges["markEnd"] - edges["doorEnd"]) <= 1.5, (cell, "the mark ends on the column's end", edges)
+        assert abs(g["logo"]["w"] / g["logo"]["h"] - 454 / 236) < 0.02, (cell, "the logo in its own ratio", g["logo"])
 
         nodes, labels = g["nodes"], g["labels"]
         assert len(nodes) == 6 and len(labels) == 6, cell
         # a node's centre, as a distance from the reading-start edge
         centre = [(g["vw"] - (n["x"] + n["w"] / 2)) if g["rtl"] else (n["x"] + n["w"] / 2) for n in nodes]
-        if wide:
-            assert max(n["y"] for n in nodes) - min(n["y"] for n in nodes) <= 1, (cell, "one line across the page")
-            assert centre == sorted(centre), (cell, "in their prescribed order, from the reading edge", centre)
-            origin = centre[0] - nodes[0]["w"] / 2
-            assert abs(origin - edges["title"]) <= 1.5, (cell, "the origin on the reading edge", origin, edges)
-            for node, label in zip(nodes, labels, strict=True):
-                assert 4 <= label["y"] - node["b"] <= 16, (cell, "a label under its node", node, label)
-        else:
-            assert max(centre) - min(centre) <= 1, (cell, "one line down the reading edge", centre)
-            assert abs(centre[0] - edges["route"]) <= 1.5, (cell, "the nodes on the line", centre, edges)
-            assert [n["y"] for n in nodes] == sorted(n["y"] for n in nodes), (cell, "in their prescribed order")
-            for node, label in zip(nodes, labels, strict=True):
-                gap = (node["x"] - label["r"]) if g["rtl"] else (label["x"] - node["r"])
-                assert 6 <= gap <= 14, (cell, "a label beside its node", gap)
+        rows = sorted({round(n["y"] + n["h"] / 2) for n in nodes})
+        order = sorted(range(6), key=lambda i: (round(nodes[i]["y"] + nodes[i]["h"] / 2), centre[i]))
+        assert order == list(range(6)), (cell, "in their prescribed order, in reading order", centre)
+        assert len(rows) <= 6 // columns + 2, (
+            cell,
+            f"{columns} column(s); a long label may take a row of its own",
+            rows,
+        )
+        origin = centre[0] - nodes[0]["w"] / 2
+        assert abs(origin - edges["title"]) <= 1.5, (cell, "the origin on the reading edge", origin, edges)
+        for node, label in zip(nodes, labels, strict=True):
+            gap = (node["x"] - label["r"]) if g["rtl"] else (label["x"] - node["r"])
+            assert 6 <= gap <= 14, (cell, "a label beside its node", gap)
 
         first, second = g["doors"]
         assert first["h"] >= 44 and second["h"] >= 44, cell
-        # ILE-DESIGN-02: the night stage — the plaque (the logo with air around it) stands in it; the doors stand
-        # across its foot from 64 rem (half on the night, half on the paper) and inside it below
-        stage, plaque, logo = g["stage"], g["plaque"], g["logo"]
-        assert stage["y"] <= plaque["y"] and plaque["b"] <= stage["b"], (cell, "the plaque on the wall", plaque, stage)
-        assert logo["x"] - plaque["x"] >= 6 and plaque["r"] - logo["r"] >= 6, (cell, "the logo on its plate", plaque)
-        if wide:
+        if columns == 3:
             assert abs(first["y"] - second["y"]) <= 1 and abs(first["h"] - second["h"]) <= 1, (cell, "one height")
-            assert first["y"] + 24 <= stage["b"] <= first["b"] - 24, (cell, "the doors across the threshold", stage)
         else:
-            assert second["y"] >= first["b"], (cell, "one over the other below the desktop")
-            assert second["b"] <= stage["b"] + 0.5, (cell, "the doors inside the stage", second, stage)
+            assert second["y"] >= first["b"], (cell, "one over the other on a phone")
         assert g["body"]["y"] >= max(first["b"], second["b"]), (cell, "the description closes the hero")
-        # the gateway line: the home's serif — on the Arabic home the Latin sans the page has already loaded (an
-        # Arabic page never fetches the serif: tests/i18n/test_rtl_browser.py holds its ceiling)
-        assert g["face"] == ("Host Grotesk" if lang == "ar" else "ILE Serif"), (cell, g["face"])
+
+        # the scene: one photograph that says what it shows, the explorer whose every row leads somewhere
+        scene, plaque, logo, photo, finder = g["scene"], g["plaque"], g["logo"], g["photo"], g["finder"]
+        assert photo["alt"].strip(), (cell, "the photograph says what it shows")
+        assert photo["w"] >= 200 and scene["y"] - 1 <= photo["inside"]["y"], (
+            cell,
+            "the photograph in the scene",
+            photo,
+        )
+        assert finder and len(finder["rows"]) >= 2 and all(href and href.startswith("/") for href in finder["rows"]), (
+            cell,
+            "the explorer: real destinations only",
+            finder,
+        )
+        assert finder["b"] <= scene["b"] + 0.5 and finder["y"] >= scene["y"], (
+            cell,
+            "the explorer in the scene",
+            finder,
+        )
+        assert logo["x"] - plaque["x"] >= 6 and plaque["r"] - logo["r"] >= 6, (cell, "the logo on its tile", plaque)
+        if wide:
+            assert abs(edges["sceneEnd"] - edges["columnEnd"]) <= 1.5, (
+                cell,
+                "the scene ends on the column's end",
+                edges,
+            )
+            assert scene["y"] - 1 <= plaque["y"] and plaque["b"] <= scene["b"], (cell, "the tile on the scene", plaque)
+            assert scene["y"] < first["b"], (cell, "the scene beside the words", scene, first)
+            assert logo["w"] >= 220, (cell, "the logo clear on the desktop", logo)
+        else:
+            assert plaque["b"] <= g["title"]["y"] and plaque["y"] >= g["header"] - 1, (cell, "the tile over the line")
+            assert logo["w"] >= 200, (cell, "the logo clear on a phone and a tablet", logo)
+            assert scene["y"] >= max(first["b"], second["b"]), (cell, "the scene under the words", scene)
+
+        # the gateway line is set in the display face — on the Arabic home the Latin sans the page has already loaded
+        # (an Arabic page never fetches the display file: tests/i18n/test_rtl_browser.py holds its ceiling)
+        assert g["face"] == ("Host Grotesk" if lang == "ar" else "Plus Jakarta Sans"), (cell, g["face"])
         partners = g["partners"]
         assert len(partners) == 2 and all(p["gloss"] and p["gloss"]["h"] > 10 for p in partners), (cell, partners)
         if width >= 640:
             assert abs(partners[0]["top"] - partners[1]["top"]) <= 1, (cell, "the two names on one line", partners)
 
     g = _brand_still(browser, live_server, 1440, 900)
-    assert abs(g["logo"]["w"] - 454) <= 0.5, ("at 1440 the mark is drawn at its own size", g["logo"])
     # V5.29 §2: the letterhead on the shell's 40 px gutter, out of the column the hero and the chapter share
     edges = g["edges"]
     assert abs(edges["letterhead"] - 40) <= 1.5 and edges["letterhead"] < edges["body"] - 40, edges
@@ -519,7 +555,11 @@ def test_the_hero_on_a_phone_keeps_its_logo_and_its_two_doors_in_the_first_scree
     doors. Each door's sentence (and, gate closed, the lead) is always in the document and never hidden from assistive
     technology: drawn at rest on a tall phone, not drawn on a short one (the description says it one swipe lower).
     The four audiences are four targets a thumb reaches, whole in the page, and nothing scrolls sideways. On the
-    desktop the lead is read at a reading size and the logo is drawn at its own size.
+    desktop the lead is read at a reading size and the logo is clear on its tile.
+
+    RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026: no night stage, no plaque set in stone): the
+    logo stands on a white tile that OPENS the hero on a phone; «the doors inside the night stage» is gone with the
+    stage, «the logo at its own size on the desktop» with the plaque — the logo is still never wider than its pixels.
     """
     if gate == "open":
         request.getfixturevalue("phase3_live")
@@ -542,7 +582,8 @@ def test_the_hero_on_a_phone_keeps_its_logo_and_its_two_doors_in_the_first_scree
         assert abs(logo["w"] / logo["h"] - 454 / 236) < 0.02, (cell, "in its own ratio", logo)
         lowest = max(door["b"] for door in g["doors"])
         assert len(g["doors"]) == 2 and lowest <= g["vh"], (cell, "2 / 2 doors in the first screen", lowest)
-        assert lowest <= g["stage"]["b"] + 0.5, (cell, "on a phone the doors stand inside the night stage", g["stage"])
+        assert g["ornaments"] == 0, (cell, "no stage, wall, stone picture or niche")
+        assert g["scene"]["y"] >= lowest, (cell, "on a phone the scene follows the two accesses", g["scene"])
         if gate == "open":
             assert min(node["y"] for node in g["nodes"]) >= lowest, (cell, "on a phone the route follows the doors")
         assert len(g["glosses"]) == 2 and (gate == "open" or g["lead"]), cell
@@ -560,7 +601,10 @@ def test_the_hero_on_a_phone_keeps_its_logo_and_its_two_doors_in_the_first_scree
         assert g["over"] <= 0, cell
 
     g = _brand_still(browser, live_server, 1440, 900)
-    assert abs(g["logo"]["w"] - 454) <= 0.5, ("on the desktop the logo at its own size", g["logo"])
+    assert 220 <= g["logo"]["w"] <= g["natural"] == 454, (
+        "on the desktop the logo clear, never wider than its pixels",
+        g["logo"],
+    )
     if gate == "closed":
         assert g["lead"]["display"] != "none" and g["lead"]["size"] >= 17, g["lead"]
 
@@ -672,39 +716,50 @@ def test_a_finger_on_the_tiles_scrolls_without_a_press_and_taps_with_one(browser
 
 
 _HERO_PICTURES_LOADED = """() => {
-  const pictures = [document.querySelector('.hb__logo'), ...document.querySelectorAll('.hb-door__photo img')];
+  const pictures = [document.querySelector('.hb__logo'), document.querySelector('.hb__photo img')];
   return pictures.every((i) => i && i.complete && i.naturalWidth > 0);
 }"""
 _HERO_PICTURES = """() => {
-  const logo = document.querySelector('.hb__logo');
+  const logo = document.querySelector('.hb__logo'), photo = document.querySelector('.hb__photo img');
   return {
     logo: {natural: logo.naturalWidth, drawn: logo.getBoundingClientRect().width,
            file: logo.currentSrc.split('/').pop()},
-    doors: [...document.querySelectorAll('.hb-door__photo img')].map((i) => ({
-      file: Number((i.currentSrc.match(/-1x1-([0-9]+)[.]/) || [])[1]), told: i.naturalWidth,
-      drawn: i.getBoundingClientRect().width, tall: i.getBoundingClientRect().height,
-    })),
+    doors: document.querySelectorAll('.hb-door__photo, .hb-door img').length,
+    photo: {
+      file: Number((photo.currentSrc.match(/-4x5-([0-9]+)[.]/) || [])[1]), told: photo.naturalWidth,
+      drawn: photo.getBoundingClientRect().width, priority: photo.getAttribute('fetchpriority'),
+      loading: photo.getAttribute('loading'),
+    },
   };
 }"""
 
 
-def test_the_door_photograph_is_told_its_width(browser, live_server, phase3_live):
+def test_the_hero_photograph_is_told_its_width(browser, live_server, phase3_live):
     """
-    A door's photograph is told the width it is drawn at, and the mark is never stretched.
+    The hero's photograph is told the width it is drawn at, and the mark is never stretched.
 
-    RESTATED for the owner's directive of 28 Nov 2026 (ILE-6.1; it replaces the door hero's photograph, the LCP image
-    whose `sizes` followed hero.css rule for rule). The hero's pictures are now the official logo and the two doors'
-    photographs, and the same care holds them:
+    RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026 §7, §13; it replaces «a door's photograph is
+    told its width»: the two accesses carry a glyph, no photograph). The hero's pictures are now the official logo and
+    ONE photograph (the registry's frame home.hero), and the same care holds them:
     - the logo is a raster of 454 px and is never drawn wider than that, in any window: at density 1 no pixel of the
       mark is stretched (above it the browser must scale it — a vector or a larger master is owed by the owner);
-    - each door's photograph says in `sizes` the width it is drawn at (pages/home/_hero_brand.html, with
-      hero-brand.css: 3.5rem on a phone, the 9.5rem panel from 40 rem): never less — the browser would take a file too
-      small and stretch it — and not far more; at density 1 the file is at least as large as the frame it covers.
+    - the photograph says in `sizes` the width it is drawn at (apps/pages/imagery.py, with hero-brand.css: 86 % of the
+      scene): never less — the browser would take a file too small and stretch it — and not far more; at density 1 the
+      file is at least as wide as the frame it covers; it is the page's one high-priority image, never lazy;
+    - an access draws no picture.
 
     `naturalWidth` of an image chosen by a `w` descriptor is the width `sizes` resolved to (the file's width over its
     density, floored).
     """
-    cells = [(1440, 900, 1), (1920, 1200, 1), (1024, 768, 1), (768, 1024, 2), (390, 844, 3), (360, 640, 2)]
+    cells = [
+        (1440, 900, 1),
+        (1920, 1200, 1),
+        (1100, 800, 1),
+        (1024, 768, 1),
+        (768, 1024, 2),
+        (390, 844, 3),
+        (360, 640, 2),
+    ]
     for width, height, density in cells:
         context = browser.new_context(
             viewport={"width": width, "height": height}, device_scale_factor=density, reduced_motion="reduce"
@@ -717,14 +772,14 @@ def test_the_door_photograph_is_told_its_width(browser, live_server, phase3_live
         finally:
             context.close()
         cell = (width, height, density, pictures)
-        logo = pictures["logo"]
+        logo, photo = pictures["logo"], pictures["photo"]
         assert logo["natural"] == 454 and logo["drawn"] <= 454.5 and logo["file"] == "ile-logo.webp", cell
-        assert len(pictures["doors"]) == 2, cell
-        for door in pictures["doors"]:
-            assert door["told"] + 1.5 >= door["drawn"], ("a door's photograph is drawn wider than its sizes say", cell)
-            assert door["told"] <= door["drawn"] * 1.05 + 1.5, ("its sizes say far more than it is drawn", cell)
-            if density == 1:
-                assert door["file"] + 1 >= max(door["drawn"], door["tall"]), ("a file stretched at density 1", cell)
+        assert pictures["doors"] == 0, ("an access draws no picture", cell)
+        assert photo["priority"] == "high" and photo["loading"] != "lazy", ("the page's one high-priority image", cell)
+        assert photo["told"] + 1.5 >= photo["drawn"], ("the photograph is drawn wider than its sizes say", cell)
+        assert photo["told"] <= photo["drawn"] * 1.05 + 1.5, ("its sizes say far more than it is drawn", cell)
+        if density == 1:
+            assert photo["file"] + 1 >= photo["drawn"], ("a file stretched at density 1", cell)
 
 
 @pytest.mark.parametrize("lang", ["fr", "ar"])
@@ -940,3 +995,51 @@ def test_the_home_under_the_hero_is_one_system(browser, live_server, phase3_live
         quiet = question == ui and question <= answer and q_weight <= 500
         assert quiet, (selector, question, answer, ui, q_weight, a_weight)
     assert g["grey"] == 0 and g["picturesUnderTheHero"] == 0
+
+
+#: The opening's state on a home: the root's flag, the first word's clock and box, the tab's key.
+OPENING_JS = """() => {
+  const word = document.querySelector('.hb__w > span'), box = word.getBoundingClientRect();
+  return {seen: document.documentElement.classList.contains('is-seen-hero'),
+          clock: getComputedStyle(word).animationDuration,
+          drawn: box.width > 0 && box.height > 0 && getComputedStyle(word).opacity === '1',
+          key: window.sessionStorage.getItem('ile.hero.discovered')};
+}"""
+
+
+def test_the_opening_plays_once_per_tab(browser, live_server, seeded):
+    """ILE-7.1. The published technical-storage information names «ile.hero.discovered» (sessionStorage, «1»): «so that
+    the opening animation of the home page is shown once per tab». The first home of a tab plays the entrance and the
+    key is written; the same tab's next home is drawn at rest — html.is-seen-hero is there before the first paint and
+    the entrance's clock is zero, the words drawn; another tab plays it again (its own session storage). Under reduced
+    motion nothing plays, so nothing is stored."""
+    context = browser.new_context(viewport={"width": 1440, "height": 900})
+    try:
+        page = context.new_page()
+        page.goto(f"{live_server.url}/fr/", wait_until="load")
+        page.wait_for_function("window.sessionStorage.getItem('ile.hero.discovered') === '1'", timeout=10000)
+        first = page.evaluate(OPENING_JS)
+        assert not first["seen"] and first["clock"] != "0s", first
+        # the flag is the head script's: it is set while the document is still being parsed (before any paint)
+        page.add_init_script(
+            "document.addEventListener('readystatechange', () => { if (document.readyState === 'interactive') "
+            "window.__seenAtParse = document.documentElement.classList.contains('is-seen-hero'); });"
+        )
+        page.goto(f"{live_server.url}/fr/", wait_until="load")
+        again = page.evaluate(OPENING_JS)
+        assert again["seen"] and again["clock"] == "0s" and again["drawn"], again
+        assert page.evaluate("window.__seenAtParse") is True
+        other = context.new_page()
+        other.goto(f"{live_server.url}/fr/", wait_until="load")
+        fresh = other.evaluate(OPENING_JS)
+        assert not fresh["seen"] and fresh["clock"] != "0s", fresh
+    finally:
+        context.close()
+    quiet = browser.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
+    try:
+        page = quiet.new_page()
+        page.goto(f"{live_server.url}/fr/", wait_until="networkidle")
+        still = page.evaluate(OPENING_JS)
+        assert still["key"] is None and not still["seen"] and still["drawn"], still
+    finally:
+        quiet.close()

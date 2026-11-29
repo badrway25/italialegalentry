@@ -36,7 +36,21 @@ REFERENCE = re.compile(r"var\(\s*(--[a-zA-Z0-9-]+)")
 # writer.
 # V5.30 Fast Visual Variety Correction §7 INSTITUTIONS (V5.20 strict rule: the same invariant): the hemicycle's arc was the
 # one stylesheet that declared an --i, and it is gone; the map's ring reads the --i sezioni/mappa.js writes on each node.
-RUNTIME_PROPERTIES: set[str] = {"--rise-k", "--portico-from", "--n", "--i", "--sel", "--spia-y", "--spia-h"}
+# ILE-7.0 (the owner's corrective mandate of 29 Nov 2026; V5.20 strict rule: the same invariant): the home's new hero
+# (static/js/src/hero.js) writes the pointer's place on the scene, --hb-x and --hb-y (−0.5 … 0.5), and each lit word's
+# ink, --hb-word; every reference in apps/pages/static/pages/css/hero-brand.css carries a fallback.
+RUNTIME_PROPERTIES: set[str] = {
+    "--rise-k",
+    "--portico-from",
+    "--n",
+    "--i",
+    "--sel",
+    "--spia-y",
+    "--spia-h",
+    "--hb-x",
+    "--hb-y",
+    "--hb-word",
+}
 # Written by the PAGE, in the style attribute of the element that reads it — a primitive's one parameter, never declared
 # in a stylesheet. v524-lib (DL54-189; BACKGROUND_MATERIAL_V2 §3.5, FINAL_DELIVERY_V2 R3): «il raccordo» is placed on
 # its section's route by `style="--raccordo-x: …"` on the .sez-raccordo span (v5/_materia.css). Every reference to one

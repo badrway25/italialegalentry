@@ -11,8 +11,13 @@ Arabic on /ar/ —, an edited row in its French words), no longer one lang="fr" 
 {% endcomment %}
 <section class="chapter chapter--area forum-section forum-section--programme" id="forum-programme" aria-labelledby="forum-programme-title">
   <div class="container chapter__inner">
+    {% if event_is_past %}{# ILE-6.4: the meeting is over — the chapter is its record: «the launch meeting», and under it the programme AS ANNOUNCED (never an account of what was said); the prescribed note «the detailed programme is being defined» is not drawn any more #}
+    {% translate "La rencontre de lancement" as programme_title %}{% include "pages/partials/_chapter_head.html" with title_id="forum-programme-title" title=programme_title only %}
+    {% else %}
     {% event_text event "programme.title" as programme_title %}{% include "pages/partials/_chapter_head.html" with title_id="forum-programme-title" title=programme_title only %}
+    {% endif %}
     <div class="chapter__body">
+      {% if event_is_past %}<p class="chapter__prose forum-programme__annunciato">{% translate "Programme annoncé" %}</p>{% endif %}
       {% if programme %}
         {# sorted by time, an untimed row comes first: when even that row has a time, every row has one #}
         {% with earliest=programme|dictsort:"time_label"|first %}
@@ -29,7 +34,7 @@ Arabic on /ar/ —, an edited row in its French words), no longer one lang="fr" 
         </ol>
         {% endwith %}
       {% endif %}
-      {% event_text event "programme.note" "p" "chapter__fine forum-programme__note" %}
+      {% if not event_is_past %}{% event_text event "programme.note" "p" "chapter__fine forum-programme__note" %}{% endif %}
     </div>
   </div>
 </section>

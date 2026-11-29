@@ -15,6 +15,8 @@ bundle from before an export was added fails that one whatever the clock says.
 The Motion library (motion.dev) left with W4-B (V5.4 plan §1.5 «Engine», §2.3, §3.6 item 2; DL54-101 item 4): its
 last callers moved onto the platform — the Web Animations API through motion.js's gate — so the shared module exports
 the gate and its helpers only, and neither the package files nor any bundle carry the library.
+ILE-7.0 (the owner's corrective mandate of 29 Nov 2026) brought it back as ONE engine, static/js/src/moto/engine.js, carried
+by home.js alone; the shared module still exports the gate only.
 """
 
 from __future__ import annotations
@@ -63,7 +65,10 @@ def test_a_module_one_entry_imports_is_inlined_into_it_not_split():
     assert importers == {"nav.js": ["shell.js"], "hero.js": ["home.js"]}, importers
     assert not (DIST / "nav.js").exists() and not (DIST / "hero.js").exists(), "an inlined module has a stub of its own"
     assert "data-portico-architrave" in (DIST / "shell.js").read_text(encoding="utf-8"), "nav.js is not in shell.js"
-    assert "[data-replay]" in (DIST / "home.js").read_text(encoding="utf-8"), "hero.js is not in home.js"
+    # RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026: the V5.4 hero score is gone, hero.js is entirely
+    # new): the marker is an attribute name the new hero really reads, `data-finder-live`, not the old `[data-replay]`
+    assert "data-finder-live" in (DIST / "home.js").read_text(encoding="utf-8"), "hero.js is not in home.js"
+    assert "[data-replay]" not in (DIST / "home.js").read_text(encoding="utf-8"), "the old hero score is gone"
 
 
 def test_no_source_is_newer_than_its_bundle():
@@ -107,16 +112,20 @@ def test_the_motion_bundle_carries_what_the_shared_module_exports():
     assert "prefers-reduced-motion" in bundle
 
 
-def test_the_motion_library_is_gone_from_the_sources_the_packages_and_every_bundle():
+def test_the_motion_library_lives_in_one_engine_one_package_pin_and_one_bundle():
     """
-    W4-B removed the Motion library (V5.4 plan §3.6 item 2): no source imports it, the shared module re-exports none of
-    its functions, the package files no longer declare it — `npm ci` would not install it —, and no output file carries
-    its code, recognised by identifiers only the library writes.
+    RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026: «choose one main animation engine», new free
+    frontend dependencies authorised; W4-B had removed the library on 16 Oct 2026): the library is back, held at least as
+    strongly as it was held out — only static/js/src/moto/engine.js imports it, the shared module re-exports none of its
+    functions, the package files pin `motion` 14.14.0 (and its parts), and of the output files ONLY static/js/dist/home.js
+    carries its code (recognised by an identifier only the library writes): no shared chunk, no other bundle.
     """
-    for path in _sources():
-        assert not re.search(
-            r"""from\s*["']motion(?:/[^"']*)?["']|import\(\s*["']motion""", path.read_text(encoding="utf-8")
-        ), f"{path.relative_to(ROOT).as_posix()} imports the Motion library"
+    importers = [
+        p.relative_to(ROOT).as_posix()
+        for p in _sources()
+        if re.search(r"""from\s*["']motion(?:/[^"']*)?["']|import\(\s*["']motion""", p.read_text(encoding="utf-8"))
+    ]
+    assert importers == ["static/js/src/moto/engine.js"], importers
     entry = (DIST / "motion.js").read_text(encoding="utf-8")
     exported = {name.split(" as ")[-1].strip() for name in re.search(r"export\{([^}]*)\}", entry).group(1).split(",")}
     assert not exported & {
@@ -132,24 +141,22 @@ def test_the_motion_library_is_gone_from_the_sources_the_packages_and_every_bund
     }, exported
 
     package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
-    for group in ("dependencies", "devDependencies"):
-        assert "motion" not in package.get(group, {}), f"package.json still declares motion in {group}"
+    assert package.get("devDependencies", {}).get("motion") == "14.14.0", "package.json pins motion 14.14.0"
+    assert "motion" not in package.get("dependencies", {}), "the library is bundled by esbuild, never a runtime install"
     lock = json.loads((ROOT / "package-lock.json").read_text(encoding="utf-8"))
-    assert not [
-        name
-        for name in lock.get("packages", {})
-        if name.split("node_modules/")[-1] in {"motion", "motion-dom", "motion-utils", "framer-motion"}
-    ], "package-lock.json still pins the Motion library or its parts"
+    pinned = {name.split("node_modules/")[-1] for name in lock.get("packages", {})}
+    assert {"motion", "motion-dom", "motion-utils"} <= pinned, "package-lock.json pins the library and its parts"
+    assert lock["packages"]["node_modules/motion"]["version"] == "14.14.0"
 
     outputs = [*DIST.glob("*.js"), *(DIST / "chunks").glob("*.js")]
     assert outputs, "no bundle under static/js/dist"
+    carriers = set()
     for bundle in outputs:
         code = bundle.read_text(encoding="utf-8")
-        for signature in (
-            "staggerChildren",
-            "spring-duration-limit",
-            "value-not-animatable",
-            "resolveKeyframes",
-            "transformPerspective",
-        ):
-            assert signature not in code, f"{bundle.name} carries the Motion library ({signature})"
+        if "resolveKeyframes" in code:
+            carriers.add(bundle.relative_to(DIST).as_posix())
+        for signature in ("staggerChildren", "spring-duration-limit", "value-not-animatable", "transformPerspective"):
+            assert signature not in code or bundle.name == "home.js", (
+                f"{bundle.name} carries the Motion library ({signature})"
+            )
+    assert carriers == {"home.js"}, f"only home.js carries the library's code, found in {sorted(carriers)}"

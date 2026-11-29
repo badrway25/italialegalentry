@@ -22,14 +22,15 @@ forum/forum.css, is lane E's and still serves the registration pages).
   {% include "forum/partials/hero.html" %}
   <div class="forum-sections">
     {% include "forum/partials/presentation.html" %}
-    {% if not is_permanent %}
-      {% include "forum/partials/programme.html" %}
-      {% include "forum/partials/speakers.html" %}
-    {% endif %}
     {% if is_permanent %}
       {% include "forum/partials/permanent_sections.html" %}
       {% include "forum/partials/virtual_forum_teaser.html" %}
+    {% elif event_is_past %}{# ILE-6.4: the launch meeting is over (forum.services.page_context) — its announced programme as a record, the next appointments an editor has published; no speakers announced, no registration #}
+      {% include "forum/partials/programme.html" %}
+      {% include "forum/partials/next_events.html" %}
     {% else %}
+      {% include "forum/partials/programme.html" %}
+      {% include "forum/partials/speakers.html" %}
       {% include "forum/partials/registration_section.html" %}
     {% endif %}
     {% include "forum/partials/cta_row.html" %}

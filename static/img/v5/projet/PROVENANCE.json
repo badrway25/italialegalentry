@@ -401,6 +401,136 @@
      "sha256": "9192de73c8de1917d17d520001e7eed71cc58db26aec32c9359299cd1cd2f17e"
     }
    ]
+  },
+  {
+   "slug": "tours-quartier-contemporain",
+   "pexels_id": 3260627,
+   "photographer": "Federico Orlandi",
+   "photographer_url": "https://www.pexels.com/@federico-orlandi-1423142",
+   "page": "https://www.pexels.com/photo/photo-of-building-during-daytime-3260627/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "pexels_alt": "Stunning view of modern skyscrapers reflecting in a tranquil waterfront during sunset in Milan, Italy.",
+   "original_px": [
+    6000,
+    4000
+   ],
+   "original_sha256": "f4c92d6ce80b4d56b18671e80d5bca6dc683684536fcbf1f421df0c9eaf66c5d",
+   "role": "lcp",
+   "crops": [
+    {
+     "ratio": "3x2",
+     "crop_fraction": [
+      0.27,
+      0.0,
+      1.0,
+      0.72
+     ],
+     "crop_px": [
+      1650,
+      0,
+      5970,
+      2880
+     ],
+     "master_px": [
+      4320,
+      2880
+     ]
+    }
+   ],
+   "redactions": [],
+   "treatment": "the one V5 grade (contrast +8 %, saturation -15 %, S-curve a = 0.08, blacks toward notte-900, highlights +4 % warm); Lanczos; unsharp 0.5; AVIF (speed 4, 4:2:0) + WebP (method 6); metadata and ICC stripped",
+   "note": "contemporary residential towers with planted balconies against a clear sky at dusk; the crop keeps the towers and the sky only: the passers-by on the pool's edge and the bank's sign on the low building at the frame's start are outside it; nobody in frame, no legible text or mark; the alt names no city",
+   "files": [
+    {
+     "file": "tours-quartier-contemporain-3x2-480.avif",
+     "ratio": "3x2",
+     "width": 480,
+     "height": 320,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 8655,
+     "budget": 61440,
+     "sha256": "c346c818b07df638bfa4554d59e12dc4f4d8bd1bf3b30006f318f7e3e0de7b4b"
+    },
+    {
+     "file": "tours-quartier-contemporain-3x2-480.webp",
+     "ratio": "3x2",
+     "width": 480,
+     "height": 320,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 13624,
+     "budget": 61440,
+     "sha256": "6c0783d4a9b57760c97bd962040f47206335ff95feddbbf5cc86c47fd6974c39"
+    },
+    {
+     "file": "tours-quartier-contemporain-3x2-800.avif",
+     "ratio": "3x2",
+     "width": 800,
+     "height": 533,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 18940,
+     "budget": 61440,
+     "sha256": "1e604e0d5594ade969268c60697407ea2aa1528cfa464b39eeae3691292f686d"
+    },
+    {
+     "file": "tours-quartier-contemporain-3x2-800.webp",
+     "ratio": "3x2",
+     "width": 800,
+     "height": 533,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 28844,
+     "budget": 61440,
+     "sha256": "d435c681824f29a9cc8a7c4b10525cb03769606da2063aa70e187502a6591b3b"
+    },
+    {
+     "file": "tours-quartier-contemporain-3x2-1200.avif",
+     "ratio": "3x2",
+     "width": 1200,
+     "height": 800,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 34727,
+     "budget": 61440,
+     "sha256": "6bc5560a9bc1c97e2152a36699da6bdb4fba914328252415535f9a0163b9b7e1"
+    },
+    {
+     "file": "tours-quartier-contemporain-3x2-1200.webp",
+     "ratio": "3x2",
+     "width": 1200,
+     "height": 800,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 51656,
+     "budget": 61440,
+     "sha256": "468bc194632eb6f2930a35b4c926eb8cd5a12ebbfdba2d846750f24b25b6b0b9"
+    },
+    {
+     "file": "tours-quartier-contemporain-3x2-1600.avif",
+     "ratio": "3x2",
+     "width": 1600,
+     "height": 1067,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 57903,
+     "budget": null,
+     "sha256": "2b4e4488c802072ca3581f6f2aabd39964f973735ad606d8cb59ed71d97f59b4"
+    },
+    {
+     "file": "tours-quartier-contemporain-3x2-1600.webp",
+     "ratio": "3x2",
+     "width": 1600,
+     "height": 1067,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 91452,
+     "budget": null,
+     "sha256": "2988d3a32dcd0d3d9f89f79eef9b94b13a5e2f4bb2b6c827af990d8b09b68e92"
+    }
+   ],
+   "label": "ile71-cooperation"
   }
  ]
 }

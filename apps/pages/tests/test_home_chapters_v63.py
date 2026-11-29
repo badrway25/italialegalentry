@@ -97,7 +97,10 @@ def test_the_italian_home_carries_the_owner_s_wording_verbatim(page, seeded):
     assert _text(formazione.select_one("p.home-ambito__testo")) == OWNER_IT["formazione_text"]
     assert _text(assist.select_one("h2.home-assist__titolo")) == OWNER_IT["assist_title"]
     assert [_text(li) for li in assist.select("ul.home-assist__domande > li")] == OWNER_IT["assist_questions"]
-    assert _text(assist.select_one("p.home-assist__testo")) == OWNER_IT["assist_text"]
+    # RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026: the chapters are recomposed): the
+    # assistance's
+    # sentence, the owner's wording character for character, is the panel's note (p.home-assist__nota)
+    assert _text(assist.select_one("p.home-assist__nota")) == OWNER_IT["assist_text"]
     assert _text(assist.select_one("a.btn--invito")) == OWNER_IT["assist_cta"]
 
 
@@ -146,17 +149,32 @@ def test_no_two_neighbouring_grounds_are_of_one_kind_with_the_chapters(page, see
     assert dict(grounds)["cooperation"] == "night" and dict(grounds)["ambiti"] in ("stone", "paper")
 
 
-def test_the_bridge_names_two_territories_and_no_partner(page, seeded):
-    """«Il Veneto e il Marocco rappresentano il primo ambito territoriale…» (the owner's text): the drawing shows two
-    TERRITORIES. Nothing presents a body as an acquired partner: no logo, no image, no «Regione», no «partner» (the
-    mandate, §17). The drawing is decorative — the paragraph beside it says the same in words."""
+def test_the_pilot_tile_names_two_territories_and_no_partner(page, seeded):
+    """«Il Veneto e il Marocco rappresentano il primo ambito territoriale…» (the owner's text): the chapter shows two
+    TERRITORIES. Nothing presents a body as an acquired partner: no logo, no «Regione», no «partner» (the mandate, §17).
+
+    RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026: no arch, no bridge, no medallion, no plaque;
+    «a photograph, a tile»): the drawing of the bridge (.home-coop__ponte) is gone; the two territories stand on a
+    TILE at
+    the photograph's foot (.home-coop__ambito), as text a reader and a screen reader both read — only the hyphen between
+    them is decorative — and the chapter's one picture is its photograph (home.cooperation), whose alt text and caption
+    claim no body either."""
     main = _main(page, "it")
     coop = main.select_one("#home-cooperation")
-    bridge = coop.select_one(".home-coop__ponte")
-    assert bridge["aria-hidden"] == "true"
-    assert [_text(n) for n in bridge.select(".home-coop__nome")] == ["Veneto", "Marocco"]
-    assert not coop.select("img, picture, svg.logo, figure")
-    said = _text(coop).lower()
+    assert not coop.select(".home-coop__ponte, .home-coop__nome, [class*='arch'], [class*='medal']"), (
+        "the bridge is gone"
+    )
+    tile = coop.select_one(".home-coop__ambito")
+    assert tile and not tile.get("aria-hidden")
+    terre = tile.select_one(".home-coop__terre")
+    assert [_text(n) for n in terre.find_all("span", recursive=False) if not n.get("aria-hidden")] == [
+        "Veneto",
+        "Marocco",
+    ]
+    assert terre.select_one(".home-coop__tratto")["aria-hidden"] == "true"
+    assert len(coop.select("figure")) == 1 and coop.select_one("figure")["data-slot"] == "home.cooperation"
+    assert not coop.select("svg.logo, [data-mark]")
+    said = (_text(coop) + " " + " ".join(img.get("alt", "") for img in coop.select("img"))).lower()
     for claim in ("regione", "partner", "accordo", "protocollo", "convenzione"):
         assert claim not in said, claim
 
@@ -164,8 +182,9 @@ def test_the_bridge_names_two_territories_and_no_partner(page, seeded):
 def test_the_calls_lead_where_they_say_and_nothing_else_is_opened(page, seeded, client):
     main = _main(page, "it")
     coop_call = main.select_one("#home-cooperation a.btn--invito")
-    # the cooperation's call leads to «La rete» — never to the Forum's page, which presents a dated event
-    assert coop_call["href"] == "/it/reseau/", coop_call["href"]
+    # ILE-7.1 (the owner's mandate of 28 Nov 2026 §17): the cooperation's call leads to the cooperation's own page
+    # (it led to «La rete» while that page did not exist) — never to the Forum's page, which presents a dated event
+    assert coop_call["href"] == "/it/cooperation-internationale/", coop_call["href"]
     assist_call = main.select_one("#home-assistance a.btn--invito")
     links = [coop_call, assist_call, *main.select("#home-ambiti a.home-ambito__link")]
     assert len(links) >= 3
@@ -228,7 +247,9 @@ def test_a_translated_text_carries_no_foreign_lang_attribute(seeded, lang):
                 assert text.lang == "", (lang, view.key, str(text)[:40])
 
 
-def test_the_partials_have_no_inline_style_script_external_resource_or_image():
+def test_the_partials_have_no_inline_style_script_external_resource_or_hand_written_image():
+    # the photographs come from the `photo` tag (the slot registry: licensed, self-hosted, with its provenance) — a
+    # partial never writes an <img>, <picture> or <figure> by hand (ILE-7.0 added the tag to the three partials)
     for name in PARTIALS:
         source = (settings.BASE_DIR / "templates" / "pages" / "home" / name).read_text(encoding="utf-8")
         body = source.split("{% endcomment %}", 1)[1]
@@ -238,22 +259,34 @@ def test_the_partials_have_no_inline_style_script_external_resource_or_image():
 
 
 def test_the_chapters_rules_use_the_scale_the_tokens_and_logical_properties_only():
+    # RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026: the chapters are recomposed, the section's
+    # banner carries «recomposed by ILE-7.0»; «space, type, hierarchy, colour, depth and movement»): the rules keep the
+    # scale, the tokens, the logical properties and the page-only selectors; the plaque's «flat, no shadow, no gradient»
+    # becomes «depth through the tokens only» — a shadow is a --shadow-* token, a gradient a mix of --aurora-* lights.
     css = (settings.BASE_DIR / "static" / "css" / "v5" / "_home-a.css").read_text(encoding="utf-8")
-    assert "ILE-6.3 · THE HOME'S CHAPTERS" in css
+    assert "THE HOME'S CHAPTERS (ILE-6.3" in css and "recomposed by ILE-7.0" in css
     plain = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
-    rules = plain[plain.index(".page-home .home-coop__titolo") :]
+    rules = plain[plain.index(".page-home [data-sec-state] [data-enter]") :]
     sizes = re.findall(r"font-size:\s*([^;]+);", rules)
     assert sizes and all(re.fullmatch(r"var\(--t-[a-z0-9-]+\)", s.strip()) for s in sizes), sizes
     assert not re.search(r"#[0-9a-fA-F]{3,8}\b", rules), "no raw hex"
     assert not re.search(
         r"\b(?:margin|padding|border)-(?:left|right)\b|\b(?:left|right)\s*:|text-align:\s*(?:left|right)", rules
     )
-    assert "animation" not in rules and "gradient" not in rules and "backdrop-filter" not in rules
-    assert "box-shadow" not in rules, "flat, as the hero's doors and plaque: hairlines and fillets, no shadow"
-    selectors = [s.strip() for chunk in re.findall(r"([^{}]+)\{", rules) for s in chunk.split(",")]
+    assert "animation" not in rules and "backdrop-filter" not in rules, "transitions on the motion tokens only"
+    for shadow in re.findall(r"box-shadow:\s*([^;]+);", rules):
+        assert "var(--shadow-" in shadow, shadow
+    for gradient in re.findall(r"background(?:-image)?:\s*([^;]*gradient[^;]*);", rules):
+        assert "var(--aurora-" in gradient and not re.search(r"#[0-9a-fA-F]{3,8}\b|rgba?\(", gradient), gradient
+    assert "var(--shadow-" in rules and "gradient" in rules, "the depth and the lights of the recomposed chapters"
+    # a selector list is split at its top-level commas only (the shared title rule is `:is(a, b)`), and the one mirrored
+    # rule — the link's arrow in a right-to-left page — may carry its [dir="rtl"] prefix; every rule is the home's
+    selectors = [s.strip() for chunk in re.findall(r"([^{}]+)\{", rules) for s in re.split(r",(?![^(]*\))", chunk)]
     selectors = [s for s in selectors if s and not s.startswith("@")]
-    assert selectors and all(s.startswith(".page-home ") for s in selectors), [
-        s for s in selectors if not s.startswith(".page-home ")
+    page_only = (".page-home ", '[dir="rtl"] .page-home ')
+    assert selectors and all(s.startswith(page_only) for s in selectors), [
+        s for s in selectors if not s.startswith(page_only)
     ]
-    weights = set(re.findall(r"font-family:\s*var\(--f-display-inst\);\s*font-weight:\s*([^;]+);", rules))
-    assert weights == {"400"}, weights
+    assert "--f-display-inst" not in rules and "--f-inst-lat" not in rules, "the serif is gone"
+    weights = set(re.findall(r"font-family:\s*var\(--f-display\);\s*font-weight:\s*([^;]+);", rules))
+    assert weights == {"var(--w-heading)"}, weights

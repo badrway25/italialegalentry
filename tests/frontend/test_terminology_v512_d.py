@@ -35,7 +35,9 @@ from core import clock  # noqa: E402
 
 LANGS = ("fr", "it", "en", "ar")
 #: The binding glossary's space name (docs/I18N_RTL.md §5), per language.
-SPACE_PERSON = {"fr": "Espace Personnes", "it": "Area Persone", "en": "Individuals Area", "ar": "فضاء الأفراد"}
+# ILE-7.0 (the owner's decision of 29 Nov 2026, 08:55: «Persone → Privati», the four languages adapted): the Italian
+# name of the space is «Area privati»
+SPACE_PERSON = {"fr": "Espace Personnes", "it": "Area privati", "en": "Individuals Area", "ar": "فضاء الأفراد"}
 #: The role word a person must never be shown as who they are.
 ROLE_WORD = {"fr": "Personne", "it": "Persona", "en": "Person", "ar": "شخص"}
 DOCUMENTS = {"fr": "Mes documents", "it": "I miei documenti", "en": "My documents", "ar": "وثائقي"}

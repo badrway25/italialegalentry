@@ -214,7 +214,9 @@ def test_head_js_is_served_minified_from_its_source():
     assert "import " not in built and "export" not in built, "a classic script, not a module"
     assert HEAD_BUILT.stat().st_mtime >= HEAD_JS.stat().st_mtime - 1, "head.js is older than its source: npm run build:js"
     # V5.15: the veil's hand-off must run before the first paint — the Director's measured exception (QA/v515/a/NOTES.md)
-    assert len(gzip.compress(built.encode("utf-8"), 9)) <= 1250, "the critical path's script stays under 1.25 KB gzip"
+    # ILE-7.1: + 27 B, measured 1 275 — the home's opening, once per tab, is decided before the first paint (the
+    # published technical-storage information names «ile.hero.discovered»; apps/pages/tests/test_hero_once_per_tab_v71.py)
+    assert len(gzip.compress(built.encode("utf-8"), 9)) <= 1280, "the critical path's script stays under 1.28 KB gzip"
 
 
 @pytest.mark.django_db

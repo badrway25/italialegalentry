@@ -47,7 +47,7 @@ trapped panel of the overlay system must be — the sheet (partials/main_nav.htm
     {% flag "reserved_area_public_link" as reserved_link %}{% safe_url 'account_login' as login_url %}
     <div class="site-header__end">
       {% translate "Choisir la langue" as lang_label %}{% for l in site.languages %}{% if l.active %}
-      <button class="lang-switch" type="button" popovertarget="lang-menu" aria-label="{{ l.name }} — {{ lang_label }}">{% if l.flag %}<img class="flag" src="{% static l.flag %}" alt="" width="21" height="14">{% endif %}<span class="lang-switch__code" lang="{{ l.code }}">{{ l.code }}</span>{% svg_icon "chevron" "icon lang-switch__chevron" %}</button>{% endif %}{% endfor %}
+      <button class="lang-switch" type="button" popovertarget="lang-menu" aria-label="{{ l.name }} — {{ lang_label }}">{% if l.flag %}<img class="flag" src="{% static l.flag %}" alt="" width="21" height="14">{% endif %}<span class="lang-switch__name" lang="{{ l.code }}" dir="{{ l.dir }}">{{ l.name }}</span><span class="lang-switch__code" lang="{{ l.code }}">{{ l.code }}</span>{% svg_icon "chevron" "icon lang-switch__chevron" %}</button>{% endif %}{% endfor %}
       <div class="overlay overlay--popover lang-menu" id="lang-menu" data-overlay="popover" popover role="group" aria-label="{{ lang_label }}">
         <p class="overlay__caption" aria-hidden="true">{{ lang_label }}</p>
         <div class="overlay__body"><ul class="overlay__list" role="list">

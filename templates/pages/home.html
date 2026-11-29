@@ -16,9 +16,7 @@ the home's words, never its symbol.
 {% block meta_description %}{{ meta_description }}{% endblock %}
 {% block body_class %}page-home{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="{% static 'css/dist/pages/css/pages.css' %}">
-{% if has_hero %}<link rel="stylesheet" href="{% static 'css/dist/pages/css/hero-brand.css' %}">
-{% comment %}The official logo is the hero's one high-priority image: preloaded, the very file its <picture> then picks.{% endcomment %}
-<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="{% static 'brand/official/ile-logo.webp' %}">{% endif %}{% endblock %}
+{% if has_hero %}<link rel="stylesheet" href="{% static 'css/dist/pages/css/hero-brand.css' %}">{% endif %}{% endblock %}
 {% block jsonld %}<script type="application/ld+json">{{ jsonld|safe }}</script>{% endblock %}
 {% block content %}
 {% if not has_hero %}<h1 class="visually-hidden">{% brand "home__wordmark" %}</h1>{% endif %}

@@ -22,7 +22,7 @@ under it (forum/partials/local_nav.html). Public bundle forum/pubblico.css (lane
 <header class="ingresso ingresso--night forum-hero{% if event.hero_image %} forum-hero--with-image{% endif %}" id="forum-top">
   <div class="container ingresso__inner">
     <div class="ingresso__text forum-hero__text">
-      {% if is_permanent %}{% translate "Dialogue institutionnel permanent" as eyebrow %}{% else %}{% translate "Événement institutionnel" as eyebrow %}{% endif %}
+      {% if is_permanent or event_is_past %}{% translate "Dialogue institutionnel permanent" as eyebrow %}{% else %}{% translate "Événement institutionnel" as eyebrow %}{% endif %}
       {# V5.24 Arabic Complete (ARABIC_AUDIT 02_class_b_wraps W1.2): a team UI string of its own, no longer the locked paragraph's opening clause — translated like every label (fragments ar/it/en.po §A), so the French branch is gone #}
       <p class="ingresso__label forum-hero__eyebrow">{{ eyebrow }}</p>
       {% if is_permanent %}
@@ -54,7 +54,7 @@ under it (forum/partials/local_nav.html). Public bundle forum/pubblico.css (lane
       {% endif %}
     </div>
     <div class="forum-hero__scheda">
-      {% if is_permanent %}<p class="forum-hero__scheda-titolo">{% translate "Rencontre de lancement :" %}</p>
+      {% if is_permanent or event_is_past %}<p class="forum-hero__scheda-titolo">{% translate "Rencontre de lancement :" %}</p>
       <p class="forum-hero__meta">{% event_text event "header.meta" %}</p>{% else %}<p class="forum-hero__meta"><time datetime="{{ event.starts_at|date:'c' }}">{% event_text event "header.meta" %}</time></p>{% endif %}
       {% event_text event "header.patronage" "p" "forum-hero__patronage" %}
     </div>

@@ -208,7 +208,31 @@ def test_admin_reorder_through_the_list_changes_the_homepage(before_the_forum, c
     import re
 
     order = re.findall(r'data-section="([a-z]+)"', html)
-    assert order == ["hero", "banner", "entrances", "ecosystem", "pathways", "trust"]
+    # RESTATED for the owner's mandate of 28 Nov 2026 (ILE-6.3, the home's chapters; found red on 29 Nov 2026 — its
+    # expected order had not been restated with them): the rows an editor reorders keep the order the list gave them
+    # (ecosystem before the pathways, the orientation off), and the three code-defined chapters — the cooperation,
+    # businesses and training, the assistance (pages.services.home_chapters; no row of theirs in the list) — stand in
+    # their narrative places around them. Stronger: the editor's order AND the whole order.
+    chapters = {"cooperation", "ambiti", "assistance"}
+    assert [key for key in order if key not in chapters] == [
+        "hero",
+        "banner",
+        "entrances",
+        "ecosystem",
+        "pathways",
+        "trust",
+    ]
+    assert order == [
+        "hero",
+        "banner",
+        "entrances",
+        "ecosystem",
+        "pathways",
+        "cooperation",
+        "ambiti",
+        "trust",
+        "assistance",
+    ]
 
 
 def test_translation_inline_defaults_to_draft(seeded):

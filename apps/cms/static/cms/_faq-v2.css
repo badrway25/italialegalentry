@@ -55,6 +55,11 @@
   .faq-guida { display: contents; }
   .faq-colonna { order: 1; }
   .faq-aiuto { order: 2; }
+  /* ILE-7.1: the card is drawn AFTER the questions here and stands BEFORE them in the document. A first paint that
+     fell between the two drew it under the search, and the questions then pushed it down the page — a layout shift of
+     0.12–0.14 on a phone, one load in a few dozen (the parser yields where the machine's load puts it). It is drawn
+     once the column it follows is whole: its last element, the sentinel, is parsed (templates/faq/index.html) */
+  .faq-banco__griglia:not(:has(.faq-colonna__fine)) .faq-aiuto { display: none; }
 }
 
 @media (min-width: 64rem) {

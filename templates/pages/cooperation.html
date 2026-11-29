@@ -1,0 +1,82 @@
+{% extends "pages/institutional_base.html" %}{% load i18n static pages_imagery %}
+{% comment %}
+/cooperation-internationale/ — the international cooperation (ILE-7.1; the owner's mandate of 28 Nov 2026 §17 and his
+corrective mandate of 29 Nov 2026 §14 «Cooperazione»: «a functional representation of the cooperation model», «no
+bridges, no ornamental arches», «do not present the Veneto or others as acquired partners»).
+
+The page presents a MODEL and the places where it lives today, and nothing that has not happened:
+  head      the page's h1, the owner's first paragraph, and a photograph of today's Italy (the slot cooperation.city);
+  model     «the cooperation model»: the pilot's two TERRITORIES (never two partners) and, between them, the three
+            dimensions the mandate names — professional, economic, training — each a lane with its name and one
+            sentence that restates the owner's own words about it. A diagram that carries information: the lanes are a
+            list, the territories are text; the lines are the only drawing and are decorative. Then the owner's
+            sentence on the pilot's scope;
+  places    «where the cooperation takes place»: the real pages that answer for it today — the Forum, the network, the
+            promoter, and the pilot's page once gate G3 opens (a place whose page is closed is not drawn);
+  agenda    the next appointments an editor has published (forum.ForumNextEvent): drawn only when one exists — the
+            page never says «to be announced». The structure is ready for meetings, news and approved galleries; each
+            appears when its content exists and is authorised.
+No partner's name, no logo, no meeting held, no agreement and no result is shown here (the mandate, §17).
+Context: apps/pages/views.py `cooperation`. Editorial texts through the catalogue; nothing prescribed.
+Route sheet pages/css/cooperazione.css. The lanes arrive with their section (static/js/src/rise.js, data-sec).
+{% endcomment %}
+{% block page_title %}{% translate "Coopération internationale" %}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/dist/pages/css/interior.css' %}"><link rel="stylesheet" href="{% static 'css/dist/pages/css/cooperazione.css' %}">{% endblock %}
+{% block page_header %}
+<header class="coop-testa">
+  <div class="container coop-testa__griglia">
+    <div class="coop-testa__testo">
+      <h1 class="coop-testa__titolo">{% translate "Coopération internationale" %}</h1>
+      <p class="coop-testa__lead"{% if lead.lang %} lang="{{ lead.lang }}"{% endif %}>{{ lead }}</p>
+    </div>
+    <div class="coop-testa__foto">{% photo "cooperation.city" "coop-testa__img" %}</div>
+  </div>
+</header>
+{% endblock %}
+{% block page_body %}
+<section class="coop-modello" aria-labelledby="coop-model-title" data-sec="modello">
+  <div class="container">
+    <p class="coop-modello__label t-label">{% translate "Le modèle de coopération" %}</p>
+    <h2 class="coop-modello__titolo" id="coop-model-title">{% translate "Trois dimensions, un même cadre : la mobilité régulière." %}</h2>
+    <div class="coop-schema">
+      {% if shores|length == 2 %}<p class="coop-terra coop-terra--a">{{ shores.0 }}</p>{% endif %}
+      <ul class="coop-corsie" role="list">
+        {% for lane in lanes %}
+        <li class="coop-corsia" data-enter="{{ forloop.counter }}">
+          <span class="coop-corsia__linea" aria-hidden="true"></span>
+          <span class="coop-corsia__glifo" aria-hidden="true">{% svg_icon lane.icon "icon" %}</span>
+          <h3 class="coop-corsia__nome">{{ lane.title }}</h3>
+          <p class="coop-corsia__testo">{{ lane.text }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+      {% if shores|length == 2 %}<p class="coop-terra coop-terra--b">{{ shores.1 }}</p>{% endif %}
+    </div>
+    {% if pilot %}<p class="coop-modello__pilota"{% if pilot.lang %} lang="{{ pilot.lang }}"{% endif %}>{{ pilot }}</p>{% endif %}
+  </div>
+</section>
+{% if places %}
+<section class="coop-luoghi" aria-labelledby="coop-places-title">
+  <div class="container">
+    <h2 class="coop-luoghi__titolo" id="coop-places-title">{% translate "Les lieux de la coopération" %}</h2>
+    <ul class="coop-luoghi__lista" role="list">
+      {% for place in places %}
+      <li><a class="coop-luogo" href="{{ place.url }}"><span class="coop-luogo__glifo" aria-hidden="true">{% svg_icon place.icon "icon" %}</span><span class="coop-luogo__nome"{% if place.title_lang %} lang="{{ place.title_lang }}"{% endif %}>{{ place.title }}</span><span class="coop-luogo__testo">{{ place.text }}</span><span class="coop-luogo__vai" aria-hidden="true">{% svg_icon "arrow" "icon icon--flip-rtl" %}</span></a></li>
+      {% endfor %}
+    </ul>
+    <p class="coop-luoghi__nota">{% translate "Aucun partenaire, aucune rencontre et aucun accord n’est présenté sans autorisation écrite." %}</p>
+  </div>
+</section>
+{% endif %}
+{% if appointments %}
+<section class="coop-agenda" aria-labelledby="coop-agenda-title">
+  <div class="container">
+    <h2 class="coop-agenda__titolo" id="coop-agenda-title">{% translate "Prochains rendez-vous" %}</h2>
+    <ul class="coop-agenda__lista" role="list">
+      {% for item in appointments %}<li class="coop-appuntamento"><time class="coop-appuntamento__data" datetime="{{ item.date|date:'Y-m-d' }}">{{ item.date|date:"j F Y" }}</time><span class="coop-appuntamento__nome">{{ item.title }}</span>{% if item.place %}<span class="coop-appuntamento__luogo">{{ item.place }}</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

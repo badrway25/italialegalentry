@@ -1025,12 +1025,18 @@ def _vocabulary_before(path: Path) -> set[str]:
     return names
 
 
+#: ILE-7.0 (the owner's corrective mandate of 29 Nov 2026): the properties the home's hero WRITES at run time through
+#: CSSOM (static/js/src/hero.js: the pointer's place on the scene, each lit word's ink; every reference carries a
+#: fallback, tests/frontend/test_css_tokens_exist.py::RUNTIME_PROPERTIES) — not tokens, so they are named here, not skipped.
+RUNTIME_WRITTEN = {"--hb-x", "--hb-y", "--hb-word"}
+
+
 def _stylesheet_violations(path: Path) -> list[str]:
     """Design-system rules for a stylesheet outside static/css: real tokens only, no literal colour."""
     css = re.sub(r"/\*.*?\*/", "", _read(path), flags=re.S)
     css = re.sub(r"url\(\"data:[^\"]+\"\)", "", css)
     known = set(_tokens()) | _component_custom_properties() | set(re.findall(r"(?<![\w-])(--[a-z0-9-]+)\s*:", css))
-    known |= _vocabulary_before(path)
+    known |= _vocabulary_before(path) | RUNTIME_WRITTEN
     violations = [f"unknown token {name}" for name in sorted(set(re.findall(r"var\((--[a-z0-9-]+)", css)) - known)]
     for value in re.findall(r":\s*([^;{}]+);", css):
         violations += [f"literal colour {colour}" for colour in re.findall(r"#[0-9a-fA-F]{3,8}\b", value)]

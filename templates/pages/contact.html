@@ -32,6 +32,7 @@ here (the trail's rules are copied into _contatto-v532.css), the form's sheet co
 </header>
 {% endblock %}
 {% block page_body %}
+{% if audiences %}{% include "pages/partials/_pubblici.html" %}{% endif %}
 <section class="sportello">{# no name of its own: its two halves are named by their h2 #}
   <div class="container sportello__griglia">
     <div class="sportello__canali">

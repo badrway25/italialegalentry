@@ -118,22 +118,4 @@ records in a row are a list); a document link names its format; a photograph shi
 </section>
 {% endif %}
 
-{% if next_events %}
-<section class="chapter forum-section forum-section--next" id="forum-next-events" aria-labelledby="forum-next-events-title">
-  <div class="container chapter__inner">
-    {% translate "Prochains rendez-vous" as next_title %}{% include "pages/partials/_chapter_head.html" with title_id="forum-next-events-title" title=next_title only %}
-    <div class="chapter__body">
-      <ul class="registro forum-cards">
-        {% for next in next_events %}
-          <li class="registro__row forum-card">
-            <p class="registro__text forum-card__eyebrow"><time datetime="{{ next.date|date:'Y-m-d' }}">{{ next.date|date:"d.m.Y" }}</time>{% if next.place %} · {{ next.place }}{% endif %}</p>
-            <h3 class="registro__title forum-card__title">{% if next.internal_url %}<a href="{{ next.internal_url }}">{{ next.title }}</a>{% else %}{{ next.title }}{% endif %}</h3>
-            {% if next.description %}<div class="registro__text forum-card__body">{{ next.description|linebreaks }}</div>{% endif %}
-            {% if next.url and not next.internal_url %}<p class="registro__text forum-card__meta"><span class="forum-card__url">{{ next.url }}</span></p>{% endif %}
-          </li>
-        {% endfor %}
-      </ul>
-    </div>
-  </div>
-</section>
-{% endif %}
+{% include "forum/partials/next_events.html" %}

@@ -126,8 +126,12 @@ def test_the_sheet_keeps_the_fase_3_order(client, seeded, phase3_open, legal_pub
     assert 'data-accordion="single"' in sheet
     assert sheet.count('<span class="portico__disc">') == 4
     # the Forum's row carries its glyph; since finishing round F1 the doors' entries carry their destinations' glyphs as
-    # the bar's panel does — the Institutions door lists the Forum, with the same glyph: the Forum twice, never another
-    assert sheet.count("#icon-handshake") == 2
+    # the bar's panel does — the Institutions door lists the Forum, with the same glyph: the Forum twice.
+    # ILE-7.1 (the owner's mandate of 28 Nov 2026 §17): the cooperation page, an entry of «À propos», carries the
+    # cooperation's symbol too (apps/core/icons.py: «handshake» is the Forum — the cooperation); never another entry
+    assert sheet.count("#icon-handshake") == 3
+    marked = re.findall(r'href="([^"]+)"[^>]*>(?:(?!</a>).)*?#icon-handshake', sheet, flags=re.S)
+    assert sorted(set(marked)) == ["/fr/cooperation-internationale/", "/fr/forum/"], marked
     assert re.search(r'<span class="nav-sheet__slot"><svg[^>]*><use href="[^"]*#icon-handshake">', sheet)
     assert re.search(r'<span class="portico__glyph" aria-hidden="true"><svg[^>]*><use href="[^"]*#icon-handshake">', sheet)
     # the languages by their own names, never «ع»

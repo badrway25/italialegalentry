@@ -177,7 +177,7 @@ def test_budgets():
     # V5.20: ratchet restored by dead-rule removal (v520-css, 30 October 2026: the declarations a later layer of the
     # same context re-declares and the custom properties nothing reads left the token layers; the shim shrank) — 33 530
     # → 32 657 B → 32 105 B (CLOSING, V5.29 09:41 item 2: the headroom under the hard 32 716), the measure
-    assert gz(STATIC / "css" / "dist" / "main.css") <= 32_105
+    assert gz(STATIC / "css" / "dist" / "main.css") <= 32_452  # RESTATED ILE-7.1: at the measure (the bar's six-item band), was 32 430 (ILE-7.0), 32 105
 
 
 def test_the_new_sheets_are_logical_and_honour_reduced_motion():
@@ -281,7 +281,7 @@ def test_the_empty_state_brings_its_sheet_once_and_main_css_does_not_rise():
     # V5.20: ratchet restored by dead-rule removal (v520-css, 30 October 2026: the declarations a later layer of the
     # same context re-declares and the custom properties nothing reads left the token layers; the shim shrank) — 33 530
     # → 32 657 B → 32 105 B (CLOSING, V5.29 09:41 item 2: the headroom under the hard 32 716), the measure
-    assert gz(STATIC / "css" / "dist" / "main.css") <= 32_105
+    assert gz(STATIC / "css" / "dist" / "main.css") <= 32_452  # RESTATED ILE-7.1: at the measure (the bar's six-item band), was 32 430 (ILE-7.0), 32 105
 
 
 # ---- round 1 (v515-b-improve1) -----------------------------------------------------------------------------------

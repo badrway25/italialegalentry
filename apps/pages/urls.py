@@ -10,6 +10,7 @@ PUBLIC_PATHS = {
     "project": "le-projet/",
     "agami": "agami/",
     "network": "reseau/",
+    "cooperation": "cooperation-internationale/",
     "contact": "contact/",
 }
 GATED_PATHS = {
@@ -21,6 +22,7 @@ urlpatterns = [
     path(PUBLIC_PATHS["project"], views.project, name="project"),
     path(PUBLIC_PATHS["agami"], views.agami, name="agami"),
     path(PUBLIC_PATHS["network"], views.network, name="network"),
+    path(PUBLIC_PATHS["cooperation"], views.cooperation, name="cooperation"),
     path(PUBLIC_PATHS["contact"], views.contact, name="contact"),
     path(GATED_PATHS["antifraud"], views.antifraud, name="antifraud"),
 ]

@@ -269,3 +269,17 @@ and the home's stage draw it), so a pathway's frame is its own. No photographer'
 | `training.after` | Pexels 6814351 (new) | Formation F1 «la traversata», the second time «après l'arrivée» · 3:2 · as before | «develop», as before | review P1-1: the microscopes it drew are the research pathway's frame; now a class for adults — a trainer seen from behind at a flipchart, two participants seated, also from behind (O55); the glazed door at the left edge outside the crop (x ≥ 0.14, O54); the handwritten word erased by ONE median box |
 | `pathways.independent` | Pexels 5894283 (new) | the self-employment pathway (the pairing) · 3:2 · each composition's own | colour | review P2-1: the pathway drew the Entreprises landing's calliper (`companies.hero`, variant `tappa` — retired); now a shoemaker at his own bench seen from above between two beams; the crop starts under the chin (y 0.235; the face ends at 0.215, O55); the lit phone's screen erased by ONE median box |
 | `pathways.research` | Pexels 15290006 (moved) | the scientific-research pathway (the pairing) · 3:2 · each composition's own | colour | the row of microscopes, the same files and alt as `training.after` drew until V5.32 — now the research pathway's alone |
+
+## 13. ILE-7.0 — five new photographs for the home: people, technology, today's work (label ile70-photos, 29 Nov 2026)
+
+The owner's mandate of 29 Nov 2026 §13; register rows in `docs/IMAGE_LICENSES.md` §3.7. One frame, one slot; originals
+outside the repository; the same §6 checks as the earlier rounds. No photographer's name here (§11).
+
+| Slot | Frame | Placement · ratios · `sizes` | Treatment | §6 check — outcome |
+|---|---|---|---|---|
+| `home.hero` | Pexels 7129174 (new) | the home hero's photograph · 4:5 only · `(min-width: 80rem) 25.8rem, (min-width: 75rem) 24.79rem, (min-width: 64rem) calc(37.84vw - 42.4px), (min-width: 40rem) 25.8rem, (min-width: 30rem) 24.08rem, calc(86vw - 27.5px)` | colour, role `lcp` | a person seen from the side at the torso, a phone in the hand; the head is above the frame (O55); phone and hand in the upper two thirds, the lower third left to an interface card; no mark, no legible text |
+| `home.cooperation` | Pexels 6140702 (new) | the home's cooperation chapter · 4:3, 3:2 narrow · `(min-width: 64rem) 34rem, 100vw` | colour | hands and forearms only, no head; the sheet's small type and the notebook's handwriting blurred in the file (two boxes) |
+| `home.business` | Pexels 8246488 (new) | the home's businesses card · 3:2 · `(min-width: 64rem) 36rem, 100vw` | colour | a worker from behind in a textile hall; the two red LED counters' digits blurred (two boxes); the WebP 1200 w is not built (over the 45 KB ceiling at q 40), the AVIF is |
+| `home.training` | Pexels 6281132 (new) | the home's training card · 3:2 · `(min-width: 64rem) 36rem, 100vw` | colour | a student from behind; the glasses' temple and the cheek's edge blurred (one box), so no face shows, not even in profile |
+| `cooperation.city` | Pexels 3260627 (new, ILE-7.1) | the cooperation page's head · 3:2 · `(min-width: 64rem) 32rem, 100vw` | colour, role `lcp` | contemporary towers and the sky only: the passers-by and a bank's sign are outside the crop; nobody in frame, no legible text |
+| `home.assistance` | Pexels 8217420 (new) | the home's assistance panel · 3:2, 4:5 narrow · `(min-width: 64rem) 28rem, 100vw` | colour | two hands on a phone whose screen is blank white, no mark, no face |

@@ -58,39 +58,22 @@
   --hb-lh-lead: 1.8;
 }
 
-/* THE INSTITUTIONAL DISPLAY ROLE (V5.31 FINAL ART PASS, owner, 11 Nov 2026, A2) — every statement of the home: the hero's
-   statement (its opening phrase), the sections' H2 statements. «ILE Serif» (Source Serif 4, 400 only: never bolder, never
-   synthesised — v5/fonts.css) through --f-display-inst, which is Readex Pro on an Arabic run (tokens.css); hierarchy by
-   size, measure and ink, the display cut's own spacing. The text, UI and label roles stay Host Grotesk (evaluated once against
-   Public Sans in Chrome at 1440 and 390: wider by 6–9 %, it broke the hero's columns, the station labels and the
-   pathway rail into extra lines, and read generic) — the role tokens: docs/design/DESIGN_SYSTEM_2026.md «Ruoli». */
+/* THE DISPLAY ROLE on the home (ILE-7.0 «LegalTech 2027», the owner's corrective mandate of 29 Nov 2026 §9: no serif as a
+   synonym of luxury — «contemporary, legible, elegant, with a strong personality») — every statement of the home in
+   Plus Jakarta Sans through --f-display (Readex Pro on an Arabic page, Host Grotesk for a Latin run inside one:
+   tokens.css — an Arabic page never fetches the display file): the hero's lines, the sections' H2 statements.
+   Hierarchy by size, tracking and ink; one weight (--w-heading). The text, UI and label roles stay Host Grotesk. */
 .page-home :is(.he__apertura, .sez .testa__title, .chiaro__enunciato, .eco-split__titolo, .domande__titolo) {   /* not the pilot's title: a name in its copy's capitals */
-  font-family: var(--f-display-inst);
+  font-family: var(--f-display);
   font-size: var(--t-home-sub);   /* S (22 → 28 px); L below */
-  font-weight: 400;
-  letter-spacing: 0;   /* the opsz-48 cut is spaced for display */
+  font-weight: var(--w-heading);
+  letter-spacing: var(--track-title-2);
 }
 
-/* ILE-6.1 (owner's mandate, 28 Nov 2026) — the brand hero's gateway line and promise take the same role, 400 only; their
-   sizes and colours are the hero's own sheet's (apps/pages/static/pages/css/hero-brand.css). */
+/* the hero's gateway line and its promise: the same role (their sizes and inks: the hero's own sheet) */
 .page-home :is(.hb__title, .hb__promise, .hb .he__promise) {
-  font-family: var(--f-display-inst);
-  font-weight: 400;
-}
-
-/* on the Arabic home the gateway line — an English line in every language — is set in the Latin sans the page has
-   already loaded: an Arabic page never fetches the home's serif (the route-aware font budget, FONTS_V5.md §1 bis;
-   tests/i18n/test_rtl_browser.py holds the Arabic home's ceiling) */
-[dir="rtl"] .page-home .hb__title {
-  font-family: var(--f-sans-lat);
-}
-
-/* ILE-DESIGN-02: from 40 rem, where a door is an image card, its name takes the display role too (400 only; on an
-   Arabic page the role is Readex Pro, whose weight the hero's sheet restores) */
-@media (min-width: 40rem) {
-  .page-home .hb-door__label {
-    font-family: var(--f-display-inst);
-  }
+  font-family: var(--f-display);
+  font-weight: var(--w-heading);
 }
 
 /* L (--t-home-title): the hero's statement (under the promise at every width; hero.css reads no token of this sheet),
@@ -112,47 +95,41 @@
   color: var(--text-3);
 }
 
-/* ---- the call of the night bands: a pill of light on the night, its arrow in a disc that moves under the hand ---- */
+/* ---- the call of the night bands (ILE-7.0: no disc) — a paper pill on the night, its arrow advancing under the hand ---- */
 .home-cta {
   display: inline-flex;
   align-items: center;
-  gap: var(--s-4);
+  gap: var(--s-3);
   min-block-size: 3.25rem;
   padding-block: var(--s-2);
-  padding-inline: var(--s-6) var(--s-2);
+  padding-inline: var(--s-6) var(--s-5);
   border-radius: var(--radius-full);
   font-size: 1rem;
-  font-weight: var(--hb-w-strong);
+  font-weight: var(--w-control);
   text-decoration: none;
   transition: background-color var(--motion-standard) var(--ease-enter);
 }
 
 .home-cta--night {
-  background: color-mix(in srgb, var(--text-on-night-1) 10%, transparent);
-  color: var(--text-on-night-1);
+  background: var(--surface-raised);
+  color: var(--text-1);
 }
 
 .home-cta__freccia {
   display: grid;
-  place-items: center;
-  inline-size: 2.5rem;
-  block-size: 2.5rem;
-  border-radius: var(--radius-full);
-  background: var(--text-on-night-1);
-  color: var(--surface-night);
-  transition: translate var(--motion-emphasized) var(--ease-enter);
+  transition: translate var(--spring-snappy-duration) var(--spring-snappy);
 }
 
 .home-cta:is(:hover, :focus-visible) {
-  background: color-mix(in srgb, var(--text-on-night-1) 18%, transparent);
+  background: var(--surface-hover);
 }
 
 .home-cta:is(:hover, :focus-visible) .home-cta__freccia {
-  translate: 4px 0;
+  translate: 0.3rem 0;
 }
 
 [dir="rtl"] .home-cta:is(:hover, :focus-visible) .home-cta__freccia {
-  translate: -4px 0;
+  translate: -0.3rem 0;
 }
 
 /* ============================================================================================
@@ -924,37 +901,49 @@
 }
 
 /* ====================================================================================================================
-   ILE-6.3 · THE HOME'S CHAPTERS (the owner's mandate of 28 Nov 2026, §11: «a clear narrative path»; §14, §17–§19)
+   THE HOME'S CHAPTERS (ILE-6.3, the owner's mandate of 28 Nov 2026 §11, §14, §17–§19) — recomposed by ILE-7.0
+   «LegalTech 2027» (the corrective mandate of 29 Nov 2026 §3, §10, §12: no arch, no bridge, no medallion, no plaque, no
+   fillet, no gold; «space, type, hierarchy, colour, depth and movement»).
    pages/home/_cooperation.html · _ambiti.html · _assistance.html — code-defined sections (pages.services.home_chapters).
-   They speak the hero's language (ILE-DESIGN-02): the rule that opens a statement, the niche's arches, the plaque's
-   inner fillet, the medallion, the shared «invito» call. Tokens and the type scale only; logical properties; no
-   animation, no shadow, no script. Every selector starts with `.page-home `: the display role is the home's.
+   Each has its own composition: a night band with a photograph and the pilot's two territories on a tile; two tiles of
+   unequal measure, a photograph each; one night panel on the light band. Tokens only; logical properties. Every
+   selector starts with `.page-home `.
+   ENTRANCE: a block marked data-enter waits a little lower and transparent while its section is held below the fold
+   (data-sec-state="wait": static/js/src/rise.js writes it, never under reduced motion, never without script, never on
+   what is in view at load) and arrives when the section does, the second block one stagger after the first.
    ==================================================================================================================== */
 
-/* a chapter's title: the institutional display role, opened by the stage's rule */
-.page-home .home-coop__titolo,
-.page-home .home-ambito__titolo,
-.page-home .home-assist__titolo {
+.page-home [data-sec-state] [data-enter] {
+  transition:
+    opacity var(--motion-enter) var(--ease-out-expo),
+    translate var(--motion-enter) var(--ease-out-expo);
+}
+
+.page-home [data-sec-state] [data-enter="2"] { transition-delay: calc(var(--motion-enter-stagger) * 2); }
+
+.page-home [data-sec-state="wait"] [data-enter] {
+  opacity: 0;
+  translate: 0 2rem;
+}
+
+/* a chapter's title: the display role at the home's title size */
+.page-home :is(.home-coop__titolo, .home-assist__titolo) {
   margin: 0;
-  font-family: var(--f-display-inst);
-  font-weight: 400;
-  font-size: var(--t-title-2);
-  line-height: var(--t-title-2-lh);
-  letter-spacing: 0;
+  font-family: var(--f-display);
+  font-weight: var(--w-heading);
+  font-size: var(--t-home-title);
+  line-height: 1.12;
+  letter-spacing: var(--track-title-2);
   text-wrap: balance;
 }
 
-.page-home .home-coop__titolo::before,
-.page-home .home-ambito__titolo::before {
-  content: "";
-  display: block;
-  inline-size: 3rem;
-  block-size: 1px;
-  margin-block-end: var(--s-5);
-  background: var(--he-bronze);
+/* ---- the cooperation: a night band, two lights, a photograph ---------------------------------------------------- */
+.page-home .home-coop {
+  background-image:
+    radial-gradient(60% 80% at 100% 0%, color-mix(in oklab, var(--aurora-1) 20%, transparent), transparent 70%),
+    radial-gradient(50% 70% at 0% 100%, color-mix(in oklab, var(--aurora-2) 24%, transparent), transparent 70%);
 }
 
-/* ---- la cooperazione: a night band — the words, and beside them the bridge of two niches ---------------------------- */
 .page-home .home-coop__grid {
   display: grid;
   gap: var(--s-10);
@@ -969,218 +958,247 @@
 }
 
 .page-home .home-coop__titolo { color: var(--text-on-night-1); }
-.page-home .home-coop__titolo::before { background: var(--p-oro-300); }
 
 .page-home .home-coop__lead {
   margin: 0;
   max-inline-size: 36rem;
-  font-size: var(--t-lead);
-  line-height: var(--t-lead-lh);
+  font-size: var(--t-body);
+  line-height: var(--t-body-lh);
   color: var(--text-on-night-2);
   text-wrap: pretty;
 }
 
-/* the pilot's scope — the sentence the chapter is for — in the stage's gold, as the hero's promise */
+/* the pilot's scope — the sentence the chapter is for — at a statement's size, in the night's first ink */
 .page-home .home-coop__pilota {
-  margin: 0 0 var(--s-3);
-  max-inline-size: 32rem;
-  font-family: var(--f-display-inst);
-  font-weight: 400;
-  font-size: var(--t-band);
-  line-height: var(--t-band-lh);
-  letter-spacing: 0;
-  color: var(--p-oro-300);
-  text-wrap: balance;
-}
-
-/* THE BRIDGE: two niches (the hero's arches, each with its second line), joined at their threshold by a gold line
-   with one lit node — the pilot. A drawing, hidden from assistive technology: the paragraph says it in words. */
-.page-home .home-coop__ponte {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(2rem, 0.5fr) minmax(0, 1fr);
-  align-items: end;
-  justify-self: center;
-  inline-size: min(100%, 31rem);
-}
-
-.page-home .home-coop__arco {
-  position: relative;
-  display: grid;
-  align-items: end;
-  justify-items: center;
-  aspect-ratio: 3 / 4;
-  padding: 0 var(--s-2) var(--s-6);
-  border: 1px solid color-mix(in srgb, var(--p-oro-300) 60%, transparent);
-  border-start-start-radius: 50% 37.5%;
-  border-start-end-radius: 50% 37.5%;
-  background: color-mix(in srgb, var(--surface-night-raised) 30%, transparent);
-}
-
-.page-home .home-coop__arco::after {
-  content: "";
-  position: absolute;
-  inset: 0.5rem 0.5rem 0;
-  border: 1px solid color-mix(in srgb, var(--p-oro-300) 24%, transparent);
-  border-block-end: 0;
-  border-start-start-radius: 50% 37.5%;
-  border-start-end-radius: 50% 37.5%;
-  pointer-events: none;
-}
-
-.page-home .home-coop__nome {
-  font-family: var(--f-display-inst);
-  font-weight: 400;
-  font-size: var(--t-band);
-  line-height: var(--t-band-lh);
-  letter-spacing: 0;
+  margin: 0 0 var(--s-2);
+  max-inline-size: 34rem;
+  font-weight: var(--w-title);
+  font-size: var(--t-entry);
+  line-height: var(--t-entry-lh);
+  letter-spacing: var(--track-entry);
   color: var(--text-on-night-1);
-  text-align: center;
+  text-wrap: pretty;
 }
 
-.page-home .home-coop__filo {
+.page-home .home-coop__scena {
   position: relative;
-  block-size: 1px;
-  background: var(--p-oro-300);
-}
-
-.page-home .home-coop__nodo {   /* the lit node and its halo (a border, clipped out of the fill), centred ON the line */
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline: 0;   /* centred by its auto margins: no horizontal shift, so nothing to mirror in Arabic */
-  margin-inline: auto;
-  translate: 0 -50%;
-  box-sizing: content-box;
-  inline-size: 0.625rem;
-  block-size: 0.625rem;
-  border: 4px solid color-mix(in srgb, var(--p-oro-300) 22%, transparent);
-  border-radius: var(--radius-full);
-  background: var(--p-oro-300);
-  background-clip: padding-box;
-}
-
-/* ---- gli ambiti: two chapters, never two cards — a hairline between them, unequal measures ------------------------- */
-.page-home .home-ambiti__grid {
-  display: grid;
-  gap: var(--s-10);
-}
-
-.page-home .home-ambito {
-  display: grid;
-  align-content: start;
-  justify-items: start;
-  gap: var(--s-5);
   min-inline-size: 0;
 }
 
-.page-home .home-ambito + .home-ambito {
-  padding-block-start: var(--s-10);
-  border-block-start: 1px solid var(--line-structure);
+.page-home .home-coop__foto {
+  margin: 0;
+  overflow: clip;
+  border-radius: var(--radius-3xl);
+  box-shadow: var(--shadow-4-dark);
 }
 
-.page-home .home-ambito__segno {   /* the medallion, as the categories of «Area privati» */
+/* the pilot's two territories, on a tile at the photograph's foot */
+.page-home .home-coop__ambito {
+  position: absolute;
+  inset-block-end: var(--s-4);
+  inset-inline-start: var(--s-4);
   display: grid;
-  place-items: center;
-  inline-size: 3.5rem;
-  block-size: 3.5rem;
-  border: 1px solid var(--he-bronze);
-  border-radius: var(--radius-full);
+  gap: 2px;
+  margin: 0;
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--radius-xl);
   background: var(--surface-raised);
   color: var(--text-1);
+  box-shadow: var(--shadow-3);
 }
 
-.page-home .home-ambito__segno .icon {
-  inline-size: 1.5rem;
-  block-size: 1.5rem;
+.page-home .home-coop__etichetta {
+  font-size: var(--t-caption);
+  font-weight: var(--w-control);
+  line-height: var(--t-caption-lh);
+  color: var(--text-3);
+}
+
+.page-home .home-coop__terre {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  font-family: var(--f-display);
+  font-size: var(--t-body);
+  font-weight: var(--w-heading);
+  line-height: var(--t-body-lh);
+}
+
+.page-home .home-coop__tratto {
+  inline-size: 1.75rem;
+  block-size: 2px;
+  border-radius: var(--radius-full);
+  background: var(--accent-mark);
+}
+
+/* ---- businesses and training: two tiles of unequal measure, a photograph each ------------------------------------- */
+.page-home .home-ambiti__grid {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.page-home .home-ambito {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-inline-size: 0;
+  overflow: clip;
+  border: 1px solid var(--line-rhythm);
+  border-radius: var(--radius-3xl);
+  background: var(--surface-raised);
+}
+
+.page-home .home-ambito__foto {
+  margin: 0;
+  overflow: clip;
+}
+
+.page-home .home-ambito__foto img { transition: scale var(--motion-enter) var(--ease-out-expo); }
+
+.page-home .home-ambito__corpo {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--s-4);
+  padding: var(--s-6);
 }
 
 .page-home .home-ambito__titolo {
-  max-inline-size: 16em;
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: var(--w-heading);
+  font-size: var(--t-band);
+  line-height: var(--t-band-lh);
+  letter-spacing: var(--track-band);
   color: var(--text-1);
+  text-wrap: balance;
 }
 
 .page-home .home-ambito__testo {
   margin: 0;
-  max-inline-size: 34rem;
-  font-size: var(--t-entry);
-  line-height: var(--t-entry-lh);
-  color: var(--text-2);
-  text-wrap: pretty;
-}
-
-.page-home .home-ambito__link { min-block-size: 2.75rem; }
-
-/* ---- l'assistenza: ONE raised plaque, centred — the hero's plate ---------------------------------------------------- */
-.page-home .home-assist__lastra {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: var(--s-6);
-  max-inline-size: 58rem;
-  margin-inline: auto;
-  padding: var(--s-10) var(--s-6);
-  border: 1px solid var(--line-structure);
-  border-radius: var(--radius-md);
-  background: var(--surface-raised);
-  text-align: center;
-}
-
-.page-home .home-assist__lastra::after {
-  content: "";
-  position: absolute;
-  inset: 6px;
-  border: 1px solid color-mix(in srgb, var(--he-bronze) 35%, transparent);
-  border-radius: var(--radius-sm);
-  pointer-events: none;
-}
-
-.page-home .home-assist__titolo { color: var(--text-1); }
-
-.page-home .home-assist__domande {
-  display: grid;
-  gap: var(--s-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--t-entry);
-  line-height: var(--t-entry-lh);
-  font-weight: var(--w-title);
-  color: var(--text-1);
-}
-
-.page-home .home-assist__testo {
-  margin: 0;
-  max-inline-size: 42rem;
   font-size: var(--t-body);
   line-height: var(--t-body-lh);
   color: var(--text-2);
   text-wrap: pretty;
 }
 
-.page-home .home-assist__lastra .btn { z-index: 1; }   /* above the fillet's box, so the whole pill takes the pointer */
+.page-home .home-ambito__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-block-size: 2.75rem;
+  font-size: var(--t-ui);
+  font-weight: var(--w-control);
+  color: var(--accent-text);
+  text-decoration: none;
+}
 
-@media (min-width: 48rem) {
-  .page-home .home-assist__lastra { padding: var(--s-16) var(--s-12); }
+.page-home .home-ambito__link::after {   /* the whole tile is the link's target */
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.page-home .home-ambito__link .icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+  transition: translate var(--spring-snappy-duration) var(--spring-snappy);
+}
+
+.page-home .home-ambito:has(.home-ambito__link:focus-visible) {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+.page-home .home-ambito__link:focus-visible { outline: none; }
+
+@media (hover: hover) {
+  .page-home .home-ambito { transition: translate var(--spring-soft-duration) var(--spring-soft), box-shadow var(--motion-emphasized) var(--ease-enter); }
+  .page-home .home-ambito:has(.home-ambito__link:hover) { translate: 0 -4px; box-shadow: var(--shadow-3); }
+  .page-home .home-ambito:has(.home-ambito__link:hover) .home-ambito__foto img { scale: 1.04; }
+  .page-home .home-ambito__link:hover .icon { translate: 0.25rem 0; }
+  [dir="rtl"] .page-home .home-ambito__link:hover .icon { translate: -0.25rem 0; }
+}
+
+/* ---- the assistance: one night panel on the light band --------------------------------------------------------------- */
+.page-home .home-assist__pannello {
+  display: grid;
+  gap: var(--s-8);
+  overflow: clip;
+  padding: var(--s-8) var(--s-6);
+  border-radius: var(--radius-3xl);
+  background-color: var(--surface-night);
+  background-image:
+    radial-gradient(60% 90% at 100% 0%, color-mix(in oklab, var(--aurora-1) 24%, transparent), transparent 70%),
+    radial-gradient(50% 80% at 0% 100%, color-mix(in oklab, var(--aurora-2) 26%, transparent), transparent 70%);
+  color: var(--text-on-night-1);
+}
+
+.page-home .home-assist__testo {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-5);
+  min-inline-size: 0;
+}
+
+.page-home .home-assist__titolo { color: var(--text-on-night-1); }
+
+.page-home .home-assist__domande {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-entry);
+  line-height: var(--t-entry-lh);
+  font-weight: var(--w-title);
+  color: var(--text-on-night-1);
+}
+
+.page-home .home-assist__domande li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s-3);
+}
+
+.page-home .home-assist__domande .icon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin-block-start: 0.25rem;
+  color: var(--accent-night);
+}
+
+.page-home .home-assist__nota {
+  margin: 0;
+  max-inline-size: 38rem;
+  font-size: var(--t-ui);
+  line-height: 1.5rem;
+  color: var(--text-on-night-2);
+  text-wrap: pretty;
+}
+
+.page-home .home-assist__scena { min-inline-size: 0; }
+
+.page-home .home-assist__foto {
+  margin: 0;
+  overflow: clip;
+  border-radius: var(--radius-2xl);
 }
 
 @media (min-width: 64rem) {
   .page-home .home-coop__grid {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     column-gap: var(--s-16);
   }
 
-  .page-home .home-coop__ponte { justify-self: end; }
+  .page-home .home-ambiti__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .page-home .home-ambito__corpo { padding: var(--s-8); }
 
-  .page-home .home-ambiti__grid {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 0;
-  }
-
-  .page-home .home-ambito { padding-inline-end: var(--s-16); }
-
-  .page-home .home-ambito + .home-ambito {
-    padding-block-start: 0;
-    padding-inline: var(--s-16) 0;
-    border-block-start: 0;
-    border-inline-start: 1px solid var(--line-structure);
+  .page-home .home-assist__pannello {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    align-items: center;
+    column-gap: var(--s-16);
+    padding: var(--s-16);
   }
 }

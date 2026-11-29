@@ -313,7 +313,13 @@ def test_v522_no_new_eager_image_anywhere():
     """§7.3 «No new eager image anywhere»: the eager slots are the landings' LCPs and the pilot head's second frame,
     exactly as before V5.22; every new slot and every variant is lazy."""
     eager = {s.key for s in imagery.SLOTS if s.role in ("lcp", "head")}
+    # RESTATED for ILE-7.0 (the owner's mandate of 29 Nov 2026 §13: new photographs — people, technology, today's work):
+    # the home hero's photograph, «home.hero», is a registered LCP slot; the other four new home frames are lazy
+    # ILE-7.1 (the owner's mandate of 28 Nov 2026 §17): the cooperation page's head, «cooperation.city», is that
+    # page's one LCP frame
     assert eager == {
+        "home.hero",
+        "cooperation.city",
         "pathways.hero",
         "companies.hero",
         "institutions.hero",

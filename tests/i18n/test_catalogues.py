@@ -31,8 +31,16 @@ PLURAL_SAMPLES = {
 #: French source → approved rendering. A change here is a terminology decision (docs/I18N_RTL.md §5).
 GLOSSARY = {
     "Accueil": {"it": "Pagina iniziale", "en": "Home", "ar": "الرئيسية"},
-    "Personnes": {"it": "Persone", "en": "Individuals", "ar": "الأفراد"},
-    "Entreprises": {"it": "Imprese", "en": "Enterprises", "ar": "الشركات"},
+    # RESTATED for ILE-7.0 (the owner's decision of 29 Nov 2026 on the navigation words: «Persone → Privati; Imprese →
+    # Aziende; Progetto → Chi siamo», four languages, no URL changes): the audiences and the project keep an approved
+    # rendering at least as strict as before — the Italian names, the English «Businesses», «About us», the Arabic unchanged
+    "Personnes": {"it": "Privati", "en": "Individuals", "ar": "الأفراد"},
+    "Particuliers": {"it": "Privati", "en": "Individuals", "ar": "الأفراد"},
+    "Entreprises": {"it": "Aziende", "en": "Businesses", "ar": "الشركات"},
+    "À propos": {"it": "Chi siamo", "en": "About us", "ar": "من نحن"},
+    "Qui sommes-nous": {"it": "Chi siamo", "en": "About us", "ar": "من نحن"},
+    "Espace Personnes": {"it": "Area privati", "en": "Individuals Area", "ar": "فضاء الأفراد"},
+    "Espace Entreprises": {"it": "Area aziende", "en": "Business Area", "ar": "فضاء الشركات"},
     "Institutions": {"it": "Istituzioni", "en": "Institutions", "ar": "المؤسسات"},
     "Universités et organismes de formation": {
         "it": "Università e organismi di formazione",

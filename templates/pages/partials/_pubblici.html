@@ -1,0 +1,45 @@
+{% load i18n %}{% comment %}
+THE CONTACT PAGE — «à qui s'adresse votre demande ?» (ILE-7.1; the owner's mandate of 28 Nov 2026 §20: «organise the
+contacts clearly for individuals, businesses, professionals, bodies and institutions»; §19: «do not get round the gate
+with a parallel form; ask no document and no sensitive datum through a contact form»).
+
+Four audiences, one desk: each has its sentence and the REAL ways forward that exist for it today — a page of the site,
+and the one public address (site.contact_email) with a subject line that says who is writing. No new form, no new
+recipient, no new channel: the address and the forms' recipient stay the settings' (the page's desk below is unchanged).
+An action whose page is closed is not drawn (pages.views._contact_audiences). A panel's first action is a SECONDARY
+button: the page keeps one primary, its form's own submit (gate G2). The four names carry the audiences' glyphs - one
+register, all or none ([data-registro]; each glyph is the icon registry's, pages.views._audience_glyph, never a
+literal); the panels draw no icon: their links are underlined words (the page's cap of
+six loose icons, DS V5 §14.2).
+
+Without script the four panels are listed in order and the four names are links to them. With it
+(static/js/src/contatto.js) they are tabs — the ARIA pattern: roving tabindex, the arrows (mirrored on a right-to-left
+page), Home and End, activation on focus — one panel at a time, and a cursor that glides under the chosen name.
+Context: `audiences` — [{key, label, icon, title, text, actions: [{label, url, primary}], subject}].
+{% endcomment %}
+<section class="pubblici" aria-labelledby="contact-audiences-title" data-pubblici>
+  <div class="container">
+    <h2 class="pubblici__titolo" id="contact-audiences-title">{% translate "À qui s’adresse votre demande ?" %}</h2>
+    <div class="pubblici__barra">
+      <ul class="pubblici__schede" role="list" data-pubblici-tabs data-registro>
+        {% for entry in audiences %}<li class="pubblici__voce"><a class="pubblici__scheda" id="pubblici-{{ entry.key }}-tab" href="#pubblici-{{ entry.key }}" data-pubblici-tab>{% svg_icon entry.icon "icon" %}<span>{{ entry.label }}</span></a></li>
+        {% endfor %}
+      </ul>
+      <span class="pubblici__cursore" aria-hidden="true" data-pubblici-cursor></span>
+    </div>
+    <div class="pubblici__pannelli">
+      {% for a in audiences %}
+      <section class="pubblici__pannello" id="pubblici-{{ a.key }}" aria-labelledby="pubblici-{{ a.key }}-tab" data-pubblici-panel>
+        <h3 class="pubblici__nome">{{ a.title }}</h3>
+        <p class="pubblici__testo">{{ a.text }}</p>
+        <ul class="pubblici__azioni" role="list">
+          {% for action in a.actions %}<li><a class="{% if action.primary %}btn btn--secondary{% else %}pubblici__link{% endif %}" href="{{ action.url }}">{{ action.label }}</a></li>
+          {% endfor %}
+          <li><a class="pubblici__link" href="mailto:{{ site.contact_email }}?subject={{ a.subject|urlencode }}">{% translate "Écrire à cette adresse" %}</a></li>
+        </ul>
+      </section>
+      {% endfor %}
+    </div>
+    <p class="pubblici__nota">{% svg_icon "info" "icon icon--sm" %}<span>{% translate "N’envoyez ni documents ni données sensibles par e-mail : une première prise de contact suffit." %}</span></p>
+  </div>
+</section>

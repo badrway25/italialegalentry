@@ -158,7 +158,7 @@ HOME_CHAPTERS = {
         "shores": (_("Vénétie"), _("Maroc")),
         # the call leads to «Le réseau» — the ecosystem's actors, each in its role: a page that says the cooperation
         # in the present. (Not to the Forum's page, which presents the event of 2 October 2026.)
-        "cta": (_("Découvrir le réseau du projet"), "pages:network"),
+        "cta": (_("Découvrir la coopération internationale"), "pages:cooperation"),
     },
     # (key, title, text, the link's label, url name)
     "ambiti": (
@@ -166,10 +166,10 @@ HOME_CHAPTERS = {
             "imprese",
             _("Mobilité internationale et solutions pour les entreprises."),
             _(
-            "Italy Legal Entry s’adresse aux entreprises italiennes et étrangères intéressées par l’embauche "
-            "de travailleurs étrangers, la mobilité internationale du personnel et le développement "
-            "d’opportunités de coopération économique."
-        ),
+                "Italy Legal Entry s’adresse aux entreprises italiennes et étrangères intéressées par l’embauche "
+                "de travailleurs étrangers, la mobilité internationale du personnel et le développement "
+                "d’opportunités de coopération économique."
+            ),
             _("Découvrir l’espace entreprises"),
             "ecosystem:companies",
         ),
@@ -177,11 +177,11 @@ HOME_CHAPTERS = {
             "formazione",
             _("Formation et intégration"),
             _(
-            "La connaissance de la langue italienne, de ses droits et devoirs et du contexte culturel est un "
-            "élément fondamental d’une mobilité internationale éclairée. Italy Legal Entry entend favoriser "
-            "l’accès aux informations et aux opportunités de formation proposées par des organismes et des "
-            "opérateurs qualifiés."
-        ),
+                "La connaissance de la langue italienne, de ses droits et devoirs et du contexte culturel est un "
+                "élément fondamental d’une mobilité internationale éclairée. Italy Legal Entry entend favoriser "
+                "l’accès aux informations et aux opportunités de formation proposées par des organismes et des "
+                "opérateurs qualifiés."
+            ),
             _("Universités et organismes de formation"),  # the name of the page the link leads to, in both gate states
             "ecosystem:universities",
         ),
@@ -234,6 +234,19 @@ HERO_BRAND = {
     ),
     # over the institutions' and the universities' entrances (their names and routes are the four entrances' own)
     "partners_fr": _("Autres acteurs de l’écosystème"),
+}
+
+#: ILE-7.0 «LegalTech 2027» — the hero's explorer, «explore by goal»: four REAL destinations, each the section of a
+#: public page that answers for it (the three families of the individuals' area, templates/pathways/_categorie.html;
+#: the businesses' areas, templates/ecosystem/companies.html). (label, the audience's name, url name, fragment, icon)
+HERO_FINDER = {
+    "title_fr": _("Explorer par objectif"),
+    "rows": (
+        (_("Travail et entreprise"), _("Particuliers"), "pathways:index", "privati-work", "briefcase-business"),
+        (_("Études, famille et visites"), _("Particuliers"), "pathways:index", "privati-study_family", "school"),
+        (_("Séjour et vie en Italie"), _("Particuliers"), "pathways:index", "privati-stay_life", "house"),
+        (_("Recrutement et mobilité du personnel"), _("Entreprises"), "ecosystem:companies", "aree", "building"),
+    ),
 }
 
 # Phase 3 hero: title / subtitle / body are locked (p3.hero.*); only the calls to action are editorial.
@@ -491,4 +504,92 @@ CHI_SIAMO_VALUES: tuple[ProjectValue, ...] = (
     ProjectValue("rights", _("Protection des droits"), "scale"),
     ProjectValue("cooperation", _("Coopération internationale"), "handshake"),
     ProjectValue("inclusion", _("Inclusion et respect des diversités culturelles"), "earth"),
+)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# ILE-7.1 — the contacts by audience (the owner's mandate of 28 Nov 2026 §20) and the cooperation page (§17)
+# ---------------------------------------------------------------------------------------------------------------------
+#: «Organise the contacts clearly for individuals, businesses, professionals, bodies and institutions.» Each audience:
+#: (key, label, title, text, glyph concept (audience or actor), actions ((label, url name), …)). The first action whose
+#: page is public is the panel's primary; every panel also offers the one public address (site.contact_email) with a
+#: subject that names the audience. No new form, no new recipient, no new channel.
+CONTACT_AUDIENCES = (
+    (
+        "particuliers",
+        _("Particuliers"),
+        _("Vous préparez un projet d’entrée ou de séjour en Italie."),
+        _(
+            "Commencez par le questionnaire d’orientation : il indique les voies régulières à explorer. Pour une "
+            "question sur le projet, écrivez-nous."
+        ),
+        "person",
+        ((_("Questionnaire d’orientation"), "orientation:start"), (_("Espace Personnes"), "pathways:index")),
+    ),
+    (
+        "entreprises",
+        _("Entreprises"),
+        _("Votre entreprise recrute ou organise la mobilité de son personnel."),
+        _(
+            "Votre entreprise souhaite embaucher du personnel étranger ? Contactez-nous pour une évaluation de vos "
+            "besoins."
+        ),
+        "company",
+        ((_("Espace Entreprises"), "ecosystem:companies"), (_("Besoins professionnels"), "enquiries:company_needs")),
+    ),
+    (
+        "professionnels",
+        _("Professionnels"),
+        _("Avocats, consultants et professionnels habilités."),
+        _("Pour proposer une collaboration au projet, écrivez-nous en présentant votre activité."),
+        "professional",
+        ((_("Le réseau"), "pages:network"),),
+    ),
+    (
+        "institutions",
+        _("Organismes et institutions"),
+        _("Institutions, universités et organismes de formation."),
+        _("Pour un échange institutionnel ou une proposition de coopération, écrivez-nous."),
+        "institution",
+        ((_("Coopération internationale"), "pages:cooperation"), (_("Le Forum Vénétie–Maroc"), "forum:index")),
+    ),
+)
+
+#: The cooperation model's three dimensions (the mandate, §17: «cooperazione professionale, economica, formativa») —
+#: (title, the sentence that restates the owner's own words about it, glyph). Aims, never results.
+COOPERATION_LANES = (
+    (
+        _("Coopération professionnelle"),
+        _("Favoriser le dialogue entre professionnels habilités, chacun dans le respect de son cadre juridique."),
+        "briefcase",
+    ),
+    (
+        _("Coopération économique"),
+        _("Rapprocher les besoins des entreprises et les parcours de mobilité régulière."),
+        "building",
+    ),
+    (
+        _("Coopération en matière de formation"),
+        _("Faciliter l’accès à l’information et aux possibilités de formation proposées par des organismes qualifiés."),
+        "presentation",
+    ),
+)
+
+#: The real pages that answer for the cooperation today — (title, text, url name, glyph). A page that is closed is not
+#: drawn. The Forum's name is a proper name, kept as written in every language.
+COOPERATION_PLACES = (
+    (
+        _("Le Forum Vénétie–Maroc"),
+        _("Un espace de dialogue institutionnel entre les deux territoires."),
+        "forum:index",
+        "handshake",
+    ),
+    (
+        _("Le réseau"),
+        _("Un projet construit avec les acteurs compétents, chacun dans son rôle."),
+        "pages:network",
+        "waypoints",
+    ),
+    (_("Projet pilote"), _("Le projet pilote Vénétie–Maroc"), "ecosystem:pilot", "factory"),
+    (_("AGAMI, le promoteur"), _("Le promoteur du projet"), "pages:agami", "badge-dot"),
 )
