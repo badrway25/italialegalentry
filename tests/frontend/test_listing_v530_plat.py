@@ -507,7 +507,10 @@ def test_the_toolkits_files_hold_their_measure_and_the_shared_ceilings_are_untou
     # their measure on the stream's head; main.css and shell.js stay under their hard ceilings, unchanged
     assert _gz(JS_DIST / "listing.js") <= 343, _gz(JS_DIST / "listing.js")
     assert _gz(CSS_DIST / "portal" / "listing.css") <= 1_258, _gz(CSS_DIST / "portal" / "listing.css")
-    assert _gz(CSS_DIST / "main.css") <= 32_654  # RESTATED ILE-7.7: at the measure (the owner's directive of 30 Nov 2026, §2: a link's ink without specificity and its opt-in list, the boxed buttons' lift, no browser tint on a press), was 32 452 (ILE-7.1: the bar's six-item band), 32 430 (ILE-7.0), 32 105
+    # RESTATED for ILE-7.9 (the owner's directive of 30 Nov 2026, §2 and §10: the phone's sheet gains each panel's
+    # groups and its feature strip, + 43 B after the bar-only rules it made dead left the sheet). Was: 32 654.
+    # Now: 32 697, the measure
+    assert _gz(CSS_DIST / "main.css") <= 32_697  # RESTATED ILE-7.7: at the measure (the owner's directive of 30 Nov 2026, §2: a link's ink without specificity and its opt-in list, the boxed buttons' lift, no browser tint on a press), was 32 452 (ILE-7.1: the bar's six-item band), 32 430 (ILE-7.0), 32 105
     assert _gz(JS_DIST / "shell.js") <= 4_700
     source = (ROOT / "static/js/src/listing.js").read_text(encoding="utf-8")
     for unsafe in ("innerHTML", "outerHTML", "insertAdjacentHTML", "eval(", "new Function", ".style."):

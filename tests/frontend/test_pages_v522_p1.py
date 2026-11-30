@@ -131,7 +131,10 @@ def test_every_page_sheet_is_a_plain_import_list_that_starts_from_its_family_she
 
 
 def test_the_sheets_stay_inside_their_ceilings_and_main_css_never_rises():
-    assert _gz("css/dist/main.css") <= 32_654  # RESTATED ILE-7.7: at the measure (the owner's directive of 30 Nov 2026, §2: a link's ink without specificity and its opt-in list, the boxed buttons' lift, no browser tint on a press), was 32 452 (ILE-7.1: the bar's six-item band), 32 430 (ILE-7.0), 32 105
+    # RESTATED for ILE-7.9 (the owner's directive of 30 Nov 2026, §2 and §10: the phone's sheet gains each panel's
+    # groups and its feature strip, + 43 B after the bar-only rules it made dead left the sheet). Was: 32 654.
+    # Now: 32 697, the measure
+    assert _gz("css/dist/main.css") <= 32_697  # RESTATED ILE-7.7: at the measure (the owner's directive of 30 Nov 2026, §2: a link's ink without specificity and its opt-in list, the boxed buttons' lift, no browser tint on a press), was 32 452 (ILE-7.1: the bar's six-item band), 32 430 (ILE-7.0), 32 105
     main = (ROOT / "static" / "css" / "main.css").read_text(encoding="utf-8")
     for partial in ("_sezioni.css", "_sec-", "_spazi-v2", "_persone-v2"):
         assert partial not in main

@@ -54,7 +54,7 @@ class NavItem:
     # «Il portico» (_portico below): what a panel draws. All of it is derived, never typed in.
     url_name: str = ""
     audience: str = ""  # person · company · institution · university — a door; "" for a plain panel
-    icon: str = ""  # the audience glyph, drawn once on the panel's photograph
+    icon: str = ""  # a door: its audience glyph (the sheet's row); a row (ILE-7.9): its glyph, before the URL's own
     gloss: str = ""  # the panel's lede: the door's locked gloss, or the section's own description
     gloss_lang: str = ""  # its lang attribute when it is not in the page's language
     description_message: object = None  # the gettext source of `description` (the static fallback), so the
@@ -64,6 +64,21 @@ class NavItem:
     after_doors: bool = False  # the first item after the doors: the hairline stands before it
     notice: str = ""  # a door's own space's legal line («… ne délivre pas de visas …»): whole, in the panel's foot
     notice_lang: str = ""  # its lang attribute when the locked text is not yet in the page's language
+    groups: list[NavGroup] = field(default_factory=list)  # ILE-7.9: what the panel draws, in its link groups
+    #: ILE-7.9: the entry the panel's feature card leads to INSTEAD of a row (the individuals' questionnaire): the card
+    #: carries its current-page mark (`_mark_current` runs after the panels are built, on this same object)
+    feature_entry: NavItem | None = None
+    space_label: str = ""  # ILE-7.9: the name of the panel's own space (its CMS child), the feature card's kicker
+
+
+@dataclass
+class NavGroup:
+    """ILE-7.9 — one group of a panel's links: a small heading (or none) over its rows. Its entries are the section's
+    own CMS children and the anchors `_facets()` derives from data the site already holds; never a link of its own."""
+
+    id: str
+    heading: str = ""
+    entries: list[NavItem] = field(default_factory=list)
 
 
 # ---------------------------------------------------------------------------------------------
@@ -189,6 +204,37 @@ _DOOR_TASKS: dict[str, tuple] = {
         (_("Formation : avant le départ et après l’arrivée"), "pathways:training"),
     ),
 }
+#: ILE-7.9 (the owner's directive of 30 Nov 2026, §2: «Riprogetta o migliora i mega menu esistenti senza duplicarne la
+#: logica … raggruppamento intelligente dei collegamenti; icone coerenti; descrizioni sintetiche; immagini contestuali;
+#: una card editoriale in evidenza … Il contenuto deve essere differenziato secondo la sezione»). The three panels the
+#: owner names draw two groups each: anchors and cross-links into pages the menu already reaches (`_facets`, each from
+#: data the site already holds, each only while its page is public), then the section's own CMS children — the door's
+#: own space is not a row there: the lede's «Voir l'espace» or the feature card leads to it. url name of the section →
+#: (the facets' heading, their kind, the children's heading). A section not listed keeps one group of its children.
+_PANELS: dict[str, tuple] = {
+    "pathways:index": (_("Explorer par objectif"), "finder", _("Outils")),
+    "ecosystem:companies": (_("Domaines d’intervention"), "areas", _("Agir")),
+    "pages:project": (_("Le projet"), "project", _("Le réseau")),
+}
+#: Under each of the Area privati's three families (the hero's explorer rows, pages.content.HERO_FINDER), one short line
+#: that names what it holds — the families' own categories (pathways.categories), in a few words. Keyed by its anchor.
+_FAMILY_LINES = {
+    "privati-work": _("Salarié, saisonnier, indépendant, carte bleue UE"),
+    "privati-study_family": _("Études, famille, visites, diplômes"),
+    "privati-stay_life": _("Titres de séjour, citoyenneté, vie en Italie"),
+}
+#: The businesses' three groups of areas (ecosystem.services.company_area_groups): each drawn with the glyph of one of
+#: its own areas (core.icons.COMPANY_AREA: the European Blue Card, the requirements checked, the staff's mobility).
+_AREA_GROUP_ICONS = {"assunzione": "id-card", "conformita": "file-search", "formazione": "earth"}
+#: The project page's chapters, in the page's order (templates/pages/partials/projet/_chi_siamo.html): the name its own
+#: index gives each (pages.content.CHI_SIAMO_*, read in `_facets`), its anchor, a glyph of the registry — the people,
+#: the competences listed, the mission's compass (the page's own), the values' balance (the page's register).
+_PROJECT_CHAPTERS = (
+    ("CHI_SIAMO_TITLE", "chi-siamo", "users"),
+    ("CHI_SIAMO_COMPETENCES_TITLE", "chi-competenze", "list-checks"),
+    ("CHI_SIAMO_INTENTS_LABEL", "chi-missione-visione", "compass"),
+    ("CHI_SIAMO_VALUES_TITLE", "chi-valori", "scale"),
+)
 #: Each door's own audience photograph, in colour, in the V5 grade — the Image Art Director's recorded panel
 #: crop of ASSET_USAGE_MATRIX rows 2–5 (Persona: the wide 4:5). static/img/portico/PROVENANCE.json holds the
 #: licence, the author, the crop and the redaction of each file.
@@ -206,6 +252,15 @@ _DOOR_PHOTOS = {
 #: Where a frame's subject stands when it is not its middle: the card's window then shows that part of the 4:5 file
 #: (`object-position`, v5/_portico.css `.portico__photo--<focus>`). «alto»: the upper part.
 _DOOR_FOCUS = {"company": "alto"}
+#: The individuals' feature card and feature strip lead here (main_nav.html: `safe_url 'orientation:start'`).
+_FEATURE_ROUTE = "orientation:start"
+#: The phone's sheet draws the same file as a 16:7 strip — a third of its height: where the subject stands there
+#: (`.nav-sheet__photo--<focus>`, v5/chrome.css). The lever's hand and the two students' heads are in the upper part;
+#: framed on the middle the strip showed a sleeve, and backpacks under a cut head.
+_STRIP_FOCUS = {"company": "alto", "person": "alto"}
+#: ILE-7.9: the plain panel «Chi siamo» has its feature card too — an editorial frame of the menu's own family (Pexels
+#: 6457480: hands over a laptop and documents, seen from above; no face). url name of the section → slug.
+_SECTION_PHOTOS = {"pages:project": "mains-ordinateur-documents-4x5"}
 #: The anti-fraud page is the panel's foot, not an entry (CD §7: «the anti-fraud entry as one line»).
 _FOOT_ROUTE = "pages:antifraud"
 #: A second line under an entry: the destination's own live sentence — as its page, or the door's page
@@ -245,6 +300,10 @@ _SECOND_LINES: dict[tuple[str, str], tuple[str, object]] = {
     # ILE-7.1: the cooperation page's own standfirst (templates/pages/cooperation.html, the model's title)
     ("", "pages:cooperation"): ("ui", _("Trois dimensions, un même cadre : la mobilité régulière.")),
     ("", "pages:contact"): ("ui", _("Une adresse unique pour toutes les demandes relatives au projet.")),
+    # ILE-7.9: the businesses' way to the contact page (its businesses' panel, #pubblici-entreprises) is said by that
+    # panel's own title (pages.content.CONTACT_AUDIENCES); the Forum, listed in «Chi siamo», by its own subtitle
+    ("company", "pages:contact"): ("ui", _("Votre entreprise recrute ou organise la mobilité de son personnel.")),
+    ("", "forum:index"): ("locked", "p2.forum.header.subtitle"),
 }
 _SECOND_LINE_MAX = 160  # cms.MenuItem.description_fr's own limit: a line the back-office could have written
 
@@ -480,8 +539,12 @@ def _live_line(kind: str, source, lang: str, phase3: bool) -> tuple[str, str]:
     return value, text.lang
 
 
-def _photo(audience: str) -> dict:
-    slug = _DOOR_PHOTOS.get(audience)
+def _listed(words: list[str], lang: str) -> str:
+    """Short names as one line: commas, the Arabic comma on an Arabic page."""
+    return ("، " if lang == "ar" else ", ").join(words)
+
+
+def _photo(slug: str, focus: str = "", strip_focus: str = "") -> dict:
     if not slug:
         return {}
     small, large = static(f"img/portico/{slug}-640.webp"), static(f"img/portico/{slug}-960.webp")
@@ -497,7 +560,8 @@ def _photo(audience: str) -> dict:
         "width": 640,
         "height": 800,
         "menu_only": True,
-        "focus": _DOOR_FOCUS.get(audience, ""),
+        "focus": focus,
+        "strip_focus": strip_focus,
     }
 
 
@@ -526,7 +590,11 @@ def _portico(items: list[NavItem], lang: str) -> None:
         item.is_section = bool(item.children)
         if item.audience and item.is_section:
             item.icon = _DOOR_ICONS[item.audience]
-            item.photo = _photo(item.audience)
+            item.photo = _photo(
+                _DOOR_PHOTOS.get(item.audience, ""),
+                _DOOR_FOCUS.get(item.audience, ""),
+                _STRIP_FOCUS.get(item.audience, ""),
+            )
             item.gloss, item.gloss_lang = glosses.get(item.audience, ("", ""))
         elif item.is_section and (item.description_message is not None or item.description):
             # a gettext source is translated by the catalogues (its lang attribute says when it was not); a text
@@ -545,15 +613,10 @@ def _portico(items: list[NavItem], lang: str) -> None:
                         item.notice, child.description = child.description, ""
                     continue
                 child.description = ""
-            source = _SECOND_LINES.get((item.audience, child.url_name)) or _SECOND_LINES.get(("", child.url_name))
+            source = _line_source(item.audience, child.url_name)
             if not source:
                 continue
-            if source[0].startswith("locked") and not locked_renderings.menu_notice_allowed(str(source[1]), lang):
-                # V5.27 (R7′ (3); lane AR): a substantive prescribed block pending its Arabic validation is not said in
-                # the menu of an Arabic page — its own page carries it, identified; here it would be a French legal line
-                # or a pointer in a panel's foot (hiding is preferable to mixed-language content, V5.27 §2)
-                continue
-            text, text_lang = _live_line(source[0], source[1], lang, phase3)
+            text, text_lang = _line(source, lang, phase3)
             if own_space and source[0].startswith("locked"):
                 # the door's own space's line is a LEGAL notice, not a second line (finishing round F1, M-2): it stands
                 # whole in the panel's foot on every page — in the locked French, said with lang="fr", until the
@@ -563,9 +626,141 @@ def _portico(items: list[NavItem], lang: str) -> None:
                 continue
             if text and not text_lang and len(text) <= _SECOND_LINE_MAX:
                 child.description = text
+        if item.is_section:
+            if not item.photo and _SECTION_PHOTOS.get(item.url_name):
+                item.photo = _photo(_SECTION_PHOTOS[item.url_name])
+            item.groups = _groups(item, lang, phase3)
         is_door = bool(item.audience and item.is_section)
         item.after_doors = previous_was_door and not is_door
         previous_was_door = is_door
+
+
+def _line_source(audience: str, url_name: str):
+    """Where a row's second line comes from (`_SECOND_LINES`): its panel's own entry, else the one for any panel."""
+    return _SECOND_LINES.get((audience, url_name)) or _SECOND_LINES.get(("", url_name))
+
+
+def _line(source, lang: str, phase3: bool) -> tuple[str, str]:
+    """(text, lang attribute) of a row's live line; ("", "") when it may not be said in this menu."""
+    if source[0].startswith("locked") and not locked_renderings.menu_notice_allowed(str(source[1]), lang):
+        # V5.27 (R7′ (3); lane AR): a substantive prescribed block pending its Arabic validation is not said in the
+        # menu of an Arabic page — its own page carries it, identified; here it would be a French legal line or a
+        # pointer in a panel's foot (hiding is preferable to mixed-language content, V5.27 §2)
+        return "", ""
+    return _live_line(source[0], source[1], lang, phase3)
+
+
+def _said(message) -> str:
+    """A catalogue string as a row's line, only when the catalogue says it in the page's language (never a French line
+    in an Arabic list); "" otherwise."""
+    from pages import services as page_services
+
+    text = page_services.ui(message)
+    return "" if text.lang else str(text.value)
+
+
+def _facets(item: NavItem, kind: str, lang: str) -> list[NavItem]:
+    """ILE-7.9 — the anchors of a panel's first group, each derived from what the site already holds and drawn only
+    while its page is public (`public_url`): never a label typed here, never a link that answers 404."""
+    from pages import content as page_content
+
+    url = public_url(item.url_name)
+    rows: list[NavItem] = []
+    if not url:
+        return rows
+    if kind == "finder":
+        # the Area privati's three families, as the home's explorer names them and where it leads (/parcours/#privati-…)
+        for j, (label, _tag, url_name, fragment, icon) in enumerate(page_content.HERO_FINDER["rows"]):
+            if url_name == item.url_name:
+                line = _said(_FAMILY_LINES[fragment]) if fragment in _FAMILY_LINES else ""
+                href = f"{url}#{fragment}"
+                rows.append(NavItem(id=f"{item.id}-f{j}", label=str(label), url=href, icon=icon, description=line))
+    elif kind == "areas":
+        # the businesses' tool: its three groups of areas, the group chosen at arrival (filtro.js: data-filtro-anchor,
+        # /entreprises/#aree-<group>), each line the short names of the areas it holds (ecosystem.services)
+        from ecosystem import services as ecosystem
+
+        areas = ecosystem.company_areas()
+        for j, group in enumerate(ecosystem.company_area_groups()):
+            shorts = [_said(area["short"]) for area in areas if area["group"] == group["key"]]
+            rows.append(
+                NavItem(
+                    id=f"{item.id}-f{j}",
+                    label=str(group["label"]),
+                    url=f"{url}#aree-{group['key']}",
+                    icon=_AREA_GROUP_ICONS.get(group["key"], ""),
+                    # a list in a sentence's own punctuation (the Arabic comma in Arabic), as the families' lines
+                    # of the individuals' panel are written — not middle dots between labels
+                    description=_listed(shorts, lang) if all(shorts) else "",
+                )
+            )
+    elif kind == "project":
+        # the project page's own chapters, by the names its index gives them
+        for j, (name, fragment, icon) in enumerate(_PROJECT_CHAPTERS):
+            label = str(getattr(page_content, name))
+            rows.append(NavItem(id=f"{item.id}-f{j}", label=label, url=f"{url}#{fragment}", icon=icon))
+    return rows
+
+
+def _link(
+    item: NavItem, j: int, label, url_name: str, fragment: str, lang: str, phase3: bool, icon: str = ""
+) -> NavItem | None:
+    """A cross-link of a panel into a page another section owns: its live line, never current (the page's section
+    carries its one aria-current); None while the page is not public. `icon` overrides the destination's glyph where
+    two neighbours would otherwise wear the same one."""
+    url = public_url(url_name)
+    if not url:
+        return None
+    source = _line_source(item.audience, url_name)
+    text, text_lang = _line(source, lang, phase3) if source else ("", "")
+    line = text if text and not text_lang and len(text) <= _SECOND_LINE_MAX else ""
+    href = f"{url}#{fragment}" if fragment else url
+    return NavItem(id=f"{item.id}-x{j}", label=str(label), url=href, url_name=url_name, description=line, icon=icon)
+
+
+def _groups(item: NavItem, lang: str, phase3: bool) -> list[NavGroup]:
+    """ILE-7.9 — the panel's link groups (`_PANELS`). The CMS children are the panel's entries as before — the same
+    objects, so a current page stays marked — beside the derived anchors; nothing of the menu's logic is repeated."""
+    spec = _PANELS.get(item.url_name)
+    if not spec:
+        # the feature card's kicker: the door's own name where no child names its space
+        item.space_label = item.label if item.audience else ""
+        return [NavGroup(id=f"{item.id}-g0", entries=list(item.children))]
+    first_heading, kind, rest_heading = spec
+    own = [child for child in item.children if child.url_name == item.url_name]
+    rest = [child for child in item.children if child.url_name != item.url_name]
+    item.space_label = own[0].label if own else ""
+    if kind == "finder" and item.photo.get("menu_only"):
+        # one way to a destination: the individuals' feature card (the bar) and feature strip (the sheet) lead to the
+        # questionnaire, so it is not a row as well — as a door's own space is not a row where its card leads to it.
+        # With the gate closed it was the tools' ONLY row, beside a card of the same name: the panel then has its one
+        # group, its rows in columns
+        for child in rest:
+            if child.url_name == _FEATURE_ROUTE:
+                item.feature_entry = child
+        rest = [child for child in rest if child is not item.feature_entry]
+    first = _facets(item, kind, lang)
+    if kind == "project":
+        # the project's own page heads its chapters; the network's entries are today's, the Forum beside them
+        first = own + first
+        # the Forum wears its editions' glyph here: the cooperation's handshake is the row above it
+        forum = _link(item, 0, _("Le Forum Vénétie–Maroc"), "forum:index", "", lang, phase3, "calendar-range")
+        if forum:
+            at = next((n for n, child in enumerate(rest) if child.url_name == "pages:contact"), len(rest))
+            rest.insert(at, forum)
+    elif kind == "areas":
+        # what a business can do next: its needs, the economic cooperation, a request for assistance (the contact
+        # page's businesses' panel)
+        extra = (
+            _link(item, 0, _("Coopération internationale"), "pages:cooperation", "", lang, phase3),
+            _link(item, 1, _("Contactez-nous"), "pages:contact", "pubblici-entreprises", lang, phase3),
+        )
+        rest += [link for link in extra if link]
+    groups = [
+        NavGroup(id=f"{item.id}-g0", heading=str(first_heading), entries=first),
+        NavGroup(id=f"{item.id}-g1", heading=str(rest_heading), entries=rest),
+    ]
+    return [group for group in groups if group.entries]
 
 
 _BRAND_RUN = re.compile(r"Italy Legal Entry™?")

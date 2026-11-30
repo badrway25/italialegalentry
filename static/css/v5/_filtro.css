@@ -76,8 +76,11 @@
   font-size: var(--t-small);
   font-weight: var(--w-control);
   cursor: pointer;
-  transition: background-color var(--motion-fast) var(--ease-enter), border-color var(--motion-fast) var(--ease-enter),
-    color var(--motion-fast) var(--ease-enter);
+  /* ILE-7.9 (the owner's directive of 30 Nov 2026, 08:36 §2: «Verifica anche la leggibilità durante le transizioni»):
+     only the EDGE fades. A chip's fill and ink change at once: faded together they run in opposite directions and
+     cross in the middle — measured frame by frame, the chip that gives the choice read 1.2 to 1.9:1 for two or three
+     frames wherever the flying window had already left it. The move is the plate's; the colours do not need one */
+  transition: border-color var(--motion-fast) var(--ease-enter);
 }
 
 .filtro__chip:hover { border-color: var(--text-2); color: var(--text-1); }

@@ -255,7 +255,9 @@ def test_portico_gives_every_door_its_panel_from_live_content(seeded, legal_publ
     forum, project = items["Forum Vénétie–Maroc"], items["À propos"]
     assert "Projet" not in items
     assert forum.after_doors is True and not forum.is_section and not forum.audience
-    assert project.is_section and not project.photo and not project.audience
+    # RESTATED for ILE-7.9 (the owner's directive of 30 Nov 2026, §2 and §10: the three mega menus become one system with a feature card each). Was: `not project.photo` — the plain panel drew no
+    # photograph. Now: its own menu frame (cms_nav._SECTION_PHOTOS, Pexels 6457480), still no audience
+    assert project.is_section and project.photo.get("menu_only") and not project.audience
     assert project.gloss == "Le projet, son promoteur et son réseau." and project.gloss_lang == ""
     # V5.12 §8 (the hide gates, W1-C): «Actualités» leaves the panel while no article is live (core.gates.news_public)
     # ILE-7.1 (the owner's mandate of 28 Nov 2026 §17): the cooperation page is an entry of this panel, before the contact

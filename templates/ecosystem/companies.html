@@ -91,6 +91,8 @@ a truncation of p3.entrances.company.text; the fr-fallback branch stays for a ca
       <a class="btn btn--invito" href="#formulaire"><span>{% translate "Contactez-nous" %}</span>{% svg_icon "arrow" "icon icon--flip-rtl" %}</a>
     </div>
     <div class="imprese-aree__banco" data-filtro>
+      {% comment %}ILE-7.9: where the letterhead's Aziende panel leads (/entreprises/#aree-<group>): the address lands on the
+      tool, which opens on that group (filtro.js reads the same name from its chip); empty, never drawn.{% endcomment %}{% for group in area_groups %}<span id="aree-{{ group.key }}"></span>{% endfor %}
       <div class="filtro__strumenti imprese-aree__gruppi" data-filtro-tools hidden>
         <div class="filtro__chips" role="group" aria-label="{% translate "Filtrer les domaines par groupe" %}">
           <button class="filtro__chip" type="button" data-filtro-chip="" aria-pressed="true">{% translate "Tous les domaines" %}</button>

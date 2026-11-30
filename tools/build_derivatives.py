@@ -136,21 +136,22 @@ RECIPES: list[dict] = [
     },
     {
         "family": "ecosysteme",
-        "slug": "table-travail-institutions",
-        "pexels_id": 33543226,
+        "slug": "atrium-contemporain-vu-haut",
+        "pexels_id": 31844138,
         "role": "body",
-        # V5.22 re-crop: the 4:3 under the home's arched frame (6 869 × 5 152; the red wall at the start edge leaves);
-        # the 3:2 of V5.12 stays as committed and serves the phones
-        "crops": {"3x2": (0.0, 0.0, 1.0, 1.0), "4x3": (0.111, 0.0, 1.0, 1.0)},
-        "keep": ("3x2",),
-        "ceilings": {"4x3": 45 * 1024},
+        # ILE-7.9: the home's ecosystem introduction, «home.ecosystem» — a contemporary atrium seen from above, between
+        # shadow and light, in place of the table with microphones. The 3:2 (phones, and the default) and the 4:3 (the
+        # «campata» variant) both start under the vending cabinet at the top of the atrium (y 0.19), keep the lit floor
+        # with its small figures and the wall of shadow at the start edge, and stop above the near passers-by
+        "crops": {"3x2": (0.31, 0.19, 1.0, 0.842), "4x3": (0.30, 0.19, 1.0, 0.937)},
+        "ceilings": {"3x2": 45 * 1024, "4x3": 45 * 1024},
         "redact": [
-            (0.625, 0.395, 0.680, 0.505, 40, "the lanyard badge (mark and name)"),
-            (0.655, 0.000, 0.740, 0.420, 40, "the lanyard's printed strap"),
-            (0.040, 0.520, 0.480, 0.680, 22, "legible handwriting on the papers"),
+            (0.688, 0.355, 0.718, 0.412, 10, "the exhibition entrance's printed sign (third-party lettering)"),
         ],
-        "label": "v522-m-build",
-        "note": "hands and documents around a working table; no face in the frame",
+        "label": "ile79-photos",
+        "note": "an atrium seen from a gallery, a lit floor crossed by small figures between a wall of shadow and a "
+        "pale wall; nobody is identifiable at this distance (heads seen from above, none turned to the camera); the "
+        "entrance's sign is blurred in the file",
     },
     {
         "family": "personnes",
@@ -322,15 +323,18 @@ RECIPES: list[dict] = [
     },
     {
         "family": "entreprises",
-        "slug": "serres-plaine-crepuscule",
-        "pexels_id": 5906831,
+        "slug": "plaine-cultivee-montagnes-vue-aerienne",
+        "pexels_id": 28491981,
         "role": "body",
-        "crops": {"21x9": (0.0, 0.18, 1.0, 0.82)},
+        # ILE-7.9: the companies page's 21:9 band, «companies.territory» — a cultivated plain and its work areas at the
+        # foot of the mountains, from the air, in place of the greenhouses at dusk: the two ranges close the band at
+        # its top, the plain's field lines run to the foot
+        "crops": {"21x9": (0.0, 0.10, 1.0, 0.863)},
+        "ceilings": {"21x9": 60 * 1024},
         "redact": [],
-        "soft": 0.6,
-        "note": "greenhouse tunnels across a cultivated plain at dusk: the productive territory; nobody in the frame; "
-        "the alt "
-        "names no place",
+        "label": "ile79-photos",
+        "note": "an aerial view of a cultivated plain, its field lines, a river and an industrial area at the foot "
+        "of two mountain ranges; nobody identifiable, no legible text at this distance; the alt names no place",
     },
     {
         "family": "institutions",
@@ -368,24 +372,24 @@ RECIPES: list[dict] = [
     },
     {
         "family": "projet",
-        "slug": "codici-rilegati",
-        "pexels_id": 29976379,
+        "slug": "table-ronde-carnet-livre",
+        "pexels_id": 5708862,
         "role": "band",
-        # Le projet's D panorama (after «il racconto»): 21:9 from 64 rem, 16:9 from 48 rem, 4:5 below (§2 D)
-        "crops": {"21x9": (0.0, 0.37, 1.0, 1.0), "16x9": (0.12, 0.37, 0.87, 1.0), "4x5": (0.0, 0.37, 0.34, 1.0)},
-        # the 4:5 serves phones only (< 48 rem, full width): 800 w covers a 2x phone; a 1 200 w could not keep 45 KB.
-        # Round 1: a 640 step, because the 800 w WebP cannot fit 45 KB at q 40 (the fallback keeps two widths)
+        # ILE-7.9: Le projet's D panorama, «project.volumes» — a round table by a veiled window, an open notebook, a
+        # book and a laptop, in place of the row of bound volumes: 21:9 from 64 rem, 16:9 from 48 rem, 4:5 below
+        "crops": {"21x9": (0.0, 0.30, 1.0, 0.943), "16x9": (0.0, 0.16, 1.0, 1.0), "4x5": (0.18, 0.0, 0.713, 1.0)},
+        # the 4:5 serves phones only (< 48 rem, full width): the ladder of the frame it replaces
         "widths": {"4x5": (480, 640, 800)},
         "ceilings": {"21x9": 60 * 1024, "16x9": 60 * 1024, "4x5": 45 * 1024},
-        "tone": "cool",
-        # the 1 920 w 21:9 fits its 60 KB at q 31 (at 0 it needed q < 30); the phone-only 4:5 a little softer, so its
-        # 800 w WebP fallback fits too (at 0.6 it did not, even at q 40)
-        "soft": {"21x9": 0.6, "16x9": 0.6, "4x5": 1.0},
-        "redact": [],
-        "label": "v522-m-build",
-        "note": "leather-bound volumes on a shelf, raised bands and gilt tooling in raking light; every crop starts "
-        "under the spines' title labels (y 0.37 of the frame; the lowest label ends at 0.35), so no title is in any "
-        "crop and nothing needs a redaction; nobody; a different scale and subject from the Universités reading room",
+        "redact": [
+            (0.618, 0.54, 0.66, 0.635, 15, "the book spine's title lettering", "median"),
+            (0.488, 0.56, 0.518, 0.615, 11, "the book spine's small mark", "median"),
+            (0.40, 0.655, 0.60, 0.745, 13, "the notebook's handwriting", "median"),
+        ],
+        "label": "ile79-photos",
+        "note": "an open notebook with a pen, a book on another, a laptop, on a round wooden table before a veiled "
+        "window and a plant; nobody in the frame; the book spine's title lettering and mark and the notebook's "
+        "handwriting are erased in the file",
     },
     {
         "family": "personnes",
@@ -565,39 +569,38 @@ RECIPES: list[dict] = [
     },
     {
         "family": "accueil",
-        "slug": "mains-carnets-ordinateur",
-        "pexels_id": 6140702,
+        "slug": "mains-argile-vase-a-deux",
+        "pexels_id": 6694756,
         "role": "body",
-        "crops": {"4x3": (0.0, 0.0, 1.0, 1.0), "3x2": (0.0, 0.0, 1.0, 1.0)},
+        # ILE-7.9: the home's cooperation chapter, «home.cooperation» — from above, two people's hands shape ONE clay
+        # vessel on a wooden table: know-how passed from hand to hand, in place of the hands-notebooks-laptop frame
+        # (with the assistance panel's and the menu's new frames the site would have shown «hands and a laptop» three
+        # times). Hands and forearms only: no head, no face, nothing printed, no mark
+        "crops": {"4x3": (0.04, 0.0, 0.93, 1.0), "3x2": (0.0, 0.0, 1.0, 1.0)},
         "ceilings": {"4x3": 45 * 1024, "3x2": 45 * 1024},
         "widths": {"4x3": (480, 800, 1200), "3x2": (480, 800, 1200)},
-        "redact": [
-            (0.50, 0.48, 0.76, 0.64, 20, "the printed sheet's small type, unreadable by design"),
-            (0.33, 0.50, 0.45, 0.58, 16, "the notebook's handwriting"),
-        ],
-        "label": "ile70-photos",
-        "note": "hands and forearms of several people around one table, a pen over an open notebook, a dark laptop; "
-        "no head in frame, faceless by composition; the laptop carries no visible mark; the printed "
-        "sheet's small type and the "
-        "notebook's handwriting are blurred in the file",
+        "redact": [],
+        "label": "ile79-photos",
+        "note": "seen from above, the hands and forearms of two people around one clay vessel on a wooden table, a "
+        "cloth under it; no head in frame, faceless by composition; nothing printed, no mark, no object but the "
+        "vessel and the cloth",
     },
     {
         "family": "accueil",
-        "slug": "atelier-textile-allee",
-        "pexels_id": 8246488,
+        "slug": "mains-gantees-ligne-conditionnement",
+        "pexels_id": 37466061,
         "role": "body",
-        "crops": {"3x2": (0.0, 0.0, 1.0, 1.0)},
+        # ILE-7.9 (the owner's directive of 30 Nov 2026 §4-§5): the home's businesses card, «home.business» — hands in
+        # light coats at a packaging line (skills, a clean contemporary plant) in place of the textile hall. The 3:2
+        # cut keeps the three pairs of gloved hands and the panel (x 0.14-1.0 of the 16:9 frame, whole height): every
+        # person is cut at the forearm and the torso, so no head or face enters it
+        "crops": {"3x2": (0.14, 0.0, 1.0, 1.0)},
         "ceilings": {"3x2": 45 * 1024},
         "widths": {"3x2": (480, 800, 1200)},
-        "redact": [
-            (0.505, 0.295, 0.548, 0.350, 14, "the two red LED counters' digits"),
-            (0.598, 0.295, 0.640, 0.350, 14, "the two red LED counters' digits"),
-        ],
-        "label": "ile70-photos",
-        "note": "a worker seen from behind in a long, clean, modern textile hall, rows of spindles either side; "
-        "nobody is identifiable (back view, cap); the two red LED counters' digits in the distance are "
-        "blurred in the file; "
-        "generic modern industry",
+        "redact": [],
+        "label": "ile79-photos",
+        "note": "gloved hands in light coats at a packaging line: the panel, three pairs of hands and sleeves; every "
+        "person is cut at the torso (no head or face in the frame), nothing legible, no mark",
     },
     {
         "family": "accueil",
@@ -618,16 +621,26 @@ RECIPES: list[dict] = [
     },
     {
         "family": "accueil",
-        "slug": "telephone-ecran-vierge-mains",
-        "pexels_id": 8217420,
+        "slug": "relecture-document-stylos",
+        "pexels_id": 7876785,
         "role": "body",
-        "crops": {"3x2": (0.0, 0.0, 1.0, 1.0), "4x5": (0.2, 0.0, 0.733, 1.0)},
+        # ILE-7.9: the home's assistance panel, «home.assistance» — two people go over a document, pens in hand, beside
+        # a laptop, in place of the blank phone. Both cuts stop at the neck (the torso's collar is the highest point:
+        # no chin, no face in either ratio); the 3:2 starts right of the wristwatch's dial, the 4:5 keeps the hands,
+        # the pens and the page
+        "crops": {"3x2": (0.075, 0.0, 1.0, 0.925), "4x5": (0.28, 0.0, 0.813, 1.0)},
         "ceilings": {"3x2": 45 * 1024, "4x5": 45 * 1024},
         "widths": {"3x2": (480, 800, 1200), "4x5": (480, 800)},
-        "redact": [],
-        "label": "ile70-photos",
-        "note": "two hands holding and tapping a phone in a plain white case, its screen blank white, no mark; a "
-        "sage-green sleeve, a pale grey ground; no face",
+        "redact": [
+            (0.20, 0.12, 0.36, 0.20, 17, "the pen's printed maker line", "median"),
+            (0.38, 0.09, 0.52, 0.28, 15, "the notebook's handwriting", "median"),
+            (0.355, 0.455, 0.84, 0.95, 19, "the printed page's lines (a contract's clauses)", "median"),
+        ],
+        "label": "ile79-photos",
+        "note": "two people's hands and forearms over one document, copper pens in hand, a laptop's keyboard at the "
+        "edge; the crops stop at the collar, so no head, chin or face; the printed page's clauses, the pen's printed "
+        "maker line and the notebook's handwriting are erased by a median filter in the file (no readable line); the "
+        "wristwatch's dial is outside the 3:2 and the 4:5; the phone is dark and unmarked, the laptop shows no mark",
     },
 ]
 

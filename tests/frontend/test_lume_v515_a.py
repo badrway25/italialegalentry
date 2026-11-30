@@ -222,9 +222,13 @@ def test_the_letterhead_is_one_row_with_language_access_and_action(client, seede
     assert "targa" in end or "targa-seat" in end
     assert "Commencer l’orientation" not in end, "measured: a third control never fits the row (the panel carries it)"
     nav = _read(ROOT / "templates" / "partials" / "main_nav.html")
-    assert '{% if item.audience == "person" and orientation_url %}<a class="portico__feature portico__lunetta" href="{{ orientation_url }}">' in nav, (
-        "the highlighted destination: the person door's plate, only while the questionnaire is public"
-    )
+    # RESTATED for ILE-7.9 (the lead's review of the mega menus: the questionnaire is the card's destination and no
+    # longer a row as well, so the card carries the page's mark on the questionnaire's own page). Was: the opening tag
+    # closed right after its href. Now: the same opening, the mark's condition, then the tag closes
+    assert (
+        '{% if item.audience == "person" and orientation_url %}<a class="portico__feature portico__lunetta" href="{{ orientation_url }}"'
+        '{% if item.feature_entry.is_current %} aria-current="page"{% endif %}>'
+    ) in nav, "the highlighted destination: the person door's plate, only while the questionnaire is public"
     assert '{% elif item.url %}<a class="portico__feature portico__lunetta" href="{{ item.url }}"' in nav, "the other doors': their space"
     assert "{% if item.photo.menu_only %}" in nav and nav.count("item.photo.srcset") == 2, (
         "V5.15 §2 «Do NOT repeat the same image»: a photograph only from a frame of the menu's own (lane C)"
@@ -244,7 +248,10 @@ def test_the_shared_sheet_s_measured_exception():
     (v520-css, 30 October 2026: the declarations a later layer of the same context re-declares and the custom properties
     nothing reads left the token layers; the shim shrank) — 33 530 → 32 657 B → 32 105 B (CLOSING, V5.29 09:41 item 2: the headroom under the hard 32 716), the measure: the veil
     stays in the shared sheet, under the restored ratchet."""
-    assert len(gzip.compress(DIST_MAIN.read_bytes(), 9)) <= 32_654  # RESTATED ILE-7.7: at the measure (the owner's directive of 30 Nov 2026, §2: a link's ink without specificity and its opt-in list, the boxed buttons' lift, no browser tint on a press), was 32 452 (ILE-7.1: the bar's six-item band), 32 430 (ILE-7.0), 32 105
+    # RESTATED for ILE-7.9 (the owner's directive of 30 Nov 2026, §2 and §10: the phone's sheet gains each panel's
+    # groups and its feature strip, + 43 B after the bar-only rules it made dead left the sheet). Was: 32 654.
+    # Now: 32 697, the measure
+    assert len(gzip.compress(DIST_MAIN.read_bytes(), 9)) <= 32_697  # RESTATED ILE-7.7: at the measure (the owner's directive of 30 Nov 2026, §2: a link's ink without specificity and its opt-in list, the boxed buttons' lift, no browser tint on a press), was 32 452 (ILE-7.1: the bar's six-item band), 32 430 (ILE-7.0), 32 105
     # review round 1: the desktop's mega panel left main.css for a sheet a phone never waits for (33 565 → 33 152 B)
     base = _read(BASE)
     assert """<link rel="stylesheet" href="{% static 'css/dist/core/portico.css' %}" media="(min-width: 64rem)">""" in base

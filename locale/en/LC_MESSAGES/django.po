@@ -16288,10 +16288,6 @@ msgid "Diminuer"
 msgstr "Decrease"
 
 #: .\apps\pages\imagery.py
-msgid "Autour d’une table de travail, des mains, des documents annotés et des micros de séance"
-msgstr "Around a worktable: hands, annotated documents and meeting microphones"
-
-#: .\apps\pages\imagery.py
 msgid "Dans un atelier de formation, une main tend la torche de soudage à une autre, au-dessus de l’étau"
 msgstr "In a training workshop, one hand passes the welding torch to another, above the vice"
 
@@ -16302,10 +16298,6 @@ msgstr "In a workshop, hands measure a part with a calliper"
 #: .\apps\pages\imagery.py
 msgid "Des champs en fleurs au pied d’une chaîne de montagnes enneigées"
 msgstr "Fields in flower at the foot of a snow-capped mountain range"
-
-#: .\apps\pages\imagery.py
-msgid "Des serres en tunnel à travers une plaine cultivée, au crépuscule"
-msgstr "Tunnel greenhouses across a cultivated plain at dusk"
 
 #: .\apps\pages\imagery.py
 msgid "Les pupitres et les micros d’une salle d’assemblée, sièges vides"
@@ -16592,10 +16584,6 @@ msgstr "Hands wiring contactors on an electrical panel, between blue cable ducts
 #: .\apps\pages\imagery.py
 msgid "Des rangées de vignes dans la brume, au pied d’une ligne de collines"
 msgstr "Rows of vines in the mist at the foot of a line of hills"
-
-#: .\apps\pages\imagery.py
-msgid "Des volumes reliés en cuir, alignés sur un rayonnage : nervures et dorures des dos dans une lumière rasante"
-msgstr "Leather-bound volumes lined up on a shelf: raised bands and gilt spines in raking light"
 
 #: .\apps\pages\imagery.py
 msgid "Deux personnes en conversation : l’une accompagne sa parole d’un geste de la main, l’autre tient une pochette contre elle"
@@ -17627,20 +17615,8 @@ msgid "Une personne assise en ville consulte son téléphone, au soleil."
 msgstr "A person sitting in the city looks at their phone in the sun."
 
 #: apps/pages/imagery.py
-msgid "Plusieurs personnes travaillent autour d’une table, un carnet et un ordinateur devant elles."
-msgstr "Several people work around a table, with a notebook and a computer in front of them."
-
-#: apps/pages/imagery.py
-msgid "Une personne marche dans l’allée d’un atelier textile moderne."
-msgstr "A person walks down the aisle of a modern textile plant."
-
-#: apps/pages/imagery.py
 msgid "Une personne étudie à une table dans une bibliothèque lumineuse."
 msgstr "A person studies at a table in a bright library."
-
-#: apps/pages/imagery.py
-msgid "Deux mains tiennent un téléphone à l’écran vide."
-msgstr "Two hands hold a phone with a blank screen."
 
 #: apps/cms/templatetags/cms_nav.py
 msgid "À propos"
@@ -18153,3 +18129,51 @@ msgstr "Your progress"
 #: templates/orientation/result.html
 msgid "Vos cases cochées restent dans cet onglet, sur cet appareil : elles ne sont envoyées nulle part."
 msgstr "The boxes you tick stay in this tab, on this device: they are not sent anywhere."
+
+#: apps/pages/imagery.py
+msgid "Des opérateurs en blouse claire, gantés, travaillent côte à côte à une ligne de conditionnement"
+msgstr "Operators in light coats and gloves work side by side at a packaging line"
+
+#: apps/pages/imagery.py
+msgid "Vu d’en haut, des passants traversent l’atrium d’un bâtiment contemporain, entre ombre et lumière"
+msgstr "Seen from above, passers-by cross the atrium of a contemporary building, between shadow and light"
+
+#: apps/pages/imagery.py
+msgid "Deux personnes relisent un document, stylo en main, à côté d’un ordinateur"
+msgstr "Two people go over a document, pens in hand, beside a laptop"
+
+#: apps/pages/imagery.py
+msgid "Sur une table ronde, près d’une fenêtre voilée, un carnet ouvert, un livre et un ordinateur"
+msgstr "On a round table by a veiled window, an open notebook, a book and a laptop"
+
+#: apps/pages/imagery.py
+msgid "Vue aérienne d’une plaine cultivée et de ses zones d’activité, au pied des montagnes"
+msgstr "Aerial view of a cultivated plain and its work areas at the foot of the mountains"
+
+#: apps/pages/imagery.py
+msgid "Vues d’en haut, les mains de deux personnes façonnent ensemble un même vase d’argile, sur une table en bois"
+msgstr "Seen from above, two people’s hands shape the same clay vessel together, on a wooden table"
+
+#: apps/cms/templatetags/cms_nav.py
+msgid "Outils"
+msgstr "Tools"
+
+#: apps/cms/templatetags/cms_nav.py
+msgid "Agir"
+msgstr "Take action"
+
+#: apps/cms/templatetags/cms_nav.py
+msgid "Salarié, saisonnier, indépendant, carte bleue UE"
+msgstr "Employee, seasonal, self-employed, EU Blue Card"
+
+#: apps/cms/templatetags/cms_nav.py
+msgid "Études, famille, visites, diplômes"
+msgstr "Study, family, visits, qualifications"
+
+#: apps/cms/templatetags/cms_nav.py
+msgid "Titres de séjour, citoyenneté, vie en Italie"
+msgstr "Residence permits, citizenship, life in Italy"
+
+#: templates/partials/main_nav.html
+msgid "Découvrir le projet"
+msgstr "Discover the project"

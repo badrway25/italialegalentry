@@ -291,7 +291,10 @@ def test_v522_only_section_7_3_kinds_leave_the_v512_budget():
     assert set(OWN_CEILING_V522) <= governed and set(OWN_LADDER_V522) <= governed
     v512 = {
         ("etudiants-echange-campus", "3x2"),
-        ("table-travail-institutions", "3x2"),
+        # RESTATED for ILE-7.9 (the home's ecosystem frame is now the atrium seen from above, Pexels 31844138). Was:
+        # ("table-travail-institutions", "3x2"). Now: ("atrium-contemporain-vu-haut", "3x2") — the rule is unchanged:
+        # the ecosystem's 3:2 stays a V5.12 slot and ratio, never exempt from DECISIONS §6's budgets.
+        ("atrium-contemporain-vu-haut", "3x2"),
         ("main-cedre-ciseau", "4x5"),
         ("main-marbre-ciseau", "4x5"),
     }
@@ -450,10 +453,17 @@ def test_v522_the_full_resolution_check_holds_in_the_crops():
         rec = imagery.record(imagery.BY_KEY[key])
         return next(c["crop_px"] for c in rec["crops"] if c["ratio"] == ratio), rec["original_px"]
 
-    # Le projet's volumes: every crop starts under the spines' title labels (the lowest ends at 0.35 of the height)
+    # RESTATED for ILE-7.9 (project.volumes is now the round table with a notebook, a book and a laptop, Pexels 5708862,
+    # not the bound volumes). Was: every crop starts under the spines' title labels (y >= 0.36 of the height). Now: the
+    # one title in the frame, the lettering on the book's spine, is erased in the file by a median box, and every crop
+    # keeps that book whole (the box lies inside each crop), so the title is never drawn readable
+    marks = imagery.record(imagery.BY_KEY["project.volumes"])["redactions"]
+    spine = next(r for r in marks if "title" in r["reason"])
+    assert spine.get("mode") == "median" and {r.get("mode") for r in marks} == {"median"}, marks
     for ratio in ("21x9", "16x9", "4x5"):
         box, (w, h) = crop("project.volumes", ratio)
-        assert box[1] >= 0.36 * h, (ratio, box)
+        x0, y0, x1, y1 = spine["box_fraction"]
+        assert box[0] <= x0 * w and x1 * w <= box[2] and box[1] <= y0 * h and y1 * h <= box[3], (ratio, box)
     # the family table (round 1, v522-m-improve1): both crops start under the glasses and the third hand at the frame's
     # top edge (y < 0.13) and stop before the bread board at its right (x > 0.82)
     for ratio in ("3x2", "21x9"):

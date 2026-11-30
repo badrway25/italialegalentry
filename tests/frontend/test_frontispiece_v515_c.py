@@ -300,7 +300,9 @@ PAGE_TOTALS = {
     # RESTATED for ILE-7.8 (the owner's directive of 30 Nov 2026, §1: the navigation's photographs are drawn again —
     # core/portico.css gains the frame's focus and the night under the card's words, + 82 B, on every page). Was:
     # 41 647. Now: the page's measure, only down
-    "contact (desk)": ("/fr/contact/", 41_730),
+    # RESTATED for ILE-7.9: the navigation's sheet went DOWN (core/portico.css, the stage rewritten) and main.css up
+    # (the phone sheet's groups and strip). Was: 41 730 (ILE-7.8). Now: the page's measure, only down
+    "contact (desk)": ("/fr/contact/", 41_253),
     "pathways": ("/fr/parcours/", 55_067),
     "reading": ("/fr/faq/", 53_365),
     # RESTATED under V5.20 for the owner's GLOBAL SITE + PLATFORM DESIGN COMPLETION directive of 12 Nov 2026 (lane D):
@@ -330,7 +332,10 @@ def test_the_new_sheets_are_page_only_and_inside_their_own_budgets():
     assert "_fronte.css" not in main and "_compose.css" not in main
     for partial in ("_sezioni.css", "_sigillo.css", "_sec-"):
         assert partial not in main, f"{partial}: a V2 sheet is page-only, never in main.css"
-    assert _gz("css/dist/main.css") <= 32_654, "main.css never rises above its recorded measure (the V5.20 ratchet, recorded at the measure by CLOSING, FINAL_DELIVERY_V2 §3.9 c)"  # RESTATED ILE-7.7: at the measure (the owner's directive of 30 Nov 2026, §2: a link's ink without specificity and its opt-in list, the boxed buttons' lift, no browser tint on a press), was 32 452 (ILE-7.1: the bar's six-item band), 32 430 (ILE-7.0), 32 105
+    # RESTATED for ILE-7.9 (the owner's directive of 30 Nov 2026, §2 and §10: the phone's sheet gains each panel's
+    # groups and its feature strip, + 43 B after the bar-only rules it made dead left the sheet). Was: 32 654.
+    # Now: 32 697, the measure
+    assert _gz("css/dist/main.css") <= 32_697, "main.css never rises above its recorded measure (the V5.20 ratchet, recorded at the measure by CLOSING, FINAL_DELIVERY_V2 §3.9 c)"  # RESTATED ILE-7.7: at the measure (the owner's directive of 30 Nov 2026, §2: a link's ink without specificity and its opt-in list, the boxed buttons' lift, no browser tint on a press), was 32 452 (ILE-7.1: the bar's six-item band), 32 430 (ILE-7.0), 32 105
     for sheet, ceiling in SHEETS.items():
         assert _gz(f"css/dist/{sheet}") <= ceiling, (sheet, _gz(f"css/dist/{sheet}"), ceiling)
 

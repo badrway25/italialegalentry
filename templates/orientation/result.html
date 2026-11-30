@@ -79,7 +79,7 @@ orientation/wizard.css), the page as a chain of questions:
   </section>
 
   {% if r.checklist_groups %}
-  {# ILE-7.8 — the next steps as a checklist (static/js/src/lista.js): every step but the cautions has a checkbox, shown by the script only; the tools (progress, copy, print) are `hidden` until it runs. The session's id keys the ticks in this tab's sessionStorage. #}
+  {# ILE-7.8 — the next steps as a checklist (static/js/src/lista.js): every step but the cautions has a checkbox, shown by the script only; the tools (progress, copy) are `hidden` until it runs; the page's one print button is the foot's (orienta.js), with wizard.css's print style. The session's id keys the ticks in this tab's sessionStorage. #}
   <section class="chapter wizard-result__checklist" aria-labelledby="checklist-title" data-checklist data-session="{{ session.id }}" data-progress="{% translate 'Étapes cochées : {done} sur {total}' %}" data-copied="{% translate 'Liste copiée' %}" data-failed="{% translate 'Copie impossible : la liste reste affichée sur cette page.' %}">
     <div class="container chapter__inner">
       {% translate "Prochaines étapes à caractère informatif" as checklist_title %}{% include "pages/partials/_chapter_head.html" with title_id="checklist-title" title=checklist_title only %}
@@ -88,9 +88,8 @@ orientation/wizard.css), the page as a chain of questions:
           <p class="wizard-result__progress" data-checklist-progress aria-live="polite"></p>
           <span class="wizard-result__bar" aria-hidden="true"><span class="wizard-result__bar-fill" data-checklist-fill></span></span>
           <p class="wizard-result__tools-note">{% translate "Vos cases cochées restent dans cet onglet, sur cet appareil : elles ne sont envoyées nulle part." %}</p>
-          <p class="wizard-result__tools-actions">
+          <p class="wizard-result__tools-actions" hidden>
             <button type="button" class="btn btn--secondary" data-checklist-copy hidden>{% translate "Copier la liste" %}</button>
-            <button type="button" class="btn btn--secondary" data-checklist-print hidden>{% translate "Imprimer cette page" %}</button>
           </p>
           <p class="wizard-result__feedback" data-checklist-feedback aria-live="polite"></p>
         </div>

@@ -21,7 +21,6 @@
 
 /* ---- custom properties set at run time by nav.js (declared here with their no-script values) ---------- */
 .site-header {
-  --portico-lead: 19rem;         /* the panel's lede column = from the lock-up's start to the first door's */
   --portico-scrim-top: 0px;      /* where the scrim starts: the letterhead's foot, never over the utility bar */
 }
 
@@ -905,16 +904,20 @@ html.no-js .main-nav[data-portico] .main-nav__link:is([aria-current], :hover, :f
 .nav-sheet__item--door .nav-sheet__row:lang(ar) { letter-spacing: 0; }
 .nav-sheet__item--door .portico__disc { box-shadow: var(--shadow-1-dark); }
 [open] > .nav-sheet__row .portico__disc { background: var(--accent-mark); color: var(--text-on-accent); }
+/* ILE-7.9: a door's groups unfold as compact rows under their small headings, then its feature as a 16:7 strip — the
+   frame, and its call on the night at the strip's foot (the whole strip is the link, ≥ 44 px) */
+.nav-sheet__panel .portico__group-title { margin: var(--s-3) 0 0; color: var(--text-2); }
+.nav-sheet__feature { position: relative; display: block; margin-block: var(--s-2) var(--s-4); border-radius: var(--radius-lg); overflow: hidden; color: var(--text-on-night-1); text-decoration: none; }
 .nav-sheet__photo {
   display: block;
   inline-size: 100%;
   block-size: auto;
   aspect-ratio: 16 / 7;
   object-fit: cover;
-  margin-block: var(--s-1) var(--s-4);
-  border-radius: var(--radius-lg);
-  background: color-mix(in oklab, var(--text-2) 40%, var(--surface-page));
 }
+/* the strip shows a third of the file: the part where the subject stands (cms_nav._STRIP_FOCUS) */
+.nav-sheet__photo--alto { object-position: 50% 12%; }
+.nav-sheet__cta { position: absolute; inset-inline: 0; inset-block-end: 0; display: flex; align-items: center; gap: var(--s-2); padding: var(--s-6) var(--s-4) var(--s-3); background: linear-gradient(transparent, var(--surface-night) 70%); font-weight: var(--w-control); }
 @media (prefers-reduced-motion: no-preference) {
   .nav-sheet__door[open] .nav-sheet__photo { animation: sheet-photo 520ms cubic-bezier(0.25, 1, 0.5, 1) both; }
   /* the rows come in one after the other, 40 ms apart, after the light has opened most of the sheet (review round 1:
@@ -1091,10 +1094,9 @@ html.no-js .main-nav[data-portico] .main-nav__link:is([aria-current], :hover, :f
    in one 80 ms opacity; the architrave simply is where it is (the sheet's opacity is the overlay system's).
    ============================================================================================== */
 @media (prefers-reduced-motion: reduce) {
+  /* ILE-7.9: the stage unfolds by a clip, never a transform — the clip has no transition here, so it is at once */
   .portico,
-  .main-nav__door[aria-expanded="true"] + .portico { transform: none; transition: opacity var(--motion-reduced) linear, display var(--motion-reduced) allow-discrete; }
-  .main-nav__door[aria-expanded="false"] + .portico { transform: none; }
-  @starting-style { .main-nav__door[aria-expanded="true"] + .portico { transform: none; } }
+  .main-nav__door[aria-expanded="true"] + .portico { transition: opacity var(--motion-reduced) linear, display var(--motion-reduced) allow-discrete; }
   .main-nav.is-first .portico__entry { transition: none; }
   .portico__photo { transition: opacity var(--motion-reduced) linear; }
   .main-nav__architrave, .lang-seg__list--names .lang-seg__link::after { transition: none; }

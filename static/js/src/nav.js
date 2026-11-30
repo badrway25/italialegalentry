@@ -23,9 +23,10 @@
  *                      document order, focus leaving the navigation closes the panel (WCAG 1.4.13);
  *                    - «l'architrave», the one indicator: translateX + scaleX, the nearest item under the
  *                      pointer, no travel on its first placement, from the keyboard or under reduced motion;
- *                    - the layout the panels need and CSS cannot know: the entries' column starts at the first
- *                      door (--portico-lead, N2); since review round 1 (v515-a-improve1) each door has its own
- *                      height and a door change morphs the card from the old one's (--portico-from);
+ *                    - the layout the panels need and CSS cannot know: since review round 1 (v515-a-improve1) each
+ *                      door has its own height and a door change morphs the card from the old one's (--portico-from);
+ *                      ILE-7.9: every panel is one stage of the container's width, so the plain panel's lede column
+ *                      no longer follows the first door (--portico-lead left with it);
  *                    - the photographs (a frame of the menu's own, lane C's `menu_only`): nothing before `load`; at
  *                      idle after it, from 80rem, without Save-Data, fetched once (N8); a panel opened before that
  *                      fetches its own.
@@ -38,6 +39,11 @@
  *                    the pointer from item to item (`glide`, transform and width, the snappy spring; never from the
  *                    keyboard, never on a touch screen); a panel that replaces another takes its content from the side the
  *                    pointer travelled (`data-from` start | end on the nav, 21st «Directional Menu» 36476's idea).
+ *   ILE-7.9 (the owner's directive of 30 Nov 2026, §2, §10: «transizioni coordinate … passaggio animato fra i diversi
+ *                    menu»): what moves with Motion lives in nav/scena.js, fetched the first time a fine pointer enters
+ *                    the bar (never under reduced motion, never from the keyboard): here only the class of every
+ *                    opening's rows (`is-first`, each opening by the pointer or a click now, not the first alone) and
+ *                    one event on a door change, `portico:switch`, that the scene hears.
  *   initSheet        the sheet below 64rem (80rem before V5.15) (W2-C2, plan §1.12 item 8): the overlay system's modal drawer — «Menu»
  *                    opens it, overlay.js holds the trap, the scrim, Esc, «Fermer», a link and the focus back on
  *                    «Menu» (CONTRACT §2–§4); its doors unfold in place with no script (an exclusive <details name>,
@@ -95,7 +101,7 @@ function initPortico(header) {
   const scrim = header.querySelector("[data-portico-scrim]");
   const panelOf = (door) => document.getElementById(door.getAttribute("aria-controls"));
   const doorOf = (panel) => doors.find((door) => panelOf(door) === panel) || null;
-  const photoDoors = doors.filter((door) => panelOf(door)?.classList.contains("portico--door"));
+  const photoDoors = doors.filter((door) => panelOf(door)?.querySelector("[data-portico-photo]"));
   const openDoor = () => doors.find((door) => door.getAttribute("aria-expanded") === "true") || null;
   const current = () => tops.find((top) => top.hasAttribute("aria-current")) || null;
   const visibleTops = () => tops.filter(shown);
@@ -103,7 +109,6 @@ function initPortico(header) {
   let mode = null; /* how the open panel was opened: pointer · click · key */
   let timer = 0;
   let classTimer = 0;
-  let firstPointerOpen = true;
   let hovered = null; /* the door whose item is under the pointer */
   let samples = []; /* the pointer's last positions, for the safe triangle */
   let warmed = false;
@@ -141,28 +146,11 @@ function initPortico(header) {
     plate.classList.add("is-on");
   }
 
-  /* ---- the geometry CSS cannot know: where the first door's words start (the plain panel's lede column) ----
-     One rect, re-read on every change, the scrolled letterhead included (the lock-up may move the bar). Review round 1
-     (v515-a-improve1): the doors no longer share one height — each panel has its own, and a door change morphs the
-     card from the old door's height (`--portico-from`, written in `open()`, chrome.css §5) — so nothing opens the
-     panels out of sight any more. */
-  function lead() {
-    const box = inner.getBoundingClientRect();
-    const style = getComputedStyle(inner);
-    const first = doors.find(shown);
-    if (first) {
-      const r = first.getBoundingClientRect();
-      const pad = parseFloat(getComputedStyle(first).paddingInlineStart) || 0;
-      const value = rtl()
-        ? box.right - (parseFloat(style.paddingInlineEnd) || 0) - (r.right - pad)
-        : r.left + pad - (box.left + (parseFloat(style.paddingInlineStart) || 0));
-      if (value > 120) nav.style.setProperty("--portico-lead", `${Math.round(value)}px`);
-    }
-  }
+  /* ---- the geometry CSS cannot know: the architrave's place, re-read on every change (the scrolled letterhead
+     included: the lock-up may move the bar). Each panel has its own height, and a door change morphs the stage from
+     the old door's (`--portico-from`, written in `open()`, _portico.css). */
   function layout() {
-    if (!BAR.matches) return;
-    lead();
-    rest(true);
+    if (BAR.matches) rest(true);
   }
 
   /* ---- the scrim: from the letterhead's real foot, so the institutional bar is never dimmed ---- */
@@ -206,22 +194,26 @@ function initPortico(header) {
       return;
     }
     const instant = how === "key" || reducedMotion();
+    let switched = null;
     nav.classList.toggle("is-instant", instant);
     nav.classList.remove("is-switching", "is-first");
     if (was) {
       const forward = doors.indexOf(door) > doors.indexOf(was);
       nav.dataset.from = forward ? "end" : "start";
-      // the card morphs from the old door's height to the new one's (chrome.css §5 / _portico.css); the old door's
-      // plate is a drawing, not a photograph: nothing to cross-fade, it leaves with its panel
-      panelOf(door).style.setProperty("--portico-from", `${Math.round(panelOf(was).getBoundingClientRect().height)}px`);
+      // the stage morphs from the old door's height to the new one's (_portico.css); the old content leaves through
+      // the scene's copy of it (nav/scena.js), the new one comes from the side of the door moved to
+      const from = Math.round(panelOf(was).getBoundingClientRect().height);
+      panelOf(door).style.setProperty("--portico-from", `${from}px`);
       was.setAttribute("aria-expanded", "false");
-      if (!instant) flag("is-switching", 260);
-    } else if (how === "pointer" && firstPointerOpen && !instant) {
+      if (!instant) flag("is-switching", 440); // the spring-soft token's 430 ms: the morph is never cut short
+      switched = !instant && { panel: panelOf(door), was: panelOf(was), from, forward };
+    } else if (!instant) {
       flag("is-first", 420);
     }
-    if (how === "pointer") firstPointerOpen = false;
     warm(panelOf(door));
     door.setAttribute("aria-expanded", "true");
+    // the scene lays the old content over the stage in this same frame, before anything is painted
+    if (switched) nav.dispatchEvent(new CustomEvent("portico:switch", { detail: switched }));
     mode = how === "pointer" && mode && mode !== "pointer" ? mode : how;
     header.classList.add("has-portico");
     showScrim(mode !== "pointer");
@@ -270,6 +262,13 @@ function initPortico(header) {
   }
 
   /* ---- the pointer: intent, never a bare hover; a click pins what the hover opened ---- */
+  /* ---- the scene (nav/scena.js): Motion for the plates and the leaving content, fetched once, on a fine pointer ---- */
+  let scene = null;
+  nav.addEventListener("pointerenter", (event) => {
+    if (scene || event.pointerType !== "mouse" || !FINE.matches || reducedMotion()) return;
+    scene = import("./nav/scena.js").then((module) => module.scena(nav), () => null);
+  });
+
   doors.forEach((door) => {
     const item = door.closest("li");
     item.addEventListener("pointerenter", (event) => {

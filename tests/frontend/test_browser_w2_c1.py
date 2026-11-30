@@ -305,7 +305,9 @@ def test_the_photographs_follow_the_loading_policy(browser, live_server, seeded,
     # Now: what this docstring announced, «restore (1440, 900, 4)»: the home no longer draws them, the frames are the
     # menu's own (cms_nav._photo) and the policy returns — the four at idle from 80 rem, at 640 px, none before `load`,
     # none on a phone or between 64 and 80 rem
-    for width, height, expected_after_idle in ((1440, 900, 4), (1024, 768, 0), (390, 844, 0)):
+    # RESTATED for ILE-7.9 (the owner's directive of 30 Nov 2026, §2 and §10: the three mega menus become one system with a feature card each): «Chi siamo» has its own frame too. Was: (1440, 900, 4).
+    # Now: (1440, 900, 5) — the four doors' and the plain panel's, under the same policy
+    for width, height, expected_after_idle in ((1440, 900, 5), (1024, 768, 0), (390, 844, 0)):
         context, page = _open(browser, width, height)
         try:
             requests: list[str] = []

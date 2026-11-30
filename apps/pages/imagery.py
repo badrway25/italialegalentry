@@ -135,9 +135,9 @@ SLOTS: tuple[Slot, ...] = (
     Slot(
         "home.ecosystem",
         "ecosysteme",
-        "table-travail-institutions",
+        "atrium-contemporain-vu-haut",
         "3x2",
-        _("Autour d’une table de travail, des mains, des documents annotés et des micros de séance"),
+        _("Vu d’en haut, des passants traversent l’atrium d’un bâtiment contemporain, entre ombre et lumière"),
         sizes="(min-width: 64rem) 36rem, 100vw",
         # V5.22 §3.1 S7, the A «campata, il colophon»: 4:3 under the arch on 7/12 bleeding to the viewport's edge
         # (57vw from 80 rem), 6/12 from 64 rem (the A anatomy), the 3:2 full width below
@@ -182,18 +182,21 @@ SLOTS: tuple[Slot, ...] = (
     Slot(
         "home.cooperation",
         "accueil",
-        "mains-carnets-ordinateur",
+        "mains-argile-vase-a-deux",
         "4x3",
-        _("Plusieurs personnes travaillent autour d’une table, un carnet et un ordinateur devant elles."),
+        _(
+            "Vues d’en haut, les mains de deux personnes façonnent ensemble un même vase d’argile, "
+            "sur une table en bois"
+        ),
         narrow="3x2",
         sizes="(min-width: 64rem) 34rem, 100vw",
     ),
     Slot(
         "home.business",
         "accueil",
-        "atelier-textile-allee",
+        "mains-gantees-ligne-conditionnement",
         "3x2",
-        _("Une personne marche dans l’allée d’un atelier textile moderne."),
+        _("Des opérateurs en blouse claire, gantés, travaillent côte à côte à une ligne de conditionnement"),
         sizes="(min-width: 64rem) 36rem, 100vw",
     ),
     Slot(
@@ -207,9 +210,9 @@ SLOTS: tuple[Slot, ...] = (
     Slot(
         "home.assistance",
         "accueil",
-        "telephone-ecran-vierge-mains",
+        "relecture-document-stylos",
         "3x2",
-        _("Deux mains tiennent un téléphone à l’écran vide."),
+        _("Deux personnes relisent un document, stylo en main, à côté d’un ordinateur"),
         narrow="4x5",
         sizes="(min-width: 64rem) 28rem, 100vw",
     ),
@@ -389,9 +392,9 @@ SLOTS: tuple[Slot, ...] = (
     Slot(
         "companies.territory",
         "entreprises",
-        "serres-plaine-crepuscule",
+        "plaine-cultivee-montagnes-vue-aerienne",
         "21x9",
-        _("Des serres en tunnel à travers une plaine cultivée, au crépuscule"),
+        _("Vue aérienne d’une plaine cultivée et de ses zones d’activité, au pied des montagnes"),
         role="band",
         sizes="100vw",
     ),
@@ -423,12 +426,9 @@ SLOTS: tuple[Slot, ...] = (
     Slot(
         "project.volumes",
         "projet",
-        "codici-rilegati",
+        "table-ronde-carnet-livre",
         "21x9",
-        _(
-            "Des volumes reliés en cuir, alignés sur un rayonnage : nervures et dorures des dos dans une lumière "
-            "rasante"
-        ),
+        _("Sur une table ronde, près d’une fenêtre voilée, un carnet ouvert, un livre et un ordinateur"),
         role="band",
         mid="16x9",
         narrow="4x5",

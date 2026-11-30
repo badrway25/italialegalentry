@@ -15536,10 +15536,6 @@ msgid "Diminuer"
 msgstr "إنقاص"
 
 #: .\apps\pages\imagery.py
-msgid "Autour d’une table de travail, des mains, des documents annotés et des micros de séance"
-msgstr "حول طاولة عمل: أيادٍ ووثائق عليها ملاحظات وميكروفونات اجتماع"
-
-#: .\apps\pages\imagery.py
 msgid "Dans un atelier de formation, une main tend la torche de soudage à une autre, au-dessus de l’étau"
 msgstr "في ورشة تكوين، يدٌ تناول شعلة اللحام ليدٍ أخرى فوق الملزمة"
 
@@ -15550,10 +15546,6 @@ msgstr "في ورشة، أيادٍ تقيس قطعةً بالقدمة ذات ا�
 #: .\apps\pages\imagery.py
 msgid "Des champs en fleurs au pied d’une chaîne de montagnes enneigées"
 msgstr "حقول مزهرة عند سفح سلسلة جبال مكسوّة بالثلج"
-
-#: .\apps\pages\imagery.py
-msgid "Des serres en tunnel à travers une plaine cultivée, au crépuscule"
-msgstr "دفيئات نفقية تمتد عبر سهل مزروع عند الغسق"
 
 #: .\apps\pages\imagery.py
 msgid "Les pupitres et les micros d’une salle d’assemblée, sièges vides"
@@ -15852,10 +15844,6 @@ msgstr "يدان توصّلان أسلاك الملامِسات في لوحة ك
 #: .\apps\pages\imagery.py
 msgid "Des rangées de vignes dans la brume, au pied d’une ligne de collines"
 msgstr "صفوف من الكروم في الضباب عند سفح سلسلة من التلال"
-
-#: .\apps\pages\imagery.py
-msgid "Des volumes reliés en cuir, alignés sur un rayonnage : nervures et dorures des dos dans une lumière rasante"
-msgstr "مجلّدات مكسوّة بالجلد مصفوفة على رف: أضلاع كعوبها وزخارفها المذهّبة تحت ضوء جانبي مائل"
 
 #: .\apps\pages\imagery.py
 msgid "Deux personnes en conversation : l’une accompagne sa parole d’un geste de la main, l’autre tient une pochette contre elle"
@@ -16891,20 +16879,8 @@ msgid "Une personne assise en ville consulte son téléphone, au soleil."
 msgstr "شخص جالس في المدينة يتصفّح هاتفه تحت أشعة الشمس."
 
 #: apps/pages/imagery.py
-msgid "Plusieurs personnes travaillent autour d’une table, un carnet et un ordinateur devant elles."
-msgstr "عدة أشخاص يعملون حول طاولة وأمامهم دفتر وحاسوب."
-
-#: apps/pages/imagery.py
-msgid "Une personne marche dans l’allée d’un atelier textile moderne."
-msgstr "شخص يسير في ممرّ مصنع نسيج حديث."
-
-#: apps/pages/imagery.py
 msgid "Une personne étudie à une table dans une bibliothèque lumineuse."
 msgstr "شخص يدرس على طاولة في مكتبة مضيئة."
-
-#: apps/pages/imagery.py
-msgid "Deux mains tiennent un téléphone à l’écran vide."
-msgstr "يدان تمسكان هاتفاً شاشته فارغة."
 
 #: apps/cms/templatetags/cms_nav.py
 msgid "À propos"
@@ -17417,3 +17393,51 @@ msgstr "متابعة خطواتكم"
 #: templates/orientation/result.html
 msgid "Vos cases cochées restent dans cet onglet, sur cet appareil : elles ne sont envoyées nulle part."
 msgstr "تبقى الخانات التي تحدّدونها في هذا التبويب وعلى هذا الجهاز، ولا تُرسَل إلى أي جهة."
+
+#: apps/pages/imagery.py
+msgid "Des opérateurs en blouse claire, gantés, travaillent côte à côte à une ligne de conditionnement"
+msgstr "عاملون يرتدون معاطف فاتحة وقفازات يعملون جنبًا إلى جنب عند خط تعبئة وتغليف"
+
+#: apps/pages/imagery.py
+msgid "Vu d’en haut, des passants traversent l’atrium d’un bâtiment contemporain, entre ombre et lumière"
+msgstr "من الأعلى، يعبر مارّة بهو مبنى معاصر بين الظل والضوء"
+
+#: apps/pages/imagery.py
+msgid "Deux personnes relisent un document, stylo en main, à côté d’un ordinateur"
+msgstr "شخصان يراجعان وثيقة والقلم في اليد، بجانب حاسوب"
+
+#: apps/pages/imagery.py
+msgid "Sur une table ronde, près d’une fenêtre voilée, un carnet ouvert, un livre et un ordinateur"
+msgstr "على طاولة مستديرة قرب نافذة تغطيها ستارة شفافة، دفتر مفتوح وكتاب وحاسوب"
+
+#: apps/pages/imagery.py
+msgid "Vue aérienne d’une plaine cultivée et de ses zones d’activité, au pied des montagnes"
+msgstr "منظر جوي لسهل مزروع ومناطق النشاط فيه، عند سفح الجبال"
+
+#: apps/pages/imagery.py
+msgid "Vues d’en haut, les mains de deux personnes façonnent ensemble un même vase d’argile, sur une table en bois"
+msgstr "من الأعلى، أيدي شخصين تشكّل معًا إناءً واحدًا من الطين على طاولة خشبية"
+
+#: apps/cms/templatetags/cms_nav.py
+msgid "Outils"
+msgstr "الأدوات"
+
+#: apps/cms/templatetags/cms_nav.py
+msgid "Agir"
+msgstr "الخطوات العملية"
+
+#: apps/cms/templatetags/cms_nav.py
+msgid "Salarié, saisonnier, indépendant, carte bleue UE"
+msgstr "عامل أجير، عامل موسمي، عامل مستقل، البطاقة الزرقاء الأوروبية"
+
+#: apps/cms/templatetags/cms_nav.py
+msgid "Études, famille, visites, diplômes"
+msgstr "الدراسة، الأسرة، الزيارات، الشهادات"
+
+#: apps/cms/templatetags/cms_nav.py
+msgid "Titres de séjour, citoyenneté, vie en Italie"
+msgstr "تصاريح الإقامة، الجنسية، الحياة في إيطاليا"
+
+#: templates/partials/main_nav.html
+msgid "Découvrir le projet"
+msgstr "اكتشفوا المشروع"

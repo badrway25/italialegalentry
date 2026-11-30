@@ -4,131 +4,6 @@
  "policy": "Self-hosted only. Pexels License: free use and modification, no endorsement implied; the author is recorded anyway. Nobody identifiable (O55); no arcade, step, vault, door or gridded window as the subject (O54); stock is never documentary.",
  "photos": [
   {
-   "slug": "atelier-textile-allee",
-   "pexels_id": 8246488,
-   "photographer": "RAJESH KUMAR VERMA",
-   "photographer_url": "https://www.pexels.com/@rajeshverma",
-   "page": "https://www.pexels.com/photo/a-man-in-blue-long-sleeves-working-in-the-factory-8246488/",
-   "license": "Pexels License (https://www.pexels.com/license/)",
-   "pexels_alt": "A worker walks through a wide hallway in an industrial textile plant, India.",
-   "original_px": [
-    6240,
-    4160
-   ],
-   "original_sha256": "72c1e6824359dfc1cb6efa6c2668db2c9278492d956dd90f43f0a3b19ac17152",
-   "role": "body",
-   "crops": [
-    {
-     "ratio": "3x2",
-     "crop_fraction": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
-     ],
-     "crop_px": [
-      0,
-      0,
-      6240,
-      4160
-     ],
-     "master_px": [
-      6240,
-      4160
-     ]
-    }
-   ],
-   "redactions": [
-    {
-     "box_fraction": [
-      0.505,
-      0.295,
-      0.548,
-      0.35
-     ],
-     "radius_px": 14,
-     "reason": "the two red LED counters' digits"
-    },
-    {
-     "box_fraction": [
-      0.598,
-      0.295,
-      0.64,
-      0.35
-     ],
-     "radius_px": 14,
-     "reason": "the two red LED counters' digits"
-    }
-   ],
-   "treatment": "the one V5 grade (contrast +8 %, saturation -15 %, S-curve a = 0.08, blacks toward notte-900, highlights +4 % warm); Lanczos; unsharp 0.5; AVIF (speed 4, 4:2:0) + WebP (method 6); metadata and ICC stripped",
-   "note": "a worker seen from behind in a long, clean, modern textile hall, rows of spindles either side; nobody is identifiable (back view, cap); the two red LED counters' digits in the distance are blurred in the file; generic modern industry",
-   "files": [
-    {
-     "file": "atelier-textile-allee-3x2-480.avif",
-     "ratio": "3x2",
-     "width": 480,
-     "height": 320,
-     "format": "avif",
-     "quality": 52,
-     "bytes": 15247,
-     "budget": 46080,
-     "sha256": "4cb13261aeac07c843145584254ae0e1078b9be2ae06a6a55fff2708c74b9672"
-    },
-    {
-     "file": "atelier-textile-allee-3x2-480.webp",
-     "ratio": "3x2",
-     "width": 480,
-     "height": 320,
-     "format": "webp",
-     "quality": 74,
-     "bytes": 26070,
-     "budget": 46080,
-     "sha256": "a8584820613a0aa9807b25c18fc12207a03f2531deaad44f43fa0ec59aee57c6"
-    },
-    {
-     "file": "atelier-textile-allee-3x2-800.avif",
-     "ratio": "3x2",
-     "width": 800,
-     "height": 533,
-     "format": "avif",
-     "quality": 52,
-     "bytes": 33260,
-     "budget": 46080,
-     "sha256": "e856ace76458eb5037d1a2b2b3b927707d423cb790535affd233be1c83eda354"
-    },
-    {
-     "file": "atelier-textile-allee-3x2-800.webp",
-     "ratio": "3x2",
-     "width": 800,
-     "height": 533,
-     "format": "webp",
-     "quality": 56,
-     "bytes": 45144,
-     "budget": 46080,
-     "sha256": "4f821dab9f9890404e4273f85a2f6e2d1f94cb8301b213fd3f9da3f2acfce88f"
-    },
-    {
-     "file": "atelier-textile-allee-3x2-1200.avif",
-     "ratio": "3x2",
-     "width": 1200,
-     "height": 800,
-     "format": "avif",
-     "quality": 43,
-     "bytes": 40670,
-     "budget": 46080,
-     "sha256": "d5145ca2b16c9c287e506cc418cf1f90d329b51e2647c73c3d879b28a8a58d91"
-    }
-   ],
-   "ceilings": {
-    "3x2": 46080
-   },
-   "webp_floor": 40,
-   "webp_not_built": [
-    "atelier-textile-allee-3x2-1200.webp"
-   ],
-   "label": "ile70-photos"
-  },
-  {
    "slug": "dossier-feuillete-a-deux",
    "pexels_id": 8453943,
    "photographer": "cottonbro studio",
@@ -383,37 +258,37 @@
    "label": "ile70-photos"
   },
   {
-   "slug": "mains-carnets-ordinateur",
-   "pexels_id": 6140702,
-   "photographer": "William Fortunato",
-   "photographer_url": "https://www.pexels.com/@william-fortunato",
-   "page": "https://www.pexels.com/photo/crop-multiethnic-friends-working-on-startup-using-laptops-in-office-6140702/",
+   "slug": "mains-argile-vase-a-deux",
+   "pexels_id": 6694756,
+   "photographer": "cottonbro studio",
+   "photographer_url": "https://www.pexels.com/@cottonbro",
+   "page": "https://www.pexels.com/photo/hands-on-a-clay-sculpture-6694756/",
    "license": "Pexels License (https://www.pexels.com/license/)",
-   "pexels_alt": "Crop faceless young diverse male and female colleagues using laptops and taking notes in planner while working together on new project",
+   "pexels_alt": "Close-up of diverse hands shaping clay pottery on a wooden table, symbolizing teamwork.",
    "original_px": [
-    6000,
-    4000
+    5562,
+    3708
    ],
-   "original_sha256": "8fa85a86cc1df5181189f2922bdc0b6dadbe93b5d143dff46455a2ef316b56e6",
+   "original_sha256": "0df47ebf6a9ffabb3330c43853fa10a9a638b7bcdf1917b009e97a95a887af38",
    "role": "body",
    "crops": [
     {
      "ratio": "4x3",
      "crop_fraction": [
+      0.04,
       0.0,
-      0.0,
-      1.0,
+      0.93,
       1.0
      ],
      "crop_px": [
-      333,
+      226,
       0,
-      5667,
-      4000
+      5170,
+      3708
      ],
      "master_px": [
-      5334,
-      4000
+      4944,
+      3708
      ]
     },
     {
@@ -427,171 +302,150 @@
      "crop_px": [
       0,
       0,
-      6000,
-      4000
+      5562,
+      3708
      ],
      "master_px": [
-      6000,
-      4000
+      5562,
+      3708
      ]
     }
    ],
-   "redactions": [
-    {
-     "box_fraction": [
-      0.5,
-      0.48,
-      0.76,
-      0.64
-     ],
-     "radius_px": 20,
-     "reason": "the printed sheet's small type, unreadable by design"
-    },
-    {
-     "box_fraction": [
-      0.33,
-      0.5,
-      0.45,
-      0.58
-     ],
-     "radius_px": 16,
-     "reason": "the notebook's handwriting"
-    }
-   ],
+   "redactions": [],
    "treatment": "the one V5 grade (contrast +8 %, saturation -15 %, S-curve a = 0.08, blacks toward notte-900, highlights +4 % warm); Lanczos; unsharp 0.5; AVIF (speed 4, 4:2:0) + WebP (method 6); metadata and ICC stripped",
-   "note": "hands and forearms of several people around one table, a pen over an open notebook, a dark laptop; no head in frame, faceless by composition; the laptop carries no visible mark; the printed sheet's small type and the notebook's handwriting are blurred in the file",
+   "note": "seen from above, the hands and forearms of two people around one clay vessel on a wooden table, a cloth under it; no head in frame, faceless by composition; nothing printed, no mark, no object but the vessel and the cloth",
    "files": [
     {
-     "file": "mains-carnets-ordinateur-4x3-480.avif",
+     "file": "mains-argile-vase-a-deux-4x3-480.avif",
      "ratio": "4x3",
      "width": 480,
      "height": 360,
      "format": "avif",
      "quality": 52,
-     "bytes": 7988,
+     "bytes": 6075,
      "budget": 46080,
-     "sha256": "4006109a626523c08b5440e16f29280511b138a2565f03c04dd339282b0707e3"
+     "sha256": "35c2329b5a3ef026f2506eb04010d1786851c39fd073bf4506cc23722152db51"
     },
     {
-     "file": "mains-carnets-ordinateur-4x3-480.webp",
+     "file": "mains-argile-vase-a-deux-4x3-480.webp",
      "ratio": "4x3",
      "width": 480,
      "height": 360,
      "format": "webp",
      "quality": 74,
-     "bytes": 11528,
+     "bytes": 7180,
      "budget": 46080,
-     "sha256": "7a8f02a1e4d45db449d0ec55e22470064646ba24b1fd7536e152e37802a09e5f"
+     "sha256": "c650327a887c75ff1bd8fd2e70b6cccf2356126995b1fcbaf903ebaca68a86ff"
     },
     {
-     "file": "mains-carnets-ordinateur-4x3-800.avif",
+     "file": "mains-argile-vase-a-deux-4x3-800.avif",
      "ratio": "4x3",
      "width": 800,
      "height": 600,
      "format": "avif",
      "quality": 52,
-     "bytes": 14435,
+     "bytes": 11564,
      "budget": 46080,
-     "sha256": "b220fd6487a6e33913ef4c048d0d2b68a9cb7c259f4966087f29a6747662f921"
+     "sha256": "2444d569612a40e2c85b4d4f08bf54eafe6818e5855b27cd26b3e0b6a631f6bb"
     },
     {
-     "file": "mains-carnets-ordinateur-4x3-800.webp",
+     "file": "mains-argile-vase-a-deux-4x3-800.webp",
      "ratio": "4x3",
      "width": 800,
      "height": 600,
      "format": "webp",
      "quality": 74,
-     "bytes": 20906,
+     "bytes": 13838,
      "budget": 46080,
-     "sha256": "3634887f56e01442d61be860c60ad5f70b47796f38d82aaf657d24f5f0aa1b6a"
+     "sha256": "6cb3f2beee22d1f6348acfb850b3bd0b10bdda01373082329c9222f3e7c6fd35"
     },
     {
-     "file": "mains-carnets-ordinateur-4x3-1200.avif",
+     "file": "mains-argile-vase-a-deux-4x3-1200.avif",
      "ratio": "4x3",
      "width": 1200,
      "height": 900,
      "format": "avif",
      "quality": 52,
-     "bytes": 24237,
+     "bytes": 20050,
      "budget": 46080,
-     "sha256": "aa8aeaa9c02215a77fdc4aba5dcc81904c5528d555d21e26e76d9b66d6356565"
+     "sha256": "48b2c57580b93574809115442fc26fa0711b6ddca37f57aa2d095dab2aa3f6fc"
     },
     {
-     "file": "mains-carnets-ordinateur-4x3-1200.webp",
+     "file": "mains-argile-vase-a-deux-4x3-1200.webp",
      "ratio": "4x3",
      "width": 1200,
      "height": 900,
      "format": "webp",
      "quality": 74,
-     "bytes": 34644,
+     "bytes": 25014,
      "budget": 46080,
-     "sha256": "e3c263ee36dea1e57839336c1c9bff17d1476ad0e53ca8c438247198b8c4fe9f"
+     "sha256": "9801e8a7d6c82eb5cbfd31c2b02d153e47e35679cf4208894b203461aceb8b79"
     },
     {
-     "file": "mains-carnets-ordinateur-3x2-480.avif",
+     "file": "mains-argile-vase-a-deux-3x2-480.avif",
      "ratio": "3x2",
      "width": 480,
      "height": 320,
      "format": "avif",
      "quality": 52,
-     "bytes": 7206,
+     "bytes": 5537,
      "budget": 46080,
-     "sha256": "20870544f8642b15153387b5df6783d993053b9e594e67fcbf731b03e160b2ab"
+     "sha256": "5356f7661016aa5d83835b187795c23346356965811b067476ebfb9a3f0ddc69"
     },
     {
-     "file": "mains-carnets-ordinateur-3x2-480.webp",
+     "file": "mains-argile-vase-a-deux-3x2-480.webp",
      "ratio": "3x2",
      "width": 480,
      "height": 320,
      "format": "webp",
      "quality": 74,
-     "bytes": 10274,
+     "bytes": 6540,
      "budget": 46080,
-     "sha256": "ec628294f4267ff13a715fcdf6e70f465c86e4f365e042c97e96a8383cf702e6"
+     "sha256": "7c1c4657224f880891d86cda82a1c21a5226b1613baa2b98a7e322442d43d2a5"
     },
     {
-     "file": "mains-carnets-ordinateur-3x2-800.avif",
+     "file": "mains-argile-vase-a-deux-3x2-800.avif",
      "ratio": "3x2",
      "width": 800,
      "height": 533,
      "format": "avif",
      "quality": 52,
-     "bytes": 13264,
+     "bytes": 10672,
      "budget": 46080,
-     "sha256": "2506e359fa010c0cb754ba1249fd8417620166dbd679eabb4115f51a7cfc1c81"
+     "sha256": "83c9b748c944288527aac384fa4aac39d7943f6bf16a2f426d478f66fa1caf9b"
     },
     {
-     "file": "mains-carnets-ordinateur-3x2-800.webp",
+     "file": "mains-argile-vase-a-deux-3x2-800.webp",
      "ratio": "3x2",
      "width": 800,
      "height": 533,
      "format": "webp",
      "quality": 74,
-     "bytes": 18904,
+     "bytes": 12432,
      "budget": 46080,
-     "sha256": "07210bfe8b84f7ecef46e58eb6ac6508079b4ca75c3a071c4397b35bccd7c90d"
+     "sha256": "96897341770bf0603d0680477e16af84026d27f0ae53bd7b2ed72939e904c56a"
     },
     {
-     "file": "mains-carnets-ordinateur-3x2-1200.avif",
+     "file": "mains-argile-vase-a-deux-3x2-1200.avif",
      "ratio": "3x2",
      "width": 1200,
      "height": 800,
      "format": "avif",
      "quality": 52,
-     "bytes": 21465,
+     "bytes": 18079,
      "budget": 46080,
-     "sha256": "d5fccc29e56f554c76d4e993a167c73be4fd46c38b6d90e177964b5ac5599188"
+     "sha256": "662196ea3bb9d46c0338ef38cd925847c62f2e6a7c05dbc239f2cd154f5827ff"
     },
     {
-     "file": "mains-carnets-ordinateur-3x2-1200.webp",
+     "file": "mains-argile-vase-a-deux-3x2-1200.webp",
      "ratio": "3x2",
      "width": 1200,
      "height": 800,
      "format": "webp",
      "quality": 74,
-     "bytes": 31246,
+     "bytes": 21786,
      "budget": 46080,
-     "sha256": "e6633c6fe8e1c55e8e26891de451dd19c9e9d2ba308eb43387408f4d3557823b"
+     "sha256": "5cc312317f948c533859f5cc8bb4d1c0ba5b25d5fb4e512082fac29e69f04c3a"
     }
    ],
    "ceilings": {
@@ -600,7 +454,120 @@
    },
    "webp_floor": 40,
    "webp_not_built": [],
-   "label": "ile70-photos"
+   "label": "ile79-photos"
+  },
+  {
+   "slug": "mains-gantees-ligne-conditionnement",
+   "pexels_id": 37466061,
+   "photographer": "Elements Interactive",
+   "photographer_url": "https://www.pexels.com/@elementsinteractive",
+   "page": "https://www.pexels.com/photo/pharmaceutical-workers-in-a-production-line-37466061/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "pexels_alt": "Workers in a pharmaceutical facility packaging tablets in Islamabad.",
+   "original_px": [
+    5184,
+    2912
+   ],
+   "original_sha256": "2b1dc6f22b457d392289de729a4254b4b476930f58fbb909f01eff6cbbfe4252",
+   "role": "body",
+   "crops": [
+    {
+     "ratio": "3x2",
+     "crop_fraction": [
+      0.14,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "crop_px": [
+      771,
+      0,
+      5139,
+      2912
+     ],
+     "master_px": [
+      4368,
+      2912
+     ]
+    }
+   ],
+   "redactions": [],
+   "treatment": "the one V5 grade (contrast +8 %, saturation -15 %, S-curve a = 0.08, blacks toward notte-900, highlights +4 % warm); Lanczos; unsharp 0.5; AVIF (speed 4, 4:2:0) + WebP (method 6); metadata and ICC stripped",
+   "note": "gloved hands in light coats at a packaging line: the panel, three pairs of hands and sleeves; every person is cut at the torso (no head or face in the frame), nothing legible, no mark",
+   "files": [
+    {
+     "file": "mains-gantees-ligne-conditionnement-3x2-480.avif",
+     "ratio": "3x2",
+     "width": 480,
+     "height": 320,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 6724,
+     "budget": 46080,
+     "sha256": "2cd3318b559b253a8368cb3b0f60653bbbf3e7ca658e5819bf50f68906740ae2"
+    },
+    {
+     "file": "mains-gantees-ligne-conditionnement-3x2-480.webp",
+     "ratio": "3x2",
+     "width": 480,
+     "height": 320,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 10348,
+     "budget": 46080,
+     "sha256": "70bfd608616e6adab7075cbea18a02b73230fdadfee75137e0dd0d2dc0181899"
+    },
+    {
+     "file": "mains-gantees-ligne-conditionnement-3x2-800.avif",
+     "ratio": "3x2",
+     "width": 800,
+     "height": 533,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 12649,
+     "budget": 46080,
+     "sha256": "4926904a81ee370bd3ff297aeb5c5177c99c896564121abfcac3572976a1191e"
+    },
+    {
+     "file": "mains-gantees-ligne-conditionnement-3x2-800.webp",
+     "ratio": "3x2",
+     "width": 800,
+     "height": 533,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 19532,
+     "budget": 46080,
+     "sha256": "38a1ee44e5073fdce5a502b46080cfac9aa9cfae5e5a4d2d3df54ee3a39c59ea"
+    },
+    {
+     "file": "mains-gantees-ligne-conditionnement-3x2-1200.avif",
+     "ratio": "3x2",
+     "width": 1200,
+     "height": 800,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 20278,
+     "budget": 46080,
+     "sha256": "f4998cf1ba65f1e8b2e3add99fab7aacdeda75fb7224415383949953d6f18646"
+    },
+    {
+     "file": "mains-gantees-ligne-conditionnement-3x2-1200.webp",
+     "ratio": "3x2",
+     "width": 1200,
+     "height": 800,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 32008,
+     "budget": 46080,
+     "sha256": "6819fde27e7556a95a56b593f23c1e9674fa70ec708f5cad114c5af182d24b06"
+    }
+   ],
+   "ceilings": {
+    "3x2": 46080
+   },
+   "webp_floor": 40,
+   "webp_not_built": [],
+   "label": "ile79-photos"
   },
   {
    "slug": "pierre-appareillee",
@@ -795,172 +762,206 @@
    "label": "v522-m-build"
   },
   {
-   "slug": "telephone-ecran-vierge-mains",
-   "pexels_id": 8217420,
-   "photographer": "MART PRODUCTION",
-   "photographer_url": "https://www.pexels.com/@mart-production",
-   "page": "https://www.pexels.com/photo/a-person-holding-an-iphone-with-blank-screen-8217420/",
+   "slug": "relecture-document-stylos",
+   "pexels_id": 7876785,
+   "photographer": "kaboompics",
+   "photographer_url": "https://www.pexels.com/@karola-g",
+   "page": "https://www.pexels.com/photo/people-pointing-their-pens-on-a-printed-paper-7876785/",
    "license": "Pexels License (https://www.pexels.com/license/)",
-   "pexels_alt": "Person in hoodie interacting with a modern smartphone screen.",
+   "pexels_alt": "Office teamwork with two people reviewing documents and using a laptop",
    "original_px": [
-    6000,
-    4000
+    6720,
+    4480
    ],
-   "original_sha256": "7223aa0d8a5096c807f1180ff63ac4ce59ea1bb2b80f12b9e92b1269956ca0a6",
+   "original_sha256": "595a2a7da5250978b9ad69b1b836c610ee7159e19e0c12f27a86b911139d6616",
    "role": "body",
    "crops": [
     {
      "ratio": "3x2",
      "crop_fraction": [
-      0.0,
+      0.075,
       0.0,
       1.0,
-      1.0
+      0.925
      ],
      "crop_px": [
+      504,
       0,
-      0,
-      6000,
-      4000
+      6720,
+      4144
      ],
      "master_px": [
-      6000,
-      4000
+      6216,
+      4144
      ]
     },
     {
      "ratio": "4x5",
      "crop_fraction": [
-      0.2,
+      0.28,
       0.0,
-      0.733,
+      0.813,
       1.0
      ],
      "crop_px": [
-      1200,
+      1882,
       1,
-      4398,
-      3999
+      5463,
+      4477
      ],
      "master_px": [
-      3198,
-      3998
+      3581,
+      4476
      ]
     }
    ],
-   "redactions": [],
+   "redactions": [
+    {
+     "box_fraction": [
+      0.2,
+      0.12,
+      0.36,
+      0.2
+     ],
+     "radius_px": 17,
+     "reason": "the pen's printed maker line",
+     "mode": "median"
+    },
+    {
+     "box_fraction": [
+      0.38,
+      0.09,
+      0.52,
+      0.28
+     ],
+     "radius_px": 15,
+     "reason": "the notebook's handwriting",
+     "mode": "median"
+    },
+    {
+     "box_fraction": [
+      0.355,
+      0.455,
+      0.84,
+      0.95
+     ],
+     "radius_px": 19,
+     "reason": "the printed page's lines (a contract's clauses)",
+     "mode": "median"
+    }
+   ],
    "treatment": "the one V5 grade (contrast +8 %, saturation -15 %, S-curve a = 0.08, blacks toward notte-900, highlights +4 % warm); Lanczos; unsharp 0.5; AVIF (speed 4, 4:2:0) + WebP (method 6); metadata and ICC stripped",
-   "note": "two hands holding and tapping a phone in a plain white case, its screen blank white, no mark; a sage-green sleeve, a pale grey ground; no face",
+   "note": "two people's hands and forearms over one document, copper pens in hand, a laptop's keyboard at the edge; the crops stop at the collar, so no head, chin or face; the printed page's clauses, the pen's printed maker line and the notebook's handwriting are erased by a median filter in the file (no readable line); the wristwatch's dial is outside the 3:2 and the 4:5; the phone is dark and unmarked, the laptop shows no mark",
    "files": [
     {
-     "file": "telephone-ecran-vierge-mains-3x2-480.avif",
+     "file": "relecture-document-stylos-3x2-480.avif",
      "ratio": "3x2",
      "width": 480,
      "height": 320,
      "format": "avif",
      "quality": 52,
-     "bytes": 4233,
+     "bytes": 10741,
      "budget": 46080,
-     "sha256": "805a2e7dfe1a6db2220668f26ff87ae5414417e6b7839d8bd6809cc719489210"
+     "sha256": "950cb1474fd4cd52708f1f4184c12b547758a7dbef38adcee46806cc07a39555"
     },
     {
-     "file": "telephone-ecran-vierge-mains-3x2-480.webp",
+     "file": "relecture-document-stylos-3x2-480.webp",
      "ratio": "3x2",
      "width": 480,
      "height": 320,
      "format": "webp",
      "quality": 74,
-     "bytes": 5494,
+     "bytes": 15900,
      "budget": 46080,
-     "sha256": "dee160e2ad5187da6726b72d7c6080b20e2ee3df146a23e7a388943c5aeb897c"
+     "sha256": "47722f149506329d426b7d8867543a127709645dfe49fb3cf797c703ad660a39"
     },
     {
-     "file": "telephone-ecran-vierge-mains-3x2-800.avif",
+     "file": "relecture-document-stylos-3x2-800.avif",
      "ratio": "3x2",
      "width": 800,
      "height": 533,
      "format": "avif",
      "quality": 52,
-     "bytes": 8159,
+     "bytes": 21531,
      "budget": 46080,
-     "sha256": "a07e4508b4409bfdcad1c15124fa387d02a4ab2b392c5434d23af3b655327185"
+     "sha256": "7a714045600d272451aebf233d1aa656f970003b669c196baa27a75c59682b0f"
     },
     {
-     "file": "telephone-ecran-vierge-mains-3x2-800.webp",
+     "file": "relecture-document-stylos-3x2-800.webp",
      "ratio": "3x2",
      "width": 800,
      "height": 533,
      "format": "webp",
      "quality": 74,
-     "bytes": 10982,
+     "bytes": 30258,
      "budget": 46080,
-     "sha256": "3b4c608e93507a0d237d9e83e7ef62847b6051198354ca9cb06928c98b219025"
+     "sha256": "16bb7a2b3d49a54f4e977257c79b4f916c53fe645be563561e93d49ec4976335"
     },
     {
-     "file": "telephone-ecran-vierge-mains-3x2-1200.avif",
+     "file": "relecture-document-stylos-3x2-1200.avif",
      "ratio": "3x2",
      "width": 1200,
      "height": 800,
      "format": "avif",
      "quality": 52,
-     "bytes": 13693,
+     "bytes": 37226,
      "budget": 46080,
-     "sha256": "13d4dc0bfdb18fa90269b0942dd0accb9d23653202062a0caa304d21d0df9277"
+     "sha256": "1c2868caf0ca0869328c27cc30deb6d8d6a612ff072fcb15c341d4ef1b4d9e29"
     },
     {
-     "file": "telephone-ecran-vierge-mains-3x2-1200.webp",
+     "file": "relecture-document-stylos-3x2-1200.webp",
      "ratio": "3x2",
      "width": 1200,
      "height": 800,
      "format": "webp",
-     "quality": 74,
-     "bytes": 18582,
+     "quality": 62,
+     "bytes": 44754,
      "budget": 46080,
-     "sha256": "905520834a60d005168541cba70b5cc2cd6a874e3153697073d695f9ba3762f2"
+     "sha256": "c6ae38ca1b5f87d02ec528b7f66dcfe6bf0f75bc1d774d53eb7d847bb1fd6de5"
     },
     {
-     "file": "telephone-ecran-vierge-mains-4x5-480.avif",
+     "file": "relecture-document-stylos-4x5-480.avif",
      "ratio": "4x5",
      "width": 480,
      "height": 600,
      "format": "avif",
      "quality": 52,
-     "bytes": 7254,
+     "bytes": 13913,
      "budget": 46080,
-     "sha256": "fcafb2b8366d70733580e752ba33511199bcde21d4ab0d3a4e22a959d5f9afe1"
+     "sha256": "fc4282c452136f7c1f941c86a058860895bcf6a7c6be0521bf0ce9db08594e87"
     },
     {
-     "file": "telephone-ecran-vierge-mains-4x5-480.webp",
+     "file": "relecture-document-stylos-4x5-480.webp",
      "ratio": "4x5",
      "width": 480,
      "height": 600,
      "format": "webp",
      "quality": 74,
-     "bytes": 9684,
+     "bytes": 17924,
      "budget": 46080,
-     "sha256": "294fe2e63f0ed27701e2cc48367f841842241af5b0c44fd7298190a7aab4ad47"
+     "sha256": "e7c386b94b18b954dae2f16ab6966fb21b230f1094a6e48fd32137e8f2a59ec5"
     },
     {
-     "file": "telephone-ecran-vierge-mains-4x5-800.avif",
+     "file": "relecture-document-stylos-4x5-800.avif",
      "ratio": "4x5",
      "width": 800,
      "height": 1000,
      "format": "avif",
      "quality": 52,
-     "bytes": 14626,
+     "bytes": 26582,
      "budget": 46080,
-     "sha256": "2addd96991c2f4b68070ab73cfe1388b1f00555d97f5635db97f67e854c4f011"
+     "sha256": "8e37aaaccaa813e865672b4d9a7e761e3a7e9fbd2560047f9ff96817b494907d"
     },
     {
-     "file": "telephone-ecran-vierge-mains-4x5-800.webp",
+     "file": "relecture-document-stylos-4x5-800.webp",
      "ratio": "4x5",
      "width": 800,
      "height": 1000,
      "format": "webp",
      "quality": 74,
-     "bytes": 19036,
+     "bytes": 34100,
      "budget": 46080,
-     "sha256": "87a884aae6bab1b2f71423340b3519ad3b4d2a368e3a6ac60560e18ec7f1f112"
+     "sha256": "33cd5f61ca069cb9d0da439eb1fdb924014dd889f78b04b0b222229256050f79"
     }
    ],
    "ceilings": {
@@ -969,7 +970,7 @@
    },
    "webp_floor": 40,
    "webp_not_built": [],
-   "label": "ile70-photos"
+   "label": "ile79-photos"
   },
   {
    "slug": "telephone-en-main-ville",

@@ -11,11 +11,12 @@
  *  * «Copier la liste» writes plain text to the clipboard — only on a click, only where the browser offers it: the
  *    title, each group's heading, each step as «[x]» or «[ ]», the cautions as lines, then the disclaimer exactly as the
  *    page renders it (read from the page, never written here);
- *  * «Imprimer cette page» calls window.print() (the print style is wizard.css's).
+ *  * printing is the PAGE's action, not the list's: the result's one «Imprimer cette page» is the foot's button
+ *    (orienta.js); wizard.css's print style gives the printed page its checklist, boxes as ticked. ILE-7.9: this
+ *    script had a second, identical button beside «Copier la liste» — two buttons with one name on one page.
  * The contract (the section's data attributes): [data-checklist] data-session, data-progress («… {done} … {total}»),
  * data-copied, data-failed; [data-checklist-item] the boxes; [data-checklist-tools] hidden until here, with
- * [data-checklist-progress], [data-checklist-fill], [data-checklist-copy], [data-checklist-print],
- * [data-checklist-feedback]. Text is written with textContent; no markup is injected; no request is made.
+ * [data-checklist-progress], [data-checklist-fill], [data-checklist-copy], [data-checklist-feedback]. Text is written with textContent; no markup is injected; no request is made.
  */
 const KEY_PREFIX = "ile:orientation:checklist:";
 
@@ -37,7 +38,6 @@ const setup = (section) => {
   const progress = tools.querySelector("[data-checklist-progress]");
   const fill = tools.querySelector("[data-checklist-fill]");
   const copy = tools.querySelector("[data-checklist-copy]");
-  const print = tools.querySelector("[data-checklist-print]");
   const feedback = tools.querySelector("[data-checklist-feedback]");
   let announce = 0;
 
@@ -103,11 +103,6 @@ const setup = (section) => {
     });
   });
 
-  if (print) {
-    print.hidden = false;
-    print.addEventListener("click", () => window.print());
-  }
-
   const text = (node) => (node ? node.textContent.replace(/\s+/g, " ").trim() : "");
   const plain = () => {
     const lines = [text(document.querySelector(".wizard-result h1"))];
@@ -125,6 +120,7 @@ const setup = (section) => {
 
   if (copy && feedback && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
     copy.hidden = false;
+    copy.parentElement.hidden = false; // the row of actions exists only where there is one
     const say = (words) => {
       feedback.textContent = words;
       clearTimeout(announce);

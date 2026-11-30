@@ -21,6 +21,16 @@ two columns share each row; below 80rem the title alone); the brand in a line is
 entries are destination rows (glyph, title and whole line, the way forward); Projet's entries carry their glyphs and
 AGAMI its line; the door's own space's legal notice (`item.notice`) stands in the foot in every language — in the locked
 French, said with lang="fr", until the prescribed text is translated; the sheet's entries carry the same glyphs.
+ILE-7.9 (the owner's directive of 30 Nov 2026, §2: «una navigazione superiore molto più moderna, sofisticata e dinamica
+… senza duplicarne la logica»): ONE system for every panel, the same tree and the same script. A panel is a stage of
+three zones from 80rem — the lede (the section's name, ONE sentence, the way to its space), its LINK GROUPS
+(`item.groups`, cms_nav._groups: a small heading over rows of a glyph tile, a title and one line; the anchors of the
+first group are derived from data the site holds, the second group is the section's CMS children) and the feature card
+(the panel's frame of the menu's own, its night under the words, a kicker, a title, an arrow) — «Chi siamo» included,
+which gains its frame and stops being a narrow list. Each group has ONE plate (`portico__plate`) that glides to the row
+under the hand (static/js/src/nav/scena.js, through the lazy Motion door). The sheet unfolds the same groups as compact
+rows, then the feature as a 16:7 strip with its call. The door's own space is not a row: the lede's «Voir l'espace» or
+the feature card leads there, and its legal notice describes that way.
 
 Main navigation: cms.MenuItem rows for location "main" (fallback: the D-U3 structure in
 cms/templatetags/cms_nav.py, decorated there by `_portico()` with live content only). Two drawings of
@@ -51,7 +61,7 @@ one tree, never on screen together:
   doors are in the bar, so the sheet carries Forum · Projet · the languages · the search. Without the script «Menu»
   is a link to the sheet, which shows in place (:target), and «Fermer» a link back.
 {% endcomment %}
-{% if nav_variant == "sheet" %}{% flag "reserved_area_public_link" as reserved_link %}
+{% if nav_variant == "sheet" %}{% flag "reserved_area_public_link" as reserved_link %}{% safe_url 'orientation:start' as orientation_url %}
 <dialog class="overlay overlay--drawer nav-sheet" id="nav-sheet" data-overlay="drawer" aria-label="{% translate 'Menu' %}">
   <div class="container nav-sheet__head">
     <a class="brand brand--lockup" href="{% url 'pages:home' %}" aria-label="{{ site.project_name }} — {% translate 'accueil' %}">{% if site.settings and site.settings.use_logo_image and site.settings.logo %}<img class="brand__logo" src="{{ site.settings.logo.url }}" alt="{{ site.project_name }}" width="160" height="40">{% else %}{% brand_lockup %}{% endif %}</a>
@@ -66,15 +76,15 @@ one tree, never on screen together:
         <details class="nav-sheet__door" name="nav-sheet-doors"{% if item.is_current %} open{% endif %}>
           <summary class="nav-sheet__row"{% if item.is_current %} aria-current="true"{% endif %}>{% if item.icon %}<span class="portico__disc">{% svg_icon item.icon "icon" %}</span>{% else %}<span class="nav-sheet__slot">{% svg_icon "ile-arch" "icon" %}</span>{% endif %}<span>{{ item.label }}</span>{% svg_icon "chevron" "icon nav-sheet__chevron" %}</summary>
           <div class="nav-sheet__panel">
-            {% if item.photo.menu_only %}<img class="nav-sheet__photo" src="{{ item.photo.src }}" srcset="{{ item.photo.srcset }}" sizes="(min-width: 48rem) 22rem, 90vw" width="{{ item.photo.width }}" height="{{ item.photo.height }}" alt="" loading="lazy" decoding="async">{% endif %}
             {% if item.gloss %}<p class="nav-sheet__gloss"{% if item.gloss_lang %} lang="{{ item.gloss_lang }}" dir="ltr"{% endif %}>{{ item.gloss }}</p>{% endif %}
-            <ul class="portico__entries" role="list">
-              {% for child in item.children %}
-              <li class="portico__entry"><a class="portico__link" href="{{ child.url }}"{% if child.is_current %} aria-current="page"{% endif %}{% if child.new_tab %} target="_blank" rel="noopener"{% endif %}{% if item.notice and child.url_name == item.url_name %} aria-describedby="{{ item.id }}-sheet-notice"{% elif child.description %} aria-describedby="{{ child.id }}-sheet-line"{% endif %}><span class="portico__glyph" aria-hidden="true">{% include "partials/_portico_glyph.html" %}</span><span class="portico__title">{{ child.label }}</span>{% if child.description %}<span class="portico__line" id="{{ child.id }}-sheet-line" aria-hidden="true">{{ child.description|brand_bdi }}</span>{% endif %}</a></li>
-              {% endfor %}
+            {% for group in item.groups %}{% if group.heading %}<p class="portico__group-title t-label" id="{{ group.id }}-sheet">{{ group.heading }}</p>{% endif %}
+            <ul class="portico__entries" role="list"{% if group.heading %} aria-labelledby="{{ group.id }}-sheet"{% endif %}>
+              {% for child in group.entries %}{% include "partials/_portico_row.html" with sfx="-sheet" %}{% endfor %}
             </ul>
+            {% endfor %}
             {% if item.notice %}<p class="portico__foot nav-sheet__notice" id="{{ item.id }}-sheet-notice">{% svg_icon "info" "icon icon--sm" %}<span{% if item.notice_lang %} lang="{{ item.notice_lang }}" dir="ltr"{% endif %}>{{ item.notice|brand_bdi }}</span></p>{% endif %}
-            {% if item.url %}<a class="portico__space" href="{{ item.url }}"{% if item.new_tab %} target="_blank" rel="noopener"{% endif %}>{% translate "Voir l’espace" %}</a>{% endif %}
+            {% if item.url %}{% if not item.photo.menu_only or orientation_url and item.audience == "person" %}<a class="portico__space" href="{{ item.url }}"{% if item.new_tab %} target="_blank" rel="noopener"{% endif %}{% if item.notice and item.audience == "person" %} aria-describedby="{{ item.id }}-sheet-notice"{% endif %}>{% translate "Voir l’espace" %}</a>{% endif %}{% endif %}
+            {% if item.photo.menu_only %}{% with feature_title="" %}{% if item.audience == "person" and orientation_url %}<a class="nav-sheet__feature" href="{{ orientation_url }}"{% if item.feature_entry.is_current %} aria-current="page"{% endif %}>{% translate "Commencer l’orientation" as feature_title %}{% elif item.url %}<a class="nav-sheet__feature" href="{{ item.url }}"{% if item.new_tab %} target="_blank" rel="noopener"{% endif %}>{% if item.audience %}{% translate "Voir l’espace" as feature_title %}{% else %}{% translate "Découvrir le projet" as feature_title %}{% endif %}{% endif %}{% if feature_title %}<img class="nav-sheet__photo{% if item.photo.strip_focus %} nav-sheet__photo--{{ item.photo.strip_focus }}{% endif %}" src="{{ item.photo.src }}" srcset="{{ item.photo.srcset }}" sizes="(min-width: 48rem) 22rem, 90vw" width="{{ item.photo.width }}" height="{{ item.photo.height }}" alt="" loading="lazy" decoding="async"><span class="nav-sheet__cta">{{ feature_title }}{% svg_icon "arrow" "icon icon--flip-rtl" %}</span></a>{% endif %}{% endwith %}{% endif %}
           </div>
         </details>
       </li>
@@ -91,7 +101,7 @@ one tree, never on screen together:
         <button class="nav-sheet__field-go" type="submit" aria-label="{% translate 'Rechercher' %}">{% svg_icon "arrow" "icon icon--flip-rtl" %}</button>
       </div>
     </form>{% endif %}
-    {% safe_url 'orientation:start' as orientation_url %}{% if orientation_url %}
+    {% if orientation_url %}
     <a class="btn btn--primary btn--lg btn--block btn--arrow nav-sheet__primary" href="{{ orientation_url }}">{% translate "Découvrir le questionnaire d’orientation" %}{% svg_icon "arrow" "icon btn__arrow icon--flip-rtl" %}</a>{% endif %}
     {% safe_url 'pages:antifraud' as fraud_url %}{% if fraud_url %}
     <p class="portico__foot nav-sheet__fraud">{% svg_icon "shield-alert" "icon icon--sm" %}<a href="{{ fraud_url }}">{% translate "Lire la page « Attention aux fraudes »" as fraud_label %}{{ fraud_label|typo }}</a></p>{% endif %}
@@ -115,24 +125,26 @@ one tree, never on screen together:
     <button class="main-nav__link main-nav__door" type="button" aria-expanded="false" aria-controls="{{ item.id }}-portico" data-portico-door{% if item.is_current %} aria-current="true"{% endif %}><span class="main-nav__word">{{ item.label }}</span>{% svg_icon "chevron" "icon icon--chevron" %}</button>
     <div class="portico{% if item.audience %} portico--door{% else %} portico--plain{% endif %}" id="{{ item.id }}-portico" data-portico-panel{% if item.audience %} data-audience="{{ item.audience }}"{% endif %}>
       <div class="portico__sheet">
-        {% if item.audience %}<p class="portico__eyebrow" aria-hidden="true">{{ item.label }}</p>{% endif %}
+        <p class="portico__eyebrow" aria-hidden="true">{{ item.label }}</p>
         {% if item.gloss %}<p class="portico__gloss"{% if item.gloss_lang %} lang="{{ item.gloss_lang }}" dir="ltr"{% endif %}>{{ item.gloss }}</p>{% endif %}
-        <ul class="portico__entries" role="list">
-          {% for child in item.children %}{% if item.notice and child.url_name == item.url_name %}
-          <li class="portico__entry"><a class="portico__link" href="{{ child.url }}"{% if child.is_current %} aria-current="page"{% endif %}{% if child.new_tab %} target="_blank" rel="noopener"{% endif %} aria-describedby="{{ item.id }}-notice"><span class="portico__glyph" aria-hidden="true">{% include "partials/_portico_glyph.html" %}</span><span class="portico__title">{{ child.label }}</span></a></li>{% else %}
-          <li class="portico__entry"><a class="portico__link" href="{{ child.url }}"{% if child.is_current %} aria-current="page"{% endif %}{% if child.new_tab %} target="_blank" rel="noopener"{% endif %}{% if child.description %} aria-describedby="{{ child.id }}-line"{% endif %}><span class="portico__glyph" aria-hidden="true">{% include "partials/_portico_glyph.html" %}</span><span class="portico__title">{{ child.label }}</span>{% if child.description %}<span class="portico__line" id="{{ child.id }}-line" aria-hidden="true">{{ child.description|brand_bdi }}</span>{% endif %}</a></li>{% endif %}
-          {% endfor %}
-        </ul>
+        <div class="portico__groups">
+          {% for group in item.groups %}<div class="portico__group" data-portico-group>
+            {% if group.heading %}<p class="portico__group-title t-label" id="{{ group.id }}">{{ group.heading }}</p>{% endif %}
+            <ul class="portico__entries" role="list"{% if group.heading %} aria-labelledby="{{ group.id }}"{% endif %}>
+              {% for child in group.entries %}{% include "partials/_portico_row.html" with sfx="" %}{% endfor %}
+            </ul>
+            <span class="portico__plate" aria-hidden="true"></span>
+          </div>{% endfor %}
+        </div>
         {% if item.notice %}<p class="portico__notice" id="{{ item.id }}-notice">{% svg_icon "info" "icon icon--sm" %}<span{% if item.notice_lang %} lang="{{ item.notice_lang }}" dir="ltr"{% endif %}>{{ item.notice|brand_bdi }}</span></p>{% endif %}
-        {% if item.url %}{% if not item.audience or orientation_url and item.audience == "person" %}<a class="portico__space" href="{{ item.url }}"{% if item.new_tab %} target="_blank" rel="noopener"{% endif %}>{% translate "Voir l’espace" %}</a>{% endif %}{% endif %}
+        {% if item.url %}{% if not item.audience and not item.photo.menu_only or orientation_url and item.audience == "person" %}<a class="portico__space" href="{{ item.url }}"{% if item.new_tab %} target="_blank" rel="noopener"{% endif %}{% if item.notice and item.audience == "person" %} aria-describedby="{{ item.id }}-notice"{% endif %}>{% translate "Voir l’espace" %}</a>{% endif %}{% endif %}
         {% if item.foot_url %}<p class="portico__foot">{% svg_icon "shield-alert" "icon icon--sm" %}<a href="{{ item.foot_url }}">{% translate "Lire la page « Attention aux fraudes »" as fraud_label %}{{ fraud_label|typo }}</a></p>{% endif %}
       </div>
-      {% if item.audience %}
-      {% if item.audience == "person" and orientation_url %}<a class="portico__feature portico__lunetta" href="{{ orientation_url }}">{% elif item.url %}<a class="portico__feature portico__lunetta" href="{{ item.url }}"{% if item.new_tab %} target="_blank" rel="noopener"{% endif %}>{% else %}<div class="portico__lunetta">{% endif %}
-        {% if item.photo.menu_only %}<img class="portico__photo{% if item.photo.focus %} portico__photo--{{ item.photo.focus }}{% endif %}" src="{{ item.photo.src }}" srcset="{{ item.photo.srcset }}" sizes="(min-width: 100rem) 28rem, 25rem" width="{{ item.photo.width }}" height="{{ item.photo.height }}" alt="" loading="lazy" decoding="async" fetchpriority="low" data-portico-photo>{% endif %}
-        <span class="portico__disc" aria-hidden="true">{% svg_icon item.icon "icon" %}</span>
+      {% if item.audience or item.photo.menu_only %}
+      {% if item.audience == "person" and orientation_url %}<a class="portico__feature portico__lunetta" href="{{ orientation_url }}"{% if item.feature_entry.is_current %} aria-current="page"{% endif %}>{% elif item.url %}<a class="portico__feature portico__lunetta" href="{{ item.url }}"{% if item.new_tab %} target="_blank" rel="noopener"{% endif %}>{% else %}<div class="portico__lunetta">{% endif %}
+        {% if item.photo.menu_only %}<img class="portico__photo{% if item.photo.focus %} portico__photo--{{ item.photo.focus }}{% endif %}" src="{{ item.photo.src }}" srcset="{{ item.photo.srcset }}" sizes="(min-width: 100rem) 26rem, 22rem" width="{{ item.photo.width }}" height="{{ item.photo.height }}" alt="" loading="lazy" decoding="async" fetchpriority="low" data-portico-photo>{% endif %}
         {% if item.audience == "person" and orientation_url %}<span class="portico__lunetta-text"><span class="portico__kicker">{% translate "Questionnaire d’orientation" %}</span><span class="portico__feature-title">{% translate "Commencer l’orientation" %}{% svg_icon "arrow" "icon icon--flip-rtl" %}</span></span></a>
-        {% elif item.url %}<span class="portico__lunetta-text"><span class="portico__feature-title">{% translate "Voir l’espace" %}{% svg_icon "arrow" "icon icon--flip-rtl" %}</span></span></a>
+        {% elif item.url %}<span class="portico__lunetta-text">{% if item.space_label %}<span class="portico__kicker">{{ item.space_label }}</span>{% endif %}<span class="portico__feature-title">{% if item.audience %}{% translate "Voir l’espace" %}{% else %}{% translate "Découvrir le projet" %}{% endif %}{% svg_icon "arrow" "icon icon--flip-rtl" %}</span></span></a>
         {% else %}</div>{% endif %}
       {% endif %}
     </div>

@@ -150,7 +150,11 @@ def test_without_a_clipboard_the_copy_button_stays_hidden(browser, live_server, 
         page.add_init_script("Object.defineProperty(navigator, 'clipboard', { value: undefined })")
         page.reload(wait_until="load")
         _ready(page)
-        assert page.locator("[data-checklist-copy]").is_hidden() and page.locator("[data-checklist-print]").is_visible()
+        # RESTATED for ILE-7.9 (one «print this page» on the page). Was: the checklist's own print button stayed
+        # visible beside the hidden copy. Now: the tools show no button at all without a clipboard, and the page's
+        # one print button — the foot's — is there as before
+        assert page.locator("[data-checklist-copy]").is_hidden() and page.locator("[data-checklist-print]").count() == 0
+        assert page.locator(".wizard-result__actions .js-print").is_visible()
     finally:
         context.close()
 

@@ -4,276 +4,6 @@
  "policy": "Self-hosted only. Pexels License: free use and modification, no endorsement implied; the author is recorded anyway. Nobody identifiable (O55); no arcade, step, vault, door or gridded window as the subject (O54); stock is never documentary.",
  "photos": [
   {
-   "slug": "codici-rilegati",
-   "pexels_id": 29976379,
-   "photographer": "Magda Ehlers",
-   "photographer_url": "https://www.pexels.com/@magda-ehlers-pexels",
-   "page": "https://www.pexels.com/photo/close-up-of-antique-leather-bound-books-29976379/",
-   "license": "Pexels License (https://www.pexels.com/license/)",
-   "pexels_alt": "Detailed view of classic leather-bound books lined on a shelf.",
-   "original_px": [
-    5472,
-    3648
-   ],
-   "original_sha256": "6026a8ab3b1107f00d68f1fbc2c490bc8f7d1423db331e203f09158c02a5482b",
-   "role": "band",
-   "crops": [
-    {
-     "ratio": "21x9",
-     "crop_fraction": [
-      0.0,
-      0.37,
-      1.0,
-      1.0
-     ],
-     "crop_px": [
-      55,
-      1350,
-      5417,
-      3648
-     ],
-     "master_px": [
-      5362,
-      2298
-     ]
-    },
-    {
-     "ratio": "16x9",
-     "crop_fraction": [
-      0.12,
-      0.37,
-      0.87,
-      1.0
-     ],
-     "crop_px": [
-      666,
-      1350,
-      4752,
-      3648
-     ],
-     "master_px": [
-      4086,
-      2298
-     ]
-    },
-    {
-     "ratio": "4x5",
-     "crop_fraction": [
-      0.0,
-      0.37,
-      0.34,
-      1.0
-     ],
-     "crop_px": [
-      11,
-      1349,
-      1850,
-      3648
-     ],
-     "master_px": [
-      1839,
-      2299
-     ]
-    }
-   ],
-   "redactions": [],
-   "treatment": "the one V5 grade (contrast +8 %, saturation -15 %, S-curve a = 0.08, blacks toward notte-900, highlights turned cool: r -1.5 %, b +2.5 %); Lanczos; soft {21x9: 0.6, 16x9: 0.6, 4x5: 1.0}; AVIF (speed 4, 4:2:0) + WebP (method 6); metadata and ICC stripped",
-   "note": "leather-bound volumes on a shelf, raised bands and gilt tooling in raking light; every crop starts under the spines' title labels (y 0.37 of the frame; the lowest label ends at 0.35), so no title is in any crop and nothing needs a redaction; nobody; a different scale and subject from the Universités reading room",
-   "files": [
-    {
-     "file": "codici-rilegati-21x9-800.avif",
-     "ratio": "21x9",
-     "width": 800,
-     "height": 343,
-     "format": "avif",
-     "quality": 52,
-     "bytes": 27839,
-     "budget": 61440,
-     "sha256": "63611454a7225d5fa119ac2f7c1074c33d168ceaa600efbf550ca67a2567537d"
-    },
-    {
-     "file": "codici-rilegati-21x9-800.webp",
-     "ratio": "21x9",
-     "width": 800,
-     "height": 343,
-     "format": "webp",
-     "quality": 74,
-     "bytes": 45536,
-     "budget": 61440,
-     "sha256": "66ed3c9f3948aa24feb1399fa95095c91756d8a9f5d9632827e3e7f3df7bc22c"
-    },
-    {
-     "file": "codici-rilegati-21x9-1200.avif",
-     "ratio": "21x9",
-     "width": 1200,
-     "height": 514,
-     "format": "avif",
-     "quality": 52,
-     "bytes": 56832,
-     "budget": 61440,
-     "sha256": "7eb7a102f7ad323346cec89b809a7d3ff5f33a87675f5d52901a40389dd76e16"
-    },
-    {
-     "file": "codici-rilegati-21x9-1600.avif",
-     "ratio": "21x9",
-     "width": 1600,
-     "height": 686,
-     "format": "avif",
-     "quality": 40,
-     "bytes": 59032,
-     "budget": 61440,
-     "sha256": "458a3c4f0d7436ee91960ef09ba70125848b793c8df001d1996541fe4e2224a8"
-    },
-    {
-     "file": "codici-rilegati-21x9-1920.avif",
-     "ratio": "21x9",
-     "width": 1920,
-     "height": 823,
-     "format": "avif",
-     "quality": 31,
-     "bytes": 54157,
-     "budget": 61440,
-     "sha256": "830ea7314d2f47fe4cefa3a83b530fa76dc4a5ec1c77aedc78d48ff3b765c79d"
-    },
-    {
-     "file": "codici-rilegati-16x9-480.avif",
-     "ratio": "16x9",
-     "width": 480,
-     "height": 270,
-     "format": "avif",
-     "quality": 52,
-     "bytes": 13920,
-     "budget": 61440,
-     "sha256": "072cbc12a533b7aea6f775655de5b42869cd8ebe7b0114ec18222a8679ccc481"
-    },
-    {
-     "file": "codici-rilegati-16x9-480.webp",
-     "ratio": "16x9",
-     "width": 480,
-     "height": 270,
-     "format": "webp",
-     "quality": 74,
-     "bytes": 22626,
-     "budget": 61440,
-     "sha256": "dd90e7aa0bb899825257b7ae1dea687356d5a78abc7556274620b792e0caf02e"
-    },
-    {
-     "file": "codici-rilegati-16x9-800.avif",
-     "ratio": "16x9",
-     "width": 800,
-     "height": 450,
-     "format": "avif",
-     "quality": 52,
-     "bytes": 36054,
-     "budget": 61440,
-     "sha256": "e38f7499fded461cde455ef151f4364c5443c5fa48a6cb875432710a461c2f05"
-    },
-    {
-     "file": "codici-rilegati-16x9-800.webp",
-     "ratio": "16x9",
-     "width": 800,
-     "height": 450,
-     "format": "webp",
-     "quality": 74,
-     "bytes": 59516,
-     "budget": 61440,
-     "sha256": "cd82eb6facd53df34e85b76094f6d89724a72cb22ac133e993fd3bba3c62822b"
-    },
-    {
-     "file": "codici-rilegati-16x9-1200.avif",
-     "ratio": "16x9",
-     "width": 1200,
-     "height": 675,
-     "format": "avif",
-     "quality": 46,
-     "bytes": 57376,
-     "budget": 61440,
-     "sha256": "55d9a4ad0dba7c480f5f5cfac9cd364460c2f5377380b1a3ad97ade45bac3c5c"
-    },
-    {
-     "file": "codici-rilegati-16x9-1600.avif",
-     "ratio": "16x9",
-     "width": 1600,
-     "height": 900,
-     "format": "avif",
-     "quality": 34,
-     "bytes": 57430,
-     "budget": 61440,
-     "sha256": "fd7697d75df531c0d9c3f571b68b7c81794986f216b49d888f2660b104778f78"
-    },
-    {
-     "file": "codici-rilegati-4x5-480.avif",
-     "ratio": "4x5",
-     "width": 480,
-     "height": 600,
-     "format": "avif",
-     "quality": 52,
-     "bytes": 22459,
-     "budget": 46080,
-     "sha256": "3281a99610ec7a7f9a0e2753bca2955001c576bb42c41d09af784be503e9b9f3"
-    },
-    {
-     "file": "codici-rilegati-4x5-480.webp",
-     "ratio": "4x5",
-     "width": 480,
-     "height": 600,
-     "format": "webp",
-     "quality": 74,
-     "bytes": 36082,
-     "budget": 46080,
-     "sha256": "ad29ae229bc11914583c220af5d440dd576b26d8de27154d6839e0b20dca7a6c"
-    },
-    {
-     "file": "codici-rilegati-4x5-640.avif",
-     "ratio": "4x5",
-     "width": 640,
-     "height": 800,
-     "format": "avif",
-     "quality": 52,
-     "bytes": 36276,
-     "budget": 46080,
-     "sha256": "4021ca1d78c6d8f3c9e4273614deeba6687f4b10a4604079388174bc2f5e369f"
-    },
-    {
-     "file": "codici-rilegati-4x5-640.webp",
-     "ratio": "4x5",
-     "width": 640,
-     "height": 800,
-     "format": "webp",
-     "quality": 50,
-     "bytes": 46054,
-     "budget": 46080,
-     "sha256": "be2a793cf83dbb282dee843fe5055616cb99b5a0e1d0af710a03df4687cf7e01"
-    },
-    {
-     "file": "codici-rilegati-4x5-800.avif",
-     "ratio": "4x5",
-     "width": 800,
-     "height": 1000,
-     "format": "avif",
-     "quality": 46,
-     "bytes": 43539,
-     "budget": 46080,
-     "sha256": "674fe9f2c6ff68ffcd2c77e93d072fd930a7713a68d2c2b03fb221265424a7e7"
-    }
-   ],
-   "ceilings": {
-    "21x9": 61440,
-    "16x9": 61440,
-    "4x5": 46080
-   },
-   "webp_floor": 40,
-   "webp_not_built": [
-    "codici-rilegati-21x9-1200.webp",
-    "codici-rilegati-21x9-1600.webp",
-    "codici-rilegati-21x9-1920.webp",
-    "codici-rilegati-16x9-1200.webp",
-    "codici-rilegati-16x9-1600.webp",
-    "codici-rilegati-4x5-800.webp"
-   ],
-   "label": "v522-m-build"
-  },
-  {
    "slug": "grande-salle-etude",
    "pexels_id": 10323211,
    "photographer": "versolaluce",
@@ -401,6 +131,369 @@
      "sha256": "9192de73c8de1917d17d520001e7eed71cc58db26aec32c9359299cd1cd2f17e"
     }
    ]
+  },
+  {
+   "slug": "table-ronde-carnet-livre",
+   "pexels_id": 5708862,
+   "photographer": "Tima Miroshnichenko",
+   "photographer_url": "https://www.pexels.com/@tima-miroshnichenko",
+   "page": "https://www.pexels.com/photo/a-laptop-beside-a-note-book-and-books-on-the-table-5708862/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "pexels_alt": "A tranquil indoor workspace featuring a laptop, books, and a notebook for studying or remote work.",
+   "original_px": [
+    6000,
+    4000
+   ],
+   "original_sha256": "e107dc368e1b83d598357de917c3c37a894101ba60a2552520895b3686906816",
+   "role": "band",
+   "crops": [
+    {
+     "ratio": "21x9",
+     "crop_fraction": [
+      0.0,
+      0.3,
+      1.0,
+      0.943
+     ],
+     "crop_px": [
+      0,
+      1200,
+      6000,
+      3771
+     ],
+     "master_px": [
+      6000,
+      2571
+     ]
+    },
+    {
+     "ratio": "16x9",
+     "crop_fraction": [
+      0.0,
+      0.16,
+      1.0,
+      1.0
+     ],
+     "crop_px": [
+      13,
+      640,
+      5987,
+      4000
+     ],
+     "master_px": [
+      5974,
+      3360
+     ]
+    },
+    {
+     "ratio": "4x5",
+     "crop_fraction": [
+      0.18,
+      0.0,
+      0.713,
+      1.0
+     ],
+     "crop_px": [
+      1080,
+      1,
+      4278,
+      3999
+     ],
+     "master_px": [
+      3198,
+      3998
+     ]
+    }
+   ],
+   "redactions": [
+    {
+     "box_fraction": [
+      0.618,
+      0.54,
+      0.66,
+      0.635
+     ],
+     "radius_px": 15,
+     "reason": "the book spine's title lettering",
+     "mode": "median"
+    },
+    {
+     "box_fraction": [
+      0.488,
+      0.56,
+      0.518,
+      0.615
+     ],
+     "radius_px": 11,
+     "reason": "the book spine's small mark",
+     "mode": "median"
+    },
+    {
+     "box_fraction": [
+      0.4,
+      0.655,
+      0.6,
+      0.745
+     ],
+     "radius_px": 13,
+     "reason": "the notebook's handwriting",
+     "mode": "median"
+    }
+   ],
+   "treatment": "the one V5 grade (contrast +8 %, saturation -15 %, S-curve a = 0.08, blacks toward notte-900, highlights +4 % warm); Lanczos; unsharp 0.5; AVIF (speed 4, 4:2:0) + WebP (method 6); metadata and ICC stripped",
+   "note": "an open notebook with a pen, a book on another, a laptop, on a round wooden table before a veiled window and a plant; nobody in the frame; the book spine's title lettering and mark and the notebook's handwriting are erased in the file",
+   "files": [
+    {
+     "file": "table-ronde-carnet-livre-21x9-800.avif",
+     "ratio": "21x9",
+     "width": 800,
+     "height": 343,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 7989,
+     "budget": 61440,
+     "sha256": "86e0c1edc576b4d97a939c16ac38a8a971cd41dc757660fd6b32900d8d9c6d6c"
+    },
+    {
+     "file": "table-ronde-carnet-livre-21x9-800.webp",
+     "ratio": "21x9",
+     "width": 800,
+     "height": 343,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 10654,
+     "budget": 61440,
+     "sha256": "34a110f185dac60eb5324d15808112b2aa9933b694b6af5298bad5d6db409551"
+    },
+    {
+     "file": "table-ronde-carnet-livre-21x9-1200.avif",
+     "ratio": "21x9",
+     "width": 1200,
+     "height": 514,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 12994,
+     "budget": 61440,
+     "sha256": "54d4b773289fe284f3d90c056ecc3cfd14113c632154bc58cb3bbb8ecfa70d7c"
+    },
+    {
+     "file": "table-ronde-carnet-livre-21x9-1200.webp",
+     "ratio": "21x9",
+     "width": 1200,
+     "height": 514,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 17748,
+     "budget": 61440,
+     "sha256": "3b752b3309d220cab405648af6fd69bb282a9729391b8d6c1223ef821f4a2336"
+    },
+    {
+     "file": "table-ronde-carnet-livre-21x9-1600.avif",
+     "ratio": "21x9",
+     "width": 1600,
+     "height": 686,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 18768,
+     "budget": 61440,
+     "sha256": "a0983c8e099aba7ea7e221166742ed2ac6e43545e36285c85c47b23f27105a05"
+    },
+    {
+     "file": "table-ronde-carnet-livre-21x9-1600.webp",
+     "ratio": "21x9",
+     "width": 1600,
+     "height": 686,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 25530,
+     "budget": 61440,
+     "sha256": "e458274657bdfc37cda6f0d1d456245400350e711b11d3859a03d8e76c12c04e"
+    },
+    {
+     "file": "table-ronde-carnet-livre-21x9-1920.avif",
+     "ratio": "21x9",
+     "width": 1920,
+     "height": 823,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 23283,
+     "budget": 61440,
+     "sha256": "11cd4be7d0380f979147702bd1378cc81ffbbad341d3b1f583a6bf003644a948"
+    },
+    {
+     "file": "table-ronde-carnet-livre-21x9-1920.webp",
+     "ratio": "21x9",
+     "width": 1920,
+     "height": 823,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 32334,
+     "budget": 61440,
+     "sha256": "417c1ec731b70fb3cf027b40134d4a13af8622305e470bdbc756bb926e86c107"
+    },
+    {
+     "file": "table-ronde-carnet-livre-16x9-480.avif",
+     "ratio": "16x9",
+     "width": 480,
+     "height": 270,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 4946,
+     "budget": 61440,
+     "sha256": "ff57ddd9b86c6a3e977d77a78f62e8ccb7980543a3dff7030252c806588a31cc"
+    },
+    {
+     "file": "table-ronde-carnet-livre-16x9-480.webp",
+     "ratio": "16x9",
+     "width": 480,
+     "height": 270,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 6720,
+     "budget": 61440,
+     "sha256": "56671070a1eae170c55de3c71a2f291444632d51e3b7ac3cbc848a8817a9d04a"
+    },
+    {
+     "file": "table-ronde-carnet-livre-16x9-800.avif",
+     "ratio": "16x9",
+     "width": 800,
+     "height": 450,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 8981,
+     "budget": 61440,
+     "sha256": "2f0119aa030af86ce074ad00f62c9cdeb2d265e323be7e1f4e67de9a2ea6de13"
+    },
+    {
+     "file": "table-ronde-carnet-livre-16x9-800.webp",
+     "ratio": "16x9",
+     "width": 800,
+     "height": 450,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 12200,
+     "budget": 61440,
+     "sha256": "986aa45f3ae5e211e7d8ecc7dbc07f393205f58a6cf5eb56bae60c905d7b6655"
+    },
+    {
+     "file": "table-ronde-carnet-livre-16x9-1200.avif",
+     "ratio": "16x9",
+     "width": 1200,
+     "height": 675,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 14727,
+     "budget": 61440,
+     "sha256": "fbf53a7c053cbe14afac3897e6aba4aca32b0d90cd5d7443cac5b2a116b83e6b"
+    },
+    {
+     "file": "table-ronde-carnet-livre-16x9-1200.webp",
+     "ratio": "16x9",
+     "width": 1200,
+     "height": 675,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 19914,
+     "budget": 61440,
+     "sha256": "64fe03d60568908bc8aaf63143ed0586986ed986abdd3fe0f5c10676af52011d"
+    },
+    {
+     "file": "table-ronde-carnet-livre-16x9-1600.avif",
+     "ratio": "16x9",
+     "width": 1600,
+     "height": 900,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 20917,
+     "budget": 61440,
+     "sha256": "a6d4cc92762a1597d67bbcb134d53720a9dade797342cbfc8e36a8677fbe5049"
+    },
+    {
+     "file": "table-ronde-carnet-livre-16x9-1600.webp",
+     "ratio": "16x9",
+     "width": 1600,
+     "height": 900,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 28506,
+     "budget": 61440,
+     "sha256": "229b5a41772e21ac42663e91382f0729d5a2cdfdc751b3df3a8da510796c578f"
+    },
+    {
+     "file": "table-ronde-carnet-livre-4x5-480.avif",
+     "ratio": "4x5",
+     "width": 480,
+     "height": 600,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 6130,
+     "budget": 46080,
+     "sha256": "9cd6954358b0fecef35c23fa01f3b656bcd7322cf6c5af2442d421525dfcfcaf"
+    },
+    {
+     "file": "table-ronde-carnet-livre-4x5-480.webp",
+     "ratio": "4x5",
+     "width": 480,
+     "height": 600,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 8114,
+     "budget": 46080,
+     "sha256": "d655305e8335e1736e6730f419c98a3fbf8525701446cf3585efa3e09a649885"
+    },
+    {
+     "file": "table-ronde-carnet-livre-4x5-640.avif",
+     "ratio": "4x5",
+     "width": 640,
+     "height": 800,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 8658,
+     "budget": 46080,
+     "sha256": "826be039623193cc02ea2e7f3eb761a7c885584489a32af19ebb24ac19f759bf"
+    },
+    {
+     "file": "table-ronde-carnet-livre-4x5-640.webp",
+     "ratio": "4x5",
+     "width": 640,
+     "height": 800,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 11576,
+     "budget": 46080,
+     "sha256": "7e44d3957623123aa98e57386054cba5e60862a4dc65939aa4efe70ee78d141c"
+    },
+    {
+     "file": "table-ronde-carnet-livre-4x5-800.avif",
+     "ratio": "4x5",
+     "width": 800,
+     "height": 1000,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 11438,
+     "budget": 46080,
+     "sha256": "22bfd915f226b7c9122819f4bbefbef160351a2fe56723405a2db930245c58a4"
+    },
+    {
+     "file": "table-ronde-carnet-livre-4x5-800.webp",
+     "ratio": "4x5",
+     "width": 800,
+     "height": 1000,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 15726,
+     "budget": 46080,
+     "sha256": "4f0d7ae79b53240488c4285b8a7dd947b612dc49a4581728977bcb9cb925b186"
+    }
+   ],
+   "ceilings": {
+    "21x9": 61440,
+    "16x9": 61440,
+    "4x5": 46080
+   },
+   "webp_floor": 40,
+   "webp_not_built": [],
+   "label": "ile79-photos"
   },
   {
    "slug": "tours-quartier-contemporain",

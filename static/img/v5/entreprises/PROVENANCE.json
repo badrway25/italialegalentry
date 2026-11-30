@@ -1,5 +1,5 @@
 {
- "what": "V5.12 photographs, family «entreprises» (DECISIONS §6): one frame, one context; slots in apps/pages/imagery.py.",
+ "what": "V5 photographs, family «entreprises» (V5.12 DECISIONS §6; V5.22 SECTION_SYSTEM_V2 §8): one frame, one context; slots in apps/pages/imagery.py.",
  "builder": "tools/build_derivatives.py (originals outside the repository; never hotlinked)",
  "policy": "Self-hosted only. Pexels License: free use and modification, no endorsement implied; the author is recorded anyway. Nobody identifiable (O55); no arcade, step, vault, door or gridded window as the subject (O54); stock is never documentary.",
  "photos": [
@@ -144,133 +144,120 @@
    ]
   },
   {
-   "slug": "serres-plaine-crepuscule",
-   "pexels_id": 5906831,
-   "photographer": "Serena Koi",
-   "photographer_url": "https://www.pexels.com/@serenakoi",
-   "page": "https://www.pexels.com/photo/farm-land-covered-with-plastic-5906831/",
+   "slug": "plaine-cultivee-montagnes-vue-aerienne",
+   "pexels_id": 28491981,
+   "photographer": "K",
+   "photographer_url": "https://www.pexels.com/@kelly",
+   "page": "https://www.pexels.com/photo/aerial-view-of-mezzocorona-in-northern-italy-28491981/",
    "license": "Pexels License (https://www.pexels.com/license/)",
-   "pexels_alt": "Beautiful greenhouses in the Rizza countryside under a serene sunrise sky.",
+   "pexels_alt": "A stunning aerial view of the picturesque region of Mezzocorona, showcasing vast vineyards and mountain landscapes.",
    "original_px": [
-    8256,
-    5504
+    5272,
+    2962
    ],
-   "original_sha256": "fcd1ad3e4b6f2472bcf7889b97605cc16e929db7dd9b791c3d5484e534bd72d7",
+   "original_sha256": "b798f72b06caa4cbd8bd4e68c311a06c77f944435ff1feb9eddc9ca337516111",
    "role": "body",
    "crops": [
     {
      "ratio": "21x9",
      "crop_fraction": [
       0.0,
-      0.18,
+      0.1,
       1.0,
-      0.82
+      0.863
      ],
      "crop_px": [
-      18,
-      991,
-      8238,
-      4514
+      0,
+      296,
+      5272,
+      2555
      ],
      "master_px": [
-      8220,
-      3523
+      5272,
+      2259
      ]
     }
    ],
    "redactions": [],
    "treatment": "the one V5 grade (contrast +8 %, saturation -15 %, S-curve a = 0.08, blacks toward notte-900, highlights +4 % warm); Lanczos; unsharp 0.5; AVIF (speed 4, 4:2:0) + WebP (method 6); metadata and ICC stripped",
-   "note": "greenhouse tunnels across a cultivated plain at dusk: the productive territory; nobody in the frame; the alt names no place",
+   "note": "an aerial view of a cultivated plain, its field lines, a river and an industrial area at the foot of two mountain ranges; nobody identifiable, no legible text at this distance; the alt names no place",
    "files": [
     {
-     "file": "serres-plaine-crepuscule-21x9-800.avif",
+     "file": "plaine-cultivee-montagnes-vue-aerienne-21x9-800.avif",
      "ratio": "21x9",
      "width": 800,
      "height": 343,
      "format": "avif",
      "quality": 52,
-     "bytes": 12950,
-     "budget": null,
-     "sha256": "0fd0834efd07fb800e77308c590995b398aebfffa24753df33cc6f4a7ab17935"
+     "bytes": 26502,
+     "budget": 61440,
+     "sha256": "4338c2e61752dcd03b55c7cb89e25df8124092dc030cc36bae35750ebba80733"
     },
     {
-     "file": "serres-plaine-crepuscule-21x9-800.webp",
+     "file": "plaine-cultivee-montagnes-vue-aerienne-21x9-800.webp",
      "ratio": "21x9",
      "width": 800,
      "height": 343,
      "format": "webp",
      "quality": 74,
-     "bytes": 16036,
-     "budget": null,
-     "sha256": "9ab7e8c077e90041e17a302a796134b965f5f2cd2b28f4108c201c8337173127"
+     "bytes": 40344,
+     "budget": 61440,
+     "sha256": "773dfbf776da1d0f37b24829a115a5d6db431e5c517b174478e53246b1946b28"
     },
     {
-     "file": "serres-plaine-crepuscule-21x9-1200.avif",
+     "file": "plaine-cultivee-montagnes-vue-aerienne-21x9-1200.avif",
      "ratio": "21x9",
      "width": 1200,
      "height": 514,
      "format": "avif",
      "quality": 52,
-     "bytes": 26162,
+     "bytes": 53267,
      "budget": 61440,
-     "sha256": "f138b7d48e2e50f05e67bfbc790594b729ab73797dc493a3766131ee7b039c84"
+     "sha256": "7cf32d744a26d21fc200fa17a20b53c765b704f3fc3fc626d92ca0698e298023"
     },
     {
-     "file": "serres-plaine-crepuscule-21x9-1200.webp",
+     "file": "plaine-cultivee-montagnes-vue-aerienne-21x9-1200.webp",
      "ratio": "21x9",
      "width": 1200,
      "height": 514,
      "format": "webp",
-     "quality": 74,
-     "bytes": 32540,
+     "quality": 50,
+     "bytes": 60706,
      "budget": 61440,
-     "sha256": "2bf433524606b7af0a936eb4d3756cc84942881ab43d7de4e5449b689713fe9a"
+     "sha256": "0202dc2ec8f1c83a7fdcb593ad89c4d1996af34a38a056c5cb88e1e665130218"
     },
     {
-     "file": "serres-plaine-crepuscule-21x9-1600.avif",
+     "file": "plaine-cultivee-montagnes-vue-aerienne-21x9-1600.avif",
      "ratio": "21x9",
      "width": 1600,
      "height": 686,
      "format": "avif",
-     "quality": 52,
-     "bytes": 44209,
+     "quality": 43,
+     "bytes": 55081,
      "budget": 61440,
-     "sha256": "debc685223657df49ddc51f7675c496b9911699bafd1e3baea08659d4e1cd6bd"
+     "sha256": "31816c3904ebb0a6cf95f38bced262b963ed802167e0e4f8ab1af3a799592f07"
     },
     {
-     "file": "serres-plaine-crepuscule-21x9-1600.webp",
-     "ratio": "21x9",
-     "width": 1600,
-     "height": 686,
-     "format": "webp",
-     "quality": 74,
-     "bytes": 53626,
-     "budget": 61440,
-     "sha256": "57d40d49f2b9c3c6b548697a4bfc766bb0b84f1f39d4ae4bb4bbf45d8341f5da"
-    },
-    {
-     "file": "serres-plaine-crepuscule-21x9-1920.avif",
+     "file": "plaine-cultivee-montagnes-vue-aerienne-21x9-1920.avif",
      "ratio": "21x9",
      "width": 1920,
      "height": 823,
      "format": "avif",
-     "quality": 52,
-     "bytes": 60631,
-     "budget": null,
-     "sha256": "b8359eff7e55145844a9732072f39a956b29778ce775f6cf58222e8ed0415af2"
-    },
-    {
-     "file": "serres-plaine-crepuscule-21x9-1920.webp",
-     "ratio": "21x9",
-     "width": 1920,
-     "height": 823,
-     "format": "webp",
-     "quality": 74,
-     "bytes": 74550,
-     "budget": null,
-     "sha256": "3caee2305e96d57a9b8e6dad419c52c5e55c17b403eced0137a3ea6264c7cfa6"
+     "quality": 37,
+     "bytes": 59071,
+     "budget": 61440,
+     "sha256": "81102acb88ae611cad4999185c158de0e8cf07614817ca8b0b05841578f9de4b"
     }
-   ]
+   ],
+   "ceilings": {
+    "21x9": 61440
+   },
+   "webp_floor": 40,
+   "webp_not_built": [
+    "plaine-cultivee-montagnes-vue-aerienne-21x9-1600.webp",
+    "plaine-cultivee-montagnes-vue-aerienne-21x9-1920.webp"
+   ],
+   "label": "ile79-photos"
   }
  ]
 }

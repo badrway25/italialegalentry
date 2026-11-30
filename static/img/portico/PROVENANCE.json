@@ -237,6 +237,96 @@
      "sha256": "49f3b91147cc0fd9cbef74d55e0aecd9020d5766d42f8ec128d63917b312bf1f"
     }
    }
+  },
+  {
+   "audience": "project",
+   "slug": "mains-ordinateur-documents",
+   "pexels_id": 6457480,
+   "photographer": "Alexander Suhorucov",
+   "photographer_url": "https://www.pexels.com/@alexander-suhorucov",
+   "page": "https://www.pexels.com/photo/crop-female-coworkers-surfing-netbook-in-office-6457480/",
+   "alt_fr": "Vues d’en haut, les mains de deux personnes autour d’un ordinateur portable et de documents posés sur une table en bois",
+   "note": "ILE-7.9: the plain panel «Chi siamo» gains a feature card (the owner's directive of 30 Nov 2026, §2: «una card editoriale in evidenza … immagini contestuali»); work shared around a table, seen from above: hands, a laptop, papers, no face (O55); the papers' printed lines erased by the recipe's median filter",
+   "crop_fraction": [
+    0.255,
+    0.0,
+    0.7882,
+    0.9997
+   ],
+   "original": {
+    "px": [
+     5000,
+     3333
+    ],
+    "sha256": "533402474c9c098254c8a70d4840deaf2165a1385cd4dd3f3f1c41e33d5a101b"
+   },
+   "redactions": [
+    {
+     "box_fraction": [
+      0.255,
+      0.36,
+      0.3003,
+      0.75
+     ],
+     "radius_px": 15,
+     "reason": "the printed lines of the sheet at the left edge",
+     "mode": "median"
+    },
+    {
+     "box_fraction": [
+      0.255,
+      0.6,
+      0.383,
+      0.76
+     ],
+     "radius_px": 15,
+     "reason": "the printed lines of the sheet under the pen hand",
+     "mode": "median"
+    },
+    {
+     "box_fraction": [
+      0.7349,
+      0.47,
+      0.7882,
+      0.66
+     ],
+     "radius_px": 15,
+     "reason": "the printed heading of the sheet at the right edge",
+     "mode": "median"
+    },
+    {
+     "box_fraction": [
+      0.7349,
+      0.74,
+      0.7882,
+      0.84
+     ],
+     "radius_px": 15,
+     "reason": "the printed lines of the sheet under the laptop",
+     "mode": "median"
+    }
+   ],
+   "treatment": "the recipe's median redaction on the recorded boxes; the one V5 grade; unsharp 0.5 after downscale; WebP q78 at 640, q78 at 960, method 6; metadata stripped",
+   "derivatives": {
+    "640": {
+     "file": "mains-ordinateur-documents-4x5-640.webp",
+     "px": [
+      640,
+      800
+     ],
+     "bytes": 30582,
+     "sha256": "aaa4a2de1db31a4ddf57d0a190a8abcf6448f139db2a99f7e7cc2b8f93134ad8"
+    },
+    "960": {
+     "file": "mains-ordinateur-documents-4x5-960.webp",
+     "px": [
+      960,
+      1200
+     ],
+     "bytes": 51410,
+     "sha256": "342d6b3abbebd90fe0216392a048d8660ff91cc9fca6a64950bf5138d73add3c"
+    }
+   }
   }
  ]
 }

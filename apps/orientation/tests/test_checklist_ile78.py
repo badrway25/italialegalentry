@@ -55,10 +55,15 @@ def _check(client, lang):
             ticks += 1
     assert ticks >= 1
     assert section.select_one("[data-checklist-tools]").has_attr("hidden")
-    for hook in ("progress", "copy", "print"):
+    # RESTATED for ILE-7.9 (one «print this page» on the page: the foot's). Was: the hooks "progress", "copy", "print",
+    # the last two `hidden`. Now: "progress" and "copy" — the copy and its row `hidden` until the script finds a
+    # clipboard —, no print button of the checklist's own, and the page's one print button where it was
+    for hook in ("progress", "copy"):
         assert section.select_one(f"[data-checklist-{hook}]") is not None
-    for hook in ("copy", "print"):
-        assert section.select_one(f"[data-checklist-{hook}]").has_attr("hidden")
+    copy = section.select_one("[data-checklist-copy]")
+    assert copy.has_attr("hidden") and copy.find_parent("p").has_attr("hidden")
+    assert section.select_one("[data-checklist-print]") is None
+    assert len(page.select(".js-print")) == 1, "one print button on the page"
     assert section.select_one("[data-checklist-progress]")["aria-live"] == "polite"
     assert section.select_one("[data-checklist-feedback]")["aria-live"] == "polite"
     assert re.fullmatch(r"[0-9a-f-]{36}", section["data-session"]), "the questionnaire session's id keys the ticks"
@@ -126,5 +131,8 @@ def test_the_script_asks_nothing_stores_one_tab_key_and_writes_no_markup():
     assert src.count("KEY_PREFIX") == 2 and 'const KEY_PREFIX = "ile:orientation:checklist:";' in src
     assert src.count("setItem(") == 1 and "JSON.stringify(ticked)" in src, "the indexes only"
     assert "navigator.clipboard.writeText" in src and "typeof navigator.clipboard.writeText" in src
-    assert "window.print()" in src and "style.setProperty(" in src
+    # RESTATED for ILE-7.9 (the owner's directive of 30 Nov 2026, 08:36 §3 and 13:41 §9: no needless duplication).
+    # Was: `"window.print()" in src` — the checklist had its own «Imprimer cette page» beside the foot's identical
+    # button. Now: ONE print button on the page, the foot's (orienta.js); this script prints nothing.
+    assert "print" not in re.sub(r"/[*].*?[*]/", "", src, flags=re.S) and "style.setProperty(" in src
     assert not re.search(r"^\s*import\s", src, re.M), "a script of its own, no shared chunk"

@@ -242,12 +242,19 @@ def test_every_target_of_the_sheet_holds_44_px_under_a_finger(browser, live_serv
             """() => { const p = document.querySelectorAll('#nav-sheet details.nav-sheet__door')[1].querySelector('.nav-sheet__panel');
               return {gloss: !!p.querySelector('.nav-sheet__gloss'), entries: p.querySelectorAll('.portico__link').length,
                       space: !!p.querySelector('.portico__space'), glyphs: p.querySelectorAll('svg').length,
+                      strip: (p.querySelector('a.nav-sheet__feature') || {}).pathname || '',
                       decorative: [...p.querySelectorAll('.portico__glyph')].every((g) => g.getAttribute('aria-hidden') === 'true')}; }"""
         )
         # finishing round F1 (v515-a, review round 3): each entry carries its destination's glyph, as the bar's panel
         # does — one per entry, decorative (the title is the link's name), and nothing else drawn in the panel
-        assert panel["gloss"] and panel["entries"] >= 2 and panel["space"], panel
-        assert panel["glyphs"] == panel["entries"] and panel["decorative"], panel
+        # RESTATED for ILE-7.9 (the lead's review of the mega menus): the way to the door's own space is ONE link. Was:
+        # `panel["space"]` — the text link «Voir l'espace», which then stood right above a feature strip of the same
+        # name and address. Now: the strip is the way (the text link stays where the strip leads elsewhere)
+        assert panel["gloss"] and panel["entries"] >= 2, panel
+        assert panel["strip"].endswith("/entreprises/") and not panel["space"], panel
+        # RESTATED for ILE-7.9 (the owner's directive of 30 Nov 2026, §2 and §10: the three mega menus become one system with a feature card each): the sheet's panel ends on its feature strip, whose call
+        # carries an arrow. Was: glyphs == entries. Now: one glyph per entry, plus the strip's arrow
+        assert panel["glyphs"] == panel["entries"] + 1 and panel["decorative"], panel
     finally:
         context.close()
 

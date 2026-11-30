@@ -15639,10 +15639,6 @@ msgid "Diminuer"
 msgstr "Diminuer"
 
 #: .\apps\pages\imagery.py
-msgid "Autour d’une table de travail, des mains, des documents annotés et des micros de séance"
-msgstr "Autour d’une table de travail, des mains, des documents annotés et des micros de séance"
-
-#: .\apps\pages\imagery.py
 msgid "Dans un atelier de formation, une main tend la torche de soudage à une autre, au-dessus de l’étau"
 msgstr "Dans un atelier de formation, une main tend la torche de soudage à une autre, au-dessus de l’étau"
 
@@ -15653,10 +15649,6 @@ msgstr "Dans un atelier, des mains mesurent une pièce au pied à coulisse"
 #: .\apps\pages\imagery.py
 msgid "Des champs en fleurs au pied d’une chaîne de montagnes enneigées"
 msgstr "Des champs en fleurs au pied d’une chaîne de montagnes enneigées"
-
-#: .\apps\pages\imagery.py
-msgid "Des serres en tunnel à travers une plaine cultivée, au crépuscule"
-msgstr "Des serres en tunnel à travers une plaine cultivée, au crépuscule"
 
 #: .\apps\pages\imagery.py
 msgid "Les pupitres et les micros d’une salle d’assemblée, sièges vides"
@@ -15943,10 +15935,6 @@ msgstr "Des mains câblent des contacteurs sur un tableau électrique, entre des
 #: .\apps\pages\imagery.py
 msgid "Des rangées de vignes dans la brume, au pied d’une ligne de collines"
 msgstr "Des rangées de vignes dans la brume, au pied d’une ligne de collines"
-
-#: .\apps\pages\imagery.py
-msgid "Des volumes reliés en cuir, alignés sur un rayonnage : nervures et dorures des dos dans une lumière rasante"
-msgstr "Des volumes reliés en cuir, alignés sur un rayonnage : nervures et dorures des dos dans une lumière rasante"
 
 #: .\apps\pages\imagery.py
 msgid "Deux personnes en conversation : l’une accompagne sa parole d’un geste de la main, l’autre tient une pochette contre elle"
@@ -16978,20 +16966,8 @@ msgid "Une personne assise en ville consulte son téléphone, au soleil."
 msgstr "Une personne assise en ville consulte son téléphone, au soleil."
 
 #: apps/pages/imagery.py
-msgid "Plusieurs personnes travaillent autour d’une table, un carnet et un ordinateur devant elles."
-msgstr "Plusieurs personnes travaillent autour d’une table, un carnet et un ordinateur devant elles."
-
-#: apps/pages/imagery.py
-msgid "Une personne marche dans l’allée d’un atelier textile moderne."
-msgstr "Une personne marche dans l’allée d’un atelier textile moderne."
-
-#: apps/pages/imagery.py
 msgid "Une personne étudie à une table dans une bibliothèque lumineuse."
 msgstr "Une personne étudie à une table dans une bibliothèque lumineuse."
-
-#: apps/pages/imagery.py
-msgid "Deux mains tiennent un téléphone à l’écran vide."
-msgstr "Deux mains tiennent un téléphone à l’écran vide."
 
 #: apps/cms/templatetags/cms_nav.py
 msgid "À propos"
@@ -17504,3 +17480,51 @@ msgstr "Suivi de vos étapes"
 #: templates/orientation/result.html
 msgid "Vos cases cochées restent dans cet onglet, sur cet appareil : elles ne sont envoyées nulle part."
 msgstr "Vos cases cochées restent dans cet onglet, sur cet appareil : elles ne sont envoyées nulle part."
+
+#: apps/pages/imagery.py
+msgid "Des opérateurs en blouse claire, gantés, travaillent côte à côte à une ligne de conditionnement"
+msgstr "Des opérateurs en blouse claire, gantés, travaillent côte à côte à une ligne de conditionnement"
+
+#: apps/pages/imagery.py
+msgid "Vu d’en haut, des passants traversent l’atrium d’un bâtiment contemporain, entre ombre et lumière"
+msgstr "Vu d’en haut, des passants traversent l’atrium d’un bâtiment contemporain, entre ombre et lumière"
+
+#: apps/pages/imagery.py
+msgid "Deux personnes relisent un document, stylo en main, à côté d’un ordinateur"
+msgstr "Deux personnes relisent un document, stylo en main, à côté d’un ordinateur"
+
+#: apps/pages/imagery.py
+msgid "Sur une table ronde, près d’une fenêtre voilée, un carnet ouvert, un livre et un ordinateur"
+msgstr "Sur une table ronde, près d’une fenêtre voilée, un carnet ouvert, un livre et un ordinateur"
+
+#: apps/pages/imagery.py
+msgid "Vue aérienne d’une plaine cultivée et de ses zones d’activité, au pied des montagnes"
+msgstr "Vue aérienne d’une plaine cultivée et de ses zones d’activité, au pied des montagnes"
+
+#: apps/pages/imagery.py
+msgid "Vues d’en haut, les mains de deux personnes façonnent ensemble un même vase d’argile, sur une table en bois"
+msgstr "Vues d’en haut, les mains de deux personnes façonnent ensemble un même vase d’argile, sur une table en bois"
+
+#: apps/cms/templatetags/cms_nav.py
+msgid "Outils"
+msgstr "Outils"
+
+#: apps/cms/templatetags/cms_nav.py
+msgid "Agir"
+msgstr "Agir"
+
+#: apps/cms/templatetags/cms_nav.py
+msgid "Salarié, saisonnier, indépendant, carte bleue UE"
+msgstr "Salarié, saisonnier, indépendant, carte bleue UE"
+
+#: apps/cms/templatetags/cms_nav.py
+msgid "Études, famille, visites, diplômes"
+msgstr "Études, famille, visites, diplômes"
+
+#: apps/cms/templatetags/cms_nav.py
+msgid "Titres de séjour, citoyenneté, vie en Italie"
+msgstr "Titres de séjour, citoyenneté, vie en Italie"
+
+#: templates/partials/main_nav.html
+msgid "Découvrir le projet"
+msgstr "Découvrir le projet"

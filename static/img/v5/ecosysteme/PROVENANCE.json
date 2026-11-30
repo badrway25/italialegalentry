@@ -4,268 +4,219 @@
  "policy": "Self-hosted only. Pexels License: free use and modification, no endorsement implied; the author is recorded anyway. Nobody identifiable (O55); no arcade, step, vault, door or gridded window as the subject (O54); stock is never documentary.",
  "photos": [
   {
-   "slug": "table-travail-institutions",
-   "pexels_id": 33543226,
-   "photographer": "Emre Gokceoglu",
-   "photographer_url": "https://www.pexels.com/@0ldpikes",
-   "page": "https://www.pexels.com/photo/business-meeting-discussion-panel-in-ankara-33543226/",
+   "slug": "atrium-contemporain-vu-haut",
+   "pexels_id": 31844138,
+   "photographer": "Ran Hua",
+   "photographer_url": "https://www.pexels.com/@ran-hua-651934360",
+   "page": "https://www.pexels.com/photo/modern-architecture-atrium-with-shadows-31844138/",
    "license": "Pexels License (https://www.pexels.com/license/)",
-   "pexels_alt": "Close-up of professionals discussing documents at a business meeting in Ankara, Turkey.",
+   "pexels_alt": "A spacious indoor atrium with geometric shadows and people walking by.",
    "original_px": [
-    7728,
-    5152
+    4032,
+    2837
    ],
-   "original_sha256": "b95b7924de9bdf080f241a2e2039f1a682ec029b6970b2b3f63dd0d638771600",
+   "original_sha256": "5e353c91942627642d1085dbfb7c08e69b0409ca8612c9170c35f68dbbb1479c",
    "role": "body",
    "crops": [
     {
      "ratio": "3x2",
      "crop_fraction": [
-      0.0,
-      0.0,
+      0.31,
+      0.19,
       1.0,
-      1.0
+      0.842
      ],
      "crop_px": [
-      0,
-      0,
-      7728,
-      5152
+      1254,
+      539,
+      4028,
+      2388
      ],
      "master_px": [
-      7728,
-      5152
+      2774,
+      1849
      ]
     },
     {
      "ratio": "4x3",
      "crop_fraction": [
-      0.111,
-      0.0,
+      0.3,
+      0.19,
       1.0,
-      1.0
+      0.937
      ],
      "crop_px": [
-      858,
-      0,
-      7728,
-      5152
+      1210,
+      540,
+      4032,
+      2656
      ],
      "master_px": [
-      6870,
-      5152
+      2822,
+      2116
      ]
     }
    ],
    "redactions": [
     {
      "box_fraction": [
-      0.625,
-      0.395,
-      0.68,
-      0.505
+      0.688,
+      0.355,
+      0.718,
+      0.412
      ],
-     "radius_px": 40,
-     "reason": "the lanyard badge (mark and name)"
-    },
-    {
-     "box_fraction": [
-      0.655,
-      0.0,
-      0.74,
-      0.42
-     ],
-     "radius_px": 40,
-     "reason": "the lanyard's printed strap"
-    },
-    {
-     "box_fraction": [
-      0.04,
-      0.52,
-      0.48,
-      0.68
-     ],
-     "radius_px": 22,
-     "reason": "legible handwriting on the papers"
+     "radius_px": 10,
+     "reason": "the exhibition entrance's printed sign (third-party lettering)"
     }
    ],
    "treatment": "the one V5 grade (contrast +8 %, saturation -15 %, S-curve a = 0.08, blacks toward notte-900, highlights +4 % warm); Lanczos; unsharp 0.5; AVIF (speed 4, 4:2:0) + WebP (method 6); metadata and ICC stripped",
-   "note": "hands and documents around a working table; no face in the frame",
+   "note": "an atrium seen from a gallery, a lit floor crossed by small figures between a wall of shadow and a pale wall; nobody is identifiable at this distance (heads seen from above, none turned to the camera); the entrance's sign is blurred in the file",
    "files": [
     {
-     "file": "table-travail-institutions-3x2-480.avif",
+     "file": "atrium-contemporain-vu-haut-3x2-480.avif",
      "ratio": "3x2",
      "width": 480,
      "height": 320,
      "format": "avif",
      "quality": 52,
-     "bytes": 10627,
+     "bytes": 13562,
      "budget": 46080,
-     "sha256": "2b06f9b3e30e3cc2a6f94a4f60517856d8c6ea64a95595f97492f1562877bc92"
+     "sha256": "5f7725d49f623fae9686f86676cc4a075c28969fa0b332f666b5a965bf76220c"
     },
     {
-     "file": "table-travail-institutions-3x2-480.webp",
+     "file": "atrium-contemporain-vu-haut-3x2-480.webp",
      "ratio": "3x2",
      "width": 480,
      "height": 320,
      "format": "webp",
      "quality": 74,
-     "bytes": 15688,
+     "bytes": 22038,
      "budget": 46080,
-     "sha256": "75855e6361a5366a3e9fec7183c419b1be89c375f30a48f1870896d566923969"
+     "sha256": "d1e3c7ba6b0d5d29393d010cfed61e7f957b25615e9506b27d8b70de2d4e1c87"
     },
     {
-     "file": "table-travail-institutions-3x2-800.avif",
+     "file": "atrium-contemporain-vu-haut-3x2-800.avif",
      "ratio": "3x2",
      "width": 800,
      "height": 533,
      "format": "avif",
      "quality": 52,
-     "bytes": 20664,
+     "bytes": 32614,
      "budget": 46080,
-     "sha256": "ee7b5321f0858fd2b238a1c5ba07bf3f708b44c3712a2d86788ff6986e0c4feb"
+     "sha256": "69399101bec21ac0129c137022021d036458ba8bb9820d0808b289c46e921daa"
     },
     {
-     "file": "table-travail-institutions-3x2-800.webp",
+     "file": "atrium-contemporain-vu-haut-3x2-800.webp",
      "ratio": "3x2",
      "width": 800,
      "height": 533,
-     "format": "webp",
-     "quality": 74,
-     "bytes": 29930,
-     "budget": 46080,
-     "sha256": "8b85ee7844b8ac300db2916640db0330ef91bafb9194ae659a7f1975683d6634"
-    },
-    {
-     "file": "table-travail-institutions-3x2-1200.avif",
-     "ratio": "3x2",
-     "width": 1200,
-     "height": 800,
-     "format": "avif",
-     "quality": 52,
-     "bytes": 34673,
-     "budget": 46080,
-     "sha256": "5261c6dca4c2de97b45ccdd50358127f99c3bdb8dc8bbb08b0a1f2b10b19c5a2"
-    },
-    {
-     "file": "table-travail-institutions-3x2-1200.webp",
-     "ratio": "3x2",
-     "width": 1200,
-     "height": 800,
      "format": "webp",
      "quality": 68,
-     "bytes": 45836,
+     "bytes": 45792,
      "budget": 46080,
-     "sha256": "a1a6209066c4705f919d7764390c31016cf6966f6a362f726039e187ee221151"
+     "sha256": "59fd122a88f21bebc83f3373fd66c775419c486dcf4af0302c93ba9c94ff8f5f"
     },
     {
-     "file": "table-travail-institutions-3x2-1600.avif",
+     "file": "atrium-contemporain-vu-haut-3x2-1200.avif",
+     "ratio": "3x2",
+     "width": 1200,
+     "height": 800,
+     "format": "avif",
+     "quality": 43,
+     "bytes": 39016,
+     "budget": 46080,
+     "sha256": "e81d4b7eb730f2748d6c014b3078130ad81e2adac81704d7a52f6d7ef29bd4d9"
+    },
+    {
+     "file": "atrium-contemporain-vu-haut-3x2-1600.avif",
      "ratio": "3x2",
      "width": 1600,
      "height": 1067,
      "format": "avif",
-     "quality": 52,
-     "bytes": 49206,
-     "budget": null,
-     "sha256": "5142340a95227c611359ee75991890380af2dbebcec730f1d1330a33988a12c9"
+     "quality": 34,
+     "bytes": 42423,
+     "budget": 46080,
+     "sha256": "b6248e138ae053bd81ce3939642cc8f09586ba07516c19374e38afb371964fc0"
     },
     {
-     "file": "table-travail-institutions-3x2-1600.webp",
-     "ratio": "3x2",
-     "width": 1600,
-     "height": 1067,
-     "format": "webp",
-     "quality": 74,
-     "bytes": 70778,
-     "budget": null,
-     "sha256": "5fc2f43392e450b362053a861549eb6f8dfc13937aab5e4f07c26a61ab46cc27"
-    },
-    {
-     "file": "table-travail-institutions-4x3-480.avif",
+     "file": "atrium-contemporain-vu-haut-4x3-480.avif",
      "ratio": "4x3",
      "width": 480,
      "height": 360,
      "format": "avif",
      "quality": 52,
-     "bytes": 10761,
+     "bytes": 15649,
      "budget": 46080,
-     "sha256": "e5d9c3d7727ab0336945f57778f384a5a4938a29e6d959d6bf70359cd23762b7"
+     "sha256": "b7a650089cec95dff84c7cbea9a645694b9f640583005efd82b15d62b55aef48"
     },
     {
-     "file": "table-travail-institutions-4x3-480.webp",
+     "file": "atrium-contemporain-vu-haut-4x3-480.webp",
      "ratio": "4x3",
      "width": 480,
      "height": 360,
      "format": "webp",
      "quality": 74,
-     "bytes": 15948,
+     "bytes": 25578,
      "budget": 46080,
-     "sha256": "6d7ff25110cdb5629db210c035bc2a11da4d75e3e3dd864661648aacdae587ad"
+     "sha256": "e73485e365499f464749b1fb6c3b11d1f1a56338664e6095c6aa6b09f160932c"
     },
     {
-     "file": "table-travail-institutions-4x3-800.avif",
+     "file": "atrium-contemporain-vu-haut-4x3-800.avif",
      "ratio": "4x3",
      "width": 800,
      "height": 600,
      "format": "avif",
      "quality": 52,
-     "bytes": 21439,
+     "bytes": 37695,
      "budget": 46080,
-     "sha256": "55dfd59cf339b81ee825cc5531feca3cdce09fcb02187f176d72fef93a0d8db0"
+     "sha256": "c973da997df267ec05267f1c4335e0eb81f4e5e50d3476ef9f8ab59a61e3bce4"
     },
     {
-     "file": "table-travail-institutions-4x3-800.webp",
+     "file": "atrium-contemporain-vu-haut-4x3-800.webp",
      "ratio": "4x3",
      "width": 800,
      "height": 600,
      "format": "webp",
-     "quality": 74,
-     "bytes": 29826,
+     "quality": 56,
+     "bytes": 45064,
      "budget": 46080,
-     "sha256": "36e32a9a231fce2baaaafaae856deadbf3d06f9710fc0f2b623e3f2bf9782e04"
+     "sha256": "e5728122a29b799079546f270bdba570751d988655a826ed4297bade8390d690"
     },
     {
-     "file": "table-travail-institutions-4x3-1200.avif",
+     "file": "atrium-contemporain-vu-haut-4x3-1200.avif",
      "ratio": "4x3",
      "width": 1200,
      "height": 900,
      "format": "avif",
-     "quality": 52,
-     "bytes": 35268,
+     "quality": 43,
+     "bytes": 45652,
      "budget": 46080,
-     "sha256": "72a88154898b2df4ea89898e01d8080a1fd1b0251639c804198e14daa758c84c"
+     "sha256": "8a1dbdc00edc5a45a20debff84501798a5af2ab5044b255e54129e57cb9f65af"
     },
     {
-     "file": "table-travail-institutions-4x3-1200.webp",
-     "ratio": "4x3",
-     "width": 1200,
-     "height": 900,
-     "format": "webp",
-     "quality": 65,
-     "bytes": 44592,
-     "budget": 46080,
-     "sha256": "a00547057d640cfd7492dd40dbd63aa075de13579019889109b4b47c0c86c8f6"
-    },
-    {
-     "file": "table-travail-institutions-4x3-1600.avif",
+     "file": "atrium-contemporain-vu-haut-4x3-1600.avif",
      "ratio": "4x3",
      "width": 1600,
      "height": 1200,
      "format": "avif",
-     "quality": 49,
-     "bytes": 45033,
+     "quality": 31,
+     "bytes": 43004,
      "budget": 46080,
-     "sha256": "e61d853a002b777808831fc110667c56780b63a956e44e949176b020d6eda807"
+     "sha256": "792a8a82d3c9c47be07f317ebfcc196fcdc17d36baaaa27718019ae07f14e8b6"
     }
    ],
    "ceilings": {
+    "3x2": 46080,
     "4x3": 46080
    },
    "webp_floor": 40,
    "webp_not_built": [
-    "table-travail-institutions-4x3-1600.webp"
+    "atrium-contemporain-vu-haut-3x2-1200.webp",
+    "atrium-contemporain-vu-haut-3x2-1600.webp",
+    "atrium-contemporain-vu-haut-4x3-1200.webp",
+    "atrium-contemporain-vu-haut-4x3-1600.webp"
    ],
-   "label": "v522-m-build"
+   "label": "ile79-photos"
   }
  ]
 }

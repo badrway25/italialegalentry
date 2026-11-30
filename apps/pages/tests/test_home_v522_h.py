@@ -417,7 +417,9 @@ def test_the_home_sheets_are_page_only_and_under_their_ceilings():
     assert _gz(DIST / "pages" / "css" / "hero.css") <= 10_849
     # RESTATED ILE-7.7: at the measure (the owner's directive of 30 Nov 2026, §2: a link's ink without specificity
     # and its opt-in list, the boxed buttons' lift, no browser tint on a press), was 32 452 (ILE-7.1), 32 430 (ILE-7.0)
-    assert _gz(DIST / "main.css") <= 32_654
+    # RESTATED ILE-7.9: at the measure (the owner's directive of 30 Nov 2026, 13:41 §2: the phone sheet's link groups,
+    # its feature strip and the strip's framing). Was: 32 654 (ILE-7.7). The same number as the seven other seats
+    assert _gz(DIST / "main.css") <= 32_697
     source = (ROOT / "apps" / "pages" / "static" / "pages" / "css" / "pages.css").read_text(encoding="utf-8")
     # RESTATED under V5.20 for the owner's FINAL HOMEPAGE VISUAL QA of 11 Nov 2026 (point 2): the reserved closing row —
     # the home's last seal — left the home's composition (pages.services.HOME_OMITS), so the home's sheet no longer

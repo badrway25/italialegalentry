@@ -129,7 +129,10 @@ def test_the_sheet_keeps_the_fase_3_order(client, seeded, phase3_open, legal_pub
     # the bar's panel does — the Institutions door lists the Forum, with the same glyph: the Forum twice.
     # ILE-7.1 (the owner's mandate of 28 Nov 2026 §17): the cooperation page, an entry of «À propos», carries the
     # cooperation's symbol too (apps/core/icons.py: «handshake» is the Forum — the cooperation); never another entry
-    assert sheet.count("#icon-handshake") == 3
+    # RESTATED for ILE-7.9 (the owner's directive of 30 Nov 2026, §2 and §10: the three mega menus become one system with a feature card each): «Aziende» gains the cooperation page in its «Agir» group,
+    # with the same symbol; the Forum's row in «Chi siamo» wears its editions' glyph (calendar-range) beside it. Was: 3.
+    # Now: 4 — still only the Forum's and the cooperation's links carry it
+    assert sheet.count("#icon-handshake") == 4
     marked = re.findall(r'href="([^"]+)"[^>]*>(?:(?!</a>).)*?#icon-handshake', sheet, flags=re.S)
     assert sorted(set(marked)) == ["/fr/cooperation-internationale/", "/fr/forum/"], marked
     assert re.search(r'<span class="nav-sheet__slot"><svg[^>]*><use href="[^"]*#icon-handshake">', sheet)

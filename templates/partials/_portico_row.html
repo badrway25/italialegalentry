@@ -1,0 +1,6 @@
+{% load cms_nav %}{% comment %}
+One row of a panel's link group (ILE-7.9), the same in the bar's panel and in the phone's sheet: the destination's
+glyph on its tile (decorative: the title is the link's name), the title, and its one line where a short live one
+exists, whole. Context: `child` (a cms_nav.NavItem), `item` (its section), `sfx` ("" in the bar, "-sheet" in the sheet:
+every id of the page stays unique with both drawings on it). A door's legal notice describes its own space's row.
+{% endcomment %}<li class="portico__entry"><a class="portico__link" href="{{ child.url }}"{% if child.is_current %} aria-current="page"{% endif %}{% if child.new_tab %} target="_blank" rel="noopener"{% endif %}{% if item.notice and child.url_name == item.url_name %} aria-describedby="{{ item.id }}{{ sfx }}-notice"{% elif child.description %} aria-describedby="{{ child.id }}{{ sfx }}-line"{% endif %}><span class="portico__glyph" aria-hidden="true">{% include "partials/_portico_glyph.html" %}</span><span class="portico__title">{{ child.label }}</span>{% if child.description %}<span class="portico__line" id="{{ child.id }}{{ sfx }}-line" aria-hidden="true">{{ child.description|brand_bdi }}</span>{% endif %}</a></li>

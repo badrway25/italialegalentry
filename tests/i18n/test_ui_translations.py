@@ -31,7 +31,8 @@ EXPECTED = {
             "Privati",
             "Aziende",
             "Chi siamo",
-            "Il proprio percorso",
+            # RESTATED for ILE-7.9 (the owner's directive of 30 Nov 2026, §2 and §10: the panels' links in groups; the area's own space is the panel's «see the area» link and the feature card's kicker, no longer a row too). Was: «Il proprio percorso». Now: the persons' first group's heading, «Esplora per obiettivo»
+            "Esplora per obiettivo",
             "Fabbisogni professionali",
             "Rete",
             "Contatti",
@@ -57,7 +58,8 @@ EXPECTED = {
         "nav_label": "Main navigation",
         "menu_button": "Menu",
         # RESTATED for ILE-7.0 (the owner's decision of 29 Nov 2026): Businesses, About us
-        "nav": ["Individuals", "Businesses", "About us", "Your pathway", "Professional needs", "Network", "Contact"],
+        # RESTATED for ILE-7.9 (the owner's directive of 30 Nov 2026, §2 and §10: the panels' links in groups; the area's own space is the panel's «see the area» link and the feature card's kicker, no longer a row too). Was: «Your pathway». Now: the persons' first group's heading, «Explore by goal»
+        "nav": ["Individuals", "Businesses", "About us", "Explore by goal", "Professional needs", "Network", "Contact"],
         "forum": "Forum Vénétie–Maroc",
         "footer_headings": ["Legal information", "Navigation", "The project"],
         "footer_links": ["Legal notice", "Privacy Policy", "Cookie Policy", "Terms of use", "Disclaimer"],
@@ -79,7 +81,8 @@ EXPECTED = {
         "nav_label": "التنقل الرئيسي",
         "menu_button": "القائمة",
         # RESTATED for ILE-7.0 (the owner's decision of 29 Nov 2026): «من نحن» for the project's door
-        "nav": ["الأفراد", "الشركات", "من نحن", "مساركم", "الاحتياجات المهنية", "الشبكة", "اتصل بنا"],
+        # RESTATED for ILE-7.9 (the owner's directive of 30 Nov 2026, §2 and §10: the panels' links in groups; the area's own space is the panel's «see the area» link and the feature card's kicker, no longer a row too). Was: «مساركم». Now: the persons' first group's heading, «استكشف حسب هدفك»
+        "nav": ["الأفراد", "الشركات", "من نحن", "استكشف حسب هدفك", "الاحتياجات المهنية", "الشبكة", "اتصل بنا"],
         "forum": "منتدى Vénétie–Maroc",
         "footer_headings": ["المعلومات القانونية", "التنقل", "المشروع"],
         "footer_links": ["الإشعارات القانونية", "Privacy Policy", "Cookie Policy", "شروط الاستخدام", "تنبيه"],

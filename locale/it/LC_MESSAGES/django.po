@@ -15627,10 +15627,6 @@ msgid "Diminuer"
 msgstr "Diminuisci"
 
 #: .\apps\pages\imagery.py
-msgid "Autour d’une table de travail, des mains, des documents annotés et des micros de séance"
-msgstr "Intorno a un tavolo di lavoro, mani, documenti annotati e microfoni da seduta"
-
-#: .\apps\pages\imagery.py
 msgid "Dans un atelier de formation, une main tend la torche de soudage à une autre, au-dessus de l’étau"
 msgstr "In un laboratorio di formazione, una mano passa la torcia per saldatura a un’altra, sopra la morsa"
 
@@ -15641,10 +15637,6 @@ msgstr "In un’officina, delle mani misurano un pezzo con il calibro"
 #: .\apps\pages\imagery.py
 msgid "Des champs en fleurs au pied d’une chaîne de montagnes enneigées"
 msgstr "Campi in fiore ai piedi di una catena di montagne innevate"
-
-#: .\apps\pages\imagery.py
-msgid "Des serres en tunnel à travers une plaine cultivée, au crépuscule"
-msgstr "Serre a tunnel in una pianura coltivata, al crepuscolo"
 
 #: .\apps\pages\imagery.py
 msgid "Les pupitres et les micros d’une salle d’assemblée, sièges vides"
@@ -15931,10 +15923,6 @@ msgstr "Due mani cablano dei contattori su un quadro elettrico, tra canaline blu
 #: .\apps\pages\imagery.py
 msgid "Des rangées de vignes dans la brume, au pied d’une ligne de collines"
 msgstr "Filari di vite nella foschia, ai piedi di una linea di colline"
-
-#: .\apps\pages\imagery.py
-msgid "Des volumes reliés en cuir, alignés sur un rayonnage : nervures et dorures des dos dans une lumière rasante"
-msgstr "Volumi rilegati in pelle allineati su uno scaffale: nervature e dorature dei dorsi in una luce radente"
 
 #: .\apps\pages\imagery.py
 msgid "Deux personnes en conversation : l’une accompagne sa parole d’un geste de la main, l’autre tient une pochette contre elle"
@@ -16966,20 +16954,8 @@ msgid "Une personne assise en ville consulte son téléphone, au soleil."
 msgstr "Una persona seduta in città consulta il telefono, al sole."
 
 #: apps/pages/imagery.py
-msgid "Plusieurs personnes travaillent autour d’une table, un carnet et un ordinateur devant elles."
-msgstr "Più persone lavorano intorno a un tavolo, con un taccuino e un computer davanti a loro."
-
-#: apps/pages/imagery.py
-msgid "Une personne marche dans l’allée d’un atelier textile moderne."
-msgstr "Una persona cammina nella corsia di uno stabilimento tessile moderno."
-
-#: apps/pages/imagery.py
 msgid "Une personne étudie à une table dans une bibliothèque lumineuse."
 msgstr "Una persona studia a un tavolo in una biblioteca luminosa."
-
-#: apps/pages/imagery.py
-msgid "Deux mains tiennent un téléphone à l’écran vide."
-msgstr "Due mani tengono un telefono dallo schermo vuoto."
 
 #: apps/cms/templatetags/cms_nav.py
 msgid "À propos"
@@ -17492,3 +17468,51 @@ msgstr "Il tuo avanzamento"
 #: templates/orientation/result.html
 msgid "Vos cases cochées restent dans cet onglet, sur cet appareil : elles ne sont envoyées nulle part."
 msgstr "Le caselle che spunti restano in questa scheda, su questo dispositivo: non vengono inviate a nessuno."
+
+#: apps/pages/imagery.py
+msgid "Des opérateurs en blouse claire, gantés, travaillent côte à côte à une ligne de conditionnement"
+msgstr "Operatori in camice chiaro e con i guanti lavorano fianco a fianco a una linea di confezionamento"
+
+#: apps/pages/imagery.py
+msgid "Vu d’en haut, des passants traversent l’atrium d’un bâtiment contemporain, entre ombre et lumière"
+msgstr "Visti dall’alto, dei passanti attraversano l’atrio di un edificio contemporaneo, tra ombra e luce"
+
+#: apps/pages/imagery.py
+msgid "Deux personnes relisent un document, stylo en main, à côté d’un ordinateur"
+msgstr "Due persone rileggono un documento, penna in mano, accanto a un computer"
+
+#: apps/pages/imagery.py
+msgid "Sur une table ronde, près d’une fenêtre voilée, un carnet ouvert, un livre et un ordinateur"
+msgstr "Su un tavolo rotondo, vicino a una finestra velata, un quaderno aperto, un libro e un computer"
+
+#: apps/pages/imagery.py
+msgid "Vue aérienne d’une plaine cultivée et de ses zones d’activité, au pied des montagnes"
+msgstr "Veduta aerea di una pianura coltivata e delle sue aree produttive, ai piedi delle montagne"
+
+#: apps/pages/imagery.py
+msgid "Vues d’en haut, les mains de deux personnes façonnent ensemble un même vase d’argile, sur une table en bois"
+msgstr "Viste dall’alto, le mani di due persone modellano insieme lo stesso vaso d’argilla, su un tavolo di legno"
+
+#: apps/cms/templatetags/cms_nav.py
+msgid "Outils"
+msgstr "Strumenti"
+
+#: apps/cms/templatetags/cms_nav.py
+msgid "Agir"
+msgstr "Agire"
+
+#: apps/cms/templatetags/cms_nav.py
+msgid "Salarié, saisonnier, indépendant, carte bleue UE"
+msgstr "Dipendente, stagionale, autonomo, Carta Blu UE"
+
+#: apps/cms/templatetags/cms_nav.py
+msgid "Études, famille, visites, diplômes"
+msgstr "Studio, famiglia, visite, titoli di studio"
+
+#: apps/cms/templatetags/cms_nav.py
+msgid "Titres de séjour, citoyenneté, vie en Italie"
+msgstr "Permessi di soggiorno, cittadinanza, vita in Italia"
+
+#: templates/partials/main_nav.html
+msgid "Découvrir le projet"
+msgstr "Scopri il progetto"

@@ -117,7 +117,10 @@ def test_the_budgets_hold():
     # V5.20: ratchet restored by dead-rule removal (v520-css, 30 October 2026: the declarations a later layer of the
     # same context re-declares and the custom properties nothing reads left the token layers; the shim shrank) — 33 530
     # → 32 657 B → 32 105 B (CLOSING, V5.29 09:41 item 2: the headroom under the hard 32 716), the measure; the veil stays in the shared sheet
-    assert _gz(DIST / "main.css") <= 32_654, "main.css gzip at its recorded measure (V5.20: ratchet restored by dead-rule removal)"  # RESTATED ILE-7.7: at the measure (the owner's directive of 30 Nov 2026, §2: a link's ink without specificity and its opt-in list, the boxed buttons' lift, no browser tint on a press), was 32 452 (ILE-7.1: the bar's six-item band), 32 430 (ILE-7.0), 32 105
+    # RESTATED for ILE-7.9 (the owner's directive of 30 Nov 2026, §2 and §10: the phone's sheet gains each panel's
+    # groups and its feature strip, + 43 B after the bar-only rules it made dead left the sheet). Was: 32 654.
+    # Now: 32 697, the measure
+    assert _gz(DIST / "main.css") <= 32_697, "main.css gzip at its recorded measure (V5.20: ratchet restored by dead-rule removal)"  # RESTATED ILE-7.7: at the measure (the owner's directive of 30 Nov 2026, §2: a link's ink without specificity and its opt-in list, the boxed buttons' lift, no browser tint on a press), was 32 452 (ILE-7.1: the bar's six-item band), 32 430 (ILE-7.0), 32 105
     assert _gz(DIST / "core" / "reveal.css") <= 6 * 1024, "a page-only sheet ≤ 6 KB gzip"
     # V5.29 («layout & brand refinement» §3, the owner's 6 Nov 2026): the lock-up's key turns once at the brand's reveal
     # and on its hover or focus. The brand steward re-recorded shell.js at 4 866 B for its WAAPI turn; the owner's

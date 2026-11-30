@@ -120,7 +120,7 @@ telefono 3x rispettano 60 KB (LCP) / 45 KB (corpo).
 
 | Slug | Fonte | Autore | Slot | Rapporti | Oscuramenti | Nota |
 |---|---|---|---|---|---|---|
-| `table-travail-institutions` | Pexels 33543226 | Emre Gokceoglu | `home.ecosystem` | 3:2 | the lanyard badge (mark and name); the lanyard's printed strap; legible handwriting on the papers | hands and documents around a working table; no face in the frame |
+| `atrium-contemporain-vu-haut` | Pexels 31844138 | Ran Hua | `home.ecosystem` | 3:2 | the exhibition entrance's printed sign (third-party lettering) | an atrium seen from a gallery, a lit floor crossed by small figures between a wall of shadow and a pale wall; nobody identifiable at this distance; ILE-7.9: replaces `table-travail-institutions` (Pexels 33543226), retired |
 | `atelier-mesure-precision` | Pexels 7180823 | Thirdman | `companies.hero` | 3:2 | the caliper's maker's mark and scale lettering | the craftsman's hands, the caliper and the piece; the crop stops under the chin (O55); red sweater -15 % sat.; 3:2 only: the gesture is horizontal and a 4:5 cut loses either the hand or the piece |
 | `table-des-institutions` | Pexels 6949366 | Werner Pfennig | `institutions.hero` | 4:5, 3:2 | — | an empty council table: microphones, screens off, blank name cards; no emblem |
 | `personne-fenetre-dos` | Pexels 7594198 | Mikhail Nilov | `pathways.hero` | 4:5, 3:2 | — | a man at a desk by a window, seen from behind; nothing legible on the desk |
@@ -148,6 +148,7 @@ contesto»); i quattro fotogrammi dedicati del portico sono un elemento della W3
 | portico | `cours-tableau-dos` | Pexels 37811164 | Eduard Perez | https://www.pexels.com/photo/university-lecture-scene-with-female-teacher-writing-on-whiteboard-37811164/ | Cours vu du fond de la salle : une enseignante écrit au tableau, des étudiants vus de dos au premier plan |
 | portico | `main-levier-presse-atelier` | Pexels 6654752 | cottonbro studio | https://www.pexels.com/photo/a-person-holding-the-lever-of-a-machine-6654752/ | Une main actionne le levier d’une petite presse d’établi ; la personne, en pull clair, est cadrée sous le visage |
 | portico | `etudiantes-dos-campus` | Pexels 5965524 | Charlotte May | https://www.pexels.com/photo/young-women-walking-to-stairs-in-campus-5965524/ | Deux étudiantes vues de dos, sac au dos, marchent vers les bâtiments d’un campus |
+| portico | `mains-ordinateur-documents` | Pexels 6457480 | Alexander Suhorucov | https://www.pexels.com/photo/crop-female-coworkers-surfing-netbook-in-office-6457480/ | Vues d’en haut, les mains de deux personnes autour d’un ordinateur portable et de documents posés sur une table en bois |
 
 **ILE-7.8 (30 novembre 2026) — i fotogrammi del menu tornano a essere disegnati.** Direttiva del titolare del 30 novembre
 2026, §1: le immagini previste nella navigazione non comparivano. Causa: il template disegna la fotografia di un pannello
@@ -157,6 +158,12 @@ a tutti gli effetti del menu (`cms_nav._photo`). Due pannelli prendono un fotogr
 famiglia: «Aziende» `main-levier-presse-atelier` (ritaglio sotto il mento, O55; nessun marchio visibile) e «Privati»
 `etudiantes-dos-campus` (due studentesse di spalle, O55). `chai-cuve-chene` e `lectrice-bibliotheque-dos` restano
 registrati per l'hero a porte, oggi non collegato da alcuna pagina.
+
+**ILE-7.9 (30 novembre 2026) — il pannello «Chi siamo» ha la sua card.** Direttiva del titolare del 30 novembre 2026,
+§2 («una card editoriale in evidenza … immagini contestuali»): il pannello semplice prende un fotogramma proprio del
+menu, `mains-ordinateur-documents` (Pexels 6457480): mani attorno a un portatile e a dei documenti, viste dall'alto,
+nessun volto (O55); le righe stampate dei fogli cancellate dal filtro mediano della ricetta (quattro zone, registrate
+in `PROVENANCE.json`). Ritaglio 4:5, varianti 640 e 960 in WebP, come la famiglia.
 
 
 ### 3.3 V5.15 — il passaggio immagini della W3 (corsia C, label v515-c-build)
@@ -180,7 +187,7 @@ Nessuna foto per il Forum (Q4) né per AGAMI (Q5); le quattro immagini del porti
 | `table-commune-vue-haut` | Pexels 34632581 | Jaykumar Bherwani | `network.table` | 3:2 | — | one long shared table from straight above: laptops, papers, the tops of heads — no face (O55) |
 | `rue-facades-couleurs` | Pexels 12900263 | Helena Jankovičová Kováčová | `living.street` | 21:9, 3:2 | the house number | a street of stucco façades, shutters and balconies; the parked cars, their plates and the cyclist stay below the crop; the alt names no city |
 | `place-civique-palais` | Pexels 14581980 | Serena Koi | `contact.square` | 3:2 | — | a civic square between two palazzi; five passers-by seen from behind, small, none identifiable (O55); the square, not a doorway, is the subject (O54); the alt names no city |
-| `serres-plaine-crepuscule` | Pexels 5906831 | Serena Koi | `companies.territory` | 21:9 | — | greenhouse tunnels across a cultivated plain at dusk: the productive territory; nobody in the frame; the alt names no place |
+| `plaine-cultivee-montagnes-vue-aerienne` | Pexels 28491981 | K | `companies.territory` | 21:9 | — | an aerial view of a cultivated plain, its field lines, a river and an industrial area at the foot of two mountain ranges; nobody identifiable; the alt names no place; ILE-7.9: replaces `serres-plaine-crepuscule` (Pexels 5906831), retired |
 | `hemicycle-pupitres` | Pexels 32266781 | Héctor Berganza | `institutions.chamber` | 3:2 | the printed sheet on the desk | the desks and microphones of an assembly hall; the flags and coats of arms under the windows are above the crop; the chamber is not recognisable in the crop |
 
 ### 3.4 V5.22 — sette fotogrammi nuovi e quattro ritagli (corsia M, label v522-m-build e v522-m-improve1; SECTION_SYSTEM_V2 §8)
@@ -201,7 +208,7 @@ mostra più; fino al 5 nov 2026 «Photo : autore / Pexels»; §3.5).**
 | Slug | Fonte | Autore | Slot | Rapporti | Oscuramenti | Nota |
 |---|---|---|---|---|---|---|
 | `pierre-appareillee` | Pexels 11499083 | PROVENANCE.json | `home.integrity.stone` | 21:9, 4:5 | — | conci squadrati in luce radente, frontali, nessuna apertura né segno; fondo decorativo (alt vuoto), −35 % di saturazione nel file, grana ammorbidita (`soft` 1,6); dal 28 novembre 2026 (ILE-DESIGN-02) è la parete della scena notturna dell'hero della home, in luce morbida al 42 % sotto la mesh della notte, disegnata dal template dell'hero (prima: fondo della banda dell'integrità sotto il velo di pietra al 60 %) |
-| `codici-rilegati` | Pexels 29976379 | PROVENANCE.json | `project.volumes` | 21:9, 16:9, 4:5 | — | volumi rilegati in cuoio, nervature e dorature in luce radente; ogni ritaglio parte sotto le etichette dei titoli (y 0,37), nessun titolo leggibile; grading freddo; scala e soggetto diversi dalla sala di lettura delle Università |
+| `table-ronde-carnet-livre` | Pexels 5708862 | PROVENANCE.json | `project.volumes` | 21:9, 16:9, 4:5 | il titolo e il segno minuto sul dorso del libro e la scrittura a mano del quaderno, cancellati con un filtro mediano | un quaderno aperto con una penna, un libro su un altro, un portatile, su una tavola rotonda di legno davanti a una finestra velata e a una pianta; nessuna persona; ILE-7.9: sostituisce `codici-rilegati` (Pexels 29976379), ritirato |
 | `entrepot-allee-rayonnages` | Pexels 29454379 | PROVENANCE.json | `pathways.family.work` | 3:2, 21:9 | — | corsia di magazzino logistico in prospettiva tra alte scaffalature, vuota; le etichette dei cartoni sono illeggibili a ogni larghezza servita |
 | `notes-cahier-livre` (revisione 1) | Pexels 6334273 | PROVENANCE.json | `pathways.family.study` | 3:2, 21:9 | le cifre e le parole scritte a mano oltre la penna, in **un solo** riquadro (due riquadri contigui lasciano una cucitura di tratti nitidi), dove la pagina è già fuori fuoco | all'altezza del tavolo, non dall'alto: una mano scrive con una penna bianca in un quaderno a righe, un libro aperto dietro, un secondo libro al bordo; caldo (tweed bruno, camicia rosa, legno chiaro); il volto è sopra l'inquadratura (entrambi i ritagli partono sotto il colletto); pagine e copertine senza nulla di leggibile. Sostituisce 6549915 (vista dall'alto accanto a «Famille», quasi neutro: il «select» non cambiava nulla; una cucitura negli oscuramenti del dizionario) |
 | `table-partagee-vue-haut` (revisione 1) | Pexels 27177298 | PROVENANCE.json | `pathways.family.family` | 3:2, 21:9 | — | tavola condivisa vista dall'alto su un piano di legno traforato: ciotole di olive, pomodori, una salsa e arachidi; una mano porge il cucchiaio, l'altra tiene la ciotola di olive; nessun volto, nessuna scritta, nessun marchio; i bicchieri e una terza mano al bordo superiore e il tagliere del pane a destra restano fuori da entrambi i ritagli. Sostituisce 3184192 (la tavola da brunch generica) |
@@ -209,7 +216,7 @@ mostra più; fino al 5 nov 2026 «Photo : autore / Pexels»; §3.5).**
 | `banc-electrique-mains` | Pexels 34526423 | PROVENANCE.json | `training.before` | 4:5, 3:2 | il logo e l'etichetta stampata di un salvamotore; le diciture di un interruttore modulare; i codici dei relè e i numeri dei morsetti; un'etichetta CE — cancellati con un filtro mediano (le forme restano nitide, nessuna macchia sfocata) | mani che cablano i relè di un banco didattico elettrico, tra canaline blu e cavi rossi; il volto (x 0,17–0,27) è fuori da entrambi i ritagli, che partono da x 0,30 (O55); le diciture del pannello di alimentazione e la finestra a lamelle restano fuori |
 | `main-cedre-ciseau` (ritaglio) | Pexels 30563520 | §3.1 | `home.pilot.cedar`, variante `pannello` | + 2:3, 3:2 | — | il pannello 2:3 a tutta altezza (2 023 × 3 035) e la fascia 3:2 dei telefoni; la tasca della camicia resta fuori; il 4:5 del §3.1 invariato |
 | `main-marbre-ciseau` (ritaglio) | Pexels 6713855 | §3.1 | `home.pilot.marble`, variante `pannello` | + 2:3, 3:2 | — | il pannello 2:3 (2 667 × 4 000) da x 0,31 (revisione 1): taglia il pollice, mai la lama — il suo spigolo cade a 0,814 del pannello, così sotto la copertura della home (~30 % × 82 vh) la lama sulla pietra resta ≥ 6,8 % dentro il bordo a 1024 × 768 e ≥ 14 % da 1280 × 800; l'intero fotogramma come fascia 3:2; nessun volto; il 4:5 del §3.1 invariato |
-| `table-travail-institutions` (ritaglio) | Pexels 33543226 | §3.1 | `home.ecosystem`, variante `campata` | + 4:3 | gli oscuramenti del §3.1 (cordino, scritta) restano | il 4:3 sotto l'arco (6 869 × 5 152): esce la parete rossa al bordo iniziale; il 3:2 del §3.1 invariato serve i telefoni |
+| `atrium-contemporain-vu-haut` (ritaglio) | Pexels 31844138 | §3.1 | `home.ecosystem`, variante `campata` | + 4:3 | l'oscuramento del §3.1 (insegna dell'ingresso) resta | il 4:3 sotto l'arco (4 032 × 2 837, ritaglio 3 024 × 2 268): parte sotto il distributore in alto e tiene il pavimento illuminato e la parete d'ombra; il 3:2 del §3.1 serve i telefoni |
 | `etudiants-echange-campus` (ritaglio) | Pexels 31367507 | §3.1 | `universities.exchange` | 3:2 (nuovo ritaglio) | **nessuno** (erano tre) | ritagliato sulle mani: il gesto che spiega, la custodia tenuta contro di sé; il libro, le copertine e ogni volto fuori dal ritaglio — le due copertine sfocate si leggevano come oggetti censurati a 768 px |
 
 Pesi e tetti: tutti i file AVIF **e WebP** dei rapporti V5.22 rientrano nel tetto del loro tipo (test
@@ -289,11 +296,26 @@ Nessuna alt nomina un luogo o un'identità.
 | Slug | Fonte | Autore | Slot | Rapporti | Oscuramenti | Nota |
 |---|---|---|---|---|---|---|
 | `telephone-en-main-ville` | Pexels 7129174 | PROVENANCE.json | `home.hero` | 4:5 | — | una persona vista di lato al busto, il ginocchio sollevato, scorre un telefono in una strada soleggiata; la testa resta fuori dal ritaglio (nessuno riconoscibile, O55); custodia scura senza marchio, schermo non visibile; lo sfondo sfocato (un edificio, un furgone) non porta testo né targa; il telefono e la mano sono nel terzo superiore, il terzo inferiore resta libero per la scheda dell'interfaccia; slot `lcp` |
-| `mains-carnets-ordinateur` | Pexels 6140702 | PROVENANCE.json | `home.cooperation` | 4:3 (stretto 3:2) | i caratteri minuti del foglio stampato e la scrittura a mano del quaderno, sfocati nel file (testo da non rendere leggibile) | solo mani e avambracci attorno a un tavolo, una penna sopra un quaderno aperto, un portatile scuro senza marchio; nessuna testa nel ritaglio |
-| `atelier-textile-allee` | Pexels 8246488 | PROVENANCE.json | `home.business` | 3:2 | le cifre dei due contatori LED rossi in fondo alla sala, sfocate | un lavoratore di spalle, con il berretto, in una sala tessile moderna lunga e pulita; nessuno riconoscibile; industria moderna generica, senza luogo nominato |
+| `mains-argile-vase-a-deux` | Pexels 6694756 | PROVENANCE.json | `home.cooperation` | 4:3 (stretto 3:2) | nessuna (nulla di stampato né marchi nel fotogramma) | viste dall'alto, le mani e gli avambracci di due persone attorno a uno stesso vaso d'argilla su un tavolo di legno; nessuna testa nel ritaglio. ILE-7.9: sostituisce `mains-carnets-ordinateur` (Pexels 6140702), perché con i nuovi fotogrammi dell'assistenza e del menu il sito avrebbe mostrato tre volte «mani e computer» |
+| `mains-gantees-ligne-conditionnement` | Pexels 37466061 | PROVENANCE.json | `home.business` | 3:2 | — | mani guantate e camici chiari a una linea di confezionamento: il pannello, tre paia di mani e maniche; ogni persona è tagliata al busto (nessuna testa né volto); nessun testo, nessun marchio; ILE-7.9: sostituisce `atelier-textile-allee` (Pexels 8246488), ritirato |
 | `etude-bibliotheque-claire` | Pexels 6281132 | PROVENANCE.json | `home.training` | 3:2 | la stanghetta degli occhiali e il bordo della guancia, sfocati: nessun volto, nemmeno di profilo (O55) | uno studente di spalle, la testa girata, studia un grande foglio a un tavolo di legno in una biblioteca luminosa; il disegno è tratto bianco illeggibile, lo schermo sullo sfondo è spento |
 | `tours-quartier-contemporain` | Pexels 3260627 | PROVENANCE.json | `cooperation.city` | 3:2 | — | torri residenziali contemporanee con balconi verdi contro un cielo sereno al crepuscolo; il ritaglio tiene solo le torri e il cielo: i passanti sul bordo della vasca e l'insegna di una banca sull'edificio basso restano fuori; nessuna persona, nessun testo leggibile; l'alt non nomina la città (ILE-7.1) |
-| `telephone-ecran-vierge-mains` | Pexels 8217420 | PROVENANCE.json | `home.assistance` | 3:2 (stretto 4:5) | — | due mani tengono e toccano un telefono in custodia bianca, schermo bianco vuoto, nessun marchio; manica verde salvia, fondo grigio chiaro; nessun volto |
+| `relecture-document-stylos` | Pexels 7876785 | PROVENANCE.json | `home.assistance` | 3:2 (stretto 4:5) | le righe della pagina stampata (clausole di un contratto), la dicitura stampata della penna nera e la scrittura a mano del quaderno, cancellate con un filtro mediano (nessuna riga leggibile) | le mani e gli avambracci di due persone su uno stesso documento, penne di rame in mano, la tastiera di un portatile al bordo; i ritagli si fermano al colletto (nessuna testa, nessun mento, nessun volto); il quadrante dell'orologio da polso resta fuori dal 3:2 e dal 4:5; telefono scuro senza marchio; ILE-7.9: sostituisce `telephone-ecran-vierge-mains` (Pexels 8217420), ritirato |
+
+### 3.8 ILE-7.9 — cinque fotografie sostituite (label ile79-photos, 30 nov 2026)
+
+Direttiva del committente del 30 nov 2026 §3–§6: fotografie più contemporanee, leggibili e coerenti con la sezione. Stessa
+pipeline (`tools/build_derivatives.py`), stesso registro (`apps/pages/imagery.py`) e stesse regole del §3.4: un
+fotogramma = un solo slot (anche per impronta sha256 dell'originale), O54, O55, nessun testo o marchio leggibile, lo stock
+non è mai documentario, mai hotlink. Originali fuori dal repository. Licenza di tutte: Pexels License; autore e pagina:
+nel `PROVENANCE.json` della famiglia (le righe delle sezioni precedenti, ora aggiornate, restano la tavola per slot).
+Le righe di `home.ecosystem` (3:2 e 4:3), `companies.territory`, `project.volumes`, `home.business` e `home.assistance`
+sopra descrivono i cinque fotogrammi nuovi; i cinque ritirati — `table-travail-institutions` (33543226),
+`serres-plaine-crepuscule` (5906831), `codici-rilegati` (29976379), `atelier-textile-allee` (8246488),
+`telephone-ecran-vierge-mains` (8217420) — non hanno più né ricetta né file né riga di provenienza: nessun altro slot,
+modello, foglio di stile o test li citava (verificato con grep prima del ritiro).
+Le cinque alt (francese, msgid; italiano, inglese, arabo nei cataloghi) descrivono solo ciò che si vede e non nominano
+né luogo né identità.
 
 ## 4. Candidate scartate (verificate visivamente il 17/09/2026)
 
