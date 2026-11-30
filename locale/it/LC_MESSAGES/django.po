@@ -17448,3 +17448,31 @@ msgstr "consultata il"
 #: templates/orientation/result.html
 msgid "Sur la page du parcours"
 msgstr "Nella pagina del percorso"
+
+#: apps/enquiries/proposal_areas.py
+msgid "Échange institutionnel"
+msgstr "Scambio istituzionale"
+
+#: apps/enquiries/proposal_areas.py
+msgid "Un premier échange avec l’équipe du projet."
+msgstr "Un primo scambio con il team del progetto."
+
+#: apps/enquiries/proposal_areas.py
+msgid "Éducation civique : droits et devoirs"
+msgstr "Educazione civica: diritti e doveri"
+
+#: apps/enquiries/proposal_areas.py
+msgid "Contexte culturel et intégration"
+msgstr "Contesto culturale e integrazione"
+
+#: templates/enquiries/partials/proposal_composer.html
+msgid "Les domaines de votre proposition"
+msgstr "Gli ambiti della proposta"
+
+#: templates/enquiries/partials/proposal_composer.html
+msgid "Indiquez les domaines sur lesquels porte votre proposition : ils composent le message que vous nous adressez."
+msgstr "Indicare gli ambiti su cui verte la proposta: compongono il messaggio da inviare."
+
+#: templates/enquiries/partials/proposal_composer.html
+msgid "Bonjour, nous souhaitons proposer une collaboration sur les domaines suivants :"
+msgstr "Buongiorno, desideriamo proporre una collaborazione sui seguenti ambiti:"

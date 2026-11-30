@@ -1,0 +1,154 @@
+/* ============================================================================================
+   THE COLLABORATION PAGES — «compose your proposal» (ILE-7.6; the owner's directive of 29 Nov 2026: «pages become useful,
+   interactive digital tools»). Linked on /collaboration/institutions/ and /collaboration/universites-formation/ only,
+   after the head's sheets. Markup: templates/enquiries/partials/proposal_composer.html.
+   It is the businesses' composer: the tool's rules (the tick the person draws, the panel «Votre sélection», the chips, the
+   phone's bar) are ecosystem/_aziende.css, imported unchanged; what this sheet adds is the band's plain layout (the businesses'
+   one lives in the night band's sheet) and the LIGHT ground — the page is calm paper, no night band: the rows stand in one
+   raised sheet, the panel on the stone beside it. Rows: an institution's have a title and one line (the title at the entry
+   size, the line in the quiet ink); a university's have a title only. Without script: the plain list, nothing drawn that
+   looks pressable. Tokens only; logical properties only (Arabic mirrors by itself); no animation of its own.
+   ============================================================================================ */
+@import url("../css/v5/_sezioni.css");
+@import url("../ecosystem/_aziende.css");
+
+/* ---- the plain band: the statement, the sheet of rows, the note ---- */
+.proposta .imprese-aree__grid {
+  display: grid;
+  gap: var(--s-8);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "testa" "foglio" "nota";
+}
+
+.proposta .imprese-aree__testa { grid-area: testa; min-inline-size: 0; }
+.proposta .imprese-aree__testa .testa__lead { max-inline-size: 34rem; text-wrap: pretty; }
+.proposta .imprese-aree__nota { grid-area: nota; }
+
+.proposta .imprese-aree__foglio {
+  min-inline-size: 0;
+  padding: var(--s-2) var(--s-6);
+  border-radius: var(--radius-2xl);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-1);
+  color: var(--text-1);
+}
+
+.proposta .imprese-aree__lista {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.proposta .imprese-aree__voce {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--s-4);
+  row-gap: var(--s-1);
+  padding-block: var(--s-4);
+}
+
+.proposta .imprese-aree__voce + .imprese-aree__voce { border-block-start: 1px solid var(--line-rhythm); }
+
+.proposta .imprese-aree__nome {
+  font-size: var(--t-body);
+  line-height: var(--t-body-lh);
+  font-weight: var(--w-control);
+  text-wrap: pretty;
+}
+
+/* an institution's row: the glyph, then the title over its line */
+.proposta--institution .imprese-aree__voce { grid-template-columns: auto minmax(0, 1fr); }
+.proposta--institution .imprese-aree__segno { grid-column: 1; grid-row: 1 / span 2; align-self: start; }
+.proposta--institution .imprese-aree__nome {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: var(--t-entry);
+  line-height: var(--t-entry-lh);
+  font-weight: var(--w-title);
+}
+
+.proposta__riga {
+  grid-column: 2;
+  grid-row: 2;
+  font-size: var(--t-ui);
+  line-height: var(--t-ui-lh);
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+
+/* the note: the formal paragraph that qualifies the areas, on a hairline — never an alert */
+.proposta .imprese-aree__nota {
+  margin: 0;
+  max-inline-size: 40rem;
+  padding-block-start: var(--s-5);
+  border-block-start: 1px solid var(--line-rhythm);
+  font-size: var(--t-body);
+  line-height: var(--t-body-lh);
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+
+/* ---- with the script: tick, [glyph], name (and line) ---- */
+html.js .proposta--institution .imprese-aree__voce { grid-template-columns: auto auto minmax(0, 1fr); }
+html.js .proposta--institution .imprese-aree__spunta { grid-column: 1; grid-row: 1 / span 2; align-self: start; margin-block-start: var(--s-1); }
+html.js .proposta--institution .imprese-aree__segno { grid-column: 2; }
+html.js .proposta--institution .imprese-aree__nome { grid-column: 3; }
+html.js .proposta--institution .proposta__riga { grid-column: 3; }
+html.js .proposta--university .imprese-aree__voce { grid-template-columns: auto minmax(0, 1fr); }
+
+/* ---- the light ground: what _aziende.css draws for the night, restated for the paper ---- */
+.proposta .imprese-aree__azione:focus-visible,
+.proposta .imprese-aree__togli:focus-visible,
+.proposta .imprese-aree__selezione .btn:focus-visible,
+.proposta .imprese-aree__selezione-titolo:focus-visible {
+  outline-color: var(--accent-text);
+}
+
+html.js .proposta .imprese-aree__selezione {
+  background: var(--surface-area);
+  color: var(--text-1);
+}
+
+.proposta .imprese-aree__selezione-titolo,
+.proposta .imprese-aree__selezione-testo { color: var(--text-1); }
+
+.proposta .imprese-aree__conto { color: var(--text-2); }
+
+.proposta .imprese-aree__selezione .btn--secondary {
+  border-color: var(--line-structure);
+  background: var(--surface-raised);
+  color: var(--text-1);
+}
+
+.proposta .imprese-aree__selezione .btn--secondary:hover { background: var(--surface-hover); }
+
+.proposta .imprese-aree__togli {
+  border-color: var(--line-structure);
+  background: var(--surface-raised);
+  color: var(--text-1);
+}
+
+.proposta .imprese-aree__togli:hover { border-color: var(--text-2); }
+.proposta .imprese-aree__togli .icon { color: var(--text-2); }
+
+.proposta .imprese-aree__azione {
+  color: var(--text-1);
+  text-decoration-color: var(--line-structure);
+}
+
+.proposta .imprese-aree__azione:hover { text-decoration-color: var(--text-1); }
+
+/* ---- «the places of the cooperation»: the cooperation page's own tiles (pages/css/cooperazione.css) on this page's ground ---- */
+.proposta-luoghi { padding-block: var(--s-4) var(--s-16); }
+
+@media (min-width: 64rem) {
+  .proposta .imprese-aree__foglio { padding-inline: var(--s-8); }
+}
+
+@media (forced-colors: active) {
+  .proposta .imprese-aree__foglio,
+  html.js .proposta .imprese-aree__selezione { border: 1px solid CanvasText; }
+  .proposta .imprese-aree__nota { border-block-start-color: CanvasText; }
+}

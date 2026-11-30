@@ -315,11 +315,7 @@ def cooperation(request):
 
     lang = translation.get_language() or "fr"
     source = content.HOME_CHAPTERS["cooperation"]
-    places = [
-        {"title": str(title), "text": str(text), "url": url, "icon": icon}
-        for title, text, url_name, icon in content.COOPERATION_PLACES
-        if (url := services.public_url(url_name))
-    ]
+    places = services.cooperation_places()
     event = forum_services.current_event()
     description = _("La coopération internationale d’Italy Legal Entry : son modèle, ses dimensions et ses lieux.")
     context = {

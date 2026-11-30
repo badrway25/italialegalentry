@@ -17373,3 +17373,31 @@ msgstr "تاريخ الاطلاع"
 #: templates/orientation/result.html
 msgid "Sur la page du parcours"
 msgstr "في صفحة المسار"
+
+#: apps/enquiries/proposal_areas.py
+msgid "Échange institutionnel"
+msgstr "تبادل مؤسسي"
+
+#: apps/enquiries/proposal_areas.py
+msgid "Un premier échange avec l’équipe du projet."
+msgstr "تبادل أول مع فريق المشروع."
+
+#: apps/enquiries/proposal_areas.py
+msgid "Éducation civique : droits et devoirs"
+msgstr "التربية المدنية: الحقوق والواجبات"
+
+#: apps/enquiries/proposal_areas.py
+msgid "Contexte culturel et intégration"
+msgstr "السياق الثقافي والاندماج"
+
+#: templates/enquiries/partials/proposal_composer.html
+msgid "Les domaines de votre proposition"
+msgstr "مجالات مقترحكم"
+
+#: templates/enquiries/partials/proposal_composer.html
+msgid "Indiquez les domaines sur lesquels porte votre proposition : ils composent le message que vous nous adressez."
+msgstr "حدّدوا المجالات التي يتناولها مقترحكم: فهي تؤلف الرسالة التي توجهونها إلينا."
+
+#: templates/enquiries/partials/proposal_composer.html
+msgid "Bonjour, nous souhaitons proposer une collaboration sur les domaines suivants :"
+msgstr "مرحبًا، نودّ اقتراح تعاون في المجالات التالية:"

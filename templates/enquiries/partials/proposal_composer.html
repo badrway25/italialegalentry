@@ -1,0 +1,49 @@
+{% load i18n %}{% comment %}
+«Compose your proposal» (ILE-7.6; the owner's directive of 29 Nov 2026: «pages become useful, interactive digital tools»):
+the band of the two collaboration pages, between the head and the form section. The areas a proposal can be about are
+rows of checkable boxes (data: enquiries/proposal_areas.py); the panel «Votre sélection» counts them, lists them as
+removable chips and opens a mail to the site's one address, or copies the list. It is the businesses' composer
+(templates/ecosystem/companies.html, band #aree) and the SAME script (static/js/src/aziende.js): not a form — no <form>,
+no name, nothing posted, stored or fetched. Without script it is the plain list of areas, the statement and the note.
+The form section below it says what to do while gate G2 is closed; the call in the empty panel leads there. The mandatory
+note is always visible and never moves. Context: proposal_areas, proposal_audience (the audience's label), kind.
+{% endcomment %}
+{% translate "Les domaines de votre proposition" as band_title %}{% translate "Indiquez les domaines sur lesquels porte votre proposition : ils composent le message que vous nous adressez." as band_lead %}{% translate "Votre sélection" as pick_title %}
+{% with subject="Italy Legal Entry — "|add:proposal_audience %}
+<section class="sez imprese-aree proposta proposta--{{ kind }}" id="domaines" data-sec="domaines" data-ground="paper" data-rhythm="band" aria-labelledby="domaines-titre">
+  <div class="container imprese-aree__grid" data-aziende data-email="{{ site.contact_email }}" data-subject="{{ subject }}" data-intro="{% translate "Bonjour, nous souhaitons proposer une collaboration sur les domaines suivants :" %}" data-outro="{% translate "Cordialement" %}" data-copied="{% translate "Liste copiée" %}">
+    <div class="imprese-aree__testa">
+      {% include "components/sezioni/_testa.html" with role="statement" title_id="domaines-titre" title=band_title lead=band_lead only %}
+    </div>
+    <div class="imprese-aree__banco">
+      <div class="imprese-aree__foglio">
+        <ul class="imprese-aree__lista" role="list" data-registro aria-labelledby="domaines-titre">
+          {% for entry in proposal_areas %}<li class="imprese-aree__voce" data-area="{{ entry.key }}"><input class="imprese-aree__casella" type="checkbox" id="dominio-{{ entry.key }}" data-aziende-area{% if entry.line %} aria-describedby="dominio-{{ entry.key }}-riga"{% endif %}><span class="imprese-aree__spunta" aria-hidden="true"></span>{% if entry.icon %}<span class="imprese-aree__segno" aria-hidden="true">{% svg_icon entry.icon "icon" %}</span>{% endif %}<label class="imprese-aree__nome" for="dominio-{{ entry.key }}">{{ entry.title }}</label>{% if entry.line %}<span class="proposta__riga" id="dominio-{{ entry.key }}-riga">{{ entry.line }}</span>{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% comment %}the phone's bar (as on the businesses' page): while something is chosen, one line stays at the foot of the view
+      with the count and the way to the selection. `hidden` in the markup: the script shows it.{% endcomment %}
+      <p class="imprese-aree__barra" data-aziende-dock hidden><span class="imprese-aree__barra-conto" data-aziende-dock-count aria-hidden="true"></span><a class="imprese-aree__barra-vai" href="#proposta-selezione">{% translate "Voir la sélection" %}</a></p>
+    </div>
+    <div class="imprese-aree__selezione" data-aziende-panel role="group" aria-labelledby="proposta-selezione">
+      <h3 class="imprese-aree__selezione-titolo" id="proposta-selezione" tabindex="-1">{{ pick_title }}</h3>
+      <p class="imprese-aree__conto" role="status" data-aziende-count data-none="{% translate "Aucun domaine sélectionné" %}" data-one="{% translate "1 domaine sélectionné" %}" data-many="{% translate "{n} domaines sélectionnés" %}">{% translate "Aucun domaine sélectionné" %}</p>
+      <div class="imprese-aree__vuoto" data-aziende-empty>
+        <p class="imprese-aree__selezione-testo">{% translate "Pour un échange institutionnel ou une proposition de coopération, écrivez-nous." %}</p>
+        <a class="btn btn--secondary" href="#formulaire">{% translate "Contactez-nous" %}</a>
+      </div>
+      <div class="imprese-aree__pieno" data-aziende-full hidden>
+        <ul class="imprese-aree__scelte" role="list" data-aziende-chosen aria-label="{{ pick_title }}"></ul>
+        <a class="btn btn--secondary" data-aziende-mail href="mailto:{{ site.contact_email }}?subject={{ subject|urlencode }}">{% translate "Écrire avec cette sélection" %}{% svg_icon "mail" "icon" %}</a>
+        <div class="imprese-aree__azioni">
+          <button class="imprese-aree__azione" type="button" data-aziende-copy hidden><span>{% translate "Copier la liste" %}</span></button>
+          <button class="imprese-aree__azione" type="button" data-aziende-clear>{% translate "Tout effacer" %}</button>
+        </div>
+      </div>
+      <template data-aziende-model data-remove="{% translate "Retirer : {area}" %}"><li class="imprese-aree__scelta"><button class="imprese-aree__togli" type="button"><span class="imprese-aree__togli-testo"></span>{% svg_icon "close" "icon icon--sm" %}</button></li></template>
+    </div>
+    <p class="imprese-aree__nota" data-notice="proposal-areas">{% translate "Aucun partenaire, aucune rencontre et aucun accord n’est présenté sans autorisation écrite." %}</p>
+  </div>
+</section>
+{% endwith %}

@@ -23,6 +23,14 @@ only): Italy's three vertical fields at the reading edge, Morocco's red field an
 meeting around the head's words; the flags never mirrored in Arabic, a still under reduced motion.
 V5.32 (lane C, GLOBAL SITE + PLATFORM DESIGN COMPLETION): the form head's concept tile left — the steps' own tiles and the
 side already say the concept; the head is its title (and its quote).
+ILE-7.6 (the owner's directive of 29 Nov 2026: «pages become useful, interactive digital tools»; Regione Veneto, 4 Dec 2026):
+WHILE THE FORM IS CLOSED (gate G2: the place of the form holds the notice), between the head and that notice ONE band —
+«compose your proposal» (enquiries/partials/proposal_composer.html: the businesses' composer and its script,
+static/js/src/aziende.js; sheet enquiries/proposta.css, +1 request; not a form) — and, after it, «the places of the
+cooperation» (the cooperation page's own list and sheet pages/css/cooperazione.css, +1 request). Once the form is open the
+page draws NONE of this — neither the band, nor the places, nor their sheets and script: it is the approved composition
+above, unchanged (the formwork starts in the first screen at 1440; the content pages' grammar of corners, shadows and
+glyphs holds), and the form is the one way to propose. The form section, its notice, its fields and its POST are untouched.
 {% endcomment %}
 {% block page_title %}{{ page_title }}{% endblock %}
 {% block meta_description %}{{ meta_description }}{% endblock %}
@@ -35,6 +43,7 @@ side already say the concept; the head is its title (and its quote).
   {% if kind != "university" %}<div class="intesa-campo">{% include "ecosystem/partials/intesa.html" with id="intesa-testa" only %}{% endif %}
   {% if kind == "university" %}{% include "pages/partials/_ingresso.html" with label=space_label title=page_title lead=lead_html lead_lang=lead_lang motif="learning" seal="ile-sapere" compact=True fronte_linked=True only %}{% elif phase3_public %}{% include "pages/partials/_ingresso.html" with label=space_label title=page_title lead=lead_html lead_lang=lead_lang motif="civic" seal="ile-istituzione" aside_template="ecosystem/partials/emiciclo_nota.html" compact=True fronte_linked=True only %}{% else %}{% include "pages/partials/_ingresso.html" with label=space_label title=page_title lead=lead_html motif="civic" seal="ile-istituzione" compact=True fronte_linked=True only %}{% endif %}
   {% if kind != "university" %}</div>{% endif %}
+  {% if not forms_open or not form %}{% include "enquiries/partials/proposal_composer.html" %}{% endif %}
   <section class="formwork-section enquiry-page__form" id="formulaire" aria-labelledby="collaboration-form-title">
     <div class="container">
       <div class="formwork-section__head">
@@ -47,6 +56,18 @@ side already say the concept; the head is its title (and its quote).
       {% endif %}
     </div>
   </section>
+  {% if not forms_open or not form %}{% if proposal_places %}
+  <section class="coop-luoghi proposta-luoghi" aria-labelledby="proposta-luoghi-titolo">
+    <div class="container">
+      <h2 class="coop-luoghi__titolo" id="proposta-luoghi-titolo">{% translate "Les lieux de la coopération" %}</h2>
+      <ul class="coop-luoghi__lista" role="list">
+        {% for place in proposal_places %}<li><a class="coop-luogo" href="{{ place.url }}"><span class="coop-luogo__glifo" aria-hidden="true">{% svg_icon place.icon "icon" %}</span><span class="coop-luogo__nome">{{ place.title }}</span><span class="coop-luogo__testo">{{ place.text }}</span><span class="coop-luogo__vai" aria-hidden="true">{% svg_icon "arrow" "icon icon--flip-rtl" %}</span></a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+  {% endif %}{% endif %}
 </article>
 {% endblock %}
-{% block extra_head %}<link rel="stylesheet" href="{% static 'css/dist/cms/lettura.css' %}"><link rel="stylesheet" href="{% static 'css/dist/pages/css/fronte.css' %}">{% if kind != "university" %}<link rel="stylesheet" href="{% static 'css/dist/ecosystem/intesa.css' %}">{% endif %}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/dist/cms/lettura.css' %}"><link rel="stylesheet" href="{% static 'css/dist/pages/css/fronte.css' %}">{% if kind != "university" %}<link rel="stylesheet" href="{% static 'css/dist/ecosystem/intesa.css' %}">{% endif %}{% if not forms_open or not form %}<link rel="stylesheet" href="{% static 'css/dist/enquiries/proposta.css' %}"><link rel="stylesheet" href="{% static 'css/dist/pages/css/cooperazione.css' %}">{% endif %}{% endblock %}
+{% block extra_scripts %}{% if not forms_open or not form %}<script type="module" src="{% static 'js/dist/aziende.js' %}"></script>{% endif %}{% endblock %}

@@ -18109,3 +18109,31 @@ msgstr "consulted on"
 #: templates/orientation/result.html
 msgid "Sur la page du parcours"
 msgstr "On the pathway page"
+
+#: apps/enquiries/proposal_areas.py
+msgid "Échange institutionnel"
+msgstr "Institutional exchange"
+
+#: apps/enquiries/proposal_areas.py
+msgid "Un premier échange avec l’équipe du projet."
+msgstr "A first exchange with the project team."
+
+#: apps/enquiries/proposal_areas.py
+msgid "Éducation civique : droits et devoirs"
+msgstr "Civic education: rights and duties"
+
+#: apps/enquiries/proposal_areas.py
+msgid "Contexte culturel et intégration"
+msgstr "Cultural context and integration"
+
+#: templates/enquiries/partials/proposal_composer.html
+msgid "Les domaines de votre proposition"
+msgstr "The areas of your proposal"
+
+#: templates/enquiries/partials/proposal_composer.html
+msgid "Indiquez les domaines sur lesquels porte votre proposition : ils composent le message que vous nous adressez."
+msgstr "Choose the areas your proposal is about: they make up the message you send us."
+
+#: templates/enquiries/partials/proposal_composer.html
+msgid "Bonjour, nous souhaitons proposer une collaboration sur les domaines suivants :"
+msgstr "Hello, we would like to propose a collaboration in the following areas:"

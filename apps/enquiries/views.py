@@ -20,7 +20,7 @@ from django.views.decorators.http import require_http_methods
 
 from cms import locked_content
 from core import gates, throttle
-from enquiries import services
+from enquiries import proposal_areas, services
 from enquiries.forms import CollaborationProposalForm, CompanyNeedsForm, ContactForm
 from enquiries.services import FormSpec
 
@@ -101,6 +101,25 @@ def company_needs(request):
     )
 
 
+def _cooperation_tiles() -> list[dict]:
+    """«The places of the cooperation» under the proposal (ILE-7.6): the cooperation page itself, then the cooperation
+    page's own list (pages.services.cooperation_places — a page that is closed is not drawn)."""
+    from core.links import public_url
+    from pages import services as pages_services
+
+    tiles = []
+    if url := public_url("pages:cooperation"):
+        tiles.append(
+            {
+                "title": _("Coopération internationale"),
+                "text": _("Un modèle de coopération entre territoires : ses dimensions et ses lieux."),
+                "url": url,
+                "icon": "handshake",
+            }
+        )
+    return tiles + pages_services.cooperation_places()
+
+
 def _collaboration(request, spec: FormSpec, *, title: str, phase3_button_key: str, parent_url_name: str, parent_label):
     phase3 = gates.phase3_public()
     lang = request.LANGUAGE_CODE
@@ -113,6 +132,9 @@ def _collaboration(request, spec: FormSpec, *, title: str, phase3_button_key: st
         "phase3_public": phase3,
         "button_key": button_key,
         "submit_label": locked_content.text(button_key, lang),
+        "proposal_areas": proposal_areas.AREAS.get(spec.extra.get("kind"), ()),
+        "proposal_audience": str(proposal_areas.AUDIENCE_LABELS.get(spec.extra.get("kind"), "")),
+        "proposal_places": _cooperation_tiles(),
         "breadcrumbs": [
             {"label": parent_label, "url": _safe_reverse(parent_url_name)},
             {"label": title, "url": ""},

@@ -1490,6 +1490,17 @@ INSTITUTIONAL_NAV: tuple[tuple[str, Any, str], ...] = (
 )
 
 
+def cooperation_places() -> list[dict]:
+    """The real pages that answer for the cooperation today (content.COOPERATION_PLACES), as the cooperation page draws
+    them: a page that is closed (or missing) is not drawn. Shared by /cooperation-internationale/ and the two
+    collaboration pages (ILE-7.6), so there is one list."""
+    return [
+        {"title": str(title), "text": str(text), "url": url, "icon": icon}
+        for title, text, url_name, icon in content.COOPERATION_PLACES
+        if (url := public_url(url_name))
+    ]
+
+
 def institutional_nav(current: str) -> list[dict]:
     items = []
     for url_name, label, gate in INSTITUTIONAL_NAV:

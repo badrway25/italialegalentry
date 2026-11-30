@@ -17460,3 +17460,31 @@ msgstr "consultée le"
 #: templates/orientation/result.html
 msgid "Sur la page du parcours"
 msgstr "Sur la page du parcours"
+
+#: apps/enquiries/proposal_areas.py
+msgid "Échange institutionnel"
+msgstr "Échange institutionnel"
+
+#: apps/enquiries/proposal_areas.py
+msgid "Un premier échange avec l’équipe du projet."
+msgstr "Un premier échange avec l’équipe du projet."
+
+#: apps/enquiries/proposal_areas.py
+msgid "Éducation civique : droits et devoirs"
+msgstr "Éducation civique : droits et devoirs"
+
+#: apps/enquiries/proposal_areas.py
+msgid "Contexte culturel et intégration"
+msgstr "Contexte culturel et intégration"
+
+#: templates/enquiries/partials/proposal_composer.html
+msgid "Les domaines de votre proposition"
+msgstr "Les domaines de votre proposition"
+
+#: templates/enquiries/partials/proposal_composer.html
+msgid "Indiquez les domaines sur lesquels porte votre proposition : ils composent le message que vous nous adressez."
+msgstr "Indiquez les domaines sur lesquels porte votre proposition : ils composent le message que vous nous adressez."
+
+#: templates/enquiries/partials/proposal_composer.html
+msgid "Bonjour, nous souhaitons proposer une collaboration sur les domaines suivants :"
+msgstr "Bonjour, nous souhaitons proposer une collaboration sur les domaines suivants :"
