@@ -18097,3 +18097,15 @@ msgstr "Link no. %(n)d: the publication date is in the future."
 #: apps/news/models.py
 msgid "Liste JSON de {\"label\": \"…\", \"url\": \"https://…\"} — liens simples, jamais de contenu intégré. Clés facultatives : \"published\" (jour de publication de la source, AAAA-MM-JJ) et \"official\": true (publication d’une autorité publique)."
 msgstr "JSON list of {\"label\": \"…\", \"url\": \"https://…\"} — plain links, never embedded content. Optional keys: \"published\" (the day the source was published, YYYY-MM-DD) and \"official\": true (a public authority's own publication)."
+
+#: templates/orientation/result.html
+msgid "Les textes sur lesquels reposent les règles appliquées à cette famille de parcours, avec le jour de leur consultation."
+msgstr "The texts on which the rules applied to this family of pathways rest, with the day they were consulted."
+
+#: templates/orientation/result.html
+msgid "consultée le"
+msgstr "consulted on"
+
+#: templates/orientation/result.html
+msgid "Sur la page du parcours"
+msgstr "On the pathway page"

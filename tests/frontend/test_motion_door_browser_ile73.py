@@ -223,3 +223,60 @@ def test_the_home_and_a_tool_page_share_one_engine_file(browser, live_server, se
         assert seen["errors"] == []
     finally:
         context.close()
+
+
+# ---- ILE-7.5: the stepper's segment fills as a question is answered ------------------------------------------------
+
+STEPPER = """() => { const done = [...document.querySelectorAll('.wizard__segment[data-state="done"]')].pop();
+  return done ? done.getAnimations().map((a) => a.effect.getKeyframes().map((k) => k.clipPath)).flat() : null; }"""
+
+
+def _answer_the_first_question(page, seen, wait_for_the_engine):
+    page.locator("form.wizard-intro__start [type='submit']").click()
+    page.wait_for_url("**/session/**", wait_until="load")
+    if wait_for_the_engine:
+        _until(page, lambda: bool(_engine(seen)))
+    page.wait_for_load_state("networkidle")
+    page.locator(".wizard__choice").first.click()
+    page.locator(".wizard__actions button[value=answer]").click()
+
+
+@pytest.mark.parametrize("lang, hidden", [("it", "inset(0px 100% 0px 0px)"), ("ar", "inset(0px 0px 0px 100%)")])
+def test_the_stepper_s_segment_fills_from_the_reading_edge_and_leaves_nothing(
+    browser, live_server, seeded, ruleset, lang, hidden
+):
+    """The owner's directive of 29 Nov 2026, 21:28 («indicatori di avanzamento»): going forwards, the segment of the
+    question just answered is uncovered from the reading edge — the left on an Italian page, the right on an Arabic
+    one — and, the move ended, carries no style and no animation."""
+    context, page, seen = _open(browser, f"{live_server.url}/{lang}/orientation/", 1440, "no-preference")
+    try:
+        _answer_the_first_question(page, seen, wait_for_the_engine=True)
+        frames = []
+
+        def filling():
+            frames.extend(page.evaluate(STEPPER) or [])
+            return bool(frames)
+
+        _until(page, filling)
+        assert frames[0] == hidden, frames
+        assert frames[-1] in ("inset(0px)", "inset(0px 0px 0px 0px)"), frames
+        _until(page, lambda: page.evaluate(LEFT) == NOTHING)
+        assert page.evaluate(STEPPER) == []
+        assert seen["errors"] == []
+    finally:
+        context.close()
+
+
+def test_under_reduced_motion_the_stepper_is_simply_at_its_new_state(browser, live_server, seeded, ruleset):
+    context, page, seen = _open(browser, f"{live_server.url}/it/orientation/", 1440, "reduce")
+    try:
+        _answer_the_first_question(page, seen, wait_for_the_engine=False)
+        _until(page, lambda: page.locator("#orientation-step").get_attribute("data-step") == "2")
+        page.wait_for_timeout(400)
+        assert page.evaluate(STEPPER) == [], "no animation on the segment"
+        assert page.evaluate(LEFT) == NOTHING
+        assert page.locator('.wizard__segment[data-state="done"]').count() == 1
+        assert _engine(seen) == [], "the engine is never fetched under reduced motion"
+        assert seen["errors"] == []
+    finally:
+        context.close()

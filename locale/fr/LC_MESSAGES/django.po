@@ -17448,3 +17448,15 @@ msgstr "Lien n°%(n)d : la date de publication est dans le futur."
 #: apps/news/models.py
 msgid "Liste JSON de {\"label\": \"…\", \"url\": \"https://…\"} — liens simples, jamais de contenu intégré. Clés facultatives : \"published\" (jour de publication de la source, AAAA-MM-JJ) et \"official\": true (publication d’une autorité publique)."
 msgstr "Liste JSON de {\"label\": \"…\", \"url\": \"https://…\"} — liens simples, jamais de contenu intégré. Clés facultatives : \"published\" (jour de publication de la source, AAAA-MM-JJ) et \"official\": true (publication d’une autorité publique)."
+
+#: templates/orientation/result.html
+msgid "Les textes sur lesquels reposent les règles appliquées à cette famille de parcours, avec le jour de leur consultation."
+msgstr "Les textes sur lesquels reposent les règles appliquées à cette famille de parcours, avec le jour de leur consultation."
+
+#: templates/orientation/result.html
+msgid "consultée le"
+msgstr "consultée le"
+
+#: templates/orientation/result.html
+msgid "Sur la page du parcours"
+msgstr "Sur la page du parcours"

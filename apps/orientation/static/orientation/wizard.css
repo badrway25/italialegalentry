@@ -378,6 +378,104 @@ html[data-input="key"] .wizard__help-toggle::after {
   margin-block-start: var(--s-2);
 }
 
+/* what the family's own sheet holds for a group (ILE-7.5): under the group's advice, at the list's own text edge — a
+   quiet caption that says where it comes from, the stages in their order or the names, then the sheet's own note */
+.wizard-result__scheda {
+  max-inline-size: var(--measure-body);
+  margin-block-start: var(--s-3);
+  padding-inline-start: 1.25em;
+}
+
+.wizard-result__scheda-da,
+.wizard-result__scheda-nota {
+  margin: 0;
+  font-size: var(--t-small);
+  line-height: var(--t-small-lh);
+  color: var(--text-2);
+}
+
+.wizard-result__tappe,
+.wizard-result__attori {
+  margin: var(--s-1) 0 0;
+  font-size: var(--t-ui);
+  line-height: var(--t-ui-lh);
+  color: var(--text-1);
+}
+
+.wizard-result__tappe {
+  padding-inline-start: 1.25em;
+}
+
+.wizard-result__tappe > li::marker {
+  color: var(--text-2);
+}
+
+.wizard-result__attori {
+  padding: 0;
+  list-style: none;
+}
+
+.wizard-result__tappe > li + li,
+.wizard-result__attori > li + li {
+  margin-block-start: var(--s-1);
+}
+
+/* a name is the sheet's own designation, written to continue a sentence: on its own line it opens on a capital, as on
+   the sheet (presentation only) */
+.wizard-result__attori > li::first-letter {
+  text-transform: capitalize;
+}
+
+.wizard-result__scheda-nota {
+  margin-block-start: var(--s-2);
+}
+
+/* «Sources officielles» (ILE-7.5): the verified sources of the rules in force — a title (a link when the source has a
+   public address), then its facts on one quiet line: the reference, the issuer, the host, the day it was consulted */
+.wizard-result__sources-lead {
+  margin: 0 0 var(--s-4);
+  max-inline-size: var(--measure-body);
+  font-size: var(--t-small);
+  line-height: var(--t-small-lh);
+  color: var(--text-2);
+}
+
+.wizard-result__sources-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-inline-size: var(--measure-body);
+}
+
+.wizard-result__source {
+  display: grid;
+  gap: var(--s-1);
+  padding-block: var(--s-3);
+  border-block-start: 1px solid var(--line-rhythm);
+}
+
+.wizard-result__source-title {
+  margin: 0;
+  font-size: var(--t-ui);
+  line-height: var(--t-ui-lh);
+  font-weight: var(--w-control);
+  color: var(--text-1);
+}
+
+.wizard-result__source-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-4);
+  margin: 0;
+  font-size: var(--t-small);
+  line-height: var(--t-small-lh);
+  color: var(--text-2);
+}
+
+.wizard-result__source-ref {
+  color: var(--text-1);
+}
+
 .wizard-result__disclaimer {
   max-inline-size: var(--measure-body);
   font-size: var(--t-ui);

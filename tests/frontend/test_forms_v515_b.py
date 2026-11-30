@@ -170,7 +170,12 @@ def test_budgets():
     # (6 144 B). Now: its measure, 6 376 B (gzip -9) — a ratchet, only down
     # RESTATED for ILE-7.3 (the owner's directive of 29 Nov 2026, 21:28: «riepilogo modificabile»): + «Modifier»
     # beside each answer and the sentence that says what it does — was 6 376, now its measure, 6 529 B
-    assert gz(STATIC / "css" / "dist" / "orientation" / "wizard.css") <= 6_529
+    # RESTATED for ILE-7.5 (the owner's directive of 29 Nov 2026, 21:28: «fonti ufficiali, quando disponibili e
+    # validate»): + the result's «Sources officielles» — was 6 529, now its measure, 6 586 B
+    # RESTATED for ILE-7.5 (the same directive: «possibili percorsi; documenti; procedure; autorità competenti»): + the
+    # family's sheet in brief inside the checklist's groups (its names open on a capital, as on the sheet) — was 6 586,
+    # now its measure, 6 682 B
+    assert gz(STATIC / "css" / "dist" / "orientation" / "wizard.css") <= 6_682
     main = (STATIC / "css" / "main.css").read_text(encoding="utf-8")
     assert "_steps.css" not in main and "_steps.css" not in (STATIC / "css" / "v5" / "_form.css").read_text(encoding="utf-8")
     assert "_formwork.css" not in main and "_glyph.css" not in main and "_receipt.css" not in main

@@ -6,7 +6,9 @@ questionnaire, the FAQ's general category — in Arabic, Italian and English (``
 
 Idempotent: one ``get_or_create`` per ``(master, language)``, defaults on creation only — a row an editor changed is
 never
-overwritten (``core.seeds``: «never overwrite editorial changes to non-locked fields»). Registered as the seed
+overwritten (``core.seeds``: «never overwrite editorial changes to non-locked fields»). ILE-7.5: a row that still holds
+the team's own EARLIER wording, word for word, is brought to the current one (``team_translations.SUPERSEDED`` —
+«Area Persone» → «Area privati» in Italian); nothing else is ever updated. Registered as the seed
 ``cms.team_translations`` (order 99, after the masters' seeds), so ``seed_all`` — the preview's and the tests' — loads
 it on
 every environment.
@@ -20,17 +22,37 @@ from cms import team_translations as data
 from cms.models import TranslationStatus
 
 
-def _ensure(model, master, language: str, **fields) -> bool:
-    _row, created = model.objects.get_or_create(
+def _ensure(model, master, language: str, **fields) -> tuple[bool, bool]:
+    """(created, brought to the current wording) for one ``(master, language)`` row."""
+    row, created = model.objects.get_or_create(
         master=master,
         language=language,
         defaults={**fields, "status": TranslationStatus.PUBLISHED, "source": data.SOURCE},
     )
-    return created
+    return created, (not created and _refresh(row, language, fields))
+
+
+def _refresh(row, language: str, fields: dict) -> bool:
+    """ILE-7.5 — bring the team's OWN earlier wording to the current one (``cms.team_translations.SUPERSEDED``).
+
+    Only a row that is still the team's (same ``source``) and still says, word for word, what the team wrote before
+    the wording changed: an editor's change — any other text, or another source — is never overwritten."""
+    if row.source != data.SOURCE:
+        return False
+    changed = []
+    for name, wanted in fields.items():
+        current = getattr(row, name)
+        if wanted and current != wanted and current == data.previous_wording(language, wanted):
+            setattr(row, name, wanted)
+            changed.append(name)
+    if changed:
+        row.save(update_fields=[*changed, "updated_at"])
+    return bool(changed)
 
 
 def seed() -> str:
-    """Load the rows; returns a one-line summary («n created, m present»)."""
+    """Load the rows; returns a one-line summary («n created, m present», and how many rows were brought to the
+    current wording when any was)."""
     from faq.models import FAQCategory, FAQCategoryTranslation
     from orientation.models import (
         ChecklistItem,
@@ -44,12 +66,14 @@ def seed() -> str:
     )
     from pathways.models import PathwayStep, PathwayStepTranslation
 
-    created = present = 0
+    created = present = refreshed = 0
 
-    def count(made: bool) -> None:
-        nonlocal created, present
+    def count(result: tuple[bool, bool]) -> None:
+        nonlocal created, present, refreshed
+        made, brought = result
         created += int(made)
         present += int(not made)
+        refreshed += int(brought)
 
     for row in data.PATHWAY_STEPS:
         for step in PathwayStep.objects.filter(order=row["order"], title_fr=row["fr"]):
@@ -78,7 +102,8 @@ def seed() -> str:
         for item in ChecklistItem.objects.filter(text_fr=row["fr"]):
             for language in data.LANGUAGES:
                 count(_ensure(ChecklistItemTranslation, item, language, text=row[language]))
-    return f"{created} team translation row(s) created, {present} already present"
+    summary = f"{created} team translation row(s) created, {present} already present"
+    return f"{summary}, {refreshed} brought to the current wording" if refreshed else summary
 
 
 class Command(BaseCommand):

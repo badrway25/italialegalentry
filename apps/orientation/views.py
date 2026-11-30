@@ -159,6 +159,10 @@ def result(request, session_id):
     presentation = services.present_result(res)
     forms_gate = gates.public_forms_enabled()
     phase3_open = gates.phase3_public()
+    if phase3_open:
+        # ILE-7.5: each group of the checklist is followed by what the family's own sheet holds for it — its stages,
+        # its documents, its competent authorities; with the pathways' gate (G3), as the sheet itself
+        services.attach_pathway_brief(presentation)
     context = {
         "session": session,
         "result": res,
@@ -172,6 +176,9 @@ def result(request, session_id):
         "pathway_frame": _pathway_frame(presentation) if phase3_open else None,
         "answers": services.answers_summary(session),
         "restart_url": reverse("orientation:restart", kwargs={"session_id": session.id}),
+        # ILE-7.5: the verified sources of the rules in force for the family — with the pathways' own gate (G3), and
+        # empty while no rule is in force
+        "sources": services.official_sources(presentation["pathway_key"]) if phase3_open else [],
         "disclaimer_version": res.disclaimer_version,
         "resume_url": request.build_absolute_uri(reverse("orientation:resume")),
         "noindex": True,

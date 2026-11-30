@@ -90,8 +90,43 @@ orientation/wizard.css), the page as a chain of questions:
             {% for item in group.items %}<li{% if item.lang != site.lang %} lang="{{ item.lang }}"{% endif %}>{{ item.text }}</li>{% endfor %}
             {% if group.key == "warnings" and phase3_open %}{% safe_url 'pages:antifraud' as antifraud_url %}{% if antifraud_url %}<li><a href="{{ antifraud_url }}">{% translate "Lire la page « Attention aux fraudes »" as fraud_label %}{{ fraud_label|typo }}</a></li>{% endif %}{% endif %}
           </ul>
+          {% if group.sheet %}
+          {# ILE-7.5 — what the family's own sheet holds for this group (orientation.services.attach_pathway_brief), under the sheet's own note #}
+          <div class="wizard-result__scheda" data-brief="{{ group.key }}">
+            <p class="wizard-result__scheda-da">{% translate "Sur la page du parcours" %}</p>
+            {% if group.key == "steps" %}
+            <ol class="wizard-result__tappe">{% for step in group.sheet %}<li{% if step.lang %} lang="{{ step.lang }}"{% endif %}>{{ step.heading }}</li>{% endfor %}</ol>
+            {% elif group.key == "documents" %}
+            <ul class="wizard-result__attori" role="list">{% for doc in group.sheet %}<li{% if doc.lang %} lang="{{ doc.lang }}"{% endif %}>{{ doc.heading }}</li>{% endfor %}</ul>
+            <p class="wizard-result__scheda-nota">{% translate "Liste indicative : les documents effectivement demandés dépendent de votre situation et des indications des autorités compétentes." %}</p>
+            {% else %}
+            <ul class="wizard-result__attori" role="list">{% for a in group.sheet %}<li>{% if a.url %}<a class="autorita" href="{{ a.url }}" rel="noopener"><span{% if a.lang %} lang="{{ a.lang }}"{% endif %}>{{ a.name }}</span></a>{% if a.host %} <span class="autorita__host">{{ a.host }}</span>{% endif %}{% else %}<span{% if a.lang %} lang="{{ a.lang }}"{% endif %}>{{ a.name }}</span>{% endif %}</li>{% endfor %}</ul>
+            <p class="wizard-result__scheda-nota">{% translate "Liste indicative des acteurs généralement concernés. Italy Legal Entry™ n’intervient pas auprès des autorités et ne délivre aucune autorisation." %}</p>
+            {% endif %}
+          </div>
+          {% endif %}
         </div>
         {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if sources %}
+  {# ILE-7.5 — «fonti ufficiali, quando disponibili e validate»: the verified sources of the rules in force (services.official_sources) #}
+  <section class="chapter wizard-result__sources" aria-labelledby="sources-title">
+    <div class="container chapter__inner">
+      {% translate "Sources officielles" as sources_title %}{% include "pages/partials/_chapter_head.html" with title_id="sources-title" title=sources_title only %}
+      <div class="chapter__body">
+        <p class="wizard-result__sources-lead">{% translate "Les textes sur lesquels reposent les règles appliquées à cette famille de parcours, avec le jour de leur consultation." %}</p>
+        <ul class="wizard-result__sources-list" role="list">
+          {% for source in sources %}
+          <li class="wizard-result__source">
+            <p class="wizard-result__source-title"{% if source.title_lang %} lang="{{ source.title_lang }}"{% endif %}>{% if source.url %}<a href="{{ source.url }}" rel="noopener noreferrer external">{{ source.title }}</a>{% else %}{{ source.title }}{% endif %}</p>
+            <p class="wizard-result__source-facts"><span class="wizard-result__source-ref">{{ source.reference }}</span>{% if source.authority %}<span>{{ source.authority }}</span>{% endif %}{% if source.host %}<span class="autorita__host">{{ source.host }}</span>{% endif %}<span>{% translate "consultée le" %} <time datetime="{{ source.consulted_on|date:'Y-m-d' }}">{{ source.consulted_on|date:"d.m.Y" }}</time></span></p>
+          </li>
+          {% endfor %}
+        </ul>
       </div>
     </div>
   </section>

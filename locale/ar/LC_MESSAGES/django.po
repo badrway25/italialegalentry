@@ -17361,3 +17361,15 @@ msgstr "الرابط رقم %(n)d: تاريخ النشر في المستقبل."
 #: apps/news/models.py
 msgid "Liste JSON de {\"label\": \"…\", \"url\": \"https://…\"} — liens simples, jamais de contenu intégré. Clés facultatives : \"published\" (jour de publication de la source, AAAA-MM-JJ) et \"official\": true (publication d’une autorité publique)."
 msgstr "قائمة JSON من {\"label\": \"…\", \"url\": \"https://…\"} — روابط بسيطة دون محتوى مدمج. مفتاحان اختياريان: \"published\" (يوم نشر المصدر، سنة-شهر-يوم) و\"official\": true (منشور صادر عن سلطة عامة)."
+
+#: templates/orientation/result.html
+msgid "Les textes sur lesquels reposent les règles appliquées à cette famille de parcours, avec le jour de leur consultation."
+msgstr "النصوص التي تستند إليها القواعد المطبّقة على هذه الفئة من المسارات، مع تاريخ الاطلاع عليها."
+
+#: templates/orientation/result.html
+msgid "consultée le"
+msgstr "تاريخ الاطلاع"
+
+#: templates/orientation/result.html
+msgid "Sur la page du parcours"
+msgstr "في صفحة المسار"

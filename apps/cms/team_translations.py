@@ -298,7 +298,7 @@ EXPLANATION: dict[str, str] = {
     "it": (
         "In base alle sue risposte, il suo progetto sembra corrispondere alla famiglia di percorsi «{family}» "
         "presentata "
-        "nell’Area Persone. Questa prevalutazione ha carattere puramente informativo: ogni decisione spetta "
+        "nell’Area privati. Questa prevalutazione ha carattere puramente informativo: ogni decisione spetta "
         "esclusivamente "
         "alle autorità competenti. Prossimi passi, a carattere informativo: consultare la pagina del percorso, "
         "preparare la "
@@ -403,7 +403,7 @@ OUTCOMES: tuple[dict, ...] = (
                 "Le sue risposte non consentono di individuare un’unica famiglia di percorsi. Questa prevalutazione ha "
                 "carattere puramente informativo: ogni decisione spetta esclusivamente alle autorità competenti. "
                 "Prossimi "
-                "passi, a carattere informativo: consultare la presentazione dei percorsi regolari nell’Area Persone e "
+                "passi, a carattere informativo: consultare la presentazione dei percorsi regolari nell’Area privati e "
                 "prendere contatto con i soggetti competenti per un esame individuale della sua situazione."
             ),
         },
@@ -425,7 +425,7 @@ CHECKLIST_ITEMS: tuple[dict, ...] = (
     {
         "fr": "Consulter la page du parcours dans l’Espace Personnes pour connaître les principales étapes.",
         "ar": "الاطلاع على صفحة المسار في فضاء الأفراد للتعرف على المراحل الرئيسية.",
-        "it": "Consultare la pagina del percorso nell’Area Persone per conoscere le tappe principali.",
+        "it": "Consultare la pagina del percorso nell’Area privati per conoscere le tappe principali.",
         "en": "Consult the pathway page in the Individuals Area to learn the main steps.",
     },
     {
@@ -501,10 +501,28 @@ CHECKLIST_ITEMS: tuple[dict, ...] = (
     {
         "fr": "Consulter la présentation des parcours réguliers dans l’Espace Personnes.",
         "ar": "الاطلاع على عرض المسارات النظامية في فضاء الأفراد.",
-        "it": "Consultare la presentazione dei percorsi regolari nell’Area Persone.",
+        "it": "Consultare la presentazione dei percorsi regolari nell’Area privati.",
         "en": "Consult the presentation of the regular pathways in the Individuals Area.",
     },
 )
+
+
+#: The team's EARLIER wordings that a later decision replaced, per language: (the words then, the words now).
+#: ILE-7.5 — the owner's mandate of 28 Nov 2026 (§13 «Area privati») names the individuals' space «Area privati» in
+#: Italian; the questionnaire's outcomes and next steps, written before it, said «Area Persone». A translation row
+#: that still holds the earlier wording — the team's own row, word for word — is brought to the current one by the
+#: seed (``seed_team_translations``); a row an editor changed never is.
+SUPERSEDED: dict[str, tuple[tuple[str, str], ...]] = {
+    "it": (("nell’Area Persone", "nell’Area privati"),),
+}
+
+
+def previous_wording(language: str, text: str) -> str | None:
+    """``text`` as the team wrote it BEFORE the wordings of ``SUPERSEDED`` changed, or None when none applies."""
+    earlier = text
+    for then, now in SUPERSEDED.get(language, ()):
+        earlier = earlier.replace(now, then)
+    return earlier if earlier != text else None
 
 
 def outcome_explanation(row: dict, language: str) -> str:

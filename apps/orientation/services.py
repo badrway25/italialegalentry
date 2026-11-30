@@ -15,6 +15,7 @@ import logging
 import secrets
 from dataclasses import dataclass
 from typing import Any
+from urllib.parse import urlsplit
 
 from django.conf import settings
 from django.core.exceptions import ValidationError
@@ -690,6 +691,83 @@ def present_result(result: OrientationResult, lang: str | None = None) -> dict[s
         "training_interest": answers.get("training_interest") is True,
         "kind": result.kind,
     }
+
+
+def official_sources(pathway_key: str, lang: str | None = None) -> list[dict[str, Any]]:
+    """ILE-7.5 (the owner's directive of 29 Nov 2026, 21:28: «fonti ufficiali, quando disponibili e validate»).
+
+    The sources the rules IN FORCE for this pathway family stand on (the Rule Engine: ``rules.services.rules_in_force``)
+    — only a source a person has opened and dated (``LegalSource.is_verified``), each once, by title. While no rule is
+    in force for the family the list is empty and the page says nothing: no source is ever written here by hand.
+
+    What a row holds: the title in its own language (Italian where the source has one — an Italian norm is said in
+    Italian on every page — else French), the precise reference, the issuer, an https address when the source has a
+    public one, and the day it was consulted. NEVER who consulted it: that is a person's name."""
+    if not pathway_key or pathway_key == constants.NEEDS_INDIVIDUAL_ANALYSIS:
+        return []
+    from rules import services as rules_services
+
+    lang = lang or _lang()
+    seen: set[int] = set()
+    rows: list[dict[str, Any]] = []
+    for rule in rules_services.rules_in_force("IT", pathway_key):
+        for source in rule.sources.all():
+            if source.pk in seen or not source.is_verified:
+                continue
+            seen.add(source.pk)
+            title_lang = "it" if source.title_it else "fr"
+            url = source.url if source.url.startswith("https://") else ""
+            rows.append(
+                {
+                    "title": source.title_it or source.title_fr,
+                    "title_lang": "" if title_lang == lang else title_lang,
+                    "reference": source.reference,
+                    "authority": source.authority,
+                    "url": url,
+                    "host": (urlsplit(url).hostname or "").removeprefix("www.") if url else "",
+                    "consulted_on": source.consulted_on,
+                }
+            )
+    return sorted(rows, key=lambda row: row["title"].lower())
+
+
+def pathway_brief(pathway_key: str, lang: str | None = None) -> dict[str, Any] | None:
+    """ILE-7.5 (the owner's directive of 29 Nov 2026, 21:28: «risultati comprensibili; possibili percorsi; requisiti;
+    documenti; procedure; autorità competenti»): the family's sheet in brief, on the pre-evaluation itself.
+
+    What the pathway's own public sheet holds (``pathways.services.detail_context`` — the same records under the same
+    rule: a step or a document that awaits its legal review gives its heading only), never a line written here: the
+    stages in their order, the documents generally required, the competent authorities and actors. None for a
+    situation to examine individually, while the pathway is not live, and when its sheet has none of the three."""
+    if not pathway_key or pathway_key == constants.NEEDS_INDIVIDUAL_ANALYSIS:
+        return None
+    from pathways import services as pathway_services
+
+    pathway = pathway_services.get_live_pathway(pathway_key)
+    if pathway is None:
+        return None
+    lang = lang or _lang()
+    sheet = pathway_services.detail_context(pathway, lang)
+    steps = [
+        {"heading": item["heading"], "lang": item["lang"]}
+        for item in pathway_services.sheet_milestones(sheet.steps, lang)
+    ]
+    documents = [{"heading": item.heading, "lang": "" if item.lang == lang else item.lang} for item in sheet.documents]
+    authorities = [{**item, "lang": "" if item["lang"] == lang else item["lang"]} for item in sheet.authorities]
+    if not (steps or documents or authorities):
+        return None
+    return {"steps": steps, "documents": documents, "authorities": authorities}
+
+
+def attach_pathway_brief(presentation: dict[str, Any], lang: str | None = None) -> dict[str, Any]:
+    """Give each group of the result's checklist the sheet's own list it answers (``group["sheet"]``): the stages under
+    «Étapes», the documents under «Documentation», the authorities under «Acteurs et autorités compétents». A group
+    the outcome does not have is not created: the checklist stays the outcome's. Call it only with gate G3 open."""
+    brief = pathway_brief(presentation.get("pathway_key", ""), lang)
+    if brief:
+        for group in presentation.get("checklist_groups", []):
+            group["sheet"] = brief.get(group["key"]) or []
+    return presentation
 
 
 # ------------------------------------------------------------------------------------------------

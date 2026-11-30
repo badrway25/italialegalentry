@@ -134,6 +134,12 @@ const arrive = (step, from, forwards) => {
   cascade(step.querySelectorAll(".wizard__help, .wizard__hint, .wizard__error"), lift, { duration: 0.34, delay: 0.05 });
   cascade(step.querySelectorAll(".wizard__choice"), lift, { duration: 0.38, gap: 0.045, delay: 0.08 });
   cascade(step.querySelectorAll(".wizard__actions"), lift, { duration: 0.34, delay: 0.2 });
+  // the stepper: going forwards, the segment of the question just answered fills from the reading edge
+  const done = [...step.querySelectorAll('.wizard__segment[data-state="done"]')].pop();
+  if (forwards && done) {
+    const rtl = document.documentElement.dir === "rtl";
+    springTo(done, { clipPath: [rtl ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)", "inset(0 0 0 0)"] }, { duration: 0.5 });
+  }
   const given = [...step.querySelectorAll(".wizard__answers--step[open] .wizard__answers-item")].pop();
   if (forwards && given) {
     springTo(given, { opacity: [0, 1], transform: ["translateY(-10px)", "none"] }, { bounce: 0.12, duration: 0.44, delay: 0.1 });
