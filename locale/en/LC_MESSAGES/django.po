@@ -18137,3 +18137,19 @@ msgstr "Choose the areas your proposal is about: they make up the message you se
 #: templates/enquiries/partials/proposal_composer.html
 msgid "Bonjour, nous souhaitons proposer une collaboration sur les domaines suivants :"
 msgstr "Hello, we would like to propose a collaboration in the following areas:"
+
+#: templates/orientation/result.html
+msgid "Étapes cochées : {done} sur {total}"
+msgstr "Steps ticked: {done} of {total}"
+
+#: templates/orientation/result.html
+msgid "Copie impossible : la liste reste affichée sur cette page."
+msgstr "Copying did not work: the list stays on this page."
+
+#: templates/orientation/result.html
+msgid "Suivi de vos étapes"
+msgstr "Your progress"
+
+#: templates/orientation/result.html
+msgid "Vos cases cochées restent dans cet onglet, sur cet appareil : elles ne sont envoyées nulle part."
+msgstr "The boxes you tick stay in this tab, on this device: they are not sent anywhere."

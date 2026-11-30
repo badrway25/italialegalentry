@@ -297,7 +297,10 @@ PAGE_TOTALS = {
     # RESTATED for ILE-7.7: main.css rose by 202 B (the owner's directive of 30 Nov 2026, §2 — a link's ink without
     # specificity, the boxed buttons' lift, no browser tint on a press) and this type had 197 B of room. Was: 41 642.
     # Now: the page's measure, only down
-    "contact (desk)": ("/fr/contact/", 41_647),
+    # RESTATED for ILE-7.8 (the owner's directive of 30 Nov 2026, §1: the navigation's photographs are drawn again —
+    # core/portico.css gains the frame's focus and the night under the card's words, + 82 B, on every page). Was:
+    # 41 647. Now: the page's measure, only down
+    "contact (desk)": ("/fr/contact/", 41_730),
     "pathways": ("/fr/parcours/", 55_067),
     "reading": ("/fr/faq/", 53_365),
     # RESTATED under V5.20 for the owner's GLOBAL SITE + PLATFORM DESIGN COMPLETION directive of 12 Nov 2026 (lane D):

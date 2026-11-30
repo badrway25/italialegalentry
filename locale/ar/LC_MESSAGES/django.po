@@ -17401,3 +17401,19 @@ msgstr "حدّدوا المجالات التي يتناولها مقترحكم: 
 #: templates/enquiries/partials/proposal_composer.html
 msgid "Bonjour, nous souhaitons proposer une collaboration sur les domaines suivants :"
 msgstr "مرحبًا، نودّ اقتراح تعاون في المجالات التالية:"
+
+#: templates/orientation/result.html
+msgid "Étapes cochées : {done} sur {total}"
+msgstr "الخطوات المحدَّدة: {done} من {total}"
+
+#: templates/orientation/result.html
+msgid "Copie impossible : la liste reste affichée sur cette page."
+msgstr "تعذّر النسخ: تبقى القائمة معروضة في هذه الصفحة."
+
+#: templates/orientation/result.html
+msgid "Suivi de vos étapes"
+msgstr "متابعة خطواتكم"
+
+#: templates/orientation/result.html
+msgid "Vos cases cochées restent dans cet onglet, sur cet appareil : elles ne sont envoyées nulle part."
+msgstr "تبقى الخانات التي تحدّدونها في هذا التبويب وعلى هذا الجهاز، ولا تُرسَل إلى أي جهة."

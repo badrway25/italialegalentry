@@ -219,8 +219,12 @@ def states(page, item, size, *, touch: bool = False) -> dict:
             return out
         if touch:
             page.touchscreen.tap(spot["x"], spot["y"])
-            page.evaluate(FRAME)
-            page.evaluate(FINISH, item["i"])
+            # the state a tap LEAVES: what it set off has ENDED first (``settle``). A filter's chip that takes the
+            # choice keeps its plain drawing while a COPY of its row, drawn as chosen, flies over it (filtro.js) and
+            # takes its pressed drawing under the copy when it lands — read before the end of all that, the helper
+            # compared the chip's ink of one moment with the copy painted over it (2.63 and 2.88:1 on the businesses'
+            # chips, where each word was in fact legible on its own ground)
+            settle(page)
             got = measure(page, size)
             if got:
                 out["tapped"] = got
@@ -278,6 +282,38 @@ def focus_state(page, item, size) -> dict | None:
     finally:
         page.evaluate(RESTORE)
         page.evaluate("() => document.activeElement && document.activeElement.blur()")
+
+
+#: the document has stopped changing: no node added or removed and no attribute written for `quiet` ms — a move a
+#: script drives writes its element's style on every frame, a copy that flies is removed when it lands — or 3 s passed
+STILL = """(quiet) => new Promise((done) => { let timer = 0;
+  const end = () => { observer.disconnect(); clearTimeout(cap); done(true); };
+  const observer = new MutationObserver(() => { clearTimeout(timer); timer = setTimeout(end, quiet); });
+  const cap = setTimeout(() => { observer.disconnect(); clearTimeout(timer); done(false); }, 3000);
+  observer.observe(document.documentElement, {subtree: true, childList: true, attributes: true});
+  timer = setTimeout(end, quiet); })"""
+
+
+#: every finite animation or transition still on its way is brought to its end; returns how many there were. Asking
+#: the document for its animations makes the browser apply pending style changes first, so a transition that a script
+#: has JUST caused (an attribute removed in the handler of another animation's end) is in the list
+ENDS = """() => { let n = 0; for (const a of document.getAnimations()) { try {
+  const t = a.effect && a.effect.getComputedTiming();
+  if (t && t.iterations !== Infinity && a.playState !== 'finished' && a.playState !== 'idle') { a.finish(); n += 1; } } catch (e) {} }
+  return n; }"""
+
+
+def settle(page) -> None:
+    """What a gesture set off has ended — in passes, because one ending starts the next thing: the document still for
+    a moment (a move a script drives writes its element's style on every frame), then every finite animation or
+    transition still on its way brought to its end (one the browser runs itself writes nothing in the document);
+    again, until a pass finds nothing on its way. The filter's flight is three such steps: the copy flies (an
+    animation), its landing gives the chip its pressed drawing (a 120 ms transition), the end of that removes the
+    copy — a single pass read the chip in the middle of the second step whenever the machine was busy."""
+    for _ in range(8):
+        page.evaluate(STILL, 180)
+        if not page.evaluate(ENDS):
+            return
 
 
 def calm(page, standing: int) -> int:

@@ -505,7 +505,10 @@ def test_no_photograph_on_a_phone_nor_with_save_data(browser, live_server, seede
         doors.nth(1).tap()
         page.wait_for_timeout(1500)
         fetched = [u for u in requests if "/img/portico/" in u]
-        assert fetched == [], "no frame the home already shows (V5.15 §2)"
+        # RESTATED for ILE-7.8 (the owner's directive of 30 Nov 2026, §1). Was: `fetched == []` — «no frame the home
+        # already shows (V5.15 §2)». Now: what this docstring announced for the day the menu has frames of its own —
+        # a door unfolded fetches its own ONE frame, at the phone's size; the sheet itself still opens with none
+        assert len(fetched) == 1 and fetched[0].split("?")[0].endswith("-640.webp"), fetched
         assert page.locator(f"{SHEET} .nav-sheet__door[open] .nav-sheet__gloss").count() == 1, "the door unfolds its gloss"
     finally:
         context.close()

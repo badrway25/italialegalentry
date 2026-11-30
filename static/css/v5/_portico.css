@@ -296,6 +296,20 @@
     opacity: 0;
     transition: opacity var(--motion-standard) var(--ease-enter);
   }
+  /* ILE-7.8: a frame whose subject stands in its upper part (cms_nav._DOOR_FOCUS) is framed there, not on its middle */
+  .portico__photo--alto { object-position: 50% 0; }
+  /* ILE-7.8: the words and the glyph never depend on how dark a frame happens to be — under them the plate's own night
+     returns, from the foot and from the head (on a light frame «Vedi l'area» read white on a pale wall) */
+  .portico__lunetta:has(.portico__photo)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to top, var(--surface-night), color-mix(in oklab, var(--surface-night) 64%, transparent) 30%, transparent 58%),
+      linear-gradient(to bottom, color-mix(in oklab, var(--surface-night) 50%, transparent), transparent 32%);
+    pointer-events: none;
+  }
   .portico__photo.is-loaded,
   html.no-js .portico__photo { opacity: 0.62; }
   .main-nav__door[aria-expanded="true"] + .portico .portico__photo { transition: opacity var(--motion-standard) var(--ease-enter), clip-path var(--motion-slow) var(--ease-enter), scale 900ms var(--ease-enter); clip-path: inset(0); scale: 1; }

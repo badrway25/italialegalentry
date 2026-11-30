@@ -147,6 +147,96 @@
      "sha256": "9cb22f0f64ec7debabdb634cc6c62a8f34c6cb75df20c0de4afbfc41089fad3e"
     }
    }
+  },
+  {
+   "audience": "company",
+   "slug": "main-levier-presse-atelier",
+   "pexels_id": 6654752,
+   "photographer": "cottonbro studio",
+   "photographer_url": "https://www.pexels.com/@cottonbro",
+   "page": "https://www.pexels.com/photo/a-person-holding-the-lever-of-a-machine-6654752/",
+   "alt_fr": "Une main actionne le levier d’une petite presse d’établi ; la personne, en pull clair, est cadrée sous le visage",
+   "note": "ILE-7.8: the company door's frame in the menu, in place of chai-cuve-chene (which stays the dormant door hero's); the crop starts under the chin (O55) and the card frames its upper part (cms_nav focus «alto»)",
+   "crop_fraction": [
+    0.0,
+    0.15,
+    1.0,
+    0.9834
+   ],
+   "original": {
+    "px": [
+     4350,
+     6525
+    ],
+    "sha256": "19dbd9c002d2c5ab766e2fc91eca4af3385f07af110e1724fdbf5c20b77a353b"
+   },
+   "redactions": [],
+   "treatment": "the one V5 grade; unsharp 0.5 after downscale; WebP q78 method 6; metadata stripped",
+   "derivatives": {
+    "640": {
+     "file": "main-levier-presse-atelier-4x5-640.webp",
+     "px": [
+      640,
+      800
+     ],
+     "bytes": 32284,
+     "sha256": "66d7a850b7ddea473c30db969c4440acfb78e3c3fec17905c48f3a473f3624a8"
+    },
+    "960": {
+     "file": "main-levier-presse-atelier-4x5-960.webp",
+     "px": [
+      960,
+      1200
+     ],
+     "bytes": 53722,
+     "sha256": "14e5cde2c424b3f1916fa30bd00e20ced5eb291ea000273998d6d4d40c430838"
+    }
+   }
+  },
+  {
+   "audience": "person",
+   "slug": "etudiantes-dos-campus",
+   "pexels_id": 5965524,
+   "photographer": "Charlotte May",
+   "photographer_url": "https://www.pexels.com/@charlotte-may",
+   "page": "https://www.pexels.com/photo/young-women-walking-to-stairs-in-campus-5965524/",
+   "alt_fr": "Deux étudiantes vues de dos, sac au dos, marchent vers les bâtiments d’un campus",
+   "note": "ILE-7.8: the person door's frame in the menu, in place of lectrice-bibliotheque-dos (which stays the dormant door hero's): the reader sat at the foot of the card, under its words; two students seen from behind (O55), whole in the card's window",
+   "crop_fraction": [
+    0.0,
+    0.1601,
+    1.0,
+    0.9935
+   ],
+   "original": {
+    "px": [
+     3299,
+     4948
+    ],
+    "sha256": "a04e175a6caddb9674f5495e22f4e35f1dec4bf0f4568590a0cc53a6f1b45bd0"
+   },
+   "redactions": [],
+   "treatment": "the one V5 grade; softened 0.6 after downscale (fine texture); WebP q50 at 640, q54 at 960, method 6; metadata stripped",
+   "derivatives": {
+    "640": {
+     "file": "etudiantes-dos-campus-4x5-640.webp",
+     "px": [
+      640,
+      800
+     ],
+     "bytes": 40584,
+     "sha256": "f3da794530433963107bca8b80230d8b8889556304eb0bb5238c9f94b6b1e9cb"
+    },
+    "960": {
+     "file": "etudiantes-dos-campus-4x5-960.webp",
+     "px": [
+      960,
+      1200
+     ],
+     "bytes": 77072,
+     "sha256": "49f3b91147cc0fd9cbef74d55e0aecd9020d5766d42f8ec128d63917b312bf1f"
+    }
+   }
   }
  ]
 }

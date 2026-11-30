@@ -146,6 +146,17 @@ contesto»); i quattro fotogrammi dedicati del portico sono un elemento della W3
 | portico | `chai-cuve-chene` | Pexels 30557565 | Liv Kao | https://www.pexels.com/photo/winemaker-cleaning-oak-barrels-in-french-cellar-30557565/ | Vu d’en haut, un ouvrier de chai nettoie au jet d’eau une grande cuve en chêne |
 | portico | `table-en-seance` | Pexels 6949886 | Werner Pfennig | https://www.pexels.com/photo/tablets-on-table-in-conference-room-6949886/ | Table de réunion publique en séance : micros et chevalet vierge au premier plan, deux participants flous à l’arrière-plan |
 | portico | `cours-tableau-dos` | Pexels 37811164 | Eduard Perez | https://www.pexels.com/photo/university-lecture-scene-with-female-teacher-writing-on-whiteboard-37811164/ | Cours vu du fond de la salle : une enseignante écrit au tableau, des étudiants vus de dos au premier plan |
+| portico | `main-levier-presse-atelier` | Pexels 6654752 | cottonbro studio | https://www.pexels.com/photo/a-person-holding-the-lever-of-a-machine-6654752/ | Une main actionne le levier d’une petite presse d’établi ; la personne, en pull clair, est cadrée sous le visage |
+| portico | `etudiantes-dos-campus` | Pexels 5965524 | Charlotte May | https://www.pexels.com/photo/young-women-walking-to-stairs-in-campus-5965524/ | Deux étudiantes vues de dos, sac au dos, marchent vers les bâtiments d’un campus |
+
+**ILE-7.8 (30 novembre 2026) — i fotogrammi del menu tornano a essere disegnati.** Direttiva del titolare del 30 novembre
+2026, §1: le immagini previste nella navigazione non comparivano. Causa: il template disegna la fotografia di un pannello
+solo da un fotogramma «proprio del menu» (`menu_only`, V5.15 §2 «non ripetere la stessa immagine») e nessun codice
+impostava quella chiave; dal rifacimento della home (ILE-7.0) i quattro fotogrammi non sono più ripetuti altrove e sono
+a tutti gli effetti del menu (`cms_nav._photo`). Due pannelli prendono un fotogramma nuovo, con la stessa ricetta della
+famiglia: «Aziende» `main-levier-presse-atelier` (ritaglio sotto il mento, O55; nessun marchio visibile) e «Privati»
+`etudiantes-dos-campus` (due studentesse di spalle, O55). `chai-cuve-chene` e `lectrice-bibliotheque-dos` restano
+registrati per l'hero a porte, oggi non collegato da alcuna pagina.
 
 
 ### 3.3 V5.15 — il passaggio immagini della W3 (corsia C, label v515-c-build)

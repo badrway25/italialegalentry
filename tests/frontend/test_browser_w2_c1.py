@@ -300,7 +300,12 @@ def test_the_photographs_follow_the_loading_policy(browser, live_server, seeded,
     frames repeat the home's door tiles, so the panel draws no photograph until lane C gives the menu frames of its own
     (`menu_only`) — none is fetched at any width; the policy (the four at idle from 80rem, at 640 px) returns with
     them: restore (1440, 900, 4) then."""
-    for width, height, expected_after_idle in ((1440, 900, 0), (1024, 768, 0), (390, 844, 0)):
+    # RESTATED for ILE-7.8 (the owner's directive of 30 Nov 2026, §1: the navigation's photographs «non vengono
+    # visualizzate»). Was: (1440, 900, 0) — no frame fetched at any width while the four repeated the home's door tiles.
+    # Now: what this docstring announced, «restore (1440, 900, 4)»: the home no longer draws them, the frames are the
+    # menu's own (cms_nav._photo) and the policy returns — the four at idle from 80 rem, at 640 px, none before `load`,
+    # none on a phone or between 64 and 80 rem
+    for width, height, expected_after_idle in ((1440, 900, 4), (1024, 768, 0), (390, 844, 0)):
         context, page = _open(browser, width, height)
         try:
             requests: list[str] = []

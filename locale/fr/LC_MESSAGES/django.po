@@ -17488,3 +17488,19 @@ msgstr "Indiquez les domaines sur lesquels porte votre proposition : ils compose
 #: templates/enquiries/partials/proposal_composer.html
 msgid "Bonjour, nous souhaitons proposer une collaboration sur les domaines suivants :"
 msgstr "Bonjour, nous souhaitons proposer une collaboration sur les domaines suivants :"
+
+#: templates/orientation/result.html
+msgid "Étapes cochées : {done} sur {total}"
+msgstr "Étapes cochées : {done} sur {total}"
+
+#: templates/orientation/result.html
+msgid "Copie impossible : la liste reste affichée sur cette page."
+msgstr "Copie impossible : la liste reste affichée sur cette page."
+
+#: templates/orientation/result.html
+msgid "Suivi de vos étapes"
+msgstr "Suivi de vos étapes"
+
+#: templates/orientation/result.html
+msgid "Vos cases cochées restent dans cet onglet, sur cet appareil : elles ne sont envoyées nulle part."
+msgstr "Vos cases cochées restent dans cet onglet, sur cet appareil : elles ne sont envoyées nulle part."

@@ -192,12 +192,20 @@ _DOOR_TASKS: dict[str, tuple] = {
 #: Each door's own audience photograph, in colour, in the V5 grade — the Image Art Director's recorded panel
 #: crop of ASSET_USAGE_MATRIX rows 2–5 (Persona: the wide 4:5). static/img/portico/PROVENANCE.json holds the
 #: licence, the author, the crop and the redaction of each file.
+#: ILE-7.8 (the owner's directive of 30 Nov 2026, §4–§5 «Navbar e mega menu: immagini specifiche per ogni area …
+#: coerenti con la destinazione»): the company door's frame is a hand on the lever of a bench press, in a light
+#: workshop (Pexels 6654752) — the cellar hand of `chai-cuve-chene` said «wine», not «enterprises», and stays the
+#: dormant door hero's. The person door's is two students seen from behind on their way to a campus (Pexels 5965524):
+#: the library's reader sat at the foot of the card, under its words.
 _DOOR_PHOTOS = {
-    "person": "lectrice-bibliotheque-dos-4x5",
-    "company": "chai-cuve-chene-4x5",
+    "person": "etudiantes-dos-campus-4x5",
+    "company": "main-levier-presse-atelier-4x5",
     "institution": "table-en-seance-4x5",
     "university": "cours-tableau-dos-4x5",
 }
+#: Where a frame's subject stands when it is not its middle: the card's window then shows that part of the 4:5 file
+#: (`object-position`, v5/_portico.css `.portico__photo--<focus>`). «alto»: the upper part.
+_DOOR_FOCUS = {"company": "alto"}
 #: The anti-fraud page is the panel's foot, not an entry (CD §7: «the anti-fraud entry as one line»).
 _FOOT_ROUTE = "pages:antifraud"
 #: A second line under an entry: the destination's own live sentence — as its page, or the door's page
@@ -477,7 +485,20 @@ def _photo(audience: str) -> dict:
     if not slug:
         return {}
     small, large = static(f"img/portico/{slug}-640.webp"), static(f"img/portico/{slug}-960.webp")
-    return {"src": small, "srcset": f"{small} 640w, {large} 960w", "width": 640, "height": 800}
+    # ILE-7.8 (the owner's directive of 30 Nov 2026, §1: «le immagini previste nella navigazione superiore non vengono
+    # visualizzate … Identifica la causa effettiva … Correggi il problema alla radice»). THE CAUSE: the template draws a
+    # panel's photograph only from a frame of the menu's own (`menu_only`, V5.15 §2 «do not repeat the same image»: the
+    # four frames were then also the home's door tiles) — and nothing ever set that key, so no photograph was drawn in
+    # any panel or in the sheet, with the files, the sheet's rules and the script's loading policy all in place. Since
+    # ILE-7.0 the home's hero is the brand hero and draws none of these four: they ARE the menu's own frames.
+    return {
+        "src": small,
+        "srcset": f"{small} 640w, {large} 960w",
+        "width": 640,
+        "height": 800,
+        "menu_only": True,
+        "focus": _DOOR_FOCUS.get(audience, ""),
+    }
 
 
 def _portico(items: list[NavItem], lang: str) -> None:

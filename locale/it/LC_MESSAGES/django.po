@@ -17476,3 +17476,19 @@ msgstr "Indicare gli ambiti su cui verte la proposta: compongono il messaggio da
 #: templates/enquiries/partials/proposal_composer.html
 msgid "Bonjour, nous souhaitons proposer une collaboration sur les domaines suivants :"
 msgstr "Buongiorno, desideriamo proporre una collaborazione sui seguenti ambiti:"
+
+#: templates/orientation/result.html
+msgid "Étapes cochées : {done} sur {total}"
+msgstr "Passaggi spuntati: {done} su {total}"
+
+#: templates/orientation/result.html
+msgid "Copie impossible : la liste reste affichée sur cette page."
+msgstr "Copia non riuscita: l’elenco resta visibile in questa pagina."
+
+#: templates/orientation/result.html
+msgid "Suivi de vos étapes"
+msgstr "Il tuo avanzamento"
+
+#: templates/orientation/result.html
+msgid "Vos cases cochées restent dans cet onglet, sur cet appareil : elles ne sont envoyées nulle part."
+msgstr "Le caselle che spunti restano in questa scheda, su questo dispositivo: non vengono inviate a nessuno."

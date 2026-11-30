@@ -129,7 +129,7 @@ one tree, never on screen together:
       </div>
       {% if item.audience %}
       {% if item.audience == "person" and orientation_url %}<a class="portico__feature portico__lunetta" href="{{ orientation_url }}">{% elif item.url %}<a class="portico__feature portico__lunetta" href="{{ item.url }}"{% if item.new_tab %} target="_blank" rel="noopener"{% endif %}>{% else %}<div class="portico__lunetta">{% endif %}
-        {% if item.photo.menu_only %}<img class="portico__photo" src="{{ item.photo.src }}" srcset="{{ item.photo.srcset }}" sizes="(min-width: 100rem) 28rem, 25rem" width="{{ item.photo.width }}" height="{{ item.photo.height }}" alt="" loading="lazy" decoding="async" fetchpriority="low" data-portico-photo>{% endif %}
+        {% if item.photo.menu_only %}<img class="portico__photo{% if item.photo.focus %} portico__photo--{{ item.photo.focus }}{% endif %}" src="{{ item.photo.src }}" srcset="{{ item.photo.srcset }}" sizes="(min-width: 100rem) 28rem, 25rem" width="{{ item.photo.width }}" height="{{ item.photo.height }}" alt="" loading="lazy" decoding="async" fetchpriority="low" data-portico-photo>{% endif %}
         <span class="portico__disc" aria-hidden="true">{% svg_icon item.icon "icon" %}</span>
         {% if item.audience == "person" and orientation_url %}<span class="portico__lunetta-text"><span class="portico__kicker">{% translate "Questionnaire d’orientation" %}</span><span class="portico__feature-title">{% translate "Commencer l’orientation" %}{% svg_icon "arrow" "icon icon--flip-rtl" %}</span></span></a>
         {% elif item.url %}<span class="portico__lunetta-text"><span class="portico__feature-title">{% translate "Voir l’espace" %}{% svg_icon "arrow" "icon icon--flip-rtl" %}</span></span></a>

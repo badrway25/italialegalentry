@@ -563,6 +563,95 @@ html[data-input="key"] .wizard__help-toggle::after {
   line-height: 1.5rem;
 }
 
+/* ILE-7.8 — the next steps as a checklist (static/js/src/lista.js): the script shows each step's box and the tools; a
+   ticked step keeps its full text and takes a quieter ink (never a strike-through); the progress is a thin bar on the
+   hairline, filled from the reading edge; nothing moves */
+.wizard-result__tools {
+  max-inline-size: var(--measure-body);
+  margin-block-end: var(--s-5);
+}
+
+.wizard-result__tools > * {
+  margin: 0;
+}
+
+.wizard-result__tools > * + * {
+  margin-block-start: var(--s-2);
+}
+
+.wizard-result__progress {
+  font-size: var(--t-body);
+  line-height: var(--t-body-lh);
+  font-weight: var(--w-control);
+  color: var(--text-1);
+}
+
+.wizard-result__bar {
+  display: block;
+  block-size: var(--s-1);
+  border-radius: var(--radius-full);
+  background-color: var(--line-rhythm);
+  overflow: hidden;
+}
+
+.wizard-result__bar-fill {
+  display: block;
+  inline-size: 0;
+  block-size: 100%;
+  background-color: var(--accent-text);
+}
+
+.wizard-result__tools-note,
+.wizard-result__feedback {
+  font-size: var(--t-small);
+  line-height: var(--t-small-lh);
+  color: var(--text-2);
+}
+
+.wizard-result__tools-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+.wizard-result__feedback:empty {
+  display: none;
+}
+
+[data-ticking] .wizard-result__list--steps {
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+[data-ticking] .wizard-result__list--steps > li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+}
+
+[data-ticking] .wizard-result__list--steps > li > label {
+  cursor: pointer;
+}
+
+.wizard-result__box {
+  flex: none;
+  align-self: flex-start;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin: var(--s-1) 0 0;
+  accent-color: var(--accent-text);
+  cursor: pointer;
+}
+
+.wizard-result__box:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.wizard-result__box:checked + label {
+  color: var(--text-2);
+}
+
 /* ---- 4 · Arabic, forced colours, print --------------------------------------------------------- */
 /* on the Arabic page a French question and a French choice read left to right and end on the reading edge — the
    question as every French head of the interior does (_interior.css §7), a choice beside its control */
@@ -595,8 +684,25 @@ html[data-input="key"] .wizard__help-toggle::after {
   .site-footer,
   .breadcrumbs,
   .wizard-result__actions,
+  .wizard-result__tools,
+  .wizard-result__keep,
   .skip-link {
     display: none;
+  }
+
+  /* ILE-7.8: the checklist prints with its boxes as ticked; the record's note and the answers keep their place */
+  .wizard-result__box {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
+  .wizard-result__checklist,
+  .wizard-result__group {
+    break-inside: auto;
+  }
+
+  .wizard-result__list > li {
+    break-inside: avoid;
   }
 
   .chapter--area {

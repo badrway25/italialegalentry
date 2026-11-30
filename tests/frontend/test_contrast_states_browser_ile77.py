@@ -13,7 +13,8 @@ What is held here, in a real browser, on the public pages a visitor meets first 
 the cards' links, chips and filters, the menu and what it opens, the language switch, the questionnaire's start:
 
   * in NO state is a label closer than 3:1 to what is painted behind it — at rest, under the pointer AT 25 %, 50 %
-    and 75 % OF ITS TRANSITION and at its end, under the press, under the keyboard's focus, after a finger's tap;
+    and 75 % OF ITS TRANSITION and at its end, under the press, under the keyboard's focus, and in the state a
+    finger's tap leaves once what it set off has settled;
   * a state the person causes never reads worse than WCAG AA unless the element's rest state already does;
   * the keyboard's focus draws a ring;
   * the same under reduced motion, and on an Arabic page.

@@ -175,7 +175,10 @@ def test_budgets():
     # RESTATED for ILE-7.5 (the same directive: «possibili percorsi; documenti; procedure; autorità competenti»): + the
     # family's sheet in brief inside the checklist's groups (its names open on a capital, as on the sheet) — was 6 586,
     # now its measure, 6 682 B
-    assert gz(STATIC / "css" / "dist" / "orientation" / "wizard.css") <= 6_682
+    # RESTATED for ILE-7.8 (the owner's mandate of 29 Nov 2026, 18:15: «le pagine diventino … strumenti digitali utili e
+    # interattivi» — the result's next steps as a checklist: the boxes, the progress line and its bar, the tools, the
+    # print style of the page). Was: 6 682. Now: its measure, 6 911 B (gzip -9)
+    assert gz(STATIC / "css" / "dist" / "orientation" / "wizard.css") <= 6_911
     main = (STATIC / "css" / "main.css").read_text(encoding="utf-8")
     assert "_steps.css" not in main and "_steps.css" not in (STATIC / "css" / "v5" / "_form.css").read_text(encoding="utf-8")
     assert "_formwork.css" not in main and "_glyph.css" not in main and "_receipt.css" not in main
