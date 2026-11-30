@@ -359,6 +359,12 @@ GENERIC_AUTHORITY_LABELS: dict[str, object] = {
 }
 
 
+#: the Italian offices keep their Italian names in every language — and are SAID as Italian: without a language of
+#: their own they took the content's fallback, so «Questura» and «Prefettura» were announced as French words, on the
+#: Italian pages too (ILE-7.3; an editor's explicit `lang` still wins)
+ITALIAN_OFFICE_NAMES = frozenset({"Questura", "Prefettura", "Sportello Unico per l’Immigrazione"})
+
+
 def authorities(pathway: Pathway, page_lang: str | None = None) -> list[dict]:
     out = []
     for item in pathway.authorities or []:
@@ -369,7 +375,8 @@ def authorities(pathway: Pathway, page_lang: str | None = None) -> list[dict]:
         if name:
             # `lang`: language the name is written in (editors may set "it" for Italian office names);
             # CMS values default to the content source language, so templates can mark the fallback.
-            lang = str(item.get("lang", "") or settings.CONTENT_FALLBACK_LANGUAGE)[:5]
+            native = "it" if name in ITALIAN_OFFICE_NAMES else settings.CONTENT_FALLBACK_LANGUAGE
+            lang = str(item.get("lang", "") or native)[:5]
             if page_lang and page_lang != lang and lang == "fr" and name in GENERIC_AUTHORITY_LABELS:
                 name, lang = str(GENERIC_AUTHORITY_LABELS[name]), page_lang
             url = url if url.startswith("https://") else ""

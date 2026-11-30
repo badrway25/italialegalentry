@@ -112,7 +112,7 @@ orientation/wizard.css), the page as a chain of questions:
   {% if answers %}
   <section class="chapter chapter--quiet wizard-result__answers" aria-label="{% translate 'Vos réponses' %}">
     <div class="container chapter__inner">
-      <div class="chapter__body">{% include "orientation/_answers.html" with answers=answers site=site where="result" %}</div>
+      <div class="chapter__body">{% include "orientation/_answers.html" with answers=answers site=site where="result" edit_url=restart_url edit_name="from" %}</div>
     </div>
   </section>
   {% endif %}

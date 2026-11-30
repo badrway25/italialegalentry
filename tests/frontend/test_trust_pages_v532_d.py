@@ -45,7 +45,9 @@ NEW_BUNDLES = {
     "css/dist/forum/pubblico.css": 5_680,  # measured 5 540 — the public Forum's own sheet (pagina, interior, sezioni, page)
     # ILE-7.1: + the audiences' tabs (the ARIA pattern, the cursor) — was 418
     # ILE-7.2: + the situations' three buttons and the subject they write — was 1 130
-    "js/dist/contatto.js": 1_460,  # measured 1 417 — the copy action, the audiences' tabs, the situations
+    # ILE-7.3 (the owner's directive of 29 Nov 2026, 21:28: «feedback delle azioni»): + the answer to an action, through
+    # the motion gate (the copied word, the subject said) — was 1 460
+    "js/dist/contatto.js": 1_620,  # measured 1 579 — the copy action, the audiences' tabs, the situations, the answers
 }
 STYLESHEET = re.compile(r'<link rel="stylesheet" href="/static/(css/dist/[^"?]+\.css)[^"]*"')
 SCRIPT = re.compile(r'<script type="module" src="/static/(js/dist/[^"?]+\.js)[^"]*"')

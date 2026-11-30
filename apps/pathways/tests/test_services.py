@@ -223,8 +223,11 @@ def test_authorities_drop_insecure_urls_and_blank_names():
     # `lang` tells the template which language the name is written in (I18N-08): an editor may set it,
     # otherwise the content source language applies.
     # `host`: where a link leads, shown beside it (design V5.4 D26: an authority link's host made visible).
+    # RESTATED for ILE-7.3 (the owner's directive of 29 Nov 2026, 21:28: «continue to reduce the French passages»).
+    # Was: «Questura» without a language of its own took the content's fallback, "fr". Now: the Italian offices are
+    # Italian words and are said as Italian ("it") — the insecure address is still dropped, the blank name left out.
     assert services.authorities(p) == [
-        {"name": "Questura", "url": "", "lang": "fr", "host": ""},
+        {"name": "Questura", "url": "", "lang": "it", "host": ""},
         {"name": "Prefettura", "url": "https://example.invalid/", "lang": "it", "host": "example.invalid"},
     ]
 

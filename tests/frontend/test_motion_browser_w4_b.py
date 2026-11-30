@@ -161,7 +161,13 @@ def test_the_home_alone_carries_the_motion_library_and_its_script_fits_the_budge
     where it adds value). Was «the home loads no motion library» — W4-B had removed Motion because nothing called it any
     more. Now the engine is back for the hero's hand (the explorer's plate, the statement's words), in the home's OWN
     bundle only — static/js/src/moto/engine.js is imported by hero.js alone — and no script that every page loads (the
-    shell, main, head, rise, the shared chunks) carries it. The 45 KB budget and the eight requests hold as they were."""
+    shell, main, head, rise, the shared chunks) carries it. The 45 KB budget and the eight requests hold as they were.
+
+    RESTATED for ILE-7.3 (the owner's directive of 29 Nov 2026, 21:28: «I do not want Motion to stay limited to the home
+    only to avoid one more HTTP request … the reuse of bundles»). Was: home.js carries the library; eight requests. Now:
+    the library is ONE shared chunk that the home's bundle imports — the file the interior pages' tools fetch on request
+    and find cached — so the home makes NINE script requests, one more, and its carrier is that chunk alone. The 45 KB
+    budget holds as it was."""
     context = browser.new_context(viewport={"width": 1440, "height": 900})
     scripts = []
     try:
@@ -176,10 +182,13 @@ def test_the_home_alone_carries_the_motion_library_and_its_script_fits_the_budge
             for name, body in bodies.items()
             if [s for s in MOTION_SIGNATURES if s in body.decode("utf-8", "replace")]
         )
-        assert carriers == ["home.js"], f"the Motion library is the home's bundle's alone: {carriers}"
+        assert len(carriers) == 1 and carriers[0].startswith("chunk-"), (
+            f"one shared chunk carries the library: {carriers}"
+        )
+        assert carriers[0].encode() in bodies["home.js"], "and the home's bundle is the one that imports it"
         weight = sum(len(gzip.compress(body, 9)) for body in bodies.values())
         assert weight <= 46080, f"the home's script is {weight} B gzip, over plan §2.6's 45 KB"
-        assert len(scripts) <= 8, f"{len(scripts)} script requests, over the before set's eight: {sorted(bodies)}"
+        assert len(scripts) <= 9, f"{len(scripts)} script requests, over the nine of ILE-7.3: {sorted(bodies)}"
     finally:
         context.close()
 

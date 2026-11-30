@@ -1,19 +1,31 @@
 {% load i18n %}{% comment %}
-«Vos réponses» (ILE-7.2) — what was answered so far, in order: the question and the chosen answer(s), the session's own
-data (services.answers_summary), read-only. No edit link: «Précédent» is the way back, one question at a time.
-A native disclosure: closed on a phone and on the result; from 64rem the step's copy stands open beside the question
-(orienta.js opens it, the sheet draws it as a column). Context: `answers`, `site`, `where` ("step" or "result").
+«Vos réponses» — what was answered so far, in order: the question and the chosen answer(s), the session's own data
+(services.answers_summary). ILE-7.3 (the owner's directive of 29 Nov 2026, 21:28: «riepilogo modificabile»): each answer
+can be changed.
+  * on a step (`where="step"`, `edit_url` = the step's own address): «Modifier» goes back to that question — its answer
+    and the ones given after it are asked again (services.rewind_to), the ones before it are kept. The step's own post,
+    in place with the script (orienta.js), a plain post without it;
+  * on a result (`where="result"`, `edit_url` = the restart address): the pre-evaluation that exists is never rewritten
+    — «Modifier» opens a NEW one at that question, the earlier answers given again (services.restart_from).
+One form, one button per answer (its value is the question's key), the sentence that says what happens. A native
+disclosure: closed on a phone and on the result; from 64rem the step's copy stands open beside the question (orienta.js
+opens it, the sheet draws it as a column). Context: `answers`, `site`, `where`, `edit_url`, `edit_name`.
 {% endcomment %}
 {% if answers %}
 <details class="wizard__answers wizard__answers--{{ where }}" data-answers>
   <summary class="wizard__answers-toggle"><span>{% translate "Vos réponses" %}</span> <span class="wizard__answers-count">{{ answers|length }}</span></summary>
+  {% if edit_url %}<form method="post" action="{{ edit_url }}" class="wizard__answers-form"{% if where == "step" %} data-wizard-form{% endif %}>
+  {% csrf_token %}{% endif %}
   <ol class="wizard__answers-list">
     {% for a in answers %}
     <li class="wizard__answers-item">
       <span class="wizard__answers-q"{% if a.lang != site.lang %} lang="{{ a.lang }}"{% endif %}>{{ a.question }}</span>
       <span class="wizard__answers-a"{% if a.lang != site.lang %} lang="{{ a.lang }}"{% endif %}>{{ a.answers|join:", " }}</span>
+      {% if edit_url %}<button type="submit" name="{{ edit_name }}" value="{{ a.key }}" class="wizard__answers-edit" formnovalidate aria-label="{% blocktranslate with question=a.question %}Modifier la réponse à la question : {{ question }}{% endblocktranslate %}">{% translate "Modifier" %}</button>{% endif %}
     </li>
     {% endfor %}
   </ol>
+  {% if edit_url %}<p class="wizard__answers-note">{% if where == "result" %}{% translate "Modifier une réponse ouvre une nouvelle pré-évaluation à partir de cette question." %}{% else %}{% translate "Modifier une réponse reprend le questionnaire à cette question ; les suivantes seront posées à nouveau." %}{% endif %}</p>
+  </form>{% endif %}
 </details>
 {% endif %}

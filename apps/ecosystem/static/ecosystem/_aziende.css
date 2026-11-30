@@ -49,7 +49,7 @@ html.js .imprese-aree__banco { grid-area: banco; }
   color: var(--text-on-night-1);
 }
 
-.imprese-aree .filtro__chip[aria-pressed="true"] {
+.imprese-aree .filtro__chip[aria-pressed="true"]:not([data-filtro-arriving]) {
   border-color: var(--filtro-on);
   background: var(--filtro-on);
   color: var(--filtro-on-ink);

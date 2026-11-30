@@ -828,7 +828,11 @@ def test_final_review_the_pilot_statement_stands_on_its_panel_axis_or_its_readin
             )
             # V5.27 (FINAL_DELIVERY_V2 R7′; V5.20, the steward's amendment at the v524-ar merge): on /ar/ the title is
             # its provisional Arabic rendering (C-UI), in the page's language; it and en keep the locked French
-            assert m["titleLang"] == (None if lang in ("fr", "ar") else "fr"), (cell, "the title's language")
+            # RESTATED at ILE-7.3 for the owner's decision of 29 Nov 2026 (ILE-6.4: Italian and English renderings of
+            # the C-UI prescribed texts, in production's line since ILE-7.2). Was: on /it/ and /en/ the title is the
+            # locked French, lang="fr". Now: it is the page's own rendering in the four languages — no `lang` on it.
+            # (The module was outside the ILE-7.2 browser subset: found by the ILE-7.3 gate.)
+            assert m["titleLang"] is None, (cell, "the title's language")
             if lang == "ar":
                 assert any("؀" <= ch <= "ۿ" for ch in m["leadText"]), (cell, "an Arabic lead", m["leadText"])
             assert len(m["title"]) == 2 and len(m["lead"]) >= 2, (cell, m["title"], m["lead"])

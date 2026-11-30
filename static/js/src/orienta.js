@@ -8,8 +8,10 @@
 //  * ONE QUESTION AFTER THE OTHER WITHOUT LEAVING THE PAGE: the step's own form is posted with `fetch` to the form's
 //    own action (same origin, its own fields and CSRF token, the header `HX-Request: true` — the answer the view
 //    already gives for it: the fragment alone, or `HX-Redirect` when the questionnaire ends). The fragment is parsed
-//    with DOMParser and its node replaces the old one — never innerHTML. The leaving question fades, the arriving one
-//    comes from the reading direction (mirrored in Arabic; «Précédent» from the other side), through the motion gate.
+//    with DOMParser and its node replaces the old one — never innerHTML. The leaving question fades; the arriving one
+//    is composed (ILE-7.3, the engine's door static/js/src/moto/pronto.js): its words come from the reading direction
+//    on a spring (mirrored in Arabic; «Précédent» from the other side), its choices one after the other, then its
+//    actions, and the answer just given takes its place in «Vos réponses».
 //    On ANY failure — network, a status that is not 200, a response without the fragment — the form's normal
 //    submission is made instead. The address never changes (one history entry per page load: Back leaves the
 //    questionnaire as it does today); the page's title follows the question's number.
@@ -19,6 +21,7 @@
 // This is the one request the module makes: the form's own post. Nothing is stored. Nothing else is sent.
 
 import { durationToken, easingToken, play, reducedMotion } from "./motion.js";
+import { cascade, springTo, warmWhenIdle } from "./moto/pronto.js";
 
 const STEP = "#orientation-step";
 const FORM = "[data-wizard-form]";
@@ -74,6 +77,7 @@ const prepare = (root) => {
   seatAnswers(root);
 };
 prepare(document);
+if (document.querySelector(STEP)) warmWhenIdle();
 
 // ---- in place ---------------------------------------------------------------------------------------------------
 const sameOrigin = (url) => {
@@ -118,6 +122,24 @@ const numberOfTitle = (title, from, to) => {
   });
 };
 
+// The arriving question, composed: the words from the reading direction, the choices one after the other, the
+// actions last; going forwards, the answer just given takes its place in «Vos réponses». Every piece is in its final
+// state already: under reduced motion, or if a move cannot start, the question is simply there.
+const arrive = (step, from, forwards) => {
+  springTo(step.querySelector(".wizard__legend"), { opacity: [0, 1], transform: [`translateX(${from * 28}px)`, "none"] }, {
+    bounce: 0.1,
+    duration: 0.5,
+  });
+  const lift = { opacity: [0, 1], transform: ["translateY(12px)", "none"] };
+  cascade(step.querySelectorAll(".wizard__help, .wizard__hint, .wizard__error"), lift, { duration: 0.34, delay: 0.05 });
+  cascade(step.querySelectorAll(".wizard__choice"), lift, { duration: 0.38, gap: 0.045, delay: 0.08 });
+  cascade(step.querySelectorAll(".wizard__actions"), lift, { duration: 0.34, delay: 0.2 });
+  const given = [...step.querySelectorAll(".wizard__answers--step[open] .wizard__answers-item")].pop();
+  if (forwards && given) {
+    springTo(given, { opacity: [0, 1], transform: ["translateY(-10px)", "none"] }, { bounce: 0.12, duration: 0.44, delay: 0.1 });
+  }
+};
+
 let sending = false;
 
 // The form's normal submission, as without the script: `submit()` sends no submitter, so the pressed button's value
@@ -145,7 +167,8 @@ document.addEventListener("submit", async (event) => {
     submitPlain(form, submitter);
     return;
   }
-  const back = Boolean(submitter && submitter.value === "back");
+  // «Précédent», and «Modifier» in «Vos réponses» (back to an earlier question): the question comes from the other side
+  const back = Boolean(submitter && (submitter.value === "back" || submitter.name === "edit"));
   const body = new FormData(form, submitter);
   const action = form.getAttribute("action") || window.location.href;
   const fallback = () => {
@@ -189,15 +212,11 @@ document.addEventListener("submit", async (event) => {
     }
     focusQuestion(fresh);
     sending = false;
+    // the same question again is a refusal: nothing travels — only what the server says arrives
+    const refused = Boolean(previousNumber) && fresh.dataset.step === previousNumber && !back;
     if (!reducedMotion()) {
-      fade(
-        fresh,
-        [{ opacity: 0, transform: `translateX(${from * 24}px)` }, { opacity: 1, transform: "translateX(0)" }],
-        "--motion-standard",
-      ).then(() => {
-        // the final state is the markup's own: nothing is left on the node
-        fresh.getAnimations().forEach((animation) => animation.cancel());
-      });
+      if (refused) springTo(fresh.querySelector(".wizard__error"), { opacity: [0, 1], transform: ["translateY(-6px)", "none"] }, { duration: 0.3 });
+      else arrive(fresh, from, !back);
     }
   } catch {
     fallback();

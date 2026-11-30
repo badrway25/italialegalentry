@@ -24,14 +24,14 @@ opens its own entry on the FAQ page (the featured one by its title, a folded one
       {% for quote in d.quotes %}{% if forloop.first %}
       <article class="domanda domanda--prima" data-faq="{{ quote.key }}"{% if quote.lang %} lang="{{ quote.lang }}"{% endif %}>
         {% if quote.topic %}<p class="domanda__tema t-label"{% if quote.topic.lang %} lang="{{ quote.topic.lang }}"{% endif %}><span aria-hidden="true">{% svg_icon quote.glyph "icon" %}</span>{{ quote.topic }}</p>{% endif %}
-        <h3 class="domanda__testo">{% if quote.href %}<a class="domanda__link" href="{{ quote.href }}">{{ quote.question }}</a>{% else %}{{ quote.question }}{% endif %}</h3>
-        <p class="domanda__risposta integrita__risposta">{{ quote.answer|locked_spans:"keyword" }}</p>
+        <h3 class="domanda__testo"{% if quote.question_lang and not quote.lang %} lang="{{ quote.question_lang }}"{% endif %}>{% if quote.href %}<a class="domanda__link" href="{{ quote.href }}">{{ quote.question }}</a>{% else %}{{ quote.question }}{% endif %}</h3>
+        <p class="domanda__risposta integrita__risposta"{% if quote.answer_lang and not quote.lang %} lang="{{ quote.answer_lang }}"{% endif %}>{{ quote.answer|locked_spans:"keyword" }}</p>
       </article>
       <div class="domande__altre">{% else %}
         <details class="domanda domanda--breve" name="home-faq" data-faq="{{ quote.key }}"{% if quote.lang %} lang="{{ quote.lang }}"{% endif %}>
-          <summary class="domanda__sommario">{% if quote.topic %}<span class="domanda__tema t-label"{% if quote.topic.lang %} lang="{{ quote.topic.lang }}"{% endif %}><span aria-hidden="true">{% svg_icon quote.glyph "icon" %}</span>{{ quote.topic }}</span>{% endif %}<span class="domanda__testo" id="{{ quote.key }}-domanda">{{ quote.question }}</span>{% svg_icon "chevron" "icon domanda__chevron" %}</summary>
+          <summary class="domanda__sommario">{% if quote.topic %}<span class="domanda__tema t-label"{% if quote.topic.lang %} lang="{{ quote.topic.lang }}"{% endif %}><span aria-hidden="true">{% svg_icon quote.glyph "icon" %}</span>{{ quote.topic }}</span>{% endif %}<span class="domanda__testo" id="{{ quote.key }}-domanda"{% if quote.question_lang and not quote.lang %} lang="{{ quote.question_lang }}"{% endif %}>{{ quote.question }}</span>{% svg_icon "chevron" "icon domanda__chevron" %}</summary>
           <div class="domanda__corpo">
-            <p class="domanda__risposta integrita__risposta">{{ quote.answer|locked_spans:"keyword" }}</p>
+            <p class="domanda__risposta integrita__risposta"{% if quote.answer_lang and not quote.lang %} lang="{{ quote.answer_lang }}"{% endif %}>{{ quote.answer|locked_spans:"keyword" }}</p>
             {% if quote.href %}<p class="domanda__via"><a class="link-arrow" href="{{ quote.href }}" aria-describedby="{{ quote.key }}-domanda">{% translate "Questions fréquentes" %} {% svg_icon "arrow" "icon icon--flip-rtl" %}</a></p>{% endif %}
           </div>
         </details>{% endif %}{% endfor %}

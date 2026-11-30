@@ -22,11 +22,16 @@
  *   [data-filtro-status]               the count, a live region: data-many="… {n}", data-none="…"
  *   [data-filtro-empty] hidden         nothing found; [data-filtro-reset] clears everything and returns the focus
  *
- * MOTION (the gate: static/js/src/motion.js). A group chosen with a chip rearranges the list: the items that stay glide
- * from where they stood (FLIP, the Web Animations API through `play()`), the ones that arrive fade in a few
- * milliseconds apart. Typing is answered at once, without movement. Under reduced motion nothing moves.
+ * MOTION (the gate: static/js/src/motion.js; the engine's door: static/js/src/moto/pronto.js — ILE-7.3, the owner's
+ * directive of 29 Nov 2026, 21:28: Motion in the interior pages, «filters and search, the selection of categories, the
+ * opening of the cards»). A group chosen with a chip rearranges the list: the items that stay glide from where they
+ * stood on a spring (FLIP), the ones that arrive come in a few milliseconds apart; the chosen group's plate travels
+ * from the chip that held it to the chip that takes it (a window over a copy of the row: every word stays readable on
+ * its way); an item that is a disclosure lets what it opens on arrive.
+ * Typing is answered at once, without movement. Under reduced motion nothing moves and the engine is never fetched.
  */
-import { durationToken, easingToken, play, reducedMotion } from "./motion.js";
+import { reducedMotion, settled } from "./motion.js";
+import { cascade, glide, springTo, warmWhenIdle } from "./moto/pronto.js";
 
 const MARKS = /[̀-ًͯ-ٟـ]/g;
 
@@ -57,29 +62,49 @@ function setup(root) {
   if (!tools || !items.length) return;
   let group = "";
 
-  const glide = (before) => {
-    const duration = durationToken("--motion-emphasized", 320);
-    const easing = easingToken("--ease-out-expo", "cubic-bezier(0.16, 1, 0.3, 1)");
-    let arriving = 0;
-    for (const { element } of items) {
-      if (element.hidden) continue;
-      const from = before.get(element);
-      const to = element.getBoundingClientRect();
-      if (!from) {
-        const delay = Math.min(arriving++, 8) * 24;
-        play(
-          element,
-          [
-            { opacity: 0, transform: "translateY(8px)" },
-            { opacity: 1, transform: "none" },
-          ],
-          { duration, easing, delay, fill: "backwards" },
-        );
-      } else if (Math.abs(from.left - to.left) > 1 || Math.abs(from.top - to.top) > 1) {
-        const shift = `translate(${from.left - to.left}px, ${from.top - to.top}px)`;
-        play(element, [{ transform: shift }, { transform: "none" }], { duration, easing });
-      }
+  /**
+   * The chosen group's plate in flight. A copy of the row, drawn as chosen, is laid over it and seen through a WINDOW
+   * (a clip) that travels from the chip that held the choice to the chip that takes it: inside the window every word
+   * reads on the plate, outside it nothing changes — at no instant is a word unreadable. On arrival the copy is
+   * removed; at rest the pressed chip is drawn by the sheet alone. The copy is inert and hidden from assistive
+   * technology, and carries none of the chips' data: it can be neither focused, pressed nor counted.
+   */
+  let flight = 0;
+  const slide = (from, to) => {
+    const seat = to && to.parentElement;
+    if (reducedMotion() || !from || !seat || from === to) return;
+    const frame = seat.getBoundingClientRect();
+    const windowOn = (chip) => {
+      const r = chip.getBoundingClientRect();
+      if (!r.width) return "";
+      const edges = [r.top - frame.top, frame.right - r.right, frame.bottom - r.bottom, r.left - frame.left];
+      return `inset(${edges.map((edge) => `${edge.toFixed(1)}px`).join(" ")} round ${(r.height / 2).toFixed(1)}px)`;
+    };
+    const start = windowOn(from);
+    const end = windowOn(to);
+    if (!start || !end) return;
+    seat.querySelectorAll(".filtro__lastra").forEach((old) => old.remove());
+    for (const chip of chips) chip.removeAttribute("data-filtro-arriving");
+    const veil = seat.cloneNode(true);
+    veil.className = `${seat.className} filtro__lastra`;
+    for (const name of ["role", "aria-label", "id"]) veil.removeAttribute(name);
+    veil.setAttribute("aria-hidden", "true");
+    veil.setAttribute("inert", "");
+    for (const copy of veil.querySelectorAll("*")) {
+      for (const name of ["id", "data-filtro-chip", "data-filtro-anchor", "aria-pressed"]) copy.removeAttribute(name);
     }
+    veil.style.setProperty("clip-path", end);
+    seat.append(veil);
+    to.setAttribute("data-filtro-arriving", "");
+    const run = ++flight;
+    const land = async () => {
+      if (run === flight) to.removeAttribute("data-filtro-arriving");
+      await settled(to, { timeout: 400 }); // the chip takes its own pressed drawing under the copy, then the copy goes
+      veil.remove();
+    };
+    const running = springTo(veil, { clipPath: [start, end] }, { bounce: 0.14, duration: 0.42 });
+    if (!running) land();
+    else Promise.resolve(running.finished).then(land, land);
   };
 
   const apply = (moving) => {
@@ -105,17 +130,23 @@ function setup(root) {
       status.textContent = shown ? status.dataset.many.replace("{n}", String(shown)) : status.dataset.none;
     }
     if (empty) empty.hidden = shown > 0;
-    if (before) glide(before);
+    if (before) glide(items.map((item) => item.element), before);
   };
 
   const choose = (key, { moving = true, address = true } = {}) => {
     group = key;
     let anchor = "";
+    const held = chips.find((chip) => chip.getAttribute("aria-pressed") === "true");
+    let taken = null;
     for (const chip of chips) {
       const on = chip.dataset.filtroChip === key;
       chip.setAttribute("aria-pressed", String(on));
-      if (on) anchor = chip.dataset.filtroAnchor || "";
+      if (on) {
+        anchor = chip.dataset.filtroAnchor || "";
+        taken = chip;
+      }
     }
+    if (moving) slide(held, taken);
     apply(moving);
     // the address says the group (a link can open the page on it); never a new history entry, never a jump
     if (address && chips.some((chip) => chip.dataset.filtroAnchor)) {
@@ -148,7 +179,19 @@ function setup(root) {
     const key = named();
     if (key && key !== group) choose(key, { address: false });
   });
+  // an item that is a disclosure: what it opens on arrives (`toggle` does not bubble: heard on its way down)
+  root.addEventListener(
+    "toggle",
+    (event) => {
+      const details = event.target;
+      if (!(details instanceof HTMLDetailsElement) || !details.open || !details.closest("[data-filtro-item]")) return;
+      const inside = [...details.children].filter((child) => child.tagName !== "SUMMARY");
+      cascade(inside, { opacity: [0, 1], transform: ["translateY(-6px)", "none"] }, { duration: 0.3 });
+    },
+    true,
+  );
   tools.hidden = false;
+  warmWhenIdle();
   const first = named();
   if (first) choose(first, { moving: false, address: false });
 }

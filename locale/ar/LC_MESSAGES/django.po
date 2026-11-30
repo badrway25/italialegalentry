@@ -17257,3 +17257,19 @@ msgstr "نسخ القائمة"
 #: templates/ecosystem/companies.html
 msgid "Voir la sélection"
 msgstr "عرض الاختيار"
+
+#: templates/orientation/_answers.html
+msgid "Modifier la réponse à la question : %(question)s"
+msgstr "تعديل الإجابة عن السؤال: %(question)s"
+
+#: templates/orientation/_answers.html
+msgid "Modifier une réponse reprend le questionnaire à cette question ; les suivantes seront posées à nouveau."
+msgstr "تعديل إجابة يعيد الاستبيان إلى ذلك السؤال؛ وستُطرح الأسئلة التالية من جديد."
+
+#: templates/orientation/_answers.html
+msgid "Modifier une réponse ouvre une nouvelle pré-évaluation à partir de cette question."
+msgstr "تعديل إجابة يفتح تقييماً أولياً جديداً انطلاقاً من ذلك السؤال."
+
+#: apps/glossary/services.py
+msgid "Document d’implémentation Italy Legal Entry™ — 14 septembre 2026, §3.8.3"
+msgstr "وثيقة تنفيذ Italy Legal Entry™‎ — 14 سبتمبر 2026، §3.8.3"

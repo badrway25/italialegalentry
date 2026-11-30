@@ -28,7 +28,7 @@ from django.templatetags.static import static
 from django.urls import NoReverseMatch, reverse
 from django.utils import formats, translation
 from django.utils.html import format_html
-from django.utils.translation import gettext, gettext_noop
+from django.utils.translation import gettext, gettext_noop, trans_real
 from django.utils.translation import gettext_lazy as _
 
 from cms import forbidden, locked_content
@@ -136,9 +136,25 @@ def editorial(value: Any, lang: str | None = None, default: Any = "") -> Text:
         with translation.override(FALLBACK_LANGUAGE):
             return Text(gettext(source), "")
     translated = gettext(source)
-    if translated != source:
+    if translated != source or _is_the_page_s_own_word(source, lang):
         return Text(translated, "")
     return Text(source, FALLBACK_LANGUAGE)
+
+
+def _is_the_page_s_own_word(source: str, lang: str) -> bool:
+    """Whether a message that reads the same after translation IS translated: the catalogue of ``lang`` holds it.
+
+    A word spelt alike in both languages — «Institutions», «Orientation», «Visas» in English — is the page's own
+    word; without this it was said as French (``lang="fr"``) on its own page (ILE-7.3, the owner's directive of
+    29 Nov 2026, 21:28: «continue to reduce the French passages»). Left-to-right pages only: on a right-to-left page
+    a Latin string keeps the language attribute its script needs. A message the catalogue does not hold — an editor's
+    own sentence — stays French, as before."""
+    if lang in settings.LANGUAGES_BIDI:
+        return False
+    try:
+        return source in trans_real.translation(lang)._catalog  # noqa: SLF001 - the public API cannot ask this
+    except Exception:  # noqa: BLE001 - no catalogue: the message is simply not there
+        return False
 
 
 def ui(message: Any) -> Text:
@@ -883,11 +899,28 @@ def build_pilot(ctx: BuildContext) -> dict | None:
 
 # ---- 8. Trust / transparency -----------------------------------------------------------------
 def faq_entry(key: str, lang: str) -> dict | None:
-    """A prescribed FAQ entry (question / answer verbatim) — Phase 3 content."""
-    items = locked("p3.faq.items", lang)
-    for entry in items.value:
-        if entry["key"] == key:
-            return {"key": key, "question": entry["question"], "answer": entry["answer"], "lang": items.lang}
+    """A prescribed FAQ entry — Phase 3 content. Its question and its answer are read by their OWN sub-keys
+    (``p3.faq.items[<n>].question`` / ``.answer``), each in the page's language where the registry's policy gives it
+    one (cms.locked_renderings: a question is interface copy, an answer may be substantive and keep its source).
+
+    ILE-7.3 (the owner's directive of 29 Nov 2026, 21:28: «continue to reduce the French passages»): read as ONE
+    value, the list came back whole in French in every language — the home said its four questions in French on
+    /it/, /en/ and /ar/ although each had its rendering. ``lang`` is the attribute the WHOLE entry needs (both parts in
+    the same other language), ``question_lang`` / ``answer_lang`` what each part needs ("" = the page's words)."""
+    french, _source = locked_content.get("p3.faq.items", settings.CONTENT_FALLBACK_LANGUAGE)
+    for index, entry in enumerate(french):
+        if entry["key"] != key:
+            continue
+        question = locked(f"p3.faq.items[{index}].question", lang)
+        answer = locked(f"p3.faq.items[{index}].answer", lang)
+        return {
+            "key": key,
+            "question": question.value,
+            "answer": answer.value,
+            "lang": question.lang if question.lang == answer.lang else "",
+            "question_lang": question.lang,
+            "answer_lang": answer.lang,
+        }
     return None
 
 

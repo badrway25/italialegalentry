@@ -114,7 +114,12 @@ def test_the_stepper_fills_as_the_answers_come_and_the_summary_lists_them(client
     assert len(rows) == 1
     assert rows[0].select_one(".wizard__answers-q").get_text(strip=True) == question_text
     assert rows[0].select_one(".wizard__answers-a").get_text(strip=True) == choice
-    assert not summary.select("a, button, input"), "no edit link: «Précédent» is the way back"
+    # RESTATED for ILE-7.3 (the owner's directive of 29 Nov 2026, 21:28: «riepilogo modificabile»). Was: no link, button
+    # or input in the summary — «Précédent» was the only way back. Now: each answer has ONE button, «Modifier», in the
+    # step's own form (its CSRF token the only input), and still no link and no field
+    # (apps/orientation/tests/test_edit_answers_ile73.py holds what the button does).
+    assert not summary.select("a, select, textarea, input:not([type=hidden])")
+    assert [b["name"] for b in summary.select("button")] == ["edit"] and len(summary.select("input")) == 1
     # going back removes it again
     client.post(url, {"action": "back"})
     assert not _step(client, url).select(".wizard__answers")

@@ -137,7 +137,15 @@ def test_the_module_fetches_nothing_stores_nothing_and_writes_only_hidden():
     code = re.sub(r"//[^\n]*", "", code)
     for forbidden in ("fetch(", "XMLHttpRequest", "sendBeacon", "WebSocket", "import(", "Storage", "document.cookie"):
         assert forbidden not in code, forbidden
-    assert "innerHTML" not in code and ".style." not in code and "classList" not in code
+    # RESTATED for ILE-7.3 (the owner's directive of 29 Nov 2026, 21:28: «the selection of categories» moves). Was: the
+    # module writes no style at all. Now: it writes ONE property — the window (a clip) of the plate in flight, on a copy
+    # of the row that IT creates and removes on arrival — and nothing on any element of the page; still no markup
+    # injected, no class toggled on the page's own nodes.
+    assert "innerHTML" not in code and "classList" not in code
+    assert code.count(".style.") == 1 == code.count('veil.style.setProperty("clip-path"'), "the window, only"
+    assert "veil.remove()" in code and 'removeAttribute("data-filtro-arriving")' in code, "nothing is left"
+    assert 'veil.setAttribute("inert", "")' in code and 'veil.setAttribute("aria-hidden", "true")' in code
+    assert '"data-filtro-chip", "data-filtro-anchor", "aria-pressed"' in code, "the copy is not a second set of chips"
     assert "item.element.hidden = !on" in code and "box.hidden = kept.get(box) === 0" in code
     assert "tools.hidden = false" in code, "the tools appear only once the module runs"
     assert '.normalize("NFD")' in code, "accents folded: «etudes» finds «Études»"

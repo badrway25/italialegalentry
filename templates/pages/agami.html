@@ -51,8 +51,8 @@ Route sheet agami.css (+ _agami.css, which imports the intesa's partial).
       <p class="agami-identita__chi"{% if who_body.lang %} lang="{{ who_body.lang }}"{% endif %} data-locked="p2.forum.who.body">{{ who_body.value|emphasize:who_emphasis }}</p>
       {% if promoter_quote %}
       <div class="accordion agami-identita__fisarmonica"><details class="accordion__item agami-identita__domanda" id="agami-faq">
-        <summary class="accordion__summary" data-azione><span class="agami-identita__question" id="agami-faq-title"{% if promoter_quote.lang %} lang="{{ promoter_quote.lang }}"{% endif %}>{{ promoter_quote.question }}</span></summary>
-        <div class="accordion__panel"><p{% if promoter_quote.lang %} lang="{{ promoter_quote.lang }}"{% endif %} data-faq="{{ promoter_quote.key }}">{{ promoter_quote.answer }}</p></div>
+        <summary class="accordion__summary" data-azione><span class="agami-identita__question" id="agami-faq-title"{% if promoter_quote.question_lang %} lang="{{ promoter_quote.question_lang }}"{% endif %}>{{ promoter_quote.question }}</span></summary>
+        <div class="accordion__panel"><p{% if promoter_quote.answer_lang %} lang="{{ promoter_quote.answer_lang }}"{% endif %} data-faq="{{ promoter_quote.key }}">{{ promoter_quote.answer }}</p></div>
       </details></div>
       {% endif %}
     </div>

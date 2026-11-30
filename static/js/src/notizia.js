@@ -8,6 +8,15 @@
  * Nothing is fetched, nothing is stored; no markup is injected (elements are created and given their text).
  * The reading progress is CSS only (animation-timeline: scroll()), inside @supports: nothing here.
  */
+import { durationToken, easingToken, play } from "./motion.js";
+
+// The answer to an action arrives (ILE-7.3, «feedback delle azioni»): a short lift through the gate, on a token's curve —
+// the platform is enough here, no engine; nothing moves under reduced motion.
+const answer = (element) =>
+  play(element, [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], {
+    duration: durationToken("--motion-standard", 200),
+    easing: easingToken("--ease-out-expo", "cubic-bezier(0.16, 1, 0.3, 1)"),
+  });
 const WIDE = "(min-width: 80rem)";
 
 function indexOf(root) {
@@ -81,6 +90,7 @@ function copy(button) {
     if (status) {
       status.textContent = said;
       status.setAttribute("data-said", "");
+      answer(status);
     }
     clearTimeout(timer);
     timer = setTimeout(() => {

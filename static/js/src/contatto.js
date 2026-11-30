@@ -10,6 +10,16 @@
  *   [data-copia-stato]         a role=status sibling that says the result to assistive technology.
  * No word is written by this module.
  */
+import { durationToken, easingToken, play } from "./motion.js";
+
+// The answer to an action arrives (ILE-7.3, «feedback delle azioni»): a short lift through the gate, on a token's curve —
+// the platform is enough here, no engine; nothing moves under reduced motion.
+const answer = (element) =>
+  play(element, [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], {
+    duration: durationToken("--motion-standard", 200),
+    easing: easingToken("--ease-out-expo", "cubic-bezier(0.16, 1, 0.3, 1)"),
+  });
+
 for (const button of document.querySelectorAll("[data-copia]")) {
   const source = document.getElementById(button.dataset.copia);
   if (!source || !navigator.clipboard || !window.isSecureContext) continue;
@@ -26,7 +36,10 @@ for (const button of document.querySelectorAll("[data-copia]")) {
     }
     const done = button.dataset.copiaFatto || "";
     button.dataset.copiato = "";
-    if (words) words.textContent = done;
+    if (words) {
+      words.textContent = done;
+      answer(words);
+    }
     if (status) status.textContent = done;
     clearTimeout(timer);
     timer = setTimeout(() => {
@@ -129,7 +142,10 @@ function initSituations(box) {
     for (const button of buttons) button.setAttribute("aria-pressed", String(button === chosen));
     const subject = chosen ? `${base} — ${chosen.dataset.subject}` : base;
     mail.setAttribute("href", `${address}?subject=${encodeURIComponent(subject)}`);
-    if (said) said.textContent = chosen ? said.dataset.said.replace("{s}", subject) : "";
+    if (said) {
+      said.textContent = chosen ? said.dataset.said.replace("{s}", subject) : "";
+      if (chosen) answer(said);
+    }
   };
   for (const button of buttons) {
     button.addEventListener("click", () => choose(button.getAttribute("aria-pressed") === "true" ? null : button));

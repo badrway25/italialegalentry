@@ -23,7 +23,7 @@ answer (aria-hidden: the answer says them). One Italy field and one Morocco fiel
       <p class="testa__label colofone__label t-label">{% translate "Promoteur" %}</p>
       <h3 class="colofone__nome" translate="no">{{ d.promoter|fronte_name }}</h3>
       {% if d.promoter_quote %}
-      <p class="colofone__testo"{% if d.promoter_quote.lang %} lang="{{ d.promoter_quote.lang }}"{% endif %} data-faq="{{ d.promoter_quote.key }}">{{ d.promoter_quote.answer|emphasize:"depuis 2011|Italie–Maroc" }}</p>
+      <p class="colofone__testo"{% if d.promoter_quote.answer_lang %} lang="{{ d.promoter_quote.answer_lang }}"{% endif %} data-faq="{{ d.promoter_quote.key }}">{{ d.promoter_quote.answer|emphasize:"depuis 2011|Italie–Maroc|dal 2011|Italia–Marocco|since 2011|Italy–Morocco|منذ 2011|إيطاليا والمغرب" }}</p>
       {% else %}
       <p class="colofone__testo">{% blocktranslate with project=site.project_name promoter=d.promoter %}{{ project }} est promu par {{ promoter }}.{% endblocktranslate %}</p>
       {% endif %}

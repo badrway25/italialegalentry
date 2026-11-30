@@ -363,6 +363,30 @@ def go_back(session: OrientationSession) -> Step:
     return current_step(session)
 
 
+def rewind_to(session: OrientationSession, question_key: str) -> Step:
+    """ILE-7.3 («Vos réponses», editable): go back to a question already answered.
+
+    Its answer and every answer given AFTER it are dropped — the questions that follow depend on it — exactly as
+    pressing «Précédent» that many times (``go_back``); the answers given before it are kept. An unknown key, or a
+    completed session, changes nothing: a pre-evaluation that exists is never rewritten (``restart_from``)."""
+    if session.is_completed:
+        return current_step(session)
+    state = session.state or {"answers": {}, "history": []}
+    history = state.get("history") or []
+    if question_key not in history:
+        return current_step(session)
+    index = history.index(question_key)
+    answers = state.get("answers", {})
+    for key in history[index:]:
+        answers.pop(key, None)
+    state["history"] = history[:index]
+    session.state = state
+    session.current_question = Question.objects.filter(ruleset=session.ruleset, key=question_key).first()
+    session.touch_expiry()
+    session.save(update_fields=["state", "current_question", "expires_at", "updated_at"])
+    return current_step(session)
+
+
 @transaction.atomic
 def complete_session(request, session: OrientationSession, result: engine.Result) -> Step:
     outcome = Outcome.objects.get(ruleset=session.ruleset, key=result.outcome.key)
@@ -450,6 +474,30 @@ def abandon_session(request, session: OrientationSession) -> None:
 def restart(request, session: OrientationSession) -> OrientationSession:
     abandon_session(request, session)
     return start_session(request)
+
+
+def restart_from(request, session: OrientationSession, question_key: str) -> OrientationSession:
+    """ILE-7.3 («Vos réponses», editable, on a result): a NEW session that begins at ``question_key``.
+
+    The pre-evaluation that exists is left as it is (as with ``restart``). The answers given BEFORE that question are
+    given again in the new session — through ``submit_answer``, one by one, so the engine validates each of them
+    against the ACTIVE ruleset: where it no longer asks the same question, or refuses the old answer, the replay stops
+    and the visitor simply goes on from there. Nothing is copied that the engine has not accepted."""
+    history = list(session.history)
+    answers = dict(session.answers)
+    new_session = restart(request, session)
+    if question_key not in history:
+        return new_session
+    for key in history[: history.index(question_key)]:
+        if key not in answers or new_session.is_completed:
+            break
+        try:
+            step = submit_answer(request, new_session, key, answers[key])
+        except engine.InvalidAnswer:
+            break
+        if step.result is not None:
+            break
+    return new_session
 
 
 @transaction.atomic
@@ -605,7 +653,7 @@ def answers_summary(session: OrientationSession, spec: engine.RulesetSpec | None
         value = answers[key]
         chosen = {str(v).lower() if isinstance(v, bool) else v for v in (value if isinstance(value, list) else [value])}
         labels = [c["label"] for c in shown["choices"] if c["key"] in chosen]
-        rows.append({"question": shown["text"], "answers": labels, "lang": shown["lang"]})
+        rows.append({"key": key, "question": shown["text"], "answers": labels, "lang": shown["lang"]})
     return rows
 
 

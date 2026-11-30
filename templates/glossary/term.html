@@ -45,7 +45,7 @@ head names the page; the plate, its definition, its facts and its rows of chips 
         <div class="glossary-term__facts scheda__fatti">
           {% if entry.source or entry.last_reviewed_at %}
           <dl class="verifica glossary-term__meta">
-            {% if entry.source %}<div><dt>{% translate "Source" %}</dt><dd{% if site.lang != site.fallback_language %} lang="{{ site.fallback_language }}"{% endif %}>{{ entry.source }}</dd></div>{% endif %}
+            {% if entry.source %}<div><dt>{% translate "Source" %}</dt><dd{% if entry.source_lang %} lang="{{ entry.source_lang }}"{% endif %}>{{ entry.source_text }}</dd></div>{% endif %}
             {% if entry.last_reviewed_at %}<div><dt>{% translate "Dernière vérification" %}</dt><dd><time datetime="{{ entry.last_reviewed_at|date:'Y-m-d' }}">{{ entry.last_reviewed_at|date:"d.m.Y" }}</time></dd></div>{% endif %}
           </dl>
           {% endif %}

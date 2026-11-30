@@ -59,6 +59,7 @@
 .filtro__campo::placeholder { color: var(--text-3); opacity: 1; }
 
 .filtro__chips {
+  position: relative;   /* the seat of the plate in flight (below) */
   display: flex;
   flex-wrap: wrap;
   gap: var(--s-2);
@@ -81,7 +82,7 @@
 
 .filtro__chip:hover { border-color: var(--text-2); color: var(--text-1); }
 
-.filtro__chip[aria-pressed="true"] {
+.filtro__chip[aria-pressed="true"]:not([data-filtro-arriving]) {
   border-color: var(--filtro-on);
   background: var(--filtro-on);
   color: var(--filtro-on-ink);
@@ -90,6 +91,25 @@
 .filtro__chip:focus-visible {
   outline: 2px solid var(--accent-text);
   outline-offset: 2px;
+}
+
+/* the chosen group's plate IN FLIGHT (filtro.js, ILE-7.3): a copy of the row, drawn as chosen, lies over the row and is
+   seen through a window — the plate — that travels from the chip that held the choice to the chip that takes it.
+   Inside the window every word reads on the plate; outside it nothing changes. Meanwhile the chip that takes the choice
+   keeps its plain drawing (the pressed rule above steps aside), and on arrival the copy is removed: at rest the sheet
+   alone draws the pressed chip, and nothing here stays on the page */
+.filtro__chips.filtro__lastra {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+.filtro__chips.filtro__lastra .filtro__chip {
+  border-color: var(--filtro-on);
+  background: var(--filtro-on);
+  color: var(--filtro-on-ink);
+  transition: none;
 }
 
 @media (pointer: coarse) {

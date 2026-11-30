@@ -119,6 +119,12 @@ def test_the_motion_library_lives_in_one_engine_one_package_pin_and_one_bundle()
     strongly as it was held out — only static/js/src/moto/engine.js imports it, the shared module re-exports none of its
     functions, the package files pin `motion` 14.14.0 (and its parts), and of the output files ONLY static/js/dist/home.js
     carries its code (recognised by an identifier only the library writes): no shared chunk, no other bundle.
+
+    RESTATED for ILE-7.3 (the owner's directive of 29 Nov 2026, 21:28: «I do not want Motion to stay limited to the home
+    only to avoid one more HTTP request. Evaluate selective loading, dynamic imports, caching, code splitting and the
+    reuse of bundles.»). Was: home.js alone carries the library. Now: ONE chunk carries it — never an entry, never two
+    files — and exactly two files lead to it: the home's bundle, statically, and the stub of the door's dynamic import
+    (static/js/src/moto/pronto.js). Held as strongly as before: one importer of the package, one carrier, two named ways in.
     """
     importers = [
         p.relative_to(ROOT).as_posix()
@@ -155,8 +161,36 @@ def test_the_motion_library_lives_in_one_engine_one_package_pin_and_one_bundle()
         code = bundle.read_text(encoding="utf-8")
         if "resolveKeyframes" in code:
             carriers.add(bundle.relative_to(DIST).as_posix())
+    assert len(carriers) == 1, f"ONE file carries the library's code, found in {sorted(carriers)}"
+    (carrier,) = carriers
+    assert re.fullmatch(r"chunks/chunk-[A-Z0-9]{8}\.js", carrier), (
+        f"the library is a shared chunk, never an entry: {carrier}"
+    )
+    for bundle in outputs:
+        code = bundle.read_text(encoding="utf-8")
         for signature in ("staggerChildren", "spring-duration-limit", "value-not-animatable", "transformPerspective"):
-            assert signature not in code or bundle.name == "home.js", (
+            assert signature not in code or bundle.relative_to(DIST).as_posix() == carrier, (
                 f"{bundle.name} carries the Motion library ({signature})"
             )
-    assert carriers == {"home.js"}, f"only home.js carries the library's code, found in {sorted(carriers)}"
+    name = carrier.rsplit("/", 1)[-1]
+    ways = sorted(
+        b.relative_to(DIST).as_posix() for b in outputs if name in b.read_text(encoding="utf-8") and b.name != name
+    )
+    assert len(ways) == 2 and ways[1] == "home.js" and re.fullmatch(r"chunks/engine-[A-Z0-9]{8}\.js", ways[0]), ways
+    # the stub is reached by the door alone: one chunk names it, and that chunk is the one that asks on an idle moment
+    stub = ways[0].rsplit("/", 1)[-1]
+    doors = [b for b in outputs if stub in b.read_text(encoding="utf-8")]
+    assert len(doors) == 1 and "requestIdleCallback" in doors[0].read_text(encoding="utf-8"), [b.name for b in doors]
+    # and no file is left behind by an earlier build: every chunk is reached from an entry
+    reached, todo = set(), list(DIST.glob("*.js"))
+    while todo:
+        current = todo.pop()
+        if current in reached:
+            continue
+        reached.add(current)
+        todo += [
+            DIST / "chunks" / n
+            for n in re.findall(r"[A-Za-z0-9_-]+-[A-Z0-9]{8}\.js", current.read_text(encoding="utf-8"))
+        ]
+    orphans = sorted(b.name for b in (DIST / "chunks").glob("*.js") if b not in reached)
+    assert not orphans, f"chunks no entry reaches (an earlier build's): {orphans}"

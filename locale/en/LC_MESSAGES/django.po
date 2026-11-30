@@ -17993,3 +17993,19 @@ msgstr "Copy the list"
 #: templates/ecosystem/companies.html
 msgid "Voir la sélection"
 msgstr "View the selection"
+
+#: templates/orientation/_answers.html
+msgid "Modifier la réponse à la question : %(question)s"
+msgstr "Edit the answer to the question: %(question)s"
+
+#: templates/orientation/_answers.html
+msgid "Modifier une réponse reprend le questionnaire à cette question ; les suivantes seront posées à nouveau."
+msgstr "Editing an answer takes the questionnaire back to that question; the following ones will be asked again."
+
+#: templates/orientation/_answers.html
+msgid "Modifier une réponse ouvre une nouvelle pré-évaluation à partir de cette question."
+msgstr "Editing an answer opens a new preliminary assessment from that question."
+
+#: apps/glossary/services.py
+msgid "Document d’implémentation Italy Legal Entry™ — 14 septembre 2026, §3.8.3"
+msgstr "Italy Legal Entry™ implementation document — 14 September 2026, §3.8.3"

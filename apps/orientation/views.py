@@ -107,6 +107,10 @@ def step(request, session_id):
         if action == "back":
             services.go_back(session)
             return _redirect_or_hx(request, reverse("orientation:step", kwargs={"session_id": session.id}))
+        if "edit" in request.POST:
+            # ILE-7.3 («Vos réponses», editable): back to a question already answered; an unknown key changes nothing
+            services.rewind_to(session, request.POST.get("edit", ""))
+            return _redirect_or_hx(request, reverse("orientation:step", kwargs={"session_id": session.id}))
         form = AnswerForm(current.question, request.POST)
         if form.is_valid():
             try:
@@ -167,6 +171,7 @@ def result(request, session_id):
         # V5.32 (lane B): the family's photograph beside it — the site's one pairing (pathways.services.pathway_frame)
         "pathway_frame": _pathway_frame(presentation) if phase3_open else None,
         "answers": services.answers_summary(session),
+        "restart_url": reverse("orientation:restart", kwargs={"session_id": session.id}),
         "disclaimer_version": res.disclaimer_version,
         "resume_url": request.build_absolute_uri(reverse("orientation:resume")),
         "noindex": True,
@@ -242,7 +247,9 @@ def restart(request, session_id):
     ):
         return _too_many(request)
     try:
-        new_session = services.restart(request, session)
+        # ILE-7.3: «modifier» on a result's summary starts the new session AT that question (services.restart_from)
+        origin = request.POST.get("from", "")
+        new_session = services.restart_from(request, session, origin) if origin else services.restart(request, session)
     except services.NoActiveRuleset:
         messages.warning(request, _("Le questionnaire d’orientation n’est pas disponible pour le moment."))
         return redirect("orientation:start")

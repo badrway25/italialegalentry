@@ -706,6 +706,67 @@ html[data-input="key"] .wizard__help-toggle::after {
   color: var(--text-1);
 }
 
+/* «Modifier» (ILE-7.3): each answer can be changed — a quiet text button at the row's end, under the answer on a phone;
+   the sentence under the list says what changing one does */
+.wizard__answers-form {
+  margin: 0;
+}
+
+.wizard__answers-edit {
+  justify-self: start;
+  min-block-size: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--t-small);
+  line-height: var(--t-small-lh);
+  font-weight: var(--w-control);
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--accent-text) 40%, transparent);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  transition: text-decoration-color var(--motion-fast) var(--ease-enter), color var(--motion-fast) var(--ease-enter);
+}
+
+.wizard__answers-edit:hover {
+  color: var(--accent-text-hover);
+  text-decoration-color: currentcolor;
+}
+
+.wizard__answers-edit:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.wizard__answers-edit:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+@media (pointer: coarse) {
+  .wizard__answers-edit {
+    min-block-size: var(--hit-primary);
+  }
+}
+
+.wizard__answers-note {
+  margin: 0;
+  padding: 0 var(--s-5) var(--s-4);
+  font-size: var(--t-small);
+  line-height: var(--t-small-lh);
+  color: var(--text-3);
+}
+
+@media print {
+  .wizard__answers-edit,
+  .wizard__answers-note {
+    display: none;
+  }
+}
+
 /* from 64 rem the step's copy is a column, not a control: it stays open (the script opens it; where `details` content
    can be styled, it shows even before) and its toggle is a heading */
 @media (min-width: 64rem) {
@@ -725,7 +786,8 @@ html[data-input="key"] .wizard__help-toggle::after {
     content: none;
   }
 
-  .wizard__answers--step > .wizard__answers-list {
+  .wizard__answers--step .wizard__answers-list,
+  .wizard__answers--step .wizard__answers-note {
     padding-inline: 0;
   }
 

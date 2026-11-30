@@ -20,10 +20,12 @@
  *                   is chosen, [data-aziende-dock-count] repeats the count for the eye, a link leads to the panel
  * The chips and the count are written with createElement / textContent: no markup is injected.
  *
- * MOTION (the gate: static/js/src/motion.js): a chip arrives with 8 px and opacity, the count answers a change with the
- * same small step; the tick is the sheet's own transition. Under reduced motion nothing moves.
+ * MOTION (the engine's door: static/js/src/moto/pronto.js — ILE-7.3, the owner's directive of 29 Nov 2026, 21:28: «the
+ * composition of the businesses' requests»): a chosen area's chip arrives on a spring and the others make room for it
+ * or close the gap it leaves (FLIP), the count answers a change with a small step, the phone's bar comes up from the
+ * foot of the view; the tick is the sheet's own transition. Under reduced motion nothing moves.
  */
-import { durationToken, easingToken, play } from "./motion.js";
+import { glide, springTo, warmWhenIdle } from "./moto/pronto.js";
 
 function setup(root) {
   const boxes = [...root.querySelectorAll("[data-aziende-area]")];
@@ -56,16 +58,12 @@ function setup(root) {
     n === 0 ? count.dataset.none : n === 1 ? count.dataset.one : count.dataset.many.replace("{n}", String(n));
 
   const step = (element) => {
-    const duration = durationToken("--motion-standard", 200);
-    const easing = easingToken("--ease-out-expo", "cubic-bezier(0.16, 1, 0.3, 1)");
-    play(element, [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration, easing });
+    springTo(element, { opacity: [0, 1], transform: ["translateY(8px)", "none"] }, { duration: 0.3 });
   };
 
   // the phone's bar comes up from the foot of the view with the first tick
   const rise = (element) => {
-    const duration = durationToken("--motion-emphasized", 320);
-    const easing = easingToken("--ease-out-expo", "cubic-bezier(0.16, 1, 0.3, 1)");
-    play(element, [{ opacity: 0, transform: "translateY(100%)" }, { opacity: 1, transform: "none" }], { duration, easing });
+    springTo(element, { opacity: [0, 1], transform: ["translateY(100%)", "none"] }, { bounce: 0.18, duration: 0.46 });
   };
 
   const makeChip = (entry) => {
@@ -81,7 +79,7 @@ function setup(root) {
     const item = chips.get(entry.box);
     const next = item && (item.nextElementSibling || item.previousElementSibling);
     entry.box.checked = false;
-    render(false);
+    render();
     const target = next && next.querySelector("button");
     (target || title).focus();
   };
@@ -89,6 +87,8 @@ function setup(root) {
   /** One pass: the chips follow the ticks (the order is the owner's, whatever the order of the ticks), then the count and the mail. */
   const render = (animate = true) => {
     const list = picked();
+    // where each chip stood, so that the ones that stay travel to their new place (FLIP)
+    const stood = animate ? new Map([...chips.values()].map((item) => [item, item.getBoundingClientRect()])) : null;
     for (const [box, item] of chips) {
       if (!box.checked) {
         item.remove();
@@ -100,10 +100,10 @@ function setup(root) {
         const item = makeChip(entry);
         chips.set(entry.box, item);
         chosen.append(item);
-        if (animate) step(item);
       }
     }
     for (const entry of list) chosen.append(chips.get(entry.box)); // the owner's order
+    if (stood) glide([...chips.values()], stood, { bounce: 0.14, duration: 0.4 });
     const n = list.length;
     clearTimeout(announce);
     const before = count.textContent;
@@ -133,6 +133,7 @@ function setup(root) {
       navigator.clipboard.writeText(body(picked())).then(
         () => {
           count.textContent = root.dataset.copied;
+          step(count);
           clearTimeout(announce);
           announce = setTimeout(() => {
             count.textContent = wording(picked().length);
@@ -145,6 +146,7 @@ function setup(root) {
     });
   }
   render(false);
+  warmWhenIdle();
 }
 
 document.querySelectorAll("[data-aziende]").forEach(setup);

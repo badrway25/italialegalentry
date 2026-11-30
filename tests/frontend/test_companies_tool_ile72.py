@@ -193,8 +193,12 @@ def test_the_module_fetches_nothing_stores_nothing_and_writes_no_markup():
     assert not re.search(r"https?://", source)
     # the motion gate: never its own animation clock
     assert ".animate(" not in code and "requestAnimationFrame" not in code
-    assert 'from "./motion.js"' in code and "moto/engine" not in code
-    assert "play(" in code and "durationToken(" in code and "easingToken(" in code
+    # RESTATED for ILE-7.3 (the owner's directive of 29 Nov 2026, 21:28: Motion in the interior pages, «the composition
+    # of the businesses' requests»). Was: the module moves with the gate's play() on token curves. Now: it moves through
+    # the engine's door (static/js/src/moto/pronto.js — springs, FLIP), which asks the gate itself and falls back to
+    # play(); the module still imports neither the engine nor the library, and animates nothing by its own hand.
+    assert 'from "./moto/pronto.js"' in code and "moto/engine" not in code
+    assert "springTo(" in code and "glide(" in code and ".animate(" not in code and "requestAnimationFrame" not in code
     # the clipboard is written on a click only, and only where it exists
     assert "navigator.clipboard.writeText" in code and "navigator.clipboard &&" in code
     assert code.count("writeText(") == 1 and "click" in code

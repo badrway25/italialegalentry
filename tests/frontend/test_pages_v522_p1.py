@@ -70,7 +70,9 @@ CEILINGS = {
     # RESTATED for ILE-7.2 (the owner's directive of 29 Nov 2026, 18:15: «pages become interactive tools»). Was: 8 480. Now: 9 627 (the
     # businesses' band is a tool: the shared filter's chips, the ticks, the selection panel and, at the integration, the
     # phone's bar that keeps the count in view; measured at the build, gzip -9).
-    "ecosystem/companies.css": 9_627,
+    # RESTATED for ILE-7.3 (the owner's directive of 29 Nov 2026, 21:28: Motion in the interior pages, «the selection
+    # of categories»): + the shared filter's plate in flight (v5/_filtro.css). Was: 9 627. Now: 9 683, its measure.
+    "ecosystem/companies.css": 9_683,
     # V5.30 §7 (stream A; V5.20, re-recorded at the measure — NOTES docs/design-v5/QA/v530/art/NOTES.md §6): the generalised
     # «intesa» (a stronger presence, the panel variant and the night modifier in the primitive), the bookend's rules paid
     "ecosystem/institutions.css": 9_041,

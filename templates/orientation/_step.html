@@ -56,6 +56,6 @@ step 2; orientation/wizard.css):
   </form>
   <p class="wizard__reference">{% translate "Référence de la session" %} : <span class="wizard__reference-code">{{ session.reference }}</span></p>
   </div>
-  {% include "orientation/_answers.html" with answers=answers site=site where="step" %}
+  {% include "orientation/_answers.html" with answers=answers site=site where="step" edit_url=step_url edit_name="edit" %}
   </div>
 </div>

@@ -19,8 +19,10 @@ from django.contrib.postgres.search import SearchQuery, SearchVector
 from django.core.cache import cache
 from django.db.models import Q
 from django.urls import reverse
+from django.utils import translation
 from django.utils.safestring import SafeString, mark_safe
 from django.utils.text import Truncator
+from django.utils.translation import gettext_lazy as _
 
 from cms import locked_content
 from cms.models import TranslationStatus
@@ -37,6 +39,14 @@ _WS = re.compile(r"\s+")
 # C0/C1 control characters (NUL included): PostgreSQL refuses NUL bytes in text parameters, and none
 # of them is meaningful in a search query. Whitespace controls are normalised to spaces first.
 _CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f]")
+
+
+#: the citation the seed writes on every prescribed term (glossary.seeds.LOCKED_SOURCE_LABEL): the name of the
+#: document the definitions come from — an editorial line, not a prescribed text. On a page of another language the
+#: catalogue says it in that language (ILE-7.3: it stood in French on every term's page); a label an editor writes
+#: stays as written, in the content's language.
+SEED_SOURCE_LABEL = "Document d’implémentation Italy Legal Entry™ — 14 septembre 2026, §3.8.3"
+SOURCE_LABELS = {SEED_SOURCE_LABEL: _("Document d’implémentation Italy Legal Entry™ — 14 septembre 2026, §3.8.3")}
 
 
 @dataclass(frozen=True)
@@ -56,6 +66,19 @@ class GlossaryEntry:
     #: read by it in the page's language — on /ar/ the French source on the glossary's pages, preceded by its
     #: identification caption (``{% locked_caption %}``), the pointer line elsewhere; "" for an editor's term
     definition_key: str = ""
+
+    @property
+    def source_text(self) -> str:
+        """The source as the page says it (SOURCE_LABELS)."""
+        return str(SOURCE_LABELS.get(self.source, self.source))
+
+    @property
+    def source_lang(self) -> str:
+        """The ``lang`` attribute the source line needs: "" for the page's own words."""
+        active = (translation.get_language() or settings.LANGUAGE_CODE).split("-")[0]
+        if self.source in SOURCE_LABELS or active == settings.CONTENT_FALLBACK_LANGUAGE:
+            return ""
+        return settings.CONTENT_FALLBACK_LANGUAGE
 
 
 @dataclass(frozen=True)

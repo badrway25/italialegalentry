@@ -148,15 +148,23 @@ def test_the_arrival_comes_from_the_reading_direction_and_nothing_moves_under_re
     for lang, sign in (("fr", 1), ("ar", -1)):
         context, page, _ = _open(browser, live_server.url, lang, 1440)
         try:
+            # RESTATED for ILE-7.3 (the owner's directive of 29 Nov 2026, 21:28: «transitions between questions … not
+            # simple fades»). Was: the whole step arrives as one block, 24 px from the reading direction. Now the
+            # arriving question is composed: its WORDS come from the reading direction (28 px, a spring through the
+            # engine's door, or the gate's own curve until the engine has arrived — the keyframes are read in either
+            # shape), then its choices and its actions. The direction is held as strongly: mirrored in Arabic.
             page.evaluate(
                 """() => { window.__t = []; const proto = Element.prototype.animate;
-                Element.prototype.animate = function (k, o) { window.__t.push(k.map((f) => f.transform || '').join('|')); return proto.call(this, k, o); }; }"""
+                Element.prototype.animate = function (k, o) {
+                  const frames = Array.isArray(k) ? k.map((f) => f.transform || '') : [].concat(k.transform || []);
+                  window.__t.push(frames.join('|')); return proto.call(this, k, o); }; }"""
             )
             page.locator(".wizard__choice").first.click()
             page.locator(".wizard__actions button[value=answer]").click()
             page.wait_for_function("() => document.querySelector('#orientation-step').dataset.step === '2'")
+            page.wait_for_function("() => window.__t.some((t) => t.includes('translateX('))")
             seen = " ".join(page.evaluate("() => window.__t"))
-            assert f"translateX({sign * 24}px)" in seen, (lang, seen)
+            assert f"translateX({sign * 28}px)" in seen and f"translateX({-sign * 28}px)" not in seen, (lang, seen)
         finally:
             context.close()
     context, page, _ = _open(browser, live_server.url, "fr", 1440, reduced_motion="reduce")
@@ -188,5 +196,95 @@ def test_without_script_the_questionnaire_works_as_before_and_the_summary_is_the
         page.wait_for_selector('#orientation-step[data-step="2"]')
         assert page.locator(".wizard__answers-item").count() == 1, "the summary is server-drawn"
         assert page.locator(".wizard__answers-toggle").is_visible()
+    finally:
+        context.close()
+
+
+# ---- ILE-7.3: «Vos réponses», editable ------------------------------------------------------------------------------
+ANSWERS = """() => ({step: document.querySelector('#orientation-step') && document.querySelector('#orientation-step').dataset.step,
+  given: [...document.querySelectorAll('.wizard__answers--step .wizard__answers-a')].map((e) => e.textContent.trim()),
+  edits: document.querySelectorAll('.wizard__answers--step .wizard__answers-edit').length})"""
+
+
+def _poll(page, check, ms=8000):
+    waited = 0
+    while not check():
+        assert waited < ms, "the condition never held"
+        page.wait_for_timeout(50)
+        waited += 50
+
+
+@pytest.mark.parametrize("lang, width", [("fr", 1440), ("ar", 390)])
+def test_an_answer_is_changed_from_the_summary_in_place_and_from_the_result_in_a_new_session(
+    browser, live_server, seeded, ruleset, lang, width
+):
+    """The owner's directive of 29 Nov 2026, 21:28: «riepilogo modificabile». On a step «Modifier» goes back to that
+    question in the same document (the answers before it kept, the ones after it asked again); on the result it opens
+    a NEW session at that question — the pre-evaluation that exists is not rewritten."""
+    context, page, errors = _open(browser, live_server.url, lang, width)
+    try:
+        first_session = page.url
+        page.evaluate(MARK)
+        for expected in ("2", "3"):
+            page.locator(".wizard__choice").first.click()
+            page.locator(".wizard__actions button[value=answer]").click()
+            _poll(page, lambda expected=expected: _number(page) == expected)
+        state = page.evaluate(ANSWERS)
+        assert len(state["given"]) == 2 and state["edits"] == 2, state
+        kept = state["given"][0]
+        if width < 1024:  # a disclosure on a phone: opened by the person
+            page.locator(".wizard__answers--step > summary").click()
+        # keyboard: the second answer's button — back to question 2, in place, the first answer kept
+        page.locator(".wizard__answers--step .wizard__answers-edit").nth(1).focus()
+        page.keyboard.press("Enter")
+        _poll(page, lambda: _number(page) == "2")
+        back = page.evaluate(ANSWERS)
+        assert back["given"] == [kept] and back["edits"] == 1 and page.evaluate("() => window.__same") is True, back
+        assert page.url == first_session and page.evaluate(OVER) <= 0
+        assert page.evaluate("() => document.activeElement && document.activeElement.id") == "wizard-question"
+        # to the result, then «Modifier» there: a new session at that question
+        for _ in range(6):
+            if "resultat" in page.url:
+                break
+            page.locator(".wizard__choice").first.click()
+            page.locator(".wizard__actions button[value=answer]").click()
+            page.wait_for_timeout(600)
+            _poll(page, lambda: "resultat" in page.url or page.locator(".wizard__choice").count() > 0)
+        page.wait_for_url("**/resultat/", wait_until="load")
+        page.locator(".wizard__answers--result > summary").click()
+        buttons = page.locator(".wizard__answers--result .wizard__answers-edit")
+        assert buttons.count() >= 2
+        buttons.nth(1).click()
+        page.wait_for_url("**/session/**", wait_until="load")
+        assert "resultat" not in page.url and page.url != first_session, "a new session"
+        _poll(page, lambda: _number(page) == "2")
+        again = page.evaluate(ANSWERS)
+        assert again["given"] == [kept] and again["edits"] == 1, again
+        assert errors == []
+    finally:
+        context.close()
+
+
+def test_without_javascript_the_edit_button_is_a_plain_post(browser, live_server, seeded, ruleset):
+    # a phone's width: there «Vos réponses» is a real disclosure (from 64 rem it is a column, its summary not a control)
+    context = browser.new_context(viewport={"width": 390, "height": 900}, java_script_enabled=False)
+    try:
+        page = context.new_page()
+        page.goto(f"{live_server.url}/fr/orientation/", wait_until="load")
+        page.locator("form.wizard-intro__start [type='submit']").click()
+        page.wait_for_url("**/session/**", wait_until="load")
+        page.locator("input[name=answer]").first.focus()  # the keyboard, as the no-script test above
+        page.keyboard.press("Space")
+        page.keyboard.press("Enter")
+        page.wait_for_selector('#orientation-step[data-step="2"]')
+        # the keyboard here too: the disclosure and the button stand below the first view, and without script this
+        # browser does not hit-test what a programmatic scroll has just brought in (measured: a wheel scroll does)
+        page.locator(".wizard__answers--step > summary").focus()
+        page.keyboard.press("Enter")
+        assert page.locator(".wizard__answers--step").get_attribute("open") is not None, "a native disclosure"
+        page.locator(".wizard__answers--step .wizard__answers-edit").first.focus()
+        page.keyboard.press("Enter")
+        page.wait_for_selector('#orientation-step[data-step="1"]')
+        assert page.locator(".wizard__answers").count() == 0
     finally:
         context.close()

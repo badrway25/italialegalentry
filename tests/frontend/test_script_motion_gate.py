@@ -143,8 +143,12 @@ def test_motion_is_imported_through_the_engine_only_and_its_animations_consult_t
         "the engine takes its gate from motion.js"
     )
     bodies = _exported_functions(engine)
-    assert {"animate", "inView", "scroll"} <= set(bodies), sorted(bodies)
-    for name in ("animate", "inView", "scroll"):
+    # RESTATED for ILE-7.3 (the owner's directive of 29 Nov 2026, 21:28: the engine reaches the interior pages as ONE
+    # shared chunk). Was: animate, inView and scroll. Now: animate and scroll — `inView` and `stagger` left the engine,
+    # because nothing called them and an exported function of a shared chunk is never shaken out (1.0 KB gzip on every
+    # page that fetches it); each hand that remains still asks the gate first.
+    assert {"animate", "scroll"} == set(bodies), sorted(bodies)
+    for name in ("animate", "scroll"):
         body = bodies[name]
         library = re.search(r"motion(?:Animate|InView|Scroll)\(", body)
         assert library, f"engine {name}(): it calls the library"
@@ -172,3 +176,54 @@ def test_no_script_waits_on_a_transition_or_animation_event():
         )
     settled = _exported_functions(_code(MOTION))["settled"]
     assert "getAnimations(" in settled and "setTimeout(" in settled and "allSettled(" in settled
+
+
+DOOR = SRC / "moto" / "pronto.js"
+
+
+def test_the_engine_s_door_is_the_only_dynamic_way_to_it_and_never_opens_under_reduced_motion():
+    """ILE-7.3 (the owner's directive of 29 Nov 2026, 21:28: «selective loading, dynamic imports … the reuse of
+    bundles»). The interior tools reach the Motion engine through ONE module, static/js/src/moto/pronto.js: it alone
+    writes `import("./engine.js")`; the home's hero is the only static importer; and the door asks the gate before it
+    fetches, before it moves anything, and falls back to the gate's own `play()` while the engine has not arrived."""
+    static_importers, dynamic_importers = [], []
+    for path in _modules():
+        code = _code(path)
+        if re.search(r"""from\s*["'](?:\./moto|\.)/engine\.js["']""", code):
+            static_importers.append(path.relative_to(SRC).as_posix())
+        if re.search(r"""import\(\s*["'][^"']*engine\.js["']\s*\)""", code):
+            dynamic_importers.append(path.relative_to(SRC).as_posix())
+    assert static_importers == ["hero.js"], static_importers
+    assert dynamic_importers == ["moto/pronto.js"], dynamic_importers
+    door = _code(DOOR)
+    assert re.search(r"""import\s*\{[^}]*reducedMotion[^}]*\}\s*from\s*["']\.\./motion\.js["']""", door)
+    bodies = _exported_functions(door)
+    assert {"warm", "warmWhenIdle", "halt", "springTo", "cascade", "glide"} == set(bodies), sorted(bodies)
+    fetch = bodies["warm"]
+    assert 0 <= fetch.find("reducedMotion()") < fetch.find("import("), (
+        "the engine is never fetched under reduced motion"
+    )
+    assert bodies["warmWhenIdle"].lstrip().startswith("if (reducedMotion()"), "nor asked for"
+    for name in ("springTo", "cascade", "glide"):
+        assert bodies[name].lstrip().startswith("if (reducedMotion()"), f"{name}(): the gate first"
+    spring = bodies["springTo"]
+    assert "play(" in spring and "easingToken(" in spring, "without the engine the gate's own curve answers"
+    assert "clear(element, names)" in spring and "clear(element, earlier.names)" in bodies["halt"], "a move is cleared"
+    assert "removeProperty(" in door and 'removeAttribute("style")' in door, (
+        "no style is left on a node, nor an empty attribute"
+    )
+    for banned in ("innerHTML", "localStorage", "sessionStorage", "fetch(", "document.cookie", "setInterval"):
+        assert banned not in door, banned
+
+
+def test_the_tools_move_through_the_door_and_ask_for_the_engine_when_idle():
+    """The shared filter, the businesses' selection and the questionnaire take their springs from the door and ask for
+    the engine once, on an idle moment; none of them imports the engine or the library itself."""
+    for name in ("filtro.js", "aziende.js", "orienta.js"):
+        code = _code(SRC / name)
+        imported = re.search(r"""import\s*\{([^}]*)\}\s*from\s*["']\./moto/pronto\.js["']""", code)
+        assert imported, name
+        names = {part.strip() for part in imported.group(1).split(",")}
+        assert "warmWhenIdle" in names and names & {"springTo", "glide", "cascade"}, (name, names)
+        assert code.count("warmWhenIdle()") == 1, name
+        assert "engine.js" not in code and not re.search(LIBRARY_IMPORT, code), name
