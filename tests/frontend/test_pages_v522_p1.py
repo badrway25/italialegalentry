@@ -87,7 +87,12 @@ CEILINGS = {
 #: §7.1: landings, interior and pathways pages ≤ 56 320 B, all the sheets a page links on a desktop (the portico's
 #: included, the preserved form sheets excepted — test_frontispiece_v515_c.py's rule)
 #: CLOSING (FINAL_DELIVERY_V2 §3.9 c; V5.20, a ratchet): the values below recorded at their measure on v524-closing — only down.
-PAGE_TOTAL = 55_067
+# RESTATED for ILE-7.10 (the owner's directive of 30 Nov 2026 §3-§6, photography phase 2): /parcours/ draws «pathways.hero»
+# again in the head's end seat (pathways/_esplora.css, +94 B gzip, then +12 B at the lead's review: the panel wide enough
+# for its action on one line, the words at the composition's middle) and was AT this total (55 067). Was: 55 067.
+# Now: 55 167, the page's measure (6 B down again: the photograph takes the panel's corner, the gate's finding), still
+# under §7.1's 56 320 letter
+PAGE_TOTAL = 55_167
 FORM_SHEETS = {"css/dist/core/forms.css", "css/dist/core/steps.css", "css/dist/core/glyph.css"}
 STYLESHEET = re.compile(r'<link rel="stylesheet" href="/static/(css/dist/[^"?]+\.css)[^"]*"')
 ICON = re.compile(r'<use href="[^"#]*#icon-([a-z0-9-]+)"')

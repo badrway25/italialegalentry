@@ -15576,14 +15576,6 @@ msgid "Une main guide un ciseau à bois dans une sculpture de cèdre aux motifs 
 msgstr "يدٌ توجّه إزميل نجارة في منحوتة من خشب الأرز ذات زخارف هندسية"
 
 #: .\apps\pages\imagery.py
-msgid "Une personne vue de dos, assise à son bureau devant une grande fenêtre"
-msgstr "شخص يُرى من الخلف، جالس إلى مكتبه أمام نافذة كبيرة"
-
-#: .\apps\pages\imagery.py
-msgid "Une place pavée entre deux palais ; quelques passants s’éloignent"
-msgstr "ساحة مرصوفة بين قصرين؛ بعض المارّة يبتعدون"
-
-#: .\apps\pages\imagery.py
 msgid "Une rangée de microscopes sur une paillasse claire"
 msgstr "صفّ من المجاهر على منضدة مختبر فاتحة اللون"
 
@@ -16986,10 +16978,6 @@ msgstr "التعاون الدولي لـ Italy Legal Entry: نموذجه وأب�
 msgid "Le projet pilote Vénétie–Maroc"
 msgstr "المشروع التجريبي Vénétie–Maroc"
 
-#: apps/pages/imagery.py
-msgid "Des tours d’habitation contemporaines sous un ciel dégagé, au crépuscule."
-msgstr "أبراج سكنية معاصرة تحت سماء صافية عند الغسق."
-
 #: templates/pathways/_categorie.html
 msgid "Rechercher une catégorie"
 msgstr "ابحث عن فئة"
@@ -17441,3 +17429,22 @@ msgstr "تصاريح الإقامة، الجنسية، الحياة في إيط�
 #: templates/partials/main_nav.html
 msgid "Découvrir le projet"
 msgstr "اكتشفوا المشروع"
+
+#: apps/pages/imagery.py
+msgid "Deux cyclistes passent au pied d’un immeuble clair aux volets verts, au coin d’une rue"
+msgstr "راكبا دراجتين يمرّان أسفل مبنى فاتح اللون ذي مصاريع خضراء عند زاوية شارع"
+
+#: apps/pages/imagery.py
+msgid "Un port et un détroit vus des hauteurs d’une ville blanche, dans la lumière du soir"
+msgstr "ميناء ومضيق من مرتفعات مدينة بيضاء في ضوء المساء"
+
+msgid "Une rue aux façades chaudes au coucher du soleil ; deux passants, vus de dos, marchent vers la lumière"
+msgstr "شارع بواجهات دافئة عند الغروب؛ شخصان يمشيان نحو الضوء، يُريان من الخلف"
+
+#: apps/pages/imagery.py
+msgid "Les mains ouvertes d’une personne qui explique, au-dessus d’une table claire, une fenêtre derrière elle"
+msgstr "يدان مفتوحتان لشخص يشرح، فوق طاولة فاتحة، ونافذة خلفه"
+
+#: apps/pages/imagery.py
+msgid "Une personne vue de dos, assise à son bureau devant une grande fenêtre"
+msgstr "شخص يُرى من الخلف، جالس إلى مكتبه أمام نافذة كبيرة"

@@ -4,6 +4,142 @@
  "policy": "Self-hosted only. Pexels License: free use and modification, no endorsement implied; the author is recorded anyway. Nobody identifiable (O55); no arcade, step, vault, door or gridded window as the subject (O54); stock is never documentary.",
  "photos": [
   {
+   "slug": "cyclistes-immeuble-volets-verts",
+   "pexels_id": 13784011,
+   "photographer": "Helena Jankovičová Kováčová",
+   "photographer_url": "https://www.pexels.com/@helen1",
+   "page": "https://www.pexels.com/photo/a-street-in-a-city-13784011/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "pexels_alt": "Cyclists pass through a picturesque street in Verona, Italy, showcasing historic architecture.",
+   "original_px": [
+    6192,
+    4128
+   ],
+   "original_sha256": "392fa3b49fa2eeb27572f979b871cbd5cdc291380450fd3e9b58e22620518e09",
+   "role": "lcp",
+   "crops": [
+    {
+     "ratio": "4x5",
+     "crop_fraction": [
+      0.172,
+      0.0,
+      0.705,
+      1.0
+     ],
+     "crop_px": [
+      1065,
+      1,
+      4365,
+      4126
+     ],
+     "master_px": [
+      3300,
+      4125
+     ]
+    }
+   ],
+   "redactions": [
+    {
+     "box_fraction": [
+      0.38,
+      0.686,
+      0.404,
+      0.722
+     ],
+     "radius_px": 21,
+     "reason": "the first cyclist's face (nobody identifiable)",
+     "mode": "median"
+    },
+    {
+     "box_fraction": [
+      0.493,
+      0.692,
+      0.519,
+      0.732
+     ],
+     "radius_px": 21,
+     "reason": "the second cyclist's face (nobody identifiable)",
+     "mode": "median"
+    },
+    {
+     "box_fraction": [
+      0.511,
+      0.638,
+      0.579,
+      0.67
+     ],
+     "radius_px": 23,
+     "reason": "the shop window's sign (two printed lines)",
+     "mode": "median"
+    },
+    {
+     "box_fraction": [
+      0.638,
+      0.638,
+      0.68,
+      0.672
+     ],
+     "radius_px": 23,
+     "reason": "the second window's sign (two printed lines)",
+     "mode": "median"
+    }
+   ],
+   "treatment": "the one V5 grade (contrast +8 %, saturation -15 %, S-curve a = 0.08, blacks toward notte-900, highlights +4 % warm); Lanczos; soft 0.8; AVIF (speed 4, 4:2:0) + WebP (method 6); metadata and ICC stripped",
+   "note": "a street corner of an Italian city (the photographer's record, kept in this register, names it): a cream building with green shutters, two cyclists riding at its foot, a planted terrace at the start edge; the two cyclists' faces are erased by a median filter in the file (nobody identifiable), and so are the two printed signs of the shop windows; the man standing in a doorway at the original's end edge is outside the crop; no plate, no mark; the alt names no place (stock is never documentary)",
+   "files": [
+    {
+     "file": "cyclistes-immeuble-volets-verts-4x5-480.avif",
+     "ratio": "4x5",
+     "width": 480,
+     "height": 600,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 18900,
+     "budget": 61440,
+     "sha256": "cec0e79cc5d7a20946e7fe15162d26b6151c083d9d50b17cf683ecb835365f99"
+    },
+    {
+     "file": "cyclistes-immeuble-volets-verts-4x5-480.webp",
+     "ratio": "4x5",
+     "width": 480,
+     "height": 600,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 28766,
+     "budget": 61440,
+     "sha256": "bd58a20fde2df47faa91251437e26a2f35b1f00f7dced65a5e8b46c01ce50755"
+    },
+    {
+     "file": "cyclistes-immeuble-volets-verts-4x5-800.avif",
+     "ratio": "4x5",
+     "width": 800,
+     "height": 1000,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 48524,
+     "budget": 61440,
+     "sha256": "779a18ab89cd66d9e24247983ad326439daffd17c46ef2210e23acbc9347d988"
+    },
+    {
+     "file": "cyclistes-immeuble-volets-verts-4x5-800.webp",
+     "ratio": "4x5",
+     "width": 800,
+     "height": 1000,
+     "format": "webp",
+     "quality": 59,
+     "bytes": 60308,
+     "budget": 61440,
+     "sha256": "350321e9863b74502a0d811273cd0c46e10fc1e151d35f56dc6d9a5056a4c7a3"
+    }
+   ],
+   "ceilings": {
+    "4x5": 61440
+   },
+   "webp_floor": 40,
+   "webp_not_built": [],
+   "label": "ile710-photos"
+  },
+  {
    "slug": "grande-salle-etude",
    "pexels_id": 10323211,
    "photographer": "versolaluce",
@@ -131,6 +267,97 @@
      "sha256": "9192de73c8de1917d17d520001e7eed71cc58db26aec32c9359299cd1cd2f17e"
     }
    ]
+  },
+  {
+   "slug": "port-detroit-ville-blanche",
+   "pexels_id": 13142301,
+   "photographer": "Reda Faghloumi",
+   "photographer_url": "https://www.pexels.com/@reda-faghloumi-194761314",
+   "page": "https://www.pexels.com/photo/port-de-tangier-ville-in-morocco-13142301/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "pexels_alt": "A captivating view of Tanger harbor with the ocean and city in the background.",
+   "original_px": [
+    6000,
+    4000
+   ],
+   "original_sha256": "dc520dffa1e06e07d5bf6ab9a9951610a744999dd929ac3cde596b7753360479",
+   "role": "lcp",
+   "crops": [
+    {
+     "ratio": "4x5",
+     "crop_fraction": [
+      0.3,
+      0.0,
+      0.833,
+      1.0
+     ],
+     "crop_px": [
+      1800,
+      1,
+      4998,
+      3999
+     ],
+     "master_px": [
+      3198,
+      3998
+     ]
+    }
+   ],
+   "redactions": [],
+   "treatment": "the one V5 grade (contrast +8 %, saturation -15 %, S-curve a = 0.08, blacks toward notte-900, highlights +4 % warm); Lanczos; unsharp 0.5; AVIF (speed 4, 4:2:0) + WebP (method 6); metadata and ICC stripped",
+   "note": "a harbour and a strait seen from the heights of a white city in the evening light (the photographer's record, kept in this register, names the place): white buildings, a tower, the breakwater and a ferry at its quay, the far shore under a clear sky; nobody in frame at this distance, no legible text or mark; the alt names no place (stock is never documentary)",
+   "files": [
+    {
+     "file": "port-detroit-ville-blanche-4x5-480.avif",
+     "ratio": "4x5",
+     "width": 480,
+     "height": 600,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 18056,
+     "budget": 61440,
+     "sha256": "92d2519f320f94bbbb750a9b49af03ebe10c59ec6c638d35713e97115d535e30"
+    },
+    {
+     "file": "port-detroit-ville-blanche-4x5-480.webp",
+     "ratio": "4x5",
+     "width": 480,
+     "height": 600,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 27562,
+     "budget": 61440,
+     "sha256": "fa5846d179837ccc90fbf81cf4702ff2f0778a35ac66c635272cd8bd8d0e7b84"
+    },
+    {
+     "file": "port-detroit-ville-blanche-4x5-800.avif",
+     "ratio": "4x5",
+     "width": 800,
+     "height": 1000,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 43054,
+     "budget": 61440,
+     "sha256": "94684f11fccb3d3e4a5ab1bc9f16568768ef8cf716ffd4198bc9664be793a63d"
+    },
+    {
+     "file": "port-detroit-ville-blanche-4x5-800.webp",
+     "ratio": "4x5",
+     "width": 800,
+     "height": 1000,
+     "format": "webp",
+     "quality": 68,
+     "bytes": 59716,
+     "budget": 61440,
+     "sha256": "83c6595d3b5d336d06d738b2742f07bc5046c87b08051bb2b9da1660e86ae161"
+    }
+   ],
+   "ceilings": {
+    "4x5": 61440
+   },
+   "webp_floor": 40,
+   "webp_not_built": [],
+   "label": "ile710-photos"
   },
   {
    "slug": "table-ronde-carnet-livre",
@@ -494,136 +721,6 @@
    "webp_floor": 40,
    "webp_not_built": [],
    "label": "ile79-photos"
-  },
-  {
-   "slug": "tours-quartier-contemporain",
-   "pexels_id": 3260627,
-   "photographer": "Federico Orlandi",
-   "photographer_url": "https://www.pexels.com/@federico-orlandi-1423142",
-   "page": "https://www.pexels.com/photo/photo-of-building-during-daytime-3260627/",
-   "license": "Pexels License (https://www.pexels.com/license/)",
-   "pexels_alt": "Stunning view of modern skyscrapers reflecting in a tranquil waterfront during sunset in Milan, Italy.",
-   "original_px": [
-    6000,
-    4000
-   ],
-   "original_sha256": "f4c92d6ce80b4d56b18671e80d5bca6dc683684536fcbf1f421df0c9eaf66c5d",
-   "role": "lcp",
-   "crops": [
-    {
-     "ratio": "3x2",
-     "crop_fraction": [
-      0.27,
-      0.0,
-      1.0,
-      0.72
-     ],
-     "crop_px": [
-      1650,
-      0,
-      5970,
-      2880
-     ],
-     "master_px": [
-      4320,
-      2880
-     ]
-    }
-   ],
-   "redactions": [],
-   "treatment": "the one V5 grade (contrast +8 %, saturation -15 %, S-curve a = 0.08, blacks toward notte-900, highlights +4 % warm); Lanczos; unsharp 0.5; AVIF (speed 4, 4:2:0) + WebP (method 6); metadata and ICC stripped",
-   "note": "contemporary residential towers with planted balconies against a clear sky at dusk; the crop keeps the towers and the sky only: the passers-by on the pool's edge and the bank's sign on the low building at the frame's start are outside it; nobody in frame, no legible text or mark; the alt names no city",
-   "files": [
-    {
-     "file": "tours-quartier-contemporain-3x2-480.avif",
-     "ratio": "3x2",
-     "width": 480,
-     "height": 320,
-     "format": "avif",
-     "quality": 52,
-     "bytes": 8655,
-     "budget": 61440,
-     "sha256": "c346c818b07df638bfa4554d59e12dc4f4d8bd1bf3b30006f318f7e3e0de7b4b"
-    },
-    {
-     "file": "tours-quartier-contemporain-3x2-480.webp",
-     "ratio": "3x2",
-     "width": 480,
-     "height": 320,
-     "format": "webp",
-     "quality": 74,
-     "bytes": 13624,
-     "budget": 61440,
-     "sha256": "6c0783d4a9b57760c97bd962040f47206335ff95feddbbf5cc86c47fd6974c39"
-    },
-    {
-     "file": "tours-quartier-contemporain-3x2-800.avif",
-     "ratio": "3x2",
-     "width": 800,
-     "height": 533,
-     "format": "avif",
-     "quality": 52,
-     "bytes": 18940,
-     "budget": 61440,
-     "sha256": "1e604e0d5594ade969268c60697407ea2aa1528cfa464b39eeae3691292f686d"
-    },
-    {
-     "file": "tours-quartier-contemporain-3x2-800.webp",
-     "ratio": "3x2",
-     "width": 800,
-     "height": 533,
-     "format": "webp",
-     "quality": 74,
-     "bytes": 28844,
-     "budget": 61440,
-     "sha256": "d435c681824f29a9cc8a7c4b10525cb03769606da2063aa70e187502a6591b3b"
-    },
-    {
-     "file": "tours-quartier-contemporain-3x2-1200.avif",
-     "ratio": "3x2",
-     "width": 1200,
-     "height": 800,
-     "format": "avif",
-     "quality": 52,
-     "bytes": 34727,
-     "budget": 61440,
-     "sha256": "6bc5560a9bc1c97e2152a36699da6bdb4fba914328252415535f9a0163b9b7e1"
-    },
-    {
-     "file": "tours-quartier-contemporain-3x2-1200.webp",
-     "ratio": "3x2",
-     "width": 1200,
-     "height": 800,
-     "format": "webp",
-     "quality": 74,
-     "bytes": 51656,
-     "budget": 61440,
-     "sha256": "468bc194632eb6f2930a35b4c926eb8cd5a12ebbfdba2d846750f24b25b6b0b9"
-    },
-    {
-     "file": "tours-quartier-contemporain-3x2-1600.avif",
-     "ratio": "3x2",
-     "width": 1600,
-     "height": 1067,
-     "format": "avif",
-     "quality": 52,
-     "bytes": 57903,
-     "budget": null,
-     "sha256": "2b4e4488c802072ca3581f6f2aabd39964f973735ad606d8cb59ed71d97f59b4"
-    },
-    {
-     "file": "tours-quartier-contemporain-3x2-1600.webp",
-     "ratio": "3x2",
-     "width": 1600,
-     "height": 1067,
-     "format": "webp",
-     "quality": 74,
-     "bytes": 91452,
-     "budget": null,
-     "sha256": "2988d3a32dcd0d3d9f89f79eef9b94b13a5e2f4bb2b6c827af990d8b09b68e92"
-    }
-   ],
-   "label": "ile71-cooperation"
   }
  ]
 }

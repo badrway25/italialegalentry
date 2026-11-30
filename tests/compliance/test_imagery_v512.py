@@ -163,7 +163,10 @@ def test_the_picture_carries_both_formats_and_explicit_dimensions():
         # door's head draws no photograph (lane B: its seat is the questionnaire's panel; the frame it drew is the
         # qualified-work pathway's, shown by the explorer) — no LCP image there at all, every image of the page lazy
         # and sized (its LCP is its words)
-        ("/fr/parcours/", None),
+        # RESTATED for ILE-7.10 (the owner's directive of 30 Nov 2026 §3-§6, photography phase 2): the person door's head
+        # draws its photograph again («pathways.hero», beside the panel that overlaps it) — the page's one LCP image,
+        # every other image of the page lazy. Was: None (no LCP image at all). Now: the slot
+        ("/fr/parcours/", "pathways.hero"),
     ],
 )
 def test_a_landing_draws_one_lcp_image_and_lazy_others(client, seeded, phase3_open, path, slot):
@@ -320,9 +323,16 @@ def test_v522_no_new_eager_image_anywhere():
     # the home hero's photograph, «home.hero», is a registered LCP slot; the other four new home frames are lazy
     # ILE-7.1 (the owner's mandate of 28 Nov 2026 §17): the cooperation page's head, «cooperation.city», is that
     # page's one LCP frame
+    # RESTATED for ILE-7.10 (the owner's directive of 30 Nov 2026, 13:41 §5: the cooperation page's head is a diptych
+    # for the pilot's two territories). Was: «cooperation.city», one LCP frame. Now: «cooperation.street», that page's
+    # one LCP frame, and «cooperation.harbour», its eager «head» half — as the pilot's own diptych
+    # RESTATED for ILE-7.10 (the same directive, §3-§6): «contact.square» leaves the eager set — the contact page's
+    # head is its own (header.sportello-testa) and the frame now sits beside the audiences' panels, drawn from 64 rem
+    # only, lazy: a phone never fetches it
     assert eager == {
         "home.hero",
-        "cooperation.city",
+        "cooperation.street",
+        "cooperation.harbour",
         "pathways.hero",
         "companies.hero",
         "institutions.hero",
@@ -334,7 +344,6 @@ def test_v522_no_new_eager_image_anywhere():
         "project.hall",
         "network.table",
         "living.street",
-        "contact.square",
     }, eager
     for key in NEW_V522:
         pic = imagery.picture(key)

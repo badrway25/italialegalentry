@@ -15679,14 +15679,6 @@ msgid "Une main guide un ciseau à bois dans une sculpture de cèdre aux motifs 
 msgstr "Une main guide un ciseau à bois dans une sculpture de cèdre aux motifs géométriques"
 
 #: .\apps\pages\imagery.py
-msgid "Une personne vue de dos, assise à son bureau devant une grande fenêtre"
-msgstr "Une personne vue de dos, assise à son bureau devant une grande fenêtre"
-
-#: .\apps\pages\imagery.py
-msgid "Une place pavée entre deux palais ; quelques passants s’éloignent"
-msgstr "Une place pavée entre deux palais ; quelques passants s’éloignent"
-
-#: .\apps\pages\imagery.py
 msgid "Une rangée de microscopes sur une paillasse claire"
 msgstr "Une rangée de microscopes sur une paillasse claire"
 
@@ -17073,10 +17065,6 @@ msgstr "La coopération internationale d’Italy Legal Entry : son modèle, ses 
 msgid "Le projet pilote Vénétie–Maroc"
 msgstr "Le projet pilote Vénétie–Maroc"
 
-#: apps/pages/imagery.py
-msgid "Des tours d’habitation contemporaines sous un ciel dégagé, au crépuscule."
-msgstr "Des tours d’habitation contemporaines sous un ciel dégagé, au crépuscule."
-
 #: templates/pathways/_categorie.html
 msgid "Rechercher une catégorie"
 msgstr "Rechercher une catégorie"
@@ -17528,3 +17516,22 @@ msgstr "Titres de séjour, citoyenneté, vie en Italie"
 #: templates/partials/main_nav.html
 msgid "Découvrir le projet"
 msgstr "Découvrir le projet"
+
+#: apps/pages/imagery.py
+msgid "Deux cyclistes passent au pied d’un immeuble clair aux volets verts, au coin d’une rue"
+msgstr "Deux cyclistes passent au pied d’un immeuble clair aux volets verts, au coin d’une rue"
+
+#: apps/pages/imagery.py
+msgid "Un port et un détroit vus des hauteurs d’une ville blanche, dans la lumière du soir"
+msgstr "Un port et un détroit vus des hauteurs d’une ville blanche, dans la lumière du soir"
+
+msgid "Une rue aux façades chaudes au coucher du soleil ; deux passants, vus de dos, marchent vers la lumière"
+msgstr "Une rue aux façades chaudes au coucher du soleil ; deux passants, vus de dos, marchent vers la lumière"
+
+#: apps/pages/imagery.py
+msgid "Les mains ouvertes d’une personne qui explique, au-dessus d’une table claire, une fenêtre derrière elle"
+msgstr "Les mains ouvertes d’une personne qui explique, au-dessus d’une table claire, une fenêtre derrière elle"
+
+#: apps/pages/imagery.py
+msgid "Une personne vue de dos, assise à son bureau devant une grande fenêtre"
+msgstr "Une personne vue de dos, assise à son bureau devant une grande fenêtre"

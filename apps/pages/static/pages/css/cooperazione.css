@@ -40,11 +40,22 @@
   text-wrap: pretty;
 }
 
-.coop-testa__foto {
+/* ILE-7.10: the head's diptych for the pilot's two territories — two frames, the second a step lower. Stock names no
+   place: no caption and no label (the model below says the territories in words) */
+.coop-testa__territori {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-4);
+  align-items: start;
+}
+
+.coop-testa__terra {
   overflow: clip;
-  border-radius: var(--radius-3xl);
+  border-radius: var(--radius-2xl);
   box-shadow: var(--shadow-3);
 }
+
+.coop-testa__terra--b { margin-block-start: var(--s-8); }
 
 .coop-testa__img,
 .coop-testa__img img {

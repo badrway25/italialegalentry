@@ -16328,14 +16328,6 @@ msgid "Une main guide un ciseau à bois dans une sculpture de cèdre aux motifs 
 msgstr "A hand guides a wood chisel through a cedar carving with geometric patterns"
 
 #: .\apps\pages\imagery.py
-msgid "Une personne vue de dos, assise à son bureau devant une grande fenêtre"
-msgstr "A person seen from behind, seated at a desk before a large window"
-
-#: .\apps\pages\imagery.py
-msgid "Une place pavée entre deux palais ; quelques passants s’éloignent"
-msgstr "A paved square between two palazzi; a few passers-by walk away"
-
-#: .\apps\pages\imagery.py
 msgid "Une rangée de microscopes sur une paillasse claire"
 msgstr "A row of microscopes on a pale lab bench"
 
@@ -17722,10 +17714,6 @@ msgstr "Italy Legal Entry’s international cooperation: its model, its dimensio
 msgid "Le projet pilote Vénétie–Maroc"
 msgstr "The Vénétie–Maroc pilot project"
 
-#: apps/pages/imagery.py
-msgid "Des tours d’habitation contemporaines sous un ciel dégagé, au crépuscule."
-msgstr "Contemporary residential towers under a clear sky at dusk."
-
 #: templates/pathways/_categorie.html
 msgid "Rechercher une catégorie"
 msgstr "Search for a category"
@@ -18177,3 +18165,22 @@ msgstr "Residence permits, citizenship, life in Italy"
 #: templates/partials/main_nav.html
 msgid "Découvrir le projet"
 msgstr "Discover the project"
+
+#: apps/pages/imagery.py
+msgid "Deux cyclistes passent au pied d’un immeuble clair aux volets verts, au coin d’une rue"
+msgstr "Two cyclists ride past a pale building with green shutters, at a street corner"
+
+#: apps/pages/imagery.py
+msgid "Un port et un détroit vus des hauteurs d’une ville blanche, dans la lumière du soir"
+msgstr "A harbour and a strait seen from the heights of a white city, in the evening light"
+
+msgid "Une rue aux façades chaudes au coucher du soleil ; deux passants, vus de dos, marchent vers la lumière"
+msgstr "A street of warm façades at sunset; two passers-by, seen from behind, walk towards the light"
+
+#: apps/pages/imagery.py
+msgid "Les mains ouvertes d’une personne qui explique, au-dessus d’une table claire, une fenêtre derrière elle"
+msgstr "A person’s open hands as they explain, above a bright table, a window behind them"
+
+#: apps/pages/imagery.py
+msgid "Une personne vue de dos, assise à son bureau devant une grande fenêtre"
+msgstr "A person seen from behind, seated at a desk before a large window"

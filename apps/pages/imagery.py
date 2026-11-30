@@ -218,27 +218,50 @@ SLOTS: tuple[Slot, ...] = (
     ),
     # ILE-7.1 (the owner's mandate of 28 Nov 2026 §17): the cooperation page's head — today's Italy, one frame
     Slot(
-        "cooperation.city",
+        # ILE-7.10: the cooperation page's head is a diptych for the pilot's two territories (was «cooperation.city»,
+        # the towers of an unnamed city): the first half is the page's one LCP frame, the second its eager «head»
+        # half — as the pilot's own diptych. Stock is never documentary: the keys and the alts name no place
+        "cooperation.street",
         "projet",
-        "tours-quartier-contemporain",
-        "3x2",
-        _("Des tours d’habitation contemporaines sous un ciel dégagé, au crépuscule."),
+        "cyclistes-immeuble-volets-verts",
+        "4x5",
+        _("Deux cyclistes passent au pied d’un immeuble clair aux volets verts, au coin d’une rue"),
         role="lcp",
-        sizes="(min-width: 64rem) 32rem, 100vw",
+        sizes="(min-width: 64rem) 15rem, 45vw",
+        pair="cooperation.harbour",
+    ),
+    Slot(
+        "cooperation.harbour",
+        "projet",
+        "port-detroit-ville-blanche",
+        "4x5",
+        _("Un port et un détroit vus des hauteurs d’une ville blanche, dans la lumière du soir"),
+        role="head",
+        sizes="(min-width: 64rem) 15rem, 45vw",
+        pair="cooperation.street",
     ),
     # the four landings: the LCP photograph beside the lead
     Slot(
         "pathways.hero",
         "personnes",
-        "personne-fenetre-dos",
-        "4x5",
-        _("Une personne vue de dos, assise à son bureau devant une grande fenêtre"),
+        "rue-soir-deux-passants-de-dos",
+        "4x3",
+        _("Une rue aux façades chaudes au coucher du soleil ; deux passants, vus de dos, marchent vers la lumière"),
         role="lcp",
         narrow="3x2",
         sizes="(min-width: 80rem) 32rem, (min-width: 64rem) 38vw, 100vw",
-        # FINAL HOMEPAGE VISUAL QA (11 Nov 2026, point 7): the home's pathway explorer draws this landing's frame as a
-        # lazy 3:2 body frame in a stage (pages.services.PATHWAY_FRAMES)
-        variants=(("tappa", Variant("3x2", role="body")),),
+    ),
+    Slot(
+        "pathways.skilled",
+        "personnes",
+        # ILE-7.10: the qualified-work pathway's own frame (the owner's review of 11 Nov 2026, point 7: «a person at a
+        # desk before a tall window»). It was the Parcours head's frame, drawn for the pathway as the variant «tappa»;
+        # the head draws a street at sunset now, and the pathway keeps its frame — as «pathways.independent» did when
+        # the calliper became Entreprises' alone
+        "personne-fenetre-dos",
+        "3x2",
+        _("Une personne vue de dos, assise à son bureau devant une grande fenêtre"),
+        sizes="(min-width: 80rem) 50rem, (min-width: 64rem) 62vw, calc(100vw - 2.5rem)",
     ),
     Slot(
         "companies.hero",
@@ -383,11 +406,12 @@ SLOTS: tuple[Slot, ...] = (
     Slot(
         "contact.square",
         "contact",
-        "place-civique-palais",
-        "3x2",
-        _("Une place pavée entre deux palais ; quelques passants s’éloignent"),
-        role="lcp",
-        sizes="(min-width: 80rem) 28rem, (min-width: 64rem) 33vw, 76vw",
+        "mains-geste-table-claire",
+        "4x5",
+        _("Les mains ouvertes d’une personne qui explique, au-dessus d’une table claire, une fenêtre derrière elle"),
+        # ILE-7.10: drawn only from 64 rem beside the tab panels (pages/css/_pubblici.css hides it below), so a lazy
+        # frame that a phone never fetches
+        sizes="22rem",
     ),
     Slot(
         "companies.territory",

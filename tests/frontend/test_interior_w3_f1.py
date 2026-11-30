@@ -122,7 +122,12 @@ def test_a_door_s_entrance_carries_its_photograph_and_its_way_in(interior, path,
         # RESTATED under V5.20 for the owner's GLOBAL SITE + PLATFORM DESIGN COMPLETION directive of 12 Nov 2026: the
         # Parcours door's way in IS its end seat (lane B) — the panel there, no image in the head at all (the page's LCP
         # is its words), the way's control still the page's one primary
-        assert not entrance.select("img, picture, figure")
+        # RESTATED for ILE-7.10 (the owner's directive of 30 Nov 2026 §3-§6, photography phase 2): the seat holds the panel
+        # AND, after it, the head's one photograph («pathways.hero»), the panel overlapping its corner from 64 rem. Was:
+        # no image in the head at all. Now: exactly that one figure, with its alt
+        figures = entrance.select("figure")
+        assert [f["data-slot"] for f in figures] == ["pathways.hero"] and len(entrance.select("img")) == 1
+        assert entrance.select_one("figure img")["alt"]
         assert not entrance.select(".porta"), "one way in: the seat's panel, not a door card"
         way = entrance.select_one(".ingresso__aside > .esplora-via.via")
     else:

@@ -1,4 +1,4 @@
-{% load i18n %}{% comment %}
+{% load i18n pages_imagery %}{% comment %}
 THE CONTACT PAGE — «à qui s'adresse votre demande ?» (ILE-7.1; the owner's mandate of 28 Nov 2026 §20: «organise the
 contacts clearly for individuals, businesses, professionals, bodies and institutions»; §19: «do not get round the gate
 with a parallel form; ask no document and no sensitive datum through a contact form»).
@@ -21,6 +21,11 @@ Without script the four panels are listed in order and the four names are links 
 (static/js/src/contatto.js) they are tabs — the ARIA pattern: roving tabindex, the arrows (mirrored on a right-to-left
 page), Home and End, activation on focus — one panel at a time, and a cursor that glides under the chosen name.
 Context: `audiences` — [{key, label, icon, title, text, actions: [{label, url, primary}], subject}].
+
+ILE-7.10 (photography, phase 2; the directive of 30 Nov 2026 §3-§6): from 64 rem the panels take about 60 % of the row and
+the end seat holds ONE photograph (`contact.square`: a person's hands in conversation over a bright table), the same for
+the four tabs, aligned to the panels' top. Below 64 rem the figure is not displayed (_pubblici.css) and its image is
+lazy, so a phone never fetches it. It names nobody: its alt says what is seen.
 {% endcomment %}
 <section class="pubblici" aria-labelledby="contact-audiences-title" data-pubblici>
   <div class="container">
@@ -32,6 +37,7 @@ Context: `audiences` — [{key, label, icon, title, text, actions: [{label, url,
       </ul>
       <span class="pubblici__cursore" aria-hidden="true" data-pubblici-cursor></span>
     </div>
+    <div class="pubblici__corpo">
     <div class="pubblici__pannelli">
       {% for a in audiences %}
       <section class="pubblici__pannello" id="pubblici-{{ a.key }}" aria-labelledby="pubblici-{{ a.key }}-tab" data-pubblici-panel>
@@ -55,6 +61,8 @@ Context: `audiences` — [{key, label, icon, title, text, actions: [{label, url,
         {% endif %}
       </section>
       {% endfor %}
+    </div>
+    {% photo "contact.square" "pubblici__foto" %}
     </div>
     <p class="pubblici__nota">{% svg_icon "info" "icon icon--sm" %}<span>{% translate "N’envoyez ni documents ni données sensibles par e-mail : une première prise de contact suffit." %}</span></p>
   </div>

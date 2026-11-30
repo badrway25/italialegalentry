@@ -15667,14 +15667,6 @@ msgid "Une main guide un ciseau à bois dans une sculpture de cèdre aux motifs 
 msgstr "Una mano guida uno scalpello da legno in una scultura di cedro a motivi geometrici"
 
 #: .\apps\pages\imagery.py
-msgid "Une personne vue de dos, assise à son bureau devant une grande fenêtre"
-msgstr "Una persona vista di spalle, seduta alla scrivania davanti a una grande finestra"
-
-#: .\apps\pages\imagery.py
-msgid "Une place pavée entre deux palais ; quelques passants s’éloignent"
-msgstr "Una piazza lastricata tra due palazzi; alcuni passanti si allontanano"
-
-#: .\apps\pages\imagery.py
 msgid "Une rangée de microscopes sur une paillasse claire"
 msgstr "Una fila di microscopi su un bancone da laboratorio chiaro"
 
@@ -17061,10 +17053,6 @@ msgstr "La cooperazione internazionale di Italy Legal Entry: il modello, le dime
 msgid "Le projet pilote Vénétie–Maroc"
 msgstr "Il progetto pilota Vénétie–Maroc"
 
-#: apps/pages/imagery.py
-msgid "Des tours d’habitation contemporaines sous un ciel dégagé, au crépuscule."
-msgstr "Torri residenziali contemporanee sotto un cielo sereno, al crepuscolo."
-
 #: templates/pathways/_categorie.html
 msgid "Rechercher une catégorie"
 msgstr "Cerca una categoria"
@@ -17516,3 +17504,22 @@ msgstr "Permessi di soggiorno, cittadinanza, vita in Italia"
 #: templates/partials/main_nav.html
 msgid "Découvrir le projet"
 msgstr "Scopri il progetto"
+
+#: apps/pages/imagery.py
+msgid "Deux cyclistes passent au pied d’un immeuble clair aux volets verts, au coin d’une rue"
+msgstr "Due ciclisti passano ai piedi di un palazzo chiaro dalle persiane verdi, all’angolo di una strada"
+
+#: apps/pages/imagery.py
+msgid "Un port et un détroit vus des hauteurs d’une ville blanche, dans la lumière du soir"
+msgstr "Un porto e uno stretto visti dalle alture di una città bianca, nella luce della sera"
+
+msgid "Une rue aux façades chaudes au coucher du soleil ; deux passants, vus de dos, marchent vers la lumière"
+msgstr "Una strada dalle facciate calde al tramonto; due passanti, visti di spalle, camminano verso la luce"
+
+#: apps/pages/imagery.py
+msgid "Les mains ouvertes d’une personne qui explique, au-dessus d’une table claire, une fenêtre derrière elle"
+msgstr "Le mani aperte di una persona che spiega, sopra un tavolo chiaro, una finestra alle sue spalle"
+
+#: apps/pages/imagery.py
+msgid "Une personne vue de dos, assise à son bureau devant une grande fenêtre"
+msgstr "Una persona vista di spalle, seduta alla scrivania davanti a una grande finestra"

@@ -154,13 +154,38 @@ RECIPES: list[dict] = [
         "entrance's sign is blurred in the file",
     },
     {
+        # ILE-7.10: the qualified-work pathway's own frame, «pathways.skilled» — the person at a desk before a tall
+        # window, chosen for the EU Blue Card by the owner's review of 11 Nov 2026 (point 7). Until ILE-7.9 it was the
+        # Parcours head's frame, drawn for the pathway as a variant; the head has its own frame now, so the pathway
+        # keeps this one. 3:2 only: the files are the ones built then (recipe and bytes unchanged)
         "family": "personnes",
         "slug": "personne-fenetre-dos",
         "pexels_id": 7594198,
         "role": "lcp",
-        "crops": {"4x5": (0.235, 0.0, 0.765, 1.0), "3x2": (0.05, 0.10, 0.95, 1.0)},
+        "crops": {"3x2": (0.05, 0.10, 0.95, 1.0)},
         "redact": [],
         "note": "a man at a desk by a window, seen from behind; nothing legible on the desk",
+    },
+    {
+        "family": "personnes",
+        "slug": "rue-soir-deux-passants-de-dos",
+        "pexels_id": 5714731,
+        "role": "lcp",
+        # ILE-7.10 (photography, phase 2): the Parcours head, «pathways.hero» — a street at sunset, two passers-by seen
+        # from behind walking into the light, in place of the person at the window (a frame the registry no longer
+        # drew since the head became the questionnaire's panel). The cut stops at x 0.69: the people on the right
+        # third face the camera. 4:3 from 64 rem (the card overlaps its lower start corner), 3:2 below it
+        "crops": {"4x3": (0.0, 0.27, 0.69, 0.917), "3x2": (0.0, 0.31, 0.69, 0.885)},
+        "ceilings": {"4x3": 60 * 1024, "3x2": 60 * 1024},
+        "widths": {"4x3": (480, 800, 1200), "3x2": (480, 800, 1200)},
+        "redact": [
+            (0.312, 0.372, 0.349, 0.438, 12, "a tobacconist's sign (third-party lettering)", "median"),
+            (0.128, 0.380, 0.160, 0.434, 9, "a small shop plate's lettering", "median"),
+        ],
+        "label": "ile710-photos",
+        "note": "a street of warm façades at sunset, two passers-by seen from behind in the foreground walking into "
+        "the light, small passers-by far off; the cut stops before the people who face the camera; the two shop plates "
+        "are erased by a median filter in the file; the alt names no city and no one's status",
     },
     {
         "family": "entreprises",
@@ -311,15 +336,20 @@ RECIPES: list[dict] = [
     },
     {
         "family": "contact",
-        "slug": "place-civique-palais",
-        "pexels_id": 14581980,
-        "role": "lcp",
-        "crops": {"3x2": (0.0, 0.0, 1.0, 1.0)},
-        "soft": 0.6,
+        "slug": "mains-geste-table-claire",
+        "pexels_id": 10029813,
+        "role": "body",
+        # ILE-7.10 (photography, phase 2): the contact page's «À qui s’adresse votre demande ?», «contact.square» — a
+        # person's open hands in conversation over a bright table, a window behind, in place of the square between two
+        # palazzi. 4:5, drawn from 64 rem only (never fetched on a phone). The cut starts right of the neck and keeps
+        # the two hands, the table's reflection and the window: no chin, no face
+        "crops": {"4x5": (0.30, 0.0, 0.8333, 1.0)},
+        "ceilings": {"4x5": 45 * 1024},
+        "widths": {"4x5": (480, 800)},
         "redact": [],
-        "note": "a civic square between two palazzi; five passers-by seen from behind, small, none identifiable "
-        "(O55); the "
-        "square, not a doorway, is the subject (O54); the alt names no city",
+        "label": "ile710-photos",
+        "note": "a person's two hands open in conversation over a bright table, a window with blurred buildings "
+        "behind; the cut starts right of the neck, so no chin, no face; no printed text, no mark",
     },
     {
         "family": "entreprises",
@@ -534,20 +564,50 @@ RECIPES: list[dict] = [
         "median filter; another trade, scale and angle than the Entreprises calliper",
     },
     {
-        # ILE-7.1 (the owner's mandate of 28 Nov 2026 §17 and of 29 Nov 2026 §13, «today's Italy»): the cooperation
-        # page's head. Original outside the repository (release/ILE-7.0/photos)
+        # ILE-7.10 (the owner's directive of 30 Nov 2026, 13:41 §5 «Cooperazione internazionale: … i territori
+        # interessati»; his mandate of 28 Nov §17: two territories, never two partners): the cooperation page's head
+        # is a diptych for the pilot's two territories, in place of the towers of an unnamed city (Pexels 3260627,
+        # retired). Stock is never documentary: slug, alt and page name no place. Originals outside the repository
         "family": "projet",
-        "slug": "tours-quartier-contemporain",
-        "pexels_id": 3260627,
+        "slug": "cyclistes-immeuble-volets-verts",
+        "pexels_id": 13784011,
         "role": "lcp",
-        # 3:2 only, the UPPER part of the frame: the towers and the sky. The crop starts right of the bank's sign on
-        # the low building at the frame's start edge and ends above the pool's edge, where the passers-by stand
-        "crops": {"3x2": (0.27, 0.0, 1.0, 0.72)},
+        # 4:5: the cream building with its green shutters and the two cyclists at its foot. The crop ends before the
+        # doorway where a man stands facing the camera
+        "crops": {"4x5": (0.172, 0.0, 0.705, 1.0)},
+        # the façade's render and the cobbles are fine grain: softened a little, so both formats hold the budget on
+        # the two widths the rule asks for (480 and 800)
+        "soft": 0.8,
+        "ceilings": {"4x5": 60 * 1024},
+        "widths": {"4x5": (480, 800)},
+        "redact": [
+            (0.380, 0.686, 0.404, 0.722, 21, "the first cyclist's face (nobody identifiable)", "median"),
+            (0.493, 0.692, 0.519, 0.732, 21, "the second cyclist's face (nobody identifiable)", "median"),
+            (0.511, 0.638, 0.579, 0.670, 23, "the shop window's sign (two printed lines)", "median"),
+            (0.638, 0.638, 0.680, 0.672, 23, "the second window's sign (two printed lines)", "median"),
+        ],
+        "label": "ile710-photos",
+        "note": "a street corner of an Italian city (the photographer's record, kept in this register, names it): a "
+        "cream building with green shutters, two cyclists riding at its foot, a planted terrace at the start edge; "
+        "the two cyclists' faces are erased by a median filter in the file (nobody identifiable), and so are the two "
+        "printed signs of the shop windows; the man standing in a doorway at the original's end edge is outside the "
+        "crop; no plate, no mark; the alt names no place (stock is never documentary)",
+    },
+    {
+        "family": "projet",
+        "slug": "port-detroit-ville-blanche",
+        "pexels_id": 13142301,
+        "role": "lcp",
+        # 4:5: the white buildings of the harbour, its tower and the breakwater, the strait and the far shore
+        "crops": {"4x5": (0.30, 0.0, 0.833, 1.0)},
+        "ceilings": {"4x5": 60 * 1024},
+        "widths": {"4x5": (480, 800)},
         "redact": [],
-        "label": "ile71-cooperation",
-        "note": "contemporary residential towers with planted balconies against a clear sky at dusk; the crop keeps "
-        "the towers and the sky only: the passers-by on the pool's edge and the bank's sign on the low building "
-        "at the frame's start are outside it; nobody in frame, no legible text or mark; the alt names no city",
+        "label": "ile710-photos",
+        "note": "a harbour and a strait seen from the heights of a white city in the evening light (the "
+        "photographer's record, kept in this register, names the place): white buildings, a tower, the breakwater and "
+        "a ferry at its quay, the far shore under a clear sky; nobody in frame at this distance, no legible text or "
+        "mark; the alt names no place (stock is never documentary)",
     },
     {
         # ILE-7.0 (the owner's mandate of 29 Nov 2026 §13: new photographs - people, technology, today's work): the five

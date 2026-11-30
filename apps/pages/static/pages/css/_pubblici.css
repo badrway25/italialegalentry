@@ -83,6 +83,30 @@
 
 .pubblici__pannelli { padding-block-start: var(--s-8); }
 
+/* ILE-7.10: the photograph (`contact.square`) is drawn from 64 rem only, in the row's end seat, level with the panels;
+   below it the figure is not displayed — and its lazy image is never fetched */
+.pubblici__foto { display: none; margin: 0; }
+.pubblici__foto img { display: block; inline-size: 100%; block-size: auto; }
+
+@media (min-width: 64rem) {
+  .pubblici__corpo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    column-gap: var(--s-16);
+    align-items: start;
+  }
+
+  .pubblici__foto {
+    /* the corner the section's own card already draws (no fifth radius on this page's first screen) */
+    --card-radius: var(--radius-2xl);
+    display: block;
+    margin: var(--s-8) 0 0;
+    overflow: clip;
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-2);
+  }
+}
+
 .pubblici__pannello {
   display: grid;
   gap: var(--s-4);

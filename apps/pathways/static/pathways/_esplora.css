@@ -77,6 +77,50 @@
   }
 }
 
+/* ---- the head's photograph (ILE-7.10; `pathways.hero`, drawn by pathways/_via_panel.html after the panel): below 64 rem
+   it follows the panel, as a 3:2 (the words and the action first, the rule of every door head); from 64 rem the seat is
+   ONE composition — the 4:3 photograph, the panel overlapping its lower start corner on its own opaque surface (the
+   home's cooperation chapter does the same with its tile) ---- */
+.esplora-foto {
+  /* the panel's own corner (the gate's finding: a fourth radius on the first screen broke «three corners a screen») */
+  --card-radius: var(--radius-tile);
+  margin-block-start: var(--s-6);
+  overflow: clip;
+  border-radius: var(--radius-tile);
+  box-shadow: var(--shadow-2);
+}
+
+@media (min-width: 64rem) {
+  .ingresso__aside:has(> .esplora-foto) {
+    display: grid;
+  }
+
+  .ingresso__aside > .esplora-foto {
+    grid-area: 1 / 1;
+    margin-block-start: 0;
+  }
+
+  /* the words stand at the composition's middle, not at its top: the seat is now taller than the lead (the lead's
+     review: a void opened under two lines of text) */
+  .ingresso__inner:has(.esplora-foto) > .ingresso__text {
+    align-self: center;
+  }
+
+  /* the panel hangs under the photograph by its upper part: it covers the photograph's foot, never its figures */
+  .ingresso__aside:has(> .esplora-foto) > .esplora-via {
+    grid-area: 2 / 1;
+    z-index: 1;
+    justify-self: start;
+    /* wide enough for the action's label on one line in every language, with room at its end: the control stands
+       at the panel's inline start (BI04), never across it (at 22 rem the label broke in two; at 26 rem the French
+       one filled the panel) */
+    inline-size: min(100%, 30rem);
+    margin-block-start: calc(-1 * var(--s-16));
+    margin-inline-start: calc(-1 * var(--s-8));
+    box-shadow: var(--shadow-3);
+  }
+}
+
 /* ---- the section heads (the explorer is the library's strip under the head's paper: its compact padding) ---- */
 @media (min-width: 64rem) {
   /* the section's title over the families' column, its lead over the preview's: the two columns the explorer draws */

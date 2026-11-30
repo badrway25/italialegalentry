@@ -415,6 +415,13 @@ def _check_targets(page, live_server, targets, touch, stepped=False):
     for path, selector in targets:
         page.goto(live_server.url + path, wait_until="load")
         page.evaluate("document.fonts.ready")
+        # ILE-7.10 (the gate on a saturated machine, 30 Nov 2026): the targets are measured AT REST, once the loader's
+        # arrival is over — the idiom of the corner guard (test_browser_w3_f1, V5.20). On a busy machine `load` came
+        # before the veil's resolve (<= 240 ms from its first frame, lume.css): the veil stood over the whole page when
+        # the hit test ran, so the middle and all four probes missed and a 44 px target read as its bare 28 px box
+        # («/ar/le-projet/», a page this increment does not touch: one run in five; at rest it measures 260 x 44).
+        # Same invariant, deterministic; a veil left standing over a page at rest would still fail the wait
+        page.wait_for_function("() => !document.documentElement.matches('.lume-in, .lume-first')", timeout=5000)
         if stepped:
             assert page.evaluate(REACH_STEP_JS, selector), (path, selector, "the link stands in a step of the form")
         found = page.evaluate(HIT_JS, [selector, 1])

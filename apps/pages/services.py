@@ -858,7 +858,7 @@ def build_pathways(ctx: BuildContext) -> dict | None:
 #: translated alts; apps/pages/imagery.py), none the hero's, none another home section's
 #: FINAL HOMEPAGE VISUAL QA (owner, 11 Nov 2026, point 7 — «if the text disappeared, would this image still support the
 #: section?»), each frame looked at: salaried work → the warehouse aisle (a workplace); the EU Blue Card → a person at a
-#: desk before a tall window (qualified work; the Personnes landing's frame, drawn here lazily — variant «tappa»);
+#: desk before a tall window (qualified work; its own frame, «pathways.skilled», since ILE-7.10);
 #: training in the country of origin → hands wiring an electrical board (vocational training); study → a hand taking
 #: notes before an open book; self-employment → a craftsman's hands measuring a part at the bench (an independent
 #: trade; the Entreprises landing's frame, lazily); research → the row of microscopes; other routes → the vineyards
@@ -879,7 +879,7 @@ def build_pathways(ctx: BuildContext) -> dict | None:
 #: Formation's «après l'arrivée» card, which drew them as «training.after», now shows a class for adults.
 PATHWAY_FRAMES: dict[str, tuple[str, str]] = {
     "salaried_work": ("pathways.family.work", ""),
-    "skilled_work_eu_blue_card": ("pathways.hero", "tappa"),
+    "skilled_work_eu_blue_card": ("pathways.skilled", ""),
     "training_in_origin_country": ("training.before", ""),
     "study_and_training_in_italy": ("pathways.family.study", ""),
     "self_employment_entrepreneurship": ("pathways.independent", ""),

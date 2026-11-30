@@ -507,25 +507,6 @@
    "role": "lcp",
    "crops": [
     {
-     "ratio": "4x5",
-     "crop_fraction": [
-      0.235,
-      0.0,
-      0.765,
-      1.0
-     ],
-     "crop_px": [
-      1410,
-      12,
-      4590,
-      3987
-     ],
-     "master_px": [
-      3180,
-      3975
-     ]
-    },
-    {
      "ratio": "3x2",
      "crop_fraction": [
       0.05,
@@ -549,94 +530,6 @@
    "treatment": "the one V5 grade (contrast +8 %, saturation -15 %, S-curve a = 0.08, blacks toward notte-900, highlights +4 % warm); Lanczos; unsharp 0.5; AVIF (speed 4, 4:2:0) + WebP (method 6); metadata and ICC stripped",
    "note": "a man at a desk by a window, seen from behind; nothing legible on the desk",
    "files": [
-    {
-     "file": "personne-fenetre-dos-4x5-480.avif",
-     "ratio": "4x5",
-     "width": 480,
-     "height": 600,
-     "format": "avif",
-     "quality": 52,
-     "bytes": 7653,
-     "budget": 61440,
-     "sha256": "56dea4810a99cc7ab9f74de4c85039b390853da22f1f0ec169812fa1c82659dd"
-    },
-    {
-     "file": "personne-fenetre-dos-4x5-480.webp",
-     "ratio": "4x5",
-     "width": 480,
-     "height": 600,
-     "format": "webp",
-     "quality": 74,
-     "bytes": 9392,
-     "budget": 61440,
-     "sha256": "51e55d05ec9029363e13db99cb4e51985820a430eac0b073d354121c0e667bae"
-    },
-    {
-     "file": "personne-fenetre-dos-4x5-800.avif",
-     "ratio": "4x5",
-     "width": 800,
-     "height": 1000,
-     "format": "avif",
-     "quality": 52,
-     "bytes": 13356,
-     "budget": 61440,
-     "sha256": "af0976016c722233a8de83f6bdc9b6fdb8419c85f1f1428af1c73a8292e2ca11"
-    },
-    {
-     "file": "personne-fenetre-dos-4x5-800.webp",
-     "ratio": "4x5",
-     "width": 800,
-     "height": 1000,
-     "format": "webp",
-     "quality": 74,
-     "bytes": 16992,
-     "budget": 61440,
-     "sha256": "5b80bb899e27e7e4b68ad64733c6b7a0711e9fbde47cd3707d1fe16f8b61b933"
-    },
-    {
-     "file": "personne-fenetre-dos-4x5-1200.avif",
-     "ratio": "4x5",
-     "width": 1200,
-     "height": 1500,
-     "format": "avif",
-     "quality": 52,
-     "bytes": 21079,
-     "budget": null,
-     "sha256": "a008cb406318fc409e9e8d4acf8a16dc8d04ca433c2b223a7a8e69b03425f44c"
-    },
-    {
-     "file": "personne-fenetre-dos-4x5-1200.webp",
-     "ratio": "4x5",
-     "width": 1200,
-     "height": 1500,
-     "format": "webp",
-     "quality": 74,
-     "bytes": 28566,
-     "budget": null,
-     "sha256": "993b733d70d0aa9935cf40da78f42500833a44fa5db4f3c59717a2865d8a1593"
-    },
-    {
-     "file": "personne-fenetre-dos-4x5-1600.avif",
-     "ratio": "4x5",
-     "width": 1600,
-     "height": 2000,
-     "format": "avif",
-     "quality": 52,
-     "bytes": 29995,
-     "budget": null,
-     "sha256": "4497ab2a483cae1fe1c60e1886709c81eda22c8e6cf3781e98cf29cc87193076"
-    },
-    {
-     "file": "personne-fenetre-dos-4x5-1600.webp",
-     "ratio": "4x5",
-     "width": 1600,
-     "height": 2000,
-     "format": "webp",
-     "quality": 74,
-     "bytes": 42104,
-     "budget": null,
-     "sha256": "25f9dcf141417e924e4ee0c09e6b6df25e9649ab93971c4967eca01ab78b216f"
-    },
     {
      "file": "personne-fenetre-dos-3x2-480.avif",
      "ratio": "3x2",
@@ -726,6 +619,228 @@
      "sha256": "791d6bd590a47a07456a9603c721344e06e6c0b9975f11dc347838e30636116f"
     }
    ]
+  },
+  {
+   "slug": "rue-soir-deux-passants-de-dos",
+   "pexels_id": 5714731,
+   "photographer": "Aisha Serafini",
+   "photographer_url": "https://www.pexels.com/@aisha-serafini-2540143",
+   "page": "https://www.pexels.com/photo/people-on-street-in-old-town-at-sunset-5714731/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "pexels_alt": "People strolling through a picturesque street in Venice at sunset, capturing the urban charm and timeless architecture.",
+   "original_px": [
+    4301,
+    3441
+   ],
+   "original_sha256": "70c0c7d460cb049d4ed5ca34bbbad486df50b4cdd7c6961b3ff55676861ba577",
+   "role": "lcp",
+   "crops": [
+    {
+     "ratio": "4x3",
+     "crop_fraction": [
+      0.0,
+      0.27,
+      0.69,
+      0.917
+     ],
+     "crop_px": [
+      0,
+      929,
+      2968,
+      3155
+     ],
+     "master_px": [
+      2968,
+      2226
+     ]
+    },
+    {
+     "ratio": "3x2",
+     "crop_fraction": [
+      0.0,
+      0.31,
+      0.69,
+      0.885
+     ],
+     "crop_px": [
+      0,
+      1067,
+      2968,
+      3046
+     ],
+     "master_px": [
+      2968,
+      1979
+     ]
+    }
+   ],
+   "redactions": [
+    {
+     "box_fraction": [
+      0.312,
+      0.372,
+      0.349,
+      0.438
+     ],
+     "radius_px": 12,
+     "reason": "a tobacconist's sign (third-party lettering)",
+     "mode": "median"
+    },
+    {
+     "box_fraction": [
+      0.128,
+      0.38,
+      0.16,
+      0.434
+     ],
+     "radius_px": 9,
+     "reason": "a small shop plate's lettering",
+     "mode": "median"
+    }
+   ],
+   "treatment": "the one V5 grade (contrast +8 %, saturation -15 %, S-curve a = 0.08, blacks toward notte-900, highlights +4 % warm); Lanczos; unsharp 0.5; AVIF (speed 4, 4:2:0) + WebP (method 6); metadata and ICC stripped",
+   "note": "a street of warm façades at sunset, two passers-by seen from behind in the foreground walking into the light, small passers-by far off; the cut stops before the people who face the camera; the two shop plates are erased by a median filter in the file; the alt names no city and no one's status",
+   "files": [
+    {
+     "file": "rue-soir-deux-passants-de-dos-4x3-480.avif",
+     "ratio": "4x3",
+     "width": 480,
+     "height": 360,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 11226,
+     "budget": 61440,
+     "sha256": "cd6b76bf7f2b56aaeedfa9ed785b727bf9968434c679927965c38ca2f533edb5"
+    },
+    {
+     "file": "rue-soir-deux-passants-de-dos-4x3-480.webp",
+     "ratio": "4x3",
+     "width": 480,
+     "height": 360,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 14724,
+     "budget": 61440,
+     "sha256": "66d3c60484cdd035cbfe3e16a1d99c5b48b816a96dec421cfa0644ea07618b55"
+    },
+    {
+     "file": "rue-soir-deux-passants-de-dos-4x3-800.avif",
+     "ratio": "4x3",
+     "width": 800,
+     "height": 600,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 23149,
+     "budget": 61440,
+     "sha256": "3ef439a9c71581a48366d2f0508b750450aa697a256c358a1131009960ebb957"
+    },
+    {
+     "file": "rue-soir-deux-passants-de-dos-4x3-800.webp",
+     "ratio": "4x3",
+     "width": 800,
+     "height": 600,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 30056,
+     "budget": 61440,
+     "sha256": "61d224517d3bd22640b180d9298024e005158e661dc9974b2f6b9ff91eb61cca"
+    },
+    {
+     "file": "rue-soir-deux-passants-de-dos-4x3-1200.avif",
+     "ratio": "4x3",
+     "width": 1200,
+     "height": 900,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 41290,
+     "budget": 61440,
+     "sha256": "472e4b1a61e31a6aa36b1a9a9bcdf878635feddedf95c14af717fd1ae030d2fb"
+    },
+    {
+     "file": "rue-soir-deux-passants-de-dos-4x3-1200.webp",
+     "ratio": "4x3",
+     "width": 1200,
+     "height": 900,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 52448,
+     "budget": 61440,
+     "sha256": "6f8a7d5a02a6d33bc49dddc987fb1f8fe4c21b4eb7d75b9ef67daa7035a215ae"
+    },
+    {
+     "file": "rue-soir-deux-passants-de-dos-3x2-480.avif",
+     "ratio": "3x2",
+     "width": 480,
+     "height": 320,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 10331,
+     "budget": 61440,
+     "sha256": "3b504b142fc9e623fff228c4d7fb6be1faea033c9dfd697bc175b837617c362f"
+    },
+    {
+     "file": "rue-soir-deux-passants-de-dos-3x2-480.webp",
+     "ratio": "3x2",
+     "width": 480,
+     "height": 320,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 13520,
+     "budget": 61440,
+     "sha256": "d28dcbd6bfdc3254b4352c41331b362b17fa1c845d2d0012e0528cdbca180bcd"
+    },
+    {
+     "file": "rue-soir-deux-passants-de-dos-3x2-800.avif",
+     "ratio": "3x2",
+     "width": 800,
+     "height": 533,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 21186,
+     "budget": 61440,
+     "sha256": "ce2b904249866ec68192bc77288b051c2af5cf81a35890585bbcfa5cb3ec0146"
+    },
+    {
+     "file": "rue-soir-deux-passants-de-dos-3x2-800.webp",
+     "ratio": "3x2",
+     "width": 800,
+     "height": 533,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 27634,
+     "budget": 61440,
+     "sha256": "ce629f630d8910e18d447c53159cf993124f9f602b18768dc0bc26fae1a8c74c"
+    },
+    {
+     "file": "rue-soir-deux-passants-de-dos-3x2-1200.avif",
+     "ratio": "3x2",
+     "width": 1200,
+     "height": 800,
+     "format": "avif",
+     "quality": 52,
+     "bytes": 37690,
+     "budget": 61440,
+     "sha256": "6fc4d5f2f63f2583baa66b18c25927bb6f8e825adbc9a8f8aa11f5c13a6154f2"
+    },
+    {
+     "file": "rue-soir-deux-passants-de-dos-3x2-1200.webp",
+     "ratio": "3x2",
+     "width": 1200,
+     "height": 800,
+     "format": "webp",
+     "quality": 74,
+     "bytes": 47570,
+     "budget": 61440,
+     "sha256": "8bc1a80c0a16e34f17fed88a0a522b182a93b5142182ec45a628d547feb923ad"
+    }
+   ],
+   "ceilings": {
+    "4x3": 61440,
+    "3x2": 61440
+   },
+   "webp_floor": 40,
+   "webp_not_built": [],
+   "label": "ile710-photos"
   },
   {
    "slug": "table-partagee-vue-haut",

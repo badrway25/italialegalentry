@@ -61,6 +61,28 @@ def phase3_live(set_flag, monkeypatch):
     flags.invalidate()
 
 
+#: the wizard is at rest again after an answer: the result's page is reached, or no form is being sent any more
+#: (orienta.js marks the form aria-busy and disables its buttons while it sends, then swaps the step in)
+ANSWERED = """() => location.pathname.endsWith('/resultat/') || !document.querySelector('form[aria-busy="true"]')"""
+
+
+def _answer_all(page):
+    """Answer every question with its first choice, up to the result. After each answer the helper waits for the
+    wizard to be at rest again — never for a fixed time. ILE-7.10 (the gate on a saturated machine): with a 500 ms
+    wait the next turn of the loop clicked on the step that was still being sent — its control disabled, then
+    detached by the navigation to the result — and the click timed out. The pages and the assertions are unchanged."""
+    for _ in range(12):
+        if "resultat" in page.url:
+            break
+        page.wait_for_selector(".wizard__choice, [data-checklist]")
+        if not page.locator(".wizard__choice").count():
+            break
+        page.locator(".wizard__choice").first.click()
+        page.locator(".wizard__actions button[value=answer]").click()
+        page.wait_for_function(ANSWERED, timeout=20000)
+    page.wait_for_url("**/resultat/", wait_until="load")
+
+
 def _result(browser, base, lang="fr", width=1440, **options):
     """A context and a page standing on the result of a questionnaire answered with the first choice each time."""
     context = browser.new_context(viewport={"width": width, "height": 900}, device_scale_factor=1, **options)
@@ -71,15 +93,7 @@ def _result(browser, base, lang="fr", width=1440, **options):
     page.goto(f"{base}/{lang}/orientation/", wait_until="load")
     page.locator("form.wizard-intro__start [type='submit']").click()
     page.wait_for_url("**/session/**", wait_until="load")
-    for _ in range(12):
-        if "resultat" in page.url:
-            break
-        page.wait_for_selector(".wizard__choice, [data-checklist]")
-        if page.locator(".wizard__choice").count():
-            page.locator(".wizard__choice").first.click()
-            page.locator(".wizard__actions button[value=answer]").click()
-        page.wait_for_timeout(500)
-    page.wait_for_url("**/resultat/", wait_until="load")
+    _answer_all(page)
     return context, page, errors
 
 
@@ -262,5 +276,54 @@ def test_the_new_controls_are_legible_in_every_state(browser, live_server, seede
         )
         assert line == "none"
         assert contrast.ratio(contrast._parse(ink)[0], contrast._parse(ground)[0]) >= 4.5, (ink, ground)
+    finally:
+        context.close()
+
+
+def test_one_print_button_and_the_pdf_holds_the_checklist_without_the_code(browser, live_server, seeded, ruleset):
+    """ILE-7.10 — from the checklist lane's second pass (30 Nov 2026, its commit b096756e), kept with the design that
+    shipped in ILE-7.9: the page's ONE print button is the foot's. In print: no control, no resume code, nothing cut
+    at the side; the page prints as a PDF of one to five pages."""
+    context, page, _ = _result(browser, live_server.url, "it")
+    try:
+        _ready(page)
+        assert page.locator(".js-print").count() == 1 and page.locator(".js-print").is_visible()
+        page.locator("[data-checklist-item]").first.check()
+        page.emulate_media(media="print")
+        assert page.locator("#resume-token").count() == 0 or not page.locator("#resume-token").is_visible()
+        assert page.locator("button:visible, input:visible:not([type=checkbox])").count() == 0, "no control is printed"
+        assert page.evaluate(OVER) <= 0, "nothing is cut at the side"
+        pdf = page.pdf(format="A4", print_background=True)
+        assert (
+            pdf.startswith(b"%PDF")
+            and 1 <= pdf.count(b"/Type /Page\n") + pdf.count(b"/Type /Page/") + pdf.count(b"/Type/Page/") < 6
+        )
+    finally:
+        context.close()
+
+
+def test_the_ticks_belong_to_their_own_questionnaire_and_follow_a_change_of_language(
+    browser, live_server, seeded, ruleset
+):
+    context, page, _ = _result(browser, live_server.url, "fr")
+    try:
+        _ready(page)
+        page.locator("[data-checklist-item]").nth(1).check()
+        first = page.url
+        stored = page.evaluate("() => JSON.stringify(Object.entries(sessionStorage))")
+        assert "[1]" in stored and first.split("/session/")[1].split("/")[0] in stored
+        for forbidden in ("answer", "objective", "salari", "work"):
+            assert forbidden not in stored.split("[1]")[0].replace(first.split("/session/")[1].split("/")[0], "")
+        # the same result in another language: the same ticks
+        page.goto(first.replace("/fr/", "/it/"), wait_until="load")
+        _ready(page)
+        assert page.locator("[data-checklist-item]:checked").count() == 1
+        # a new questionnaire (another session id) starts with nothing ticked
+        page.goto(f"{live_server.url}/fr/orientation/", wait_until="load")
+        page.locator("form.wizard-intro__start [type='submit']").click()
+        page.wait_for_url("**/session/**", wait_until="load")
+        _answer_all(page)
+        _ready(page)
+        assert page.url != first and page.locator("[data-checklist-item]:checked").count() == 0
     finally:
         context.close()

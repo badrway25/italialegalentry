@@ -5,7 +5,10 @@ corrective mandate of 29 Nov 2026 §14 «Cooperazione»: «a functional represen
 bridges, no ornamental arches», «do not present the Veneto or others as acquired partners»).
 
 The page presents a MODEL and the places where it lives today, and nothing that has not happened:
-  head      the page's h1, the owner's first paragraph, and a photograph of today's Italy (the slot cooperation.city);
+  head      the page's h1, the owner's first paragraph, and a diptych for the pilot's two TERRITORIES (ILE-7.10: the
+            slots cooperation.street and cooperation.harbour, the second a step lower). Stock is never documentary:
+            the frames name no place — no caption, no label, and their alts say what is seen; the model below names
+            the two territories in words. Two places, never two partners, and no meeting;
   model     «the cooperation model»: the pilot's two TERRITORIES (never two partners) and, between them, the three
             dimensions the mandate names — professional, economic, training — each a lane with its name and one
             sentence that restates the owner's own words about it. A diagram that carries information: the lanes are a
@@ -29,7 +32,10 @@ Route sheet pages/css/cooperazione.css. The lanes arrive with their section (sta
       <h1 class="coop-testa__titolo">{% translate "Coopération internationale" %}</h1>
       <p class="coop-testa__lead"{% if lead.lang %} lang="{{ lead.lang }}"{% endif %}>{{ lead }}</p>
     </div>
-    <div class="coop-testa__foto">{% photo "cooperation.city" "coop-testa__img" %}</div>
+    <div class="coop-testa__territori">
+      <div class="coop-testa__terra">{% photo "cooperation.street" "coop-testa__img" %}</div>
+      <div class="coop-testa__terra coop-testa__terra--b">{% photo "cooperation.harbour" "coop-testa__img" %}</div>
+    </div>
   </div>
 </header>
 {% endblock %}

@@ -1,8 +1,14 @@
-{% load i18n %}{% comment %}
+{% load i18n pages_imagery %}{% comment %}
 Parcours — the questionnaire's panel in the entrance's end seat (V5.32, lane B; pages/partials/_ingresso.html
 `aside_template`, drawn with the entrance's context): the door's way in — its question, its sentence, its one control
 (pages/partials/_via.html) — as one finished panel. It takes the seat the person-at-the-window photograph held: that
 frame is the qualified-work pathway's own (pages.services.PATHWAY_FRAMES), drawn by the explorer just below.
 It carries the way's own class (`ingresso__way`): below 48 rem it is drawn as every door head's way under the lead, no
 plate (v5/_fronte.css holds the head a step closer so the control reaches the first screen; pathways/_esplora.css).
+
+ILE-7.10 (photography, phase 2; the directive of 30 Nov 2026 §3-§6): the end seat is now ONE composition — the panel and,
+after it, the head's photograph (`pathways.hero`: a street at sunset, two passers-by seen from behind). The panel's
+markup is unchanged and stays first, so below 64 rem the words and the action still come before the frame (the rule of
+every door head, v5/_fronte.css); from 64 rem the panel overlaps the photograph's lower start corner (_esplora.css).
 {% endcomment %}<div class="esplora-via via ingresso__way">{% include "pages/partials/_via.html" %}</div>
+{% photo "pathways.hero" "esplora-foto" %}

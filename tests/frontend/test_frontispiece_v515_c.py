@@ -102,7 +102,9 @@ def test_every_important_page_opens_with_its_frontispiece(get, path):
     if slot:
         assert f'data-slot="{slot}"' in body, (path, slot)
     if path in SEATS:
-        assert SEATS[path] in body and "<img" not in body, path
+        # RESTATED for ILE-7.10 (the owner's directive of 30 Nov 2026 §3-§6, photography phase 2): the seat holds the panel
+        # first and, after it, the head's photograph («pathways.hero»), one image
+        assert SEATS[path] in body and body.count("<img") == 1 and 'data-slot="pathways.hero"' in body, path
 
 
 @pytest.mark.django_db
@@ -302,8 +304,13 @@ PAGE_TOTALS = {
     # 41 647. Now: the page's measure, only down
     # RESTATED for ILE-7.9: the navigation's sheet went DOWN (core/portico.css, the stage rewritten) and main.css up
     # (the phone sheet's groups and strip). Was: 41 730 (ILE-7.8). Now: the page's measure, only down
-    "contact (desk)": ("/fr/contact/", 41_253),
-    "pathways": ("/fr/parcours/", 55_067),
+    # RESTATED for ILE-7.10 (the owner's directive of 30 Nov 2026 §3-§6, photography phase 2: «contact.square» is drawn again
+    # beside the audiences' panels — pages/css/_pubblici.css, +79 B gzip). Was: 41 253. Now: the page's measure, only down
+    "contact (desk)": ("/fr/contact/", 41_332),
+    # RESTATED for ILE-7.10 (same directive: «pathways.hero» is drawn again in the head's end seat, the questionnaire's
+    # panel overlapping it — pathways/_esplora.css, +94 B gzip, then +12 B at the lead's review). Was: 55 067. Now: the
+    # page's measure, only down
+    "pathways": ("/fr/parcours/", 55_167),
     "reading": ("/fr/faq/", 53_365),
     # RESTATED under V5.20 for the owner's GLOBAL SITE + PLATFORM DESIGN COMPLETION directive of 12 Nov 2026 (lane D):
     # the public Forum's own sheet (forum/pubblico.css) — re-recorded at the measure (+ 3 %, only down): 46 469 → 45 456

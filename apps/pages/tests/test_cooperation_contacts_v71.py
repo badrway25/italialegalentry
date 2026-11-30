@@ -79,10 +79,20 @@ def test_the_page_says_the_owners_words_and_names_two_territories_never_two_part
         "protocollo d’intesa",
     ):
         assert claim not in lowered, claim
-    # one photograph (today's Italy), no logo of anyone: the only images of the page's body are the registry's frame
+    # RESTATED for ILE-7.10 (the owner's directive of 30 Nov 2026, 13:41 §5 «Cooperazione internazionale: … i territori
+    # interessati»). Was: one photograph, the towers of an unnamed city («tours-quartier-contemporain»). Now: a diptych
+    # for the pilot's two territories — a street corner, a harbour on a strait —, still no logo of anyone: the only
+    # images of the page's body are the registry's two frames. Stock is never documentary: no caption, no label, and
+    # neither the alts nor the file names say a place
     images = soup.find("main").find_all("img")
-    assert len(images) == 1 and "/img/v5/projet/tours-quartier-contemporain" in images[0]["src"], images
-    assert images[0].get("alt"), "the frame says what it shows"
+    frames = [image["src"].rsplit("/", 1)[-1].split("-4x5-")[0] for image in images]
+    assert frames == ["cyclistes-immeuble-volets-verts", "port-detroit-ville-blanche"], images
+    assert all(image.get("alt") for image in images), "each frame says what it shows"
+    head = soup.find("main").select_one(".coop-testa")
+    assert len(head.select(".coop-testa__terra figure[data-slot]")) == 2 and not head.find("figcaption")
+    said = " ".join([image["alt"] for image in images] + [image["src"] for image in images]).lower()
+    for place in ("veron", "vérone", "tang", "venet", "vénétie", "maroc", "morocc"):
+        assert place not in said, place
 
 
 @pytest.mark.parametrize("lang", LANGS)
