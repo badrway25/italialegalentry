@@ -17348,3 +17348,91 @@ msgstr "Modificare una risposta apre una nuova prevalutazione a partire da quell
 #: apps/glossary/services.py
 msgid "Document d’implémentation Italy Legal Entry™ — 14 septembre 2026, §3.8.3"
 msgstr "Documento di implementazione Italy Legal Entry™ — 14 settembre 2026, §3.8.3"
+
+#: templates/news/detail.html
+msgid "Source officielle"
+msgstr "Fonte ufficiale"
+
+#: templates/news/detail.html
+msgid "Revue juridique effectuée le"
+msgstr "Revisione giuridica effettuata il"
+
+#: apps/news/models.py
+msgid "Revue juridique en attente"
+msgstr "Revisione giuridica in attesa"
+
+#: apps/news/models.py
+msgid "Revue juridique effectuée"
+msgstr "Revisione giuridica effettuata"
+
+#: apps/news/models.py
+msgid "Sans objet — aucun contenu juridique"
+msgstr "Non pertinente — nessun contenuto giuridico"
+
+#: apps/news/models.py
+msgid "revue juridique : date"
+msgstr "revisione giuridica: data"
+
+#: apps/news/models.py
+msgid "revue juridique : par"
+msgstr "revisione giuridica: a cura di"
+
+#: apps/news/models.py
+msgid "Un article n’entre en ligne qu’une fois sa revue juridique réglée ; elle change par les actions."
+msgstr "Un articolo va online solo dopo la revisione giuridica; lo stato cambia solo tramite le azioni."
+
+#: apps/news/services.py
+msgid "Publication refusée : la revue juridique est en attente."
+msgstr "Pubblicazione rifiutata: la revisione giuridica è in attesa."
+
+#: apps/news/services.py
+msgid "Seuls les utilisateurs autorisés peuvent régler la revue juridique."
+msgstr "Solo gli utenti autorizzati possono definire la revisione giuridica."
+
+#: apps/news/admin.py
+msgid "Le texte a changé : la revue juridique est à refaire."
+msgstr "Il testo è cambiato: la revisione giuridica va rifatta."
+
+#: apps/news/admin.py
+msgid "Enregistrer la revue juridique (effectuée)"
+msgstr "Registrare la revisione giuridica (effettuata)"
+
+#: apps/news/admin.py
+msgid "Revue juridique sans objet (aucun contenu juridique)"
+msgstr "Revisione giuridica non pertinente (nessun contenuto giuridico)"
+
+#: apps/news/admin.py
+msgid "Rouvrir la revue juridique"
+msgstr "Riaprire la revisione giuridica"
+
+#: apps/news/admin.py
+msgid "revue juridique enregistrée"
+msgstr "revisione giuridica registrata"
+
+#: apps/news/admin.py
+msgid "revue juridique sans objet"
+msgstr "revisione giuridica non pertinente"
+
+#: apps/news/admin.py
+msgid "revue juridique rouverte"
+msgstr "revisione giuridica riaperta"
+
+#: apps/news/admin.py
+msgid "Revue juridique"
+msgstr "Revisione giuridica"
+
+#: apps/news/editorial.py
+msgid "Lien n°%(n)d : « official » doit valoir true ou false."
+msgstr "Link n. %(n)d: « official » deve essere true o false."
+
+#: apps/news/editorial.py
+msgid "Lien n°%(n)d : date de publication invalide (AAAA-MM-JJ attendu)."
+msgstr "Link n. %(n)d: data di pubblicazione non valida (atteso AAAA-MM-GG)."
+
+#: apps/news/editorial.py
+msgid "Lien n°%(n)d : la date de publication est dans le futur."
+msgstr "Link n. %(n)d: la data di pubblicazione è nel futuro."
+
+#: apps/news/models.py
+msgid "Liste JSON de {\"label\": \"…\", \"url\": \"https://…\"} — liens simples, jamais de contenu intégré. Clés facultatives : \"published\" (jour de publication de la source, AAAA-MM-JJ) et \"official\": true (publication d’une autorité publique)."
+msgstr "Elenco JSON di {\"label\": \"…\", \"url\": \"https://…\"} — link semplici, mai contenuti incorporati. Chiavi facoltative: \"published\" (giorno di pubblicazione della fonte, AAAA-MM-GG) e \"official\": true (pubblicazione di un'autorità pubblica)."

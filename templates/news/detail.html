@@ -49,6 +49,7 @@ sources with their hosts (D26); «Copier le lien» and the way back; the related
       <a class="notizia__categoria" href="{% url 'news:index' %}?categorie={{ article.category.slug }}"{% if article.category.name_is_fallback %} lang="fr"{% endif %}>{{ article.category.name }}</a>
       {% if article.date_published %}<span class="notizia__data">{% translate "Publié le" %} <time datetime="{{ article.date_published|date:'c' }}">{{ article.date_published|date:"d.m.Y" }}</time></span>{% endif %}
       {% if updated %}<span class="notizia__data">{% translate "Mis à jour le" %} <time datetime="{{ updated|date:'c' }}">{{ updated|date:"d.m.Y" }}</time></span>{% endif %}
+      {% if legal_review_day %}<span class="notizia__data">{% translate "Revue juridique effectuée le" %} <time datetime="{{ legal_review_day|date:'Y-m-d' }}">{{ legal_review_day|date:"d.m.Y" }}</time></span>{% endif %}
       {% if article.editor and article.editor.full_name %}<span class="notizia__data">{% translate "Rédaction" %} {{ article.editor.full_name }}</span>{% endif %}
     </p>
   </header>
@@ -87,7 +88,7 @@ sources with their hosts (D26); «Copier le lien» and the way back; the related
         <section class="article__sources" aria-labelledby="article-sources-title">
           <h2 class="chapter__label" id="article-sources-title">{% translate "Sources" %}</h2>
           <ul class="fonti article__sources-list">
-            {% for link in sources %}<li><a href="{{ link.url }}" rel="noopener noreferrer external">{{ link.label }}</a>{% with host=link.url|host %}{% if host %} <span class="autorita__host">{{ host }}</span>{% endif %}{% endwith %}</li>{% endfor %}
+            {% for link in sources %}<li><a href="{{ link.url }}" rel="noopener noreferrer external">{{ link.label }}</a>{% with host=link.url|host %}{% if host %} <span class="autorita__host">{{ host }}</span>{% endif %}{% endwith %}{% if link.official %} <span class="fonti__nota">{% translate "Source officielle" %}</span>{% endif %}{% if link.published %} <span class="fonti__nota">{% translate "publiée le" %} <time datetime="{{ link.published|date:'Y-m-d' }}">{{ link.published|date:"d.m.Y" }}</time></span>{% endif %}</li>{% endfor %}
           </ul>
         </section>
         {% endif %}

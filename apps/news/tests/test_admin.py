@@ -64,6 +64,10 @@ def test_actions_run_workflow_with_messages(rf, staff_user, publisher_user, arti
     assert article.status == PublicationStatus.REVIEW
     assert any("Permission refusée" in str(m) for m in request._messages)
     request = _request(rf, publisher_user)
+    # RESTATED for ILE-7.3 (the owner's approval of 29 Nov 2026, 21:28: no publication before the legal
+    # review is settled). Was: publishes with the review pending. Now: the review is settled first,
+    # through the audited service.
+    model_admin.action_legal_not_required(request, Article.objects.filter(pk=article.pk))
     model_admin.action_publish(request, Article.objects.filter(pk=article.pk))
     article.refresh_from_db()
     assert article.status == PublicationStatus.PUBLISHED

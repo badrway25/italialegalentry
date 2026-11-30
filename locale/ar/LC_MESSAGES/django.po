@@ -17273,3 +17273,91 @@ msgstr "تعديل إجابة يفتح تقييماً أولياً جديداً 
 #: apps/glossary/services.py
 msgid "Document d’implémentation Italy Legal Entry™ — 14 septembre 2026, §3.8.3"
 msgstr "وثيقة تنفيذ Italy Legal Entry™‎ — 14 سبتمبر 2026، §3.8.3"
+
+#: templates/news/detail.html
+msgid "Source officielle"
+msgstr "مصدر رسمي"
+
+#: templates/news/detail.html
+msgid "Revue juridique effectuée le"
+msgstr "تمّت المراجعة القانونية في"
+
+#: apps/news/models.py
+msgid "Revue juridique en attente"
+msgstr "المراجعة القانونية قيد الانتظار"
+
+#: apps/news/models.py
+msgid "Revue juridique effectuée"
+msgstr "تمّت المراجعة القانونية"
+
+#: apps/news/models.py
+msgid "Sans objet — aucun contenu juridique"
+msgstr "لا ينطبق — لا يتضمن محتوى قانونيًا"
+
+#: apps/news/models.py
+msgid "revue juridique : date"
+msgstr "المراجعة القانونية: التاريخ"
+
+#: apps/news/models.py
+msgid "revue juridique : par"
+msgstr "المراجعة القانونية: بواسطة"
+
+#: apps/news/models.py
+msgid "Un article n’entre en ligne qu’une fois sa revue juridique réglée ; elle change par les actions."
+msgstr "لا يُنشر المقال إلا بعد تسوية مراجعته القانونية، وتتغير حالتها عبر الإجراءات فقط."
+
+#: apps/news/services.py
+msgid "Publication refusée : la revue juridique est en attente."
+msgstr "رُفض النشر: المراجعة القانونية قيد الانتظار."
+
+#: apps/news/services.py
+msgid "Seuls les utilisateurs autorisés peuvent régler la revue juridique."
+msgstr "يمكن للمستخدمين المخوّلين فقط تسوية المراجعة القانونية."
+
+#: apps/news/admin.py
+msgid "Le texte a changé : la revue juridique est à refaire."
+msgstr "تغيّر النص: يجب إعادة المراجعة القانونية."
+
+#: apps/news/admin.py
+msgid "Enregistrer la revue juridique (effectuée)"
+msgstr "تسجيل المراجعة القانونية (تمّت)"
+
+#: apps/news/admin.py
+msgid "Revue juridique sans objet (aucun contenu juridique)"
+msgstr "المراجعة القانونية لا تنطبق (لا محتوى قانوني)"
+
+#: apps/news/admin.py
+msgid "Rouvrir la revue juridique"
+msgstr "إعادة فتح المراجعة القانونية"
+
+#: apps/news/admin.py
+msgid "revue juridique enregistrée"
+msgstr "سُجّلت المراجعة القانونية"
+
+#: apps/news/admin.py
+msgid "revue juridique sans objet"
+msgstr "المراجعة القانونية لا تنطبق"
+
+#: apps/news/admin.py
+msgid "revue juridique rouverte"
+msgstr "أُعيد فتح المراجعة القانونية"
+
+#: apps/news/admin.py
+msgid "Revue juridique"
+msgstr "المراجعة القانونية"
+
+#: apps/news/editorial.py
+msgid "Lien n°%(n)d : « official » doit valoir true ou false."
+msgstr "الرابط رقم %(n)d: يجب أن تكون قيمة « official » إما true أو false."
+
+#: apps/news/editorial.py
+msgid "Lien n°%(n)d : date de publication invalide (AAAA-MM-JJ attendu)."
+msgstr "الرابط رقم %(n)d: تاريخ النشر غير صالح (المطلوب سنة-شهر-يوم)."
+
+#: apps/news/editorial.py
+msgid "Lien n°%(n)d : la date de publication est dans le futur."
+msgstr "الرابط رقم %(n)d: تاريخ النشر في المستقبل."
+
+#: apps/news/models.py
+msgid "Liste JSON de {\"label\": \"…\", \"url\": \"https://…\"} — liens simples, jamais de contenu intégré. Clés facultatives : \"published\" (jour de publication de la source, AAAA-MM-JJ) et \"official\": true (publication d’une autorité publique)."
+msgstr "قائمة JSON من {\"label\": \"…\", \"url\": \"https://…\"} — روابط بسيطة دون محتوى مدمج. مفتاحان اختياريان: \"published\" (يوم نشر المصدر، سنة-شهر-يوم) و\"official\": true (منشور صادر عن سلطة عامة)."

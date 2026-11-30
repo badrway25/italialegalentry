@@ -537,3 +537,12 @@
   text-align: end;
   max-inline-size: none;
 }
+
+/* ILE-7.3 — a source's own facts: «Source officielle» and «publiée le …», quiet text beside the host (no icon, no badge) */
+.fonti__nota {
+  display: inline-block;
+  margin-inline-start: var(--s-2);
+  font-size: var(--t-small);
+  line-height: var(--t-small-lh);
+  color: var(--text-2);
+}

@@ -16,6 +16,7 @@ resources (CSP is self-only).
 
 from __future__ import annotations
 
+import datetime as dt
 import re
 from dataclasses import dataclass
 
@@ -23,11 +24,14 @@ from django.core.exceptions import ValidationError
 from django.core.validators import URLValidator
 from django.utils.translation import gettext_lazy as _
 
+from core import clock
+
 _BULLET = re.compile(r"^[-*]\s+")
 _url_validator = URLValidator(schemes=["http", "https"])
 
 MAX_LINK_LABEL = 160
 MAX_LINKS = 20
+LINK_KEYS = {"label", "url", "published", "official"}
 
 
 @dataclass(frozen=True)
@@ -76,7 +80,13 @@ def plain_text(body: str, limit: int | None = None) -> str:
 
 
 def validate_link_list(value) -> None:
-    """JSON list of ``{"label": str, "url": "https://…"}`` items (plain anchors only)."""
+    """
+    JSON list of ``{"label": str, "url": "https://…"}`` items (plain anchors only).
+
+    Two OPTIONAL keys say a source's own facts (ILE-7.3): ``"published"`` — the day its issuer published it
+    (ISO ``YYYY-MM-DD``, a real date, not in the future) — and ``"official"`` — ``true`` for a public
+    authority's own publication (a JSON boolean only).
+    """
     if value in (None, ""):
         return
     if not isinstance(value, list):
@@ -98,13 +108,47 @@ def validate_link_list(value) -> None:
             _url_validator(url.strip())
         except ValidationError as exc:
             raise ValidationError(_("Lien n°%(n)d : URL invalide (http/https uniquement).") % {"n": index}) from exc
-        extra = set(item) - {"label", "url"}
+        extra = set(item) - LINK_KEYS
         if extra:
             params = {"n": index, "keys": ", ".join(sorted(extra))}
             raise ValidationError(_("Lien n°%(n)d : clés non autorisées (%(keys)s).") % params)
+        if "published" in item:
+            _published_day(item["published"], index)
+        if "official" in item and not isinstance(item["official"], bool):
+            raise ValidationError(_("Lien n°%(n)d : « official » doit valoir true ou false.") % {"n": index})
 
 
-def clean_link_list(value) -> list[dict[str, str]]:
-    """Normalise a validated link list (strip whitespace, keep only label/url)."""
+def _published_day(value, index: int) -> dt.date:
+    """The day a source was published: an ISO date string, a real calendar day, not after today."""
+    invalid = ValidationError(_("Lien n°%(n)d : date de publication invalide (AAAA-MM-JJ attendu).") % {"n": index})
+    if not isinstance(value, str) or len(value.strip()) != 10:
+        raise invalid
+    try:
+        day = dt.date.fromisoformat(value.strip())
+    except ValueError as exc:
+        raise invalid from exc
+    if day > clock.today():
+        raise ValidationError(_("Lien n°%(n)d : la date de publication est dans le futur.") % {"n": index})
+    return day
+
+
+def source_day(value) -> dt.date | None:
+    """A stored source's ``published`` value as a date (None when absent or unreadable — never raises)."""
+    try:
+        return _published_day(value, 0)
+    except ValidationError:
+        return None
+
+
+def clean_link_list(value) -> list[dict]:
+    """Normalise a validated link list (strip whitespace; ``published``/``official`` kept only when set)."""
     validate_link_list(value)
-    return [{"label": item["label"].strip(), "url": item["url"].strip()} for item in (value or [])]
+    out = []
+    for item in value or []:
+        clean = {"label": item["label"].strip(), "url": item["url"].strip()}
+        if "published" in item:
+            clean["published"] = item["published"].strip()
+        if item.get("official") is True:
+            clean["official"] = True
+        out.append(clean)
+    return out

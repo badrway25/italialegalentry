@@ -18009,3 +18009,91 @@ msgstr "Editing an answer opens a new preliminary assessment from that question.
 #: apps/glossary/services.py
 msgid "Document d’implémentation Italy Legal Entry™ — 14 septembre 2026, §3.8.3"
 msgstr "Italy Legal Entry™ implementation document — 14 September 2026, §3.8.3"
+
+#: templates/news/detail.html
+msgid "Source officielle"
+msgstr "Official source"
+
+#: templates/news/detail.html
+msgid "Revue juridique effectuée le"
+msgstr "Legal review completed on"
+
+#: apps/news/models.py
+msgid "Revue juridique en attente"
+msgstr "Legal review pending"
+
+#: apps/news/models.py
+msgid "Revue juridique effectuée"
+msgstr "Legal review completed"
+
+#: apps/news/models.py
+msgid "Sans objet — aucun contenu juridique"
+msgstr "Not applicable — no legal content"
+
+#: apps/news/models.py
+msgid "revue juridique : date"
+msgstr "legal review: date"
+
+#: apps/news/models.py
+msgid "revue juridique : par"
+msgstr "legal review: by"
+
+#: apps/news/models.py
+msgid "Un article n’entre en ligne qu’une fois sa revue juridique réglée ; elle change par les actions."
+msgstr "An article goes online only once its legal review is settled; the state changes through the actions only."
+
+#: apps/news/services.py
+msgid "Publication refusée : la revue juridique est en attente."
+msgstr "Publication refused: the legal review is pending."
+
+#: apps/news/services.py
+msgid "Seuls les utilisateurs autorisés peuvent régler la revue juridique."
+msgstr "Only authorised users can settle the legal review."
+
+#: apps/news/admin.py
+msgid "Le texte a changé : la revue juridique est à refaire."
+msgstr "The text has changed: the legal review is to be done again."
+
+#: apps/news/admin.py
+msgid "Enregistrer la revue juridique (effectuée)"
+msgstr "Record the legal review (completed)"
+
+#: apps/news/admin.py
+msgid "Revue juridique sans objet (aucun contenu juridique)"
+msgstr "Legal review not applicable (no legal content)"
+
+#: apps/news/admin.py
+msgid "Rouvrir la revue juridique"
+msgstr "Reopen the legal review"
+
+#: apps/news/admin.py
+msgid "revue juridique enregistrée"
+msgstr "legal review recorded"
+
+#: apps/news/admin.py
+msgid "revue juridique sans objet"
+msgstr "legal review not applicable"
+
+#: apps/news/admin.py
+msgid "revue juridique rouverte"
+msgstr "legal review reopened"
+
+#: apps/news/admin.py
+msgid "Revue juridique"
+msgstr "Legal review"
+
+#: apps/news/editorial.py
+msgid "Lien n°%(n)d : « official » doit valoir true ou false."
+msgstr "Link no. %(n)d: “official” must be true or false."
+
+#: apps/news/editorial.py
+msgid "Lien n°%(n)d : date de publication invalide (AAAA-MM-JJ attendu)."
+msgstr "Link no. %(n)d: invalid publication date (YYYY-MM-DD expected)."
+
+#: apps/news/editorial.py
+msgid "Lien n°%(n)d : la date de publication est dans le futur."
+msgstr "Link no. %(n)d: the publication date is in the future."
+
+#: apps/news/models.py
+msgid "Liste JSON de {\"label\": \"…\", \"url\": \"https://…\"} — liens simples, jamais de contenu intégré. Clés facultatives : \"published\" (jour de publication de la source, AAAA-MM-JJ) et \"official\": true (publication d’une autorité publique)."
+msgstr "JSON list of {\"label\": \"…\", \"url\": \"https://…\"} — plain links, never embedded content. Optional keys: \"published\" (the day the source was published, YYYY-MM-DD) and \"official\": true (a public authority's own publication)."

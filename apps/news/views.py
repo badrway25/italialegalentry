@@ -9,16 +9,16 @@ from django.core.paginator import Paginator
 from django.http import Http404, HttpResponseRedirect
 from django.shortcuts import render
 from django.urls import reverse
-from django.utils import translation
+from django.utils import timezone, translation
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_http_methods, require_POST
 
 from accounts.middleware import require_second_factor
 from core import gates, throttle
 from news import services
-from news.editorial import blocks
+from news.editorial import blocks, source_day
 from news.forms import NewsletterForm
-from news.models import Article, NewsCategory
+from news.models import Article, LegalReview, NewsCategory
 
 PAGE_SIZE = 10
 THROTTLE_SCOPE = "newsletter"
@@ -73,6 +73,24 @@ def index(request):
     return render(request, "news/index.html", _index_context(request))
 
 
+def _sources(article: Article) -> list[dict]:
+    """The sources as the page shows them: ``published`` parsed to a date (the template never slices strings)."""
+    out = []
+    for link in article.source_links or []:
+        item = dict(link)
+        item["published"] = source_day(link.get("published")) if link.get("published") else None
+        item["official"] = link.get("official") is True
+        out.append(item)
+    return out
+
+
+def _legal_review_day(article: Article):
+    """The day of a settled «reviewed» review (shown publicly); nothing for pending / not required."""
+    if article.legal_review != LegalReview.REVIEWED or not article.legal_reviewed_at:
+        return None
+    return timezone.localtime(article.legal_reviewed_at).date()
+
+
 @require_http_methods(["GET"])
 def detail(request, slug: str):
     lang = _current_language()
@@ -101,7 +119,8 @@ def detail(request, slug: str):
         "blocks": article_blocks,
         # two intertitles at least: the page keeps the contents' place from the first paint (notizia.js fills it)
         "with_toc": sum(1 for block in article_blocks if block.kind == "h2") >= 2,
-        "sources": article.source_links or [],
+        "sources": _sources(article),
+        "legal_review_day": _legal_review_day(article),
         "related": [(rel, rel.texts(lang)) for rel in services.related_articles(article)],
         "jsonld": services.article_jsonld(article, request, texts, lang),
         "share_image": article.share_image,

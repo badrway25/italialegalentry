@@ -15,6 +15,10 @@ def test_workflow_draft_review_published_archived(article_factory, publisher_use
     article = article_factory("W", slug="w", status=PublicationStatus.DRAFT)
     services.submit_for_review(article, publisher_user)
     assert article.status == PublicationStatus.REVIEW
+    # RESTATED for ILE-7.3 (the owner's approval of 29 Nov 2026, 21:28: no publication before the legal
+    # review is settled). Was: publishes with the review pending. Now: the review is settled first,
+    # through the audited service.
+    services.mark_legal_review_not_required(article, publisher_user)
     services.publish(article, publisher_user)
     assert article.status == PublicationStatus.PUBLISHED
     assert article.published_at is not None
@@ -35,6 +39,10 @@ def test_publish_requires_permission(article_factory, staff_user, publisher_user
     assert article.status == PublicationStatus.REVIEW, "nothing changed"
     assert services.can_publish(publisher_user) is True
     assert services.can_publish(superuser) is True
+    # RESTATED for ILE-7.3 (the owner's approval of 29 Nov 2026, 21:28: no publication before the legal
+    # review is settled). Was: publishes with the review pending. Now: the review is settled first,
+    # through the audited service.
+    services.mark_legal_review_not_required(article, superuser)
     services.publish(article, superuser)
     assert article.status == PublicationStatus.PUBLISHED
 
@@ -51,6 +59,10 @@ def test_publish_with_future_date_schedules(article_factory, publisher_user):
     with freeze_time("2026-10-05 10:00:00"):
         future = dt.datetime(2026, 10, 9, 8, 0, tzinfo=dt.UTC)
         article = article_factory("F", slug="f", status=PublicationStatus.REVIEW, publish_at=future)
+        # RESTATED for ILE-7.3 (the owner's approval of 29 Nov 2026, 21:28: no publication before the legal
+        # review is settled). Was: publishes with the review pending. Now: the review is settled first,
+        # through the audited service.
+        services.mark_legal_review_not_required(article, publisher_user)
         services.publish(article, publisher_user)
         assert article.status == PublicationStatus.SCHEDULED
         assert not article.is_live()
@@ -64,6 +76,10 @@ def test_back_to_draft_and_republish_archived(article_factory, publisher_user):
     assert article.status == PublicationStatus.DRAFT
     article.status = PublicationStatus.ARCHIVED
     article.save()
+    # RESTATED for ILE-7.3 (the owner's approval of 29 Nov 2026, 21:28: no publication before the legal
+    # review is settled). Was: publishes with the review pending. Now: the review is settled first,
+    # through the audited service.
+    services.mark_legal_review_not_required(article, publisher_user)
     services.publish(article, publisher_user)
     assert article.status == PublicationStatus.PUBLISHED
 

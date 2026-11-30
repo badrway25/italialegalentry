@@ -21,7 +21,7 @@ from cms.models import PublicationStatus
 from consents.models import ConsentPurpose, NewsletterSubscription
 from consents.services import record_consent
 from core import clock
-from news.models import Article, NewsCategory
+from news.models import Article, LegalReview, NewsCategory
 from notifications.services import notify_forms_inbox, queue_email
 
 log = logging.getLogger("ile.news")
@@ -91,6 +91,8 @@ def publish(article: Article, user, request=None) -> Article:
     if not can_publish(user):
         raise PermissionDenied(_("Seuls les utilisateurs autorisés peuvent publier des articles."))
     allowed = (PublicationStatus.REVIEW, PublicationStatus.SCHEDULED, PublicationStatus.ARCHIVED)
+    if article.legal_review == LegalReview.PENDING:  # the validation process: before any state is written
+        raise WorkflowError(_("Publication refusée : la revue juridique est en attente."))
     now = clock.now()
     if article.publish_at and article.publish_at > now:
         _transition(article, allowed, PublicationStatus.SCHEDULED, "publish")
@@ -110,6 +112,36 @@ def publish(article: Article, user, request=None) -> Article:
         metadata={"status": article.status, "version": article.version},
     )
     return article
+
+
+def _legal_review(article: Article, user, request, state: str, action: str) -> Article:
+    if not can_publish(user):
+        raise PermissionDenied(_("Seuls les utilisateurs autorisés peuvent régler la revue juridique."))
+    article.legal_review = state
+    if state == LegalReview.PENDING:
+        article.legal_reviewed_at = None
+        article.legal_reviewer = None
+    else:
+        article.legal_reviewed_at = clock.now()
+        article.legal_reviewer = user
+    article.save()
+    audit_record(request, action=f"news.article.legal_review.{action}", target=article, actor=user)
+    return article
+
+
+def mark_legally_reviewed(article: Article, user, request=None) -> Article:
+    """The text was reviewed by a legal reviewer (who decided, when). Does not publish."""
+    return _legal_review(article, user, request, LegalReview.REVIEWED, "reviewed")
+
+
+def mark_legal_review_not_required(article: Article, user, request=None) -> Article:
+    """An editorial statement: the article holds no legal content (who decided, when)."""
+    return _legal_review(article, user, request, LegalReview.NOT_REQUIRED, "not_required")
+
+
+def reopen_legal_review(article: Article, user, request=None) -> Article:
+    """Back to «pending»; the stamps are cleared. A live article is not unpublished by it."""
+    return _legal_review(article, user, request, LegalReview.PENDING, "reopened")
 
 
 def archive(article: Article, user, request=None) -> Article:

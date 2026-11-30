@@ -11,17 +11,19 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from django.conf import settings
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models.functions import Coalesce
 from django.urls import reverse
 from django.utils import translation
 from django.utils.translation import gettext_lazy as _
 
-from cms.models import PublishableModel, PublishableQuerySet, TranslationBase
+from cms.models import PublicationStatus, PublishableModel, PublishableQuerySet, TranslationBase
 from cms.translation import resolve
 from core.models import TimeStampedModel
 from news.editorial import plain_text, validate_link_list
 
+PUBLIC_STATES = (PublicationStatus.PUBLISHED, PublicationStatus.SCHEDULED)
 SUMMARY_MAX_LENGTH = 300
 SEO_TITLE_MAX_LENGTH = 70
 SEO_DESCRIPTION_MAX_LENGTH = 160
@@ -87,6 +89,14 @@ class ArticleText:
     is_fallback: bool
 
 
+class LegalReview(models.TextChoices):
+    """The legal review of an article (ILE-7.3), distinct from ``reviewer`` / ``last_reviewed_at`` (who published)."""
+
+    PENDING = "pending", _("Revue juridique en attente")
+    REVIEWED = "reviewed", _("Revue juridique effectuée")
+    NOT_REQUIRED = "not_required", _("Sans objet — aucun contenu juridique")
+
+
 class Article(PublishableModel):
     slug = models.SlugField(_("slug"), max_length=120, unique=True)
     category = models.ForeignKey(
@@ -127,7 +137,32 @@ class Article(PublishableModel):
         default=list,
         blank=True,
         validators=[validate_link_list],
-        help_text=_('Liste JSON de {"label": "…", "url": "https://…"} — liens simples, jamais de contenu intégré.'),
+        help_text=_(
+            'Liste JSON de {"label": "…", "url": "https://…"} — liens simples, jamais de contenu intégré. '
+            'Clés facultatives : "published" (jour de publication de la source, AAAA-MM-JJ) et '
+            '"official": true (publication d’une autorité publique).'
+        ),
+    )
+    legal_review = models.CharField(
+        _("revue juridique"),
+        max_length=12,
+        choices=LegalReview.choices,
+        default=LegalReview.PENDING,
+        # the default is ALSO the database's: a row written by code that does not know the column — the previous
+        # release, after a rollback of the code alone — still gets «pending» instead of failing (ILE-7.4)
+        db_default=LegalReview.PENDING,
+        db_index=True,
+        help_text=_("Un article n’entre en ligne qu’une fois sa revue juridique réglée ; elle change par les actions."),
+    )
+    legal_reviewed_at = models.DateTimeField(_("revue juridique : date"), null=True, blank=True, editable=False)
+    legal_reviewer = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        editable=False,
+        verbose_name=_("revue juridique : par"),
     )
     related = models.ManyToManyField(
         "self", symmetrical=False, blank=True, related_name="related_to", verbose_name=_("articles liés")
@@ -163,6 +198,21 @@ class Article(PublishableModel):
 
     def get_absolute_url(self) -> str:
         return reverse("news:detail", kwargs={"slug": self.slug})
+
+    @property
+    def is_legally_cleared(self) -> bool:
+        return self.legal_review != LegalReview.PENDING
+
+    def clean(self):
+        super().clean()
+        entering = self.status in PUBLIC_STATES
+        if entering and self.legal_review == LegalReview.PENDING:
+            # The rule guards the ENTRY into a public state: an article already public stays so (not retroactive).
+            was_public = False
+            if self.pk:
+                was_public = Article.objects.filter(pk=self.pk, status__in=PUBLIC_STATES).exists()
+            if not was_public:
+                raise ValidationError({"status": _("Publication refusée : la revue juridique est en attente.")})
 
     @property
     def date_published(self):
