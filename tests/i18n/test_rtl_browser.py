@@ -246,8 +246,14 @@ def test_arabic_typefaces_are_applied_and_loaded(browser, site):
             "[...document.querySelectorAll('.page-home h2')].map((e) => getComputedStyle(e).fontFamily)"
         )
         assert statements and all(stack(f)[0] == "Readex Pro" for f in statements), statements
+        # RESTATED for ILE-7.7 (the owner's directive of 30 Nov 2026, §3: the hero's line is said in the page's
+        # language — «بوابتك القانونية إلى إيطاليا.»). Was: the gateway line an English run (lang="en") in Host Grotesk.
+        # Now: the line is Arabic, in the Arabic face; the English run is the brand's tagline above it, in Host
+        # Grotesk — still neither is Plus Jakarta Sans, and the display file is still never fetched (below)
         gateway = page.evaluate("getComputedStyle(document.querySelector('.page-home .hb__title')).fontFamily")
-        assert stack(gateway)[0] == "Host Grotesk", gateway
+        assert stack(gateway)[0] == "Readex Pro", gateway
+        tagline = page.evaluate("getComputedStyle(document.querySelector('.page-home .hb__tagline')).fontFamily")
+        assert stack(tagline)[0] == "Host Grotesk", tagline
         assert not any("jakarta" in f or "serif" in f for f in loaded_files), loaded_files
         assert "Plus Jakarta Sans" not in loaded and "ILE Serif" not in loaded, (loaded_files, loaded)
         # one leading system (TYPOGRAPHY_V2 §4.5): the Arabic body on the Latin 17/28, and at the same size

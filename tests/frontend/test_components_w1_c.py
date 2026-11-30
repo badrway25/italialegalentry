@@ -173,12 +173,24 @@ def test_what_is_left_of_the_v4_buttons_is_the_busy_face_and_nothing_else():
 # ---- buttons -----------------------------------------------------------------------------------------------
 
 
-def test_every_primary_is_flat_and_no_button_carries_a_shadow():
+def test_every_button_is_flat_at_rest_and_only_a_boxed_one_lifts_under_a_fine_pointer():
+    """RESTATED for ILE-7.7 (the owner's directive of 30 Nov 2026, §2: «pulsanti premium, moderni, eleganti e con
+    microinterazioni professionali, ma sempre perfettamente leggibili»; §5: «pulsanti troppo semplici»). Was: no button
+    carries a shadow, in any state. Now: at REST every button is flat (SH-9, DL54-13: one colour, no gradient, no
+    glow); under a fine pointer a BOXED button comes one pixel forward on the soft shadow token — the one shadow of the
+    sheet, never while the button is pressed, never under reduced motion."""
     css = _css("buttons.css")
     assert "gradient(" not in css, "no gradient: a primary is one colour (SH-9, DL54-13)"
-    assert "--shadow-" not in css and "filter" not in css
-    shadows = set(re.findall(r"box-shadow\s*:\s*([^;]+);", css))
-    assert shadows == {"none"}, shadows
+    assert "filter" not in css
+    shadows = re.findall(r"box-shadow\s*:\s*([^;]+);", css)
+    assert set(shadows) == {"none", "var(--shadow-2)"} and shadows.count("var(--shadow-2)") == 1, shadows
+    assert "box-shadow: none;" in _block(css, ".btn"), "flat at rest"
+    fine = css.split("@media (hover: hover) and (pointer: fine)", 1)[1].split("\n}\n", 1)[0]
+    lift = [b for s, b in _rules(fine + "\n}") if s.endswith(":hover:not(:active)")]
+    assert len(lift) == 1 and "box-shadow: var(--shadow-2);" in lift[0] and "translate: 0 -1px;" in lift[0], lift
+    assert ":is(.btn--primary, .btn--secondary, .btn--soft, .btn--danger):where(" in fine, "boxed buttons only"
+    reduced = css.split("@media (prefers-reduced-motion: reduce)", 1)[1].split("@media", 1)[0]
+    assert ".btn:hover," in reduced, "no lift under reduced motion"
     primary = _block(css, ".btn--primary")
     for token in ("--fill-primary)", "--fill-primary-hover)", "--fill-primary-press)", "--text-on-accent)"):
         assert token in primary, token
@@ -507,6 +519,11 @@ def test_nothing_loops_and_every_duration_is_a_token(name):
             allowed = allowed | {"block-size"}
         if name == "tabs.css" and value.strip().startswith("background-size"):
             allowed = allowed | {"background-size"}
+        if name == "buttons.css":
+            # RESTATED for ILE-7.7 (the owner's directive of 30 Nov 2026, §2 and §6: «pulsanti premium … con
+            # microinterazioni professionali», «transizioni dei pulsanti»). Was: the six properties above. Now: a boxed
+            # button's lift also eases its one soft shadow in — a small box, one paint, a motion token's time
+            allowed = allowed | {"box-shadow"}
         assert set(moved) <= allowed, (name, value)
     assert "will-change" not in css
 

@@ -366,11 +366,18 @@ def test_a_primary_is_flat_and_the_press_is_one_pixel_down(browser, site):
         page.locator(submit).scroll_into_view_if_needed()
         box = page.locator(submit).bounding_box()
         page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
-        page.wait_for_timeout(200)
-        hovered = page.evaluate(read, submit)
-        assert hovered["fill"] != rest["fill"] and hovered["translate"] == "none", (
-            "hover: the fill moves one step, nothing travels"
+        # RESTATED for ILE-7.7 (the owner's directive of 30 Nov 2026, §2 «pulsanti premium … microinterazioni
+        # professionali», §5 «pulsanti troppo semplici»). Was: «hover: the fill moves one step, nothing travels»
+        # (translate none under the pointer). Now: under a fine pointer a boxed button comes ONE pixel towards the
+        # hand on the soft shadow while its fill moves one step; at rest it is flat as before (above), and the press
+        # goes one pixel down with no shadow (below) — the static twin is tests/frontend/test_components_w1_c.py
+        page.wait_for_function(
+            "(sel) => getComputedStyle(document.querySelector(sel)).translate === '0px -1px'", arg=submit, timeout=4000
         )
+        hovered = page.evaluate(read, submit)
+        assert hovered["fill"] != rest["fill"], "hover: the fill moves one step"
+        assert hovered["translate"] == "0px -1px" and hovered["shadow"] != "none", "and one pixel towards the hand"
+        assert hovered["image"] == "none" and hovered["height"] == rest["height"], "no gradient, the same box"
         page.mouse.down()
         pressed = page.evaluate(read, submit)  # at once: the press goes down at 0 ms
         assert pressed["translate"] == "0px 1px", "the one gesture: 1 px down"

@@ -506,9 +506,12 @@ def test_the_rails_exchanges_section_has_its_glossary_name(lang, word):
         assert translation.gettext("Échanges") == word
 
 
-def test_votre_role_speaks_the_lei_register_in_italian():
+def test_votre_role_speaks_the_tu_register_in_italian():
+    # RESTATED for ILE-7.7 (the owner's directive of 30 Nov 2026, §8: «Continua a uniformare la voce italiana,
+    # privilegiando il "tu" nei contenuti editoriali e nell'interfaccia»). Was: «Il suo ruolo», the «Lei» register
+    # (this test was named test_votre_role_speaks_the_lei_register_in_italian). Now: «Il tuo ruolo».
     with translation.override("it"):
-        assert translation.gettext("Votre rôle") == "Il suo ruolo"
+        assert translation.gettext("Votre rôle") == "Il tuo ruolo"
 
 
 # ---- finishing round F1 ----------------------------------------------------------------------------------------------

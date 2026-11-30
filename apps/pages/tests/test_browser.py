@@ -434,7 +434,9 @@ def test_the_hero_holds_its_geometry(browser, live_server, phase3_live):
     - ONE reading edge: the gateway line, the route, the first access and the description start where the chapter
       under the hero starts, and the letterhead keeps its own shell (V5.29);
     - the page has one h1, the locked name, kept without a box: the logo's tile draws the name at every width;
-    - the gateway line is five words, each in its mask, in the display face (the Latin sans on the Arabic home);
+    - the gateway line is the page's own sentence, each word in its mask, in the display face (RESTATED for ILE-7.7,
+      the owner's directive of 30 Nov 2026, §3: «Non voglio che il titolo principale "Your Legal Gateway to Italy"
+      rimanga in inglese». Was: five English words on every page, the Latin sans on the Arabic home);
     - the official logo is never drawn wider than its own pixels and stands on its tile with air around it; from
       64 rem the tile stands on the scene's corner and the scene ends on the column's end edge; below 64 rem the tile
       opens the hero, whole, over the gateway line, the logo at 200 px or more (the mandate of 28 Nov 2026 §10);
@@ -461,7 +463,13 @@ def test_the_hero_holds_its_geometry(browser, live_server, phase3_live):
         assert g["variant"] == "phase3" and g["over"] <= 0, cell
         assert g["ornaments"] == 0, (cell, "no stage, wall, stone picture or niche")
         assert len(g["h1"]) == 1 and g["h1"][0]["h"] == 0 and not g["h1"][0]["hidden"], (cell, g["h1"])
-        assert g["words"] == ["Your", "Legal", "Gateway", "to", "Italy"], (cell, g["words"])
+        # RESTATED for ILE-7.7 (§3 of the directive of 30 Nov 2026). Was: ["Your", "Legal", "Gateway", "to", "Italy"]
+        # in every language. Now: the line in the page's language, word for word as the catalogue says it
+        line = {
+            "fr": ["Votre", "porte", "d’entrée", "légale", "vers", "l’Italie."],
+            "ar": ["بوابتك", "القانونية", "إلى", "إيطاليا."],
+        }[lang]
+        assert g["words"] == line, (cell, g["words"])
         for part in ("title", "route", "door", "body"):
             assert abs(edges[part] - edges["chapter"]) <= 1.5, (cell, part, "one reading edge", edges)
         assert g["logo"]["w"] <= g["natural"] + 0.5 and g["natural"] == 454, (cell, g["logo"])
@@ -528,7 +536,9 @@ def test_the_hero_holds_its_geometry(browser, live_server, phase3_live):
 
         # the gateway line is set in the display face — on the Arabic home the Latin sans the page has already loaded
         # (an Arabic page never fetches the display file: tests/i18n/test_rtl_browser.py holds its ceiling)
-        assert g["face"] == ("Host Grotesk" if lang == "ar" else "Plus Jakarta Sans"), (cell, g["face"])
+        # RESTATED for ILE-7.7 (§3 of the directive of 30 Nov 2026: the line is said in Arabic on the Arabic home).
+        # Was: "Host Grotesk" there, the Latin sans of an English line. Now: the Arabic display face, Readex Pro
+        assert g["face"] == ("Readex Pro" if lang == "ar" else "Plus Jakarta Sans"), (cell, g["face"])
         partners = g["partners"]
         assert len(partners) == 2 and all(p["gloss"] and p["gloss"]["h"] > 10 for p in partners), (cell, partners)
         if width >= 640:
@@ -565,6 +575,8 @@ def test_the_hero_on_a_phone_keeps_its_logo_and_its_two_doors_in_the_first_scree
         request.getfixturevalue("phase3_live")
     cells = (
         (320, 568, "fr"),
+        # ILE-7.7: the line is said in the page's language — the Italian one is the longest on the smallest phone
+        (320, 568, "it"),
         (360, 640, "fr"),
         (390, 664, "fr"),
         (360, 800, "fr"),

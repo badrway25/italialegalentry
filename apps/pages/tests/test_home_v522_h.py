@@ -409,9 +409,15 @@ def test_the_home_sheets_are_page_only_and_under_their_ceilings():
     # cooperation and its bridge, the two «ambiti», the assistance's plaque — and the shared invitation call,
     # v5/_invito.css): 12 060 B at the measure; the ceiling is the section system's own cap for the home's sheet
     # (§7.1: pages.css ≤ 12 288), no longer a ratchet under it
-    assert _gz(DIST / "pages" / "css" / "pages.css") <= 12_288
+    # RESTATED for ILE-7.7 (the owner's directive of 30 Nov 2026, §4: the section «Che cosa fa / Che cosa non fa»
+    # «completely rethought» — two materials, a glyph tile per statement, the plate, the light). Was: the section
+    # system's cap, 12 288 B. Now: the sheet's measure, a ratchet, only down; what a visitor downloads for the
+    # home — the sum held by test_home_v524_home.py — keeps the letter's 61 440
+    assert _gz(DIST / "pages" / "css" / "pages.css") <= 12_441
     assert _gz(DIST / "pages" / "css" / "hero.css") <= 10_849
-    assert _gz(DIST / "main.css") <= 32_452  # RESTATED ILE-7.1: at the measure, was 32 430 (ILE-7.0)
+    # RESTATED ILE-7.7: at the measure (the owner's directive of 30 Nov 2026, §2: a link's ink without specificity
+    # and its opt-in list, the boxed buttons' lift, no browser tint on a press), was 32 452 (ILE-7.1), 32 430 (ILE-7.0)
+    assert _gz(DIST / "main.css") <= 32_654
     source = (ROOT / "apps" / "pages" / "static" / "pages" / "css" / "pages.css").read_text(encoding="utf-8")
     # RESTATED under V5.20 for the owner's FINAL HOMEPAGE VISUAL QA of 11 Nov 2026 (point 2): the reserved closing row —
     # the home's last seal — left the home's composition (pages.services.HOME_OMITS), so the home's sheet no longer
@@ -766,7 +772,12 @@ def test_final_review_the_arabic_pilot_title_takes_its_seam_s_alignment_and_the_
     # RESTATED under V5.20 for the owner's FINAL HOMEPAGE REBUILD directive of 10 Nov 2026
     # (§19, lane B «la chiarezza»): gate closed, the two surfaces each stand at their own height
     lane_b = (ROOT / "static" / "css" / "v5" / "_home-b.css").read_text(encoding="utf-8")
-    assert re.search(r'\.chiaro\[data-trust="interim"\] \{\s*align-items: start;\s*\}', lane_b)
+    # RESTATED for ILE-7.7 (the owner's directive of 30 Nov 2026, §4: the section rethought as two surfaces). Was: a
+    # rule for the interim state alone, `.chiaro[data-trust="interim"] { align-items: start; }`. Now: the two
+    # surfaces stand each at its own height in BOTH states of the gate — the split's own grid says it from 64 rem
+    assert re.search(
+        r"\.chiaro \{\s*grid-template-columns: minmax\(0, 7fr\) minmax\(0, 5fr\);[^}]*align-items: start;", lane_b
+    )
 
 
 def test_final_review_the_home_reads_the_input_s_modality_in_one_rule(page, seeded, phase3_open):

@@ -17279,7 +17279,7 @@ msgstr "Seen from above, a craftsman laces a pair of shoes at his workbench, amo
 
 #: apps/pages/content.py
 msgid "Votre porte d’entrée légale vers l’Italie."
-msgstr "Your legal gateway to Italy."
+msgstr "Your Legal Gateway to Italy."
 
 #: apps/pages/content.py
 msgid "Information, orientation et innovation numérique pour une mobilité internationale éclairée."

@@ -244,7 +244,7 @@ def test_the_shared_sheet_s_measured_exception():
     (v520-css, 30 October 2026: the declarations a later layer of the same context re-declares and the custom properties
     nothing reads left the token layers; the shim shrank) — 33 530 → 32 657 B → 32 105 B (CLOSING, V5.29 09:41 item 2: the headroom under the hard 32 716), the measure: the veil
     stays in the shared sheet, under the restored ratchet."""
-    assert len(gzip.compress(DIST_MAIN.read_bytes(), 9)) <= 32_452  # RESTATED ILE-7.1: at the measure (the bar's six-item band), was 32 430 (ILE-7.0), 32 105
+    assert len(gzip.compress(DIST_MAIN.read_bytes(), 9)) <= 32_654  # RESTATED ILE-7.7: at the measure (the owner's directive of 30 Nov 2026, §2: a link's ink without specificity and its opt-in list, the boxed buttons' lift, no browser tint on a press), was 32 452 (ILE-7.1: the bar's six-item band), 32 430 (ILE-7.0), 32 105
     # review round 1: the desktop's mega panel left main.css for a sheet a phone never waits for (33 565 → 33 152 B)
     base = _read(BASE)
     assert """<link rel="stylesheet" href="{% static 'css/dist/core/portico.css' %}" media="(min-width: 64rem)">""" in base

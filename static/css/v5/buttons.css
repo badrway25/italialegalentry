@@ -51,6 +51,7 @@
     background-color var(--motion-fast) var(--ease-enter),
     border-color var(--motion-fast) var(--ease-enter),
     color var(--motion-fast) var(--ease-enter),
+    box-shadow var(--motion-standard) var(--ease-enter),
     translate var(--spring-snappy-duration) var(--btn-release);
 }
 .btn .icon { inline-size: var(--icon-md); block-size: var(--icon-md); flex: none; }
@@ -175,14 +176,23 @@
   translate: none;
 }
 
-/* the forward arrow: one per block, on the action that goes on; it leans 3 px the way the text reads */
+/* the forward arrow: one per block, on the action that goes on; it leans 3 px the way the text reads, on the spring */
 .btn--arrow .icon,
-.link-arrow .icon { transition: translate var(--motion-standard) var(--ease-enter); }
+.link-arrow .icon { transition: translate var(--spring-snappy-duration) var(--spring-snappy); }
 @media (hover: hover) and (pointer: fine) {
   .btn--arrow:hover .icon,
   .link-arrow:hover .icon { translate: 3px 0; }
   [dir="rtl"] .btn--arrow:hover .icon,
   [dir="rtl"] .link-arrow:hover .icon { translate: -3px 0; }
+  /* ILE-7.7 (the owner's directive of 30 Nov 2026, §2 «premium, modern, elegant buttons with professional
+     micro-interactions, always perfectly legible»; §5 «buttons too plain»): under a fine pointer a BOXED button comes
+     one pixel towards the hand on the soft shadow, and goes down under the press as before (the press rule: no lift
+     while it is held). At rest every button stays flat — one colour, no gradient, no glow (SH-9). The label's ink is
+     never part of this answer: it moves only with its own fill (the slab's hover, above). */
+  :is(.btn--primary, .btn--secondary, .btn--soft, .btn--danger):where(:not(:disabled, [aria-disabled="true"], .is-disabled, .is-busy)):hover:not(:active) {
+    box-shadow: var(--shadow-2);
+    translate: 0 -1px;
+  }
 }
 
 /* the text link with its arrow (the second action of a list or a card) */
@@ -281,6 +291,7 @@ body:not(.console) :is(.form__actions, .form-actions) > .btn:not(.btn--link, .bt
 /* reduced motion: colour changes only — the durations are already 0 ms (v5/tokens.css) */
 @media (prefers-reduced-motion: reduce) {
   .btn:active,
+  .btn:hover,
   .btn--arrow:hover .icon,
   .link-arrow:hover .icon,
   [dir="rtl"] .btn--arrow:hover .icon,

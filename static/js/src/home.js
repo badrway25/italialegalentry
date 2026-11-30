@@ -10,6 +10,7 @@
  * the chapters under the hero do not move.
  */
 import "./hero.js";
+import "./home/chiaro.js";
 
 /* THE DISMISSIBLE NOTICE — progressive enhancement only (the page is complete without it).
       `[data-dismissible="<id>"]` wrappers hold a hidden `[data-dismiss]` button. With JS the button

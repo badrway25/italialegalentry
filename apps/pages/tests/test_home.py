@@ -162,9 +162,13 @@ def test_interim_hero_before_phase3(page, seeded):
     once: the trust chapter lists it (test_trust_gate_closed_uses_phase1_fragments_and_neutral_statements)."""
     _response, html = page("/fr/")
     assert 'data-hero-variant="interim"' in html and "data-hero-brand" in html
-    assert h1_text(html) == "Your Legal Gateway to Italy"
+    # RESTATED for ILE-7.7 (the owner's directive of 30 Nov 2026, §3: «Non voglio che il titolo principale "Your Legal
+    # Gateway to Italy" rimanga in inglese»). Was: the English line the h1, the promise a paragraph under it. Now: the
+    # promise in the page's language IS the h1; the English line is the brand's small signature above it.
+    assert h1_text(html) == "Votre porte d’entrée légale vers l’Italie."
     hero = html.split('data-section="hero"', 1)[1].split("</section>", 1)[0]
-    assert '<p class="hb__promise">Votre porte d’entrée légale vers l’Italie.</p>' in hero
+    assert '<p class="hb__tagline" lang="en" dir="ltr" translate="no">Your Legal Gateway to Italy</p>' in hero
+    assert "hb__promise" not in hero
     assert html.count(escaped(text_of("p1.persons.replacement_1"))) == 1
     assert "hb-partner__gloss" not in hero and "he-stations" not in hero, "the gate's words wait for the gate"
     doors = re.findall(r'<a class="hb-door__link" href="([^"]+)" data-aud="[a-z]+" data-cta>', hero)
@@ -184,31 +188,36 @@ def test_interim_hero_before_phase3(page, seeded):
 
 
 @pytest.mark.parametrize(
-    "lang, promise, doors",
+    "lang, title, doors",
     [
         ("fr", "Votre porte d’entrée légale vers l’Italie.", ["Je suis un particulier", "Je suis une entreprise"]),
         ("it", "La tua porta d’accesso legale all’Italia.", ["Sono un privato", "Sono un’azienda"]),
-        ("en", None, ["I am an individual", "I am a business"]),
+        ("en", "Your Legal Gateway to Italy.", ["I am an individual", "I am a business"]),
         ("ar", "بوابتك القانونية إلى إيطاليا.", ["أنا فرد", "أنا شركة"]),
     ],
 )
-def test_the_brand_hero_keeps_the_gateway_line_english_and_says_the_rest_in_the_page_language(
-    page, seeded, lang, promise, doors
+def test_the_brand_hero_says_the_gateway_line_in_the_page_language_and_signs_it_in_english(
+    page, seeded, lang, title, doors
 ):
-    """ILE-6.1 (the owner's mandate, 28 Nov 2026 §11): «Your Legal Gateway to Italy» is the one h1 in every language,
-    marked as English and left to right; the promise under it is the page's language — the English page does not say
-    the same line twice; the two doors are named in the page's language, the Italian in the owner's own words."""
+    """RESTATED for ILE-7.7 (the owner's directive of 30 Nov 2026, §3 — the four sentences are his, character for
+    character: «IT: La tua porta d'accesso legale all'Italia. FR: Votre porte d'entrée légale vers l'Italie. EN: Your
+    Legal Gateway to Italy. AR: بوابتك القانونية إلى إيطاليا.»). Was (ILE-6.1): «Your Legal Gateway to Italy» the one
+    h1 in every language, the promise in the page's language under it. Now: the gateway line in the page's language is
+    the one h1, in its own direction; the English line is the brand's signature above it on the three other pages,
+    marked as English and left to right — the English page says the line once; the two doors are named in the page's
+    language, the Italian in the owner's own words."""
     _response, html = page(f"/{lang}/")
     hero = html.split('data-section="hero"', 1)[1].split("</section>", 1)[0]
     assert html.count("<h1") == 1
-    # RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026: a contemporary composition whose gateway line
-    # rises word by word): the same one h1, the same English words, each in its own mask — five word spans
-    words = "".join(f'<span class="hb__w"><span>{w}</span></span> ' for w in "Your Legal Gateway to Italy".split())
-    assert f'<h1 class="hb__title" id="hero-title" lang="en" dir="ltr">{words.rstrip()}</h1>' in hero
-    if promise is None:
-        assert "hb__promise" not in hero
-    else:
-        assert f'<p class="hb__promise">{promise}</p>' in hero
+    # ILE-7.0 (a contemporary composition whose gateway line rises word by word) holds for every language: each word
+    # of the page's own sentence in its own mask, in the reading order; no language or direction forced on the h1
+    words = "".join(f'<span class="hb__w"><span>{w}</span></span> ' for w in title.split())
+    # a six-word sentence (the Italian, the French) is set one step smaller: its class says so; five words keep the size
+    size = " hb__title--long" if lang in ("fr", "it") else ""
+    assert f'<h1 class="hb__title{size}" id="hero-title">{words.rstrip()}</h1>' in hero
+    signature = '<p class="hb__tagline" lang="en" dir="ltr" translate="no">Your Legal Gateway to Italy</p>'
+    assert (signature in hero) == (lang != "en"), "the English page does not say the line twice"
+    assert hero.count("Gateway") == 1 and "hb__promise" not in hero
     assert re.findall(r'<span class="hb-door__label">([^<]+)</span>', hero) == doors
     assert len(re.findall(r'<span class="hb-door__gloss">[^<]+</span>', hero)) == 2
     # the brand hero's own strings are all translated: no French fallback run. The two other audiences' names are

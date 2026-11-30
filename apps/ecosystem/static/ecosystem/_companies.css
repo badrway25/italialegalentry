@@ -227,6 +227,15 @@
   .ecosystem-form__side .chapter__head {
     position: static;
   }
+
+  /* ILE-7.7 (the owner's directive of 30 Nov 2026, §5 «allineamenti imperfetti»): while the form is closed the band
+     holds two short boxes — where a request goes (the head's panel) and the notice — and they stood on two edges, 764
+     and 521 px at 1440. The notice takes the panel's column: the same start, the same measure. With the form open
+     nothing changes: the form keeps the band */
+  .ecosystem-form .chapter__body:has(> [data-gate="forms-closed"]) {
+    justify-self: end;
+    inline-size: min(100%, var(--measure-lead));
+  }
 }
 
 /* ---- V5.32 round 2 (lane C) — «Trois temps» as a progression (ecosystem/partials/tempi.html): no numeral; each moment

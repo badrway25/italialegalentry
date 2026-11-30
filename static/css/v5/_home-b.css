@@ -110,7 +110,6 @@
 
 .viaggio__glifo,
 .esplora__tessera,
-.chiaro__segno,
 .chiaro__glifo,
 .allerta__scudo,
 .esplora__emblema,
@@ -694,99 +693,201 @@
   text-wrap: balance;
 }
 
+/* ILE-7.7 (the owner's directive of 30 Nov 2026, §4: «completely rethought … two complementary surfaces, visually
+   differentiated … Lucide … strong hierarchy … micro-interactions on each line … light variations of depth … not simply
+   two rectangles with text and icons … no excessive red for what the platform does not do: it is institutional
+   transparency, not error messages»). TWO MATERIALS, not two tints: what the platform does on a bright sheet that
+   comes forward; what it does not on the night, calm and exact — the limits read at once, white on the night, never
+   behind a hover. Each statement has its own glyph by meaning (pages.content), on a soft square tile — no check, no
+   cross, no disc. One plate per surface glides from statement to statement under the hand and a light follows the
+   pointer (static/js/src/chiaro.js; fine pointers, never under reduced motion); without script each surface is still
+   and whole. After 21st.dev «Split Feature Section» (uiable/block-content-4, id 29418: a coloured panel beside a
+   neutral one) and «Bento Grid» (id 47373: a cursor-tracking light, a staggered arrival), Magic UI «Magic Card» and
+   React Bits «SpotlightCard» (the light that follows the pointer) — adapted to the page's tokens, without their React. */
 .chiaro {
   display: grid;
   gap: var(--s-5);
 }
 
-/* gate closed: one statement beside three — each surface stands at its own height, never an empty plate */
-.chiaro[data-trust="interim"] {
-  align-items: start;
-}
-
-/* ART PASS (owner, 11 Nov 2026, B1): the two sides by meaning — a mature institutional green for what it does, a
-   bordeaux for what it does not (the register's granata, never a traffic light): the plate, the line marks, a hairline
-   edge and a breath of tint in the material; the words stay the ink's */
 .chiaro__faccia {
-  --chiaro-tono: color-mix(in oklab, var(--brand-green), var(--p-inchiostro-900) 22%);
+  --chiaro-pad: var(--s-6);
+  --chiaro-x: 100%;   /* where the light stands at rest: the surface's far corner (the script writes the pointer's place) */
+  --chiaro-y: 0%;
+  position: relative;
+  isolation: isolate;
   display: grid;
   align-content: start;
-  gap: var(--s-6);
-  padding: var(--s-8);
-  border: 1px solid color-mix(in oklab, var(--chiaro-tono) 16%, transparent);
-  border-radius: var(--hb-r-lg);
-  background: color-mix(in oklab, var(--chiaro-tono) 3%, var(--surface-raised));
-  box-shadow: var(--shadow-1);
-}
-
-.chiaro__faccia--non {
-  --chiaro-tono: var(--p-granata-600);
-}
-
-.chiaro__titolo {
-  display: flex;
-  align-items: center;
   gap: var(--s-4);
-  margin: 0;
-  font-size: var(--t-band);
-  line-height: var(--t-band-lh);
-  letter-spacing: var(--track-band);
+  padding-block: var(--s-8);
+  padding-inline: var(--chiaro-pad) var(--chiaro-pad-end, var(--chiaro-pad));
+  border-radius: var(--hb-r-lg);
+  overflow: hidden;
+  color: var(--chiaro-ink);
 }
 
-.chiaro__segno {
-  inline-size: 2.75rem;
-  block-size: 2.75rem;
-  border-radius: 50%;
-  color: var(--p-carta-0);
-  background: var(--chiaro-tono);
+/* what it does: the sheet — paper raised over the section, the accent's ink */
+.chiaro__faccia--fa {
+  --chiaro-ink: var(--text-1);
+  --chiaro-segno: var(--accent-text);
+  --chiaro-tessera: color-mix(in srgb, var(--accent-text) 9%, transparent);
+  --chiaro-filo: var(--line-rhythm);
+  --chiaro-lastra: color-mix(in srgb, var(--accent-text) 6%, transparent);
+  --chiaro-luce: color-mix(in srgb, var(--accent-night) 24%, transparent);
+  border: 1px solid var(--line-rhythm);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-2);
+}
+
+/* what it does not do: the night — the same deep blue as the letterhead's night, its own ring for the keyboard */
+.chiaro__faccia--non {
+  --chiaro-ink: var(--text-on-night-1);
+  --chiaro-segno: var(--accent-night);
+  --chiaro-tessera: color-mix(in srgb, var(--text-on-night-1) 9%, transparent);
+  --chiaro-filo: var(--line-night-soft);
+  --chiaro-lastra: color-mix(in srgb, var(--text-on-night-1) 7%, transparent);
+  --chiaro-luce: color-mix(in srgb, var(--accent-night) 30%, transparent);
+  --focus-ring: var(--focus-ring-night);
+  background: var(--surface-night);
+  box-shadow: var(--shadow-3);
+}
+
+/* the light: at rest in the surface's far corner, under the pointer where the pointer is (two custom properties the
+   script writes); decorative, under the words */
+.chiaro__luce {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(22rem circle at var(--chiaro-x) var(--chiaro-y), var(--chiaro-luce), transparent 72%);
+  opacity: 0.6;
+  pointer-events: none;
+  transition: opacity var(--motion-emphasized) var(--ease-enter);
+}
+
+[dir="rtl"] .chiaro__faccia {
+  --chiaro-x: 0%;
+}
+
+/* the surface's title: the home's display role (v5/_home-a.css names it), at the section title's size */
+.chiaro .chiaro__titolo {
+  margin: 0;
+  font-size: var(--t-title-2);
+  line-height: var(--t-title-2-lh);
+  color: var(--chiaro-ink);
 }
 
 .chiaro__elenco {
   display: grid;
-  gap: var(--s-4);
 }
 
+/* a statement: its glyph's tile, then its words at the entry size — a hairline between two statements, never a box */
 .chiaro__voce {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: var(--s-4);
+  gap: var(--s-5);
   align-items: start;
-  max-inline-size: 40rem;
+  padding-block: var(--s-5);
   font-size: var(--t-body);
   line-height: var(--t-body-lh);
 }
 
+.chiaro__voce + .chiaro__voce {
+  border-block-start: 1px solid var(--chiaro-filo);
+}
+
+.chiaro__testo {
+  align-self: center;
+  max-inline-size: 36rem;
+  text-wrap: pretty;
+}
+
+.chiaro__faccia--non .chiaro__testo {
+  font-weight: var(--w-control);
+}
+
 .chiaro__glifo {
-  inline-size: 1.25rem;
-  block-size: 1.5em;
-  color: var(--chiaro-tono);
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: 0.875rem;
+  color: var(--chiaro-segno);
+  background: var(--chiaro-tessera);
+  transition:
+    background-color var(--motion-standard) var(--ease-enter),
+    color var(--motion-standard) var(--ease-enter),
+    translate var(--spring-snappy-duration) var(--spring-snappy);
 }
 
-:is(.chiaro__segno, .chiaro__glifo) .icon {
-  stroke-width: 2.25;
+.chiaro__glifo .icon {
+  inline-size: 1.375rem;
+  block-size: 1.375rem;
 }
 
+/* the plate: one per surface, under the statement the hand is on (the script places it and makes it glide) */
+.chiaro__lastra {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: calc(var(--chiaro-pad) - var(--s-4)) calc(var(--chiaro-pad-end, var(--chiaro-pad)) - var(--s-4));
+  z-index: -1;
+  block-size: 0;
+  border-radius: var(--hb-r);
+  background: var(--chiaro-lastra);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* the way to the Disclaimer, in the surface that states the limits: the night's own link, its arrow advancing */
 .chiaro__azione {
-  margin: var(--s-8) 0 0;
+  margin: 0;
+}
+
+.chiaro .chiaro__link {
+  color: var(--chiaro-segno);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chiaro__faccia:hover .chiaro__luce { opacity: 1; }
+
+  /* without the script's plate (reduced motion, or before it arrives) a statement still answers the hand */
+  .chiaro:not([data-chiaro-live]) .chiaro__voce:hover { background: var(--chiaro-lastra); }
+
+  .chiaro__voce:hover .chiaro__glifo {
+    color: var(--surface-raised);
+    background: var(--chiaro-segno);
+    translate: 0 -2px;
+  }
+
+  .chiaro__faccia--non .chiaro__voce:hover .chiaro__glifo { color: var(--surface-night); }
+
+  .chiaro .chiaro__link:hover { color: var(--text-on-night-1); }
 }
 
 @media (min-width: 48rem) {
-  .chiaro {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--s-6);
-  }
-
-  /* two statements beside three: the sheet says its two at the statement's size, the mineral its three at the body's;
-     each list fills its surface, first line under the title and last line on the foot — the two surfaces end together,
-     neither holds a void under its words (V5.31 correction round) */
   .chiaro__faccia {
-    grid-template-rows: minmax(4.375rem, auto) 1fr;   /* the head: two lines of either side's title (P1-2), the first items together */
-    gap: var(--s-5);
-    padding: var(--s-6) var(--s-10) var(--s-8);
+    --chiaro-pad: var(--s-10);
+    padding-block: var(--s-10);
+  }
+}
+
+/* from 64 rem the two surfaces stand side by side, the sheet the wider; the night stands a little lower and comes
+   over the sheet's edge — two levels, not two boxes on one line. A surface alone (the hero said the sheet's one
+   statement, or the sheet has none) takes the row */
+@media (min-width: 64rem) {
+  .chiaro {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 0;
+    align-items: start;
   }
 
-  .chiaro__elenco {
-    align-content: space-between;
+  .chiaro[data-solo] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chiaro:not([data-solo]) .chiaro__faccia--fa {
+    --chiaro-pad-end: calc(var(--s-10) + var(--s-8));
+  }
+
+  .chiaro:not([data-solo]) .chiaro__faccia--non {
+    margin-block-start: var(--s-10);
+    margin-inline-start: calc(-1 * var(--s-8));
   }
 }
 
@@ -1180,11 +1281,11 @@ html:not([data-input="key"]) .domanda--breve[open]::details-content {
 
   :root:not(.rm):not([data-input="key"]) [data-moved] [data-on] :is(.viaggio__didascalia, .esplora__testo) > :nth-child(n + 2) { animation-delay: 60ms; }
 
-  :root:not(.rm):not([data-input="key"]) .page-home [data-sec-state="wait"] :is(.viaggio__tappa, .esplora__riga, .chiaro__faccia, .domanda, .allerta__chips li, .allerta__scudo, .viaggio__scena, .esplora__pannello) {
+  :root:not(.rm):not([data-input="key"]) .page-home [data-sec-state="wait"] :is(.viaggio__tappa, .esplora__riga, .chiaro__faccia, .chiaro__voce, .domanda, .allerta__chips li, .allerta__scudo, .viaggio__scena, .esplora__pannello) {
     opacity: 0;
   }
 
-  .page-home [data-sec-state="in"] :is(.viaggio__tappa, .esplora__riga, .allerta__chips li) {
+  .page-home [data-sec-state="in"] :is(.viaggio__tappa, .esplora__riga, .chiaro__voce, .allerta__chips li) {
     animation: hb-rise var(--motion-slow) var(--ease-enter) backwards;
   }
 
@@ -1195,8 +1296,8 @@ html:not([data-input="key"]) .domanda--breve[open]::details-content {
   }
 
 
-  .page-home [data-sec-state="in"] :is(.viaggio__tappa, .esplora__riga, .chiaro__faccia, .domanda, .allerta__chips li):nth-child(2) { animation-delay: 60ms; }
-  .page-home [data-sec-state="in"] :is(.viaggio__tappa, .esplora__riga, .domanda, .allerta__chips li):nth-child(3) { animation-delay: 120ms; }
+  .page-home [data-sec-state="in"] :is(.viaggio__tappa, .esplora__riga, .chiaro__faccia, .chiaro__voce, .domanda, .allerta__chips li):nth-child(2) { animation-delay: 60ms; }
+  .page-home [data-sec-state="in"] :is(.viaggio__tappa, .esplora__riga, .chiaro__voce, .domanda, .allerta__chips li):nth-child(3) { animation-delay: 120ms; }
   .page-home [data-sec-state="in"] :is(.viaggio__tappa, .esplora__riga, .domanda, .allerta__chips li):nth-child(4) { animation-delay: 180ms; }
   .page-home [data-sec-state="in"] :is(.viaggio__tappa, .esplora__riga, .domanda, .allerta__chips li):nth-child(n + 5) { animation-delay: 240ms; }
 
@@ -1224,12 +1325,10 @@ html:not([data-input="key"]) .domanda--breve[open]::details-content {
    «interaction pass» — FINAL HOMEPAGE VISUAL QA (owner, 11 Nov 2026; agent B §1): hover and focus on the page's
    components by their existing class names (the other lane's included) — real Chrome, mouse and keyboard, fr and ar
    ========================================================================== */
-/* a link on a night plate keeps its ink under the pointer: base.css's a:hover (0,1,1) painted the label in the light
-   ground's dark accent, and the words went out on the dark pill (the Espace Personnes card, the pilot's and the
-   promoter's calls) */
-:is(.esplora__spazio, .home-cta--night):hover {
-  color: var(--text-on-night-1);
-}
+/* ILE-7.7: the rule that stood here restated a LIGHT ink for `.esplora__spazio` and `.home-cta--night` under the
+   pointer, against base.css's a:hover — and since ILE-7.0 made the call a paper pill, its words went white on white
+   (measured 1.02:1). The base ink of a link no longer outranks a component's (base.css): both keep the ink their own
+   rule gives them, in every state, and nothing is restated here. */
 
 /* the featured question's ring is one box round its lines, never a broken outline line by line */
 .domanda__link {

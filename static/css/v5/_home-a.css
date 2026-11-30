@@ -63,7 +63,7 @@
    Plus Jakarta Sans through --f-display (Readex Pro on an Arabic page, Host Grotesk for a Latin run inside one:
    tokens.css — an Arabic page never fetches the display file): the hero's lines, the sections' H2 statements.
    Hierarchy by size, tracking and ink; one weight (--w-heading). The text, UI and label roles stay Host Grotesk. */
-.page-home :is(.he__apertura, .sez .testa__title, .chiaro__enunciato, .eco-split__titolo, .domande__titolo) {   /* not the pilot's title: a name in its copy's capitals */
+.page-home :is(.he__apertura, .sez .testa__title, .chiaro__enunciato, .chiaro__titolo, .eco-split__titolo, .domande__titolo) {   /* not the pilot's title: a name in its copy's capitals */
   font-family: var(--f-display);
   font-size: var(--t-home-sub);   /* S (22 → 28 px); L below */
   font-weight: var(--w-heading);
@@ -71,7 +71,7 @@
 }
 
 /* the hero's gateway line and its promise: the same role (their sizes and inks: the hero's own sheet) */
-.page-home :is(.hb__title, .hb__promise, .hb .he__promise) {
+.page-home :is(.hb__title, .hb .he__promise) {
   font-family: var(--f-display);
   font-weight: var(--w-heading);
 }

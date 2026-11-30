@@ -189,11 +189,16 @@ def test_the_engine_s_door_is_the_only_dynamic_way_to_it_and_never_opens_under_r
     static_importers, dynamic_importers = [], []
     for path in _modules():
         code = _code(path)
-        if re.search(r"""from\s*["'](?:\./moto|\.)/engine\.js["']""", code):
+        if re.search(r"""from\s*["'](?:\.{1,2}/moto|\.)/engine\.js["']""", code):  # a module of a subfolder too
             static_importers.append(path.relative_to(SRC).as_posix())
         if re.search(r"""import\(\s*["'][^"']*engine\.js["']\s*\)""", code):
             dynamic_importers.append(path.relative_to(SRC).as_posix())
-    assert static_importers == ["hero.js"], static_importers
+    # RESTATED for ILE-7.7 (the owner's directive of 30 Nov 2026, §4 «animazioni Motion coordinate», §5 «sfrutta la
+    # potenza della libreria Motion già integrata»). Was: the home's hero the only static importer. Now: the home's two
+    # modules — the hero and «la chiarezza» (home/chiaro.js: the plate that glides between the statements) — both
+    # bundled into the home's ONE entry, which already carries the engine: no page fetches it for this, and the
+    # interior tools still reach it through the door alone (below)
+    assert sorted(static_importers) == ["hero.js", "home/chiaro.js"], static_importers
     assert dynamic_importers == ["moto/pronto.js"], dynamic_importers
     door = _code(DOOR)
     assert re.search(r"""import\s*\{[^}]*reducedMotion[^}]*\}\s*from\s*["']\.\./motion\.js["']""", door)

@@ -5813,7 +5813,7 @@ msgstr "Tipo"
 
 #: .\templates\accounts\profile.html
 msgid "Votre rôle"
-msgstr "Il suo ruolo"
+msgstr "Il tuo ruolo"
 
 #: .\templates\accounts\profile.html
 msgid "Aucune organisation"
@@ -15400,7 +15400,7 @@ msgstr "Pre-valutazione registrata"
 
 #: .\apps\cases\presenters.py .\templates\cases\detail.html
 msgid "Vous"
-msgstr "Lei"
+msgstr "Tu"
 
 #: .\templates\cases\detail.html
 msgid "Aucun événement n’est encore enregistré sur ce dossier."
@@ -15449,7 +15449,7 @@ msgstr "Caricamento…"
 
 #: .\templates\accounts\profile.html
 msgid "Votre espace"
-msgstr "La sua area"
+msgstr "La tua area"
 
 #: .\apps\portal\services.py
 msgid "Coopération"
@@ -15572,7 +15572,7 @@ msgstr[1] "La password deve contenere almeno %(min_length)d caratteri."
 
 #: .\apps\accounts\allauth_terms.py
 msgid "Enter a valid email address."
-msgstr "Inserisca un indirizzo e-mail valido."
+msgstr "Inserisci un indirizzo e-mail valido."
 
 #: .\apps\accounts\allauth_terms.py
 msgid "Utilisé uniquement pour le suivi de vos demandes."
@@ -15846,7 +15846,7 @@ msgstr "Codici di recupero"
 
 #: .\templates\mfa\index.html
 msgid "Saisissez le code"
-msgstr "Inserisca il codice"
+msgstr "Inserisci il codice"
 
 #: .\templates\mfa\index.html
 msgid "Scannez le code QR"
@@ -16183,7 +16183,7 @@ msgstr "Diploma o titolo di formazione"
 #: .\apps\documents\services.py
 msgctxt "document requirement"
 msgid "Délivré par le Sportello unico. Cette pièce ne dépend pas de vous."
-msgstr "Rilasciato dallo Sportello unico. Questo documento non dipende da Lei."
+msgstr "Rilasciato dallo Sportello unico. Questo documento non dipende da te."
 
 #: .\apps\documents\services.py
 msgctxt "document requirement"
@@ -17223,7 +17223,7 @@ msgstr "Copia non riuscita: il link è nella barra degli indirizzi."
 
 #: templates/orientation/_answers.html
 msgid "Vos réponses"
-msgstr "Le sue risposte"
+msgstr "Le tue risposte"
 
 #: templates/orientation/_start_action.html
 msgid "Questions au maximum : %(n)s"

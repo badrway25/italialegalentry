@@ -14,7 +14,8 @@ editor's later change is never overwritten), ``status = PUBLISHED``, ``source = 
 
 Arabic: formal institutional register, the plural of courtesy (أنتم), Arabic punctuation, Western digits; the pathway
 families named in Arabic (V5.27 hybrid: the pathways' prescribed titles are rendered in provisional Arabic too, so the
-result page and its sheet agree). Italian: «Lei» for the person. English: neutral.
+result page and its sheet agree). Italian: «tu» for the person (ILE-7.7 — the owner's directive of 30 Nov 2026, §8;
+«Lei» until ILE-7.6: ``SUPERSEDED`` below). English: neutral.
 """
 
 from __future__ import annotations
@@ -72,10 +73,10 @@ QUESTIONS: tuple[dict, ...] = (
             ),
         },
         "it": {
-            "text": "Qual è l’obiettivo principale del suo progetto verso l’Italia?",
+            "text": "Qual è l’obiettivo principale del tuo progetto verso l’Italia?",
             "help": (
-                "Scelga la situazione che descrive meglio il suo progetto. Non viene richiesto alcun dato personale e "
-                "potrà "
+                "Scegli la situazione che descrive meglio il tuo progetto. Non viene richiesto alcun dato personale e "
+                "potrai "
                 "tornare indietro in qualsiasi momento."
             ),
         },
@@ -96,11 +97,11 @@ QUESTIONS: tuple[dict, ...] = (
             ),
         },
         "it": {
-            "text": "Quale descrizione corrisponde meglio al suo progetto professionale?",
+            "text": "Quale descrizione corrisponde meglio al tuo progetto professionale?",
             "help": (
                 "Questa domanda serve soltanto a individuare la famiglia di percorsi da consultare; non costituisce "
                 "una "
-                "valutazione del suo profilo."
+                "valutazione del tuo profilo."
             ),
         },
         "en": {
@@ -118,9 +119,9 @@ QUESTIONS: tuple[dict, ...] = (
             "help": "يمكن أن تجري الدراسة والتكوين في إيطاليا، أو في بلدكم قبل المغادرة.",
         },
         "it": {
-            "text": "Quale tipo di percorso di studio o di formazione intende seguire?",
+            "text": "Quale tipo di percorso di studio o di formazione intendi seguire?",
             "help": (
-                "Gli studi e la formazione possono svolgersi in Italia oppure, prima della partenza, nel suo paese."
+                "Gli studi e la formazione possono svolgersi in Italia oppure, prima della partenza, nel tuo paese."
             ),
         },
         "en": {
@@ -137,9 +138,9 @@ QUESTIONS: tuple[dict, ...] = (
             ),
         },
         "it": {
-            "text": "Il familiare che desidera raggiungere è regolarmente presente in Italia?",
+            "text": "Il familiare che desideri raggiungere è regolarmente presente in Italia?",
             "help": (
-                "Risponda in base a ciò che sa oggi. In caso di dubbio scelga «Non lo so»: la situazione sarà da "
+                "Rispondi in base a ciò che sai oggi. In caso di dubbio scegli «Non lo so»: la situazione sarà da "
                 "esaminare "
                 "con i soggetti competenti."
             ),
@@ -161,7 +162,7 @@ QUESTIONS: tuple[dict, ...] = (
         },
         "it": {
             "text": (
-                "Desidera ricevere informazioni sulla formazione prima della partenza (professionale, linguistica, "
+                "Desideri ricevere informazioni sulla formazione prima della partenza (professionale, linguistica, "
                 "civica)?"
             ),
             "help": (
@@ -296,7 +297,7 @@ EXPLANATION: dict[str, str] = {
         "صفحة المسار، وإعداد الوثائق المطلوبة عادةً، والاتصال بالفاعلين المختصين."
     ),
     "it": (
-        "In base alle sue risposte, il suo progetto sembra corrispondere alla famiglia di percorsi «{family}» "
+        "In base alle tue risposte, il tuo progetto sembra corrispondere alla famiglia di percorsi «{family}» "
         "presentata "
         "nell’Area privati. Questa prevalutazione ha carattere puramente informativo: ogni decisione spetta "
         "esclusivamente "
@@ -400,11 +401,11 @@ OUTCOMES: tuple[dict, ...] = (
         "it": {
             "title": "Situazione da esaminare individualmente",
             "explanation": (
-                "Le sue risposte non consentono di individuare un’unica famiglia di percorsi. Questa prevalutazione ha "
+                "Le tue risposte non consentono di individuare un’unica famiglia di percorsi. Questa prevalutazione ha "
                 "carattere puramente informativo: ogni decisione spetta esclusivamente alle autorità competenti. "
                 "Prossimi "
                 "passi, a carattere informativo: consultare la presentazione dei percorsi regolari nell’Area privati e "
-                "prendere contatto con i soggetti competenti per un esame individuale della sua situazione."
+                "prendere contatto con i soggetti competenti per un esame individuale della tua situazione."
             ),
         },
         "en": {
@@ -436,14 +437,14 @@ CHECKLIST_ITEMS: tuple[dict, ...] = (
         "ar": "التحقق من الوثائق المطلوبة عادةً لدى السلطات المختصة وجمع ما تتوفرون عليه منها.",
         "it": (
             "Verificare i documenti generalmente richiesti presso le autorità competenti e raccogliere quelli di cui "
-            "dispone."
+            "disponi."
         ),
         "en": "Check the documents generally required with the competent authorities and gather those you have.",
     },
     {
         "fr": "Identifier les interlocuteurs et les autorités compétents pour votre situation avant toute démarche.",
         "ar": "تحديد المخاطَبين والسلطات المختصة بوضعيتكم قبل أي إجراء.",
-        "it": "Individuare gli interlocutori e le autorità competenti per la sua situazione prima di qualsiasi passo.",
+        "it": "Individuare gli interlocutori e le autorità competenti per la tua situazione prima di qualsiasi passo.",
         "en": "Identify the contacts and authorities competent for your situation before taking any step.",
     },
     {
@@ -454,7 +455,7 @@ CHECKLIST_ITEMS: tuple[dict, ...] = (
         ),
         "ar": "احذروا كل من يعدكم بنتيجة مقابل أداء مالي: فالقرارات من اختصاص السلطات المختصة وحدها.",
         "it": (
-            "Diffidi di chiunque prometta un risultato dietro pagamento: le decisioni spettano unicamente alle "
+            "Diffida di chiunque prometta un risultato dietro pagamento: le decisioni spettano unicamente alle "
             "autorità competenti."
         ),
         "en": (
@@ -471,31 +472,31 @@ CHECKLIST_ITEMS: tuple[dict, ...] = (
     {
         "fr": "Réunir les titres d’études et les attestations d’expérience professionnelle dont vous disposez.",
         "ar": "جمع ما تتوفرون عليه من شهادات دراسية وإثباتات للخبرة المهنية.",
-        "it": "Raccogliere i titoli di studio e gli attestati di esperienza professionale di cui dispone.",
+        "it": "Raccogliere i titoli di studio e gli attestati di esperienza professionale di cui disponi.",
         "en": "Gather the educational qualifications and certificates of professional experience you have.",
     },
     {
         "fr": "Réunir les titres d’études dont vous disposez et vous renseigner sur leur présentation en Italie.",
         "ar": "جمع ما تتوفرون عليه من شهادات دراسية والاستعلام عن كيفية تقديمها في إيطاليا.",
-        "it": "Raccogliere i titoli di studio di cui dispone e informarsi sulla loro presentazione in Italia.",
+        "it": "Raccogliere i titoli di studio di cui disponi e informarsi sulla loro presentazione in Italia.",
         "en": "Gather the educational qualifications you have and find out how they are presented in Italy.",
     },
     {
         "fr": "Réunir les documents relatifs au lien familial dont vous disposez.",
         "ar": "جمع ما تتوفرون عليه من وثائق تثبت الرابطة العائلية.",
-        "it": "Raccogliere i documenti relativi al legame familiare di cui dispone.",
+        "it": "Raccogliere i documenti relativi al legame familiare di cui disponi.",
         "en": "Gather the documents you have concerning the family relationship.",
     },
     {
         "fr": "Décrire votre projet d’activité pour en parler avec les interlocuteurs compétents.",
         "ar": "وصف مشروع نشاطكم للتحدث عنه مع المخاطَبين المختصين.",
-        "it": "Descrivere il suo progetto di attività per parlarne con gli interlocutori competenti.",
+        "it": "Descrivere il tuo progetto di attività per parlarne con gli interlocutori competenti.",
         "en": "Describe your business project in order to discuss it with the competent contacts.",
     },
     {
         "fr": "Prendre contact avec l’organisme de recherche ou l’université qui pourrait vous accueillir.",
         "ar": "الاتصال بهيئة البحث أو الجامعة التي يمكن أن تستقبلكم.",
-        "it": "Prendere contatto con l’ente di ricerca o l’università che potrebbe accoglierla.",
+        "it": "Prendere contatto con l’ente di ricerca o l’università che potrebbe accoglierti.",
         "en": "Contact the research body or university that could host you.",
     },
     {
@@ -512,17 +513,54 @@ CHECKLIST_ITEMS: tuple[dict, ...] = (
 #: Italian; the questionnaire's outcomes and next steps, written before it, said «Area Persone». A translation row
 #: that still holds the earlier wording — the team's own row, word for word — is brought to the current one by the
 #: seed (``seed_team_translations``); a row an editor changed never is.
-SUPERSEDED: dict[str, tuple[tuple[str, str], ...]] = {
-    "it": (("nell’Area Persone", "nell’Area privati"),),
+#:
+#: ILE-7.7 — the owner's directive of 30 Nov 2026 (§8 «privilegiando il "tu" nei contenuti editoriali e
+#: nell'interfaccia»): the questionnaire's Italian questions, helps, outcomes and next steps addressed the reader as
+#: «Lei»; they say «tu» now. The legal cautions inside those texts have no form of address and are untouched.
+#:
+#: GENERATIONS, oldest first: a row of the database may hold the wording of any earlier one (a database seeded
+#: before ILE-7.5; one refreshed by ILE-7.5 and not yet by ILE-7.7) — ``previous_wordings`` gives them all.
+SUPERSEDED: dict[str, tuple[tuple[tuple[str, str], ...], ...]] = {
+    "it": (
+        (("nell’Area Persone", "nell’Area privati"),),
+        (
+            ("suo progetto", "tuo progetto"),
+            ("sua situazione", "tua situazione"),
+            ("sue risposte", "tue risposte"),
+            ("suo profilo", "tuo profilo"),
+            ("suo paese", "tuo paese"),
+            ("Scelga la situazione", "Scegli la situazione"),
+            ("potrà tornare indietro", "potrai tornare indietro"),
+            ("intende seguire", "intendi seguire"),
+            ("che desidera raggiungere", "che desideri raggiungere"),
+            ("Risponda in base a ciò che sa oggi", "Rispondi in base a ciò che sai oggi"),
+            ("dubbio scelga", "dubbio scegli"),
+            ("Desidera ricevere", "Desideri ricevere"),
+            ("di cui dispone", "di cui disponi"),
+            ("Diffidi di chiunque", "Diffida di chiunque"),
+            ("potrebbe accoglierla", "potrebbe accoglierti"),
+        ),
+    ),
 }
 
 
+def previous_wordings(language: str, text: str) -> list[str]:
+    """Every wording the team gave ``text`` before, the nearest first: the text with the last generation of
+    ``SUPERSEDED`` undone, then with the one before it undone as well. Empty when no generation touches it."""
+    earlier: list[str] = []
+    current = text
+    for generation in reversed(SUPERSEDED.get(language, ())):
+        for then, now in generation:
+            current = current.replace(now, then)
+        if current != text and current not in earlier:
+            earlier.append(current)
+    return earlier
+
+
 def previous_wording(language: str, text: str) -> str | None:
-    """``text`` as the team wrote it BEFORE the wordings of ``SUPERSEDED`` changed, or None when none applies."""
-    earlier = text
-    for then, now in SUPERSEDED.get(language, ()):
-        earlier = earlier.replace(now, then)
-    return earlier if earlier != text else None
+    """``text`` as the team FIRST wrote it (every generation of ``SUPERSEDED`` undone), or None when none applies."""
+    earlier = previous_wordings(language, text)
+    return earlier[-1] if earlier else None
 
 
 def outcome_explanation(row: dict, language: str) -> str:

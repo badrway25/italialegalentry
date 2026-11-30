@@ -388,20 +388,17 @@ def test_the_one_check_of_the_templates_is_the_persons_own_choice():
         # control «clear current state», in the phone drawer too): the same ruling in its second seat — the drawer's
         # language list marks the ACTIVE language, the person's own choice (aria-current="true"), and only it
         "templates/components/language_segmented.html": {"check"},
-        # RESTATED under V5.20 for the owner's FINAL HOMEPAGE ART-DIRECTION + TYPOGRAPHY PASS of 11 Nov 2026 (B1): the
-        # owner's ruling for the home's trust split, «positive = check, negative = X» — the side «what the platform
-        # does» carries a check (its head and each of its lines), the side «what it does not do» a cross. It is not a
-        # state of a file: the seat is this template's «fait» side only (held below); every other template keeps
-        # the rule (the dict is exact) and no status context anywhere draws one (the test above)
-        "templates/pages/home/_trust.html": {"check"},
+        # RESTATED for ILE-7.7 (the owner's directive of 30 Nov 2026, §4: «evita un uso eccessivo del rosso per
+        # rappresentare ciò che la piattaforma non fa: si tratta di trasparenza istituzionale, non di messaggi di
+        # errore … iconografia Lucide moderna»). Was (his ruling of 11 Nov, «positive = check, negative = X»): the
+        # home's trust split a seat of the check, on its «fait» side. Now: the split draws NO check and NO cross — each
+        # statement has the glyph of its meaning (pages.content.TRUST_*_GLYPHS) — so the seat is gone and the dict is
+        # shorter: the rule holds in one template fewer (held below)
     }, drawn
     trust = (ROOT / "templates" / "pages" / "home" / "_trust.html").read_text(encoding="utf-8")
     trust = re.sub(r"\{% comment %\}.*?\{% endcomment %\}", "", trust, flags=re.S)
-    does = re.search(r'<article class="chiaro__faccia chiaro__faccia--fa">(.*?)</article>', trust, flags=re.S)
-    does_not = re.search(r'<article class="chiaro__faccia chiaro__faccia--non">(.*?)</article>', trust, flags=re.S)
-    assert does and does_not, "the two sides of the split"
-    assert trust.count('svg_icon "check"') == does.group(1).count('svg_icon "check"') == 2, "the head and the line of «fait», nowhere else"
-    assert 'svg_icon "check"' not in does_not.group(1) and does_not.group(1).count('svg_icon "close"') == 2, "«ne fait pas» is the cross"
+    assert 'svg_icon "check"' not in trust and 'svg_icon "close"' not in trust, "neither a check nor a cross"
+    assert trust.count("svg_icon statement.glyph") == 2, "a glyph by meaning on each side, from the statement itself"
     segmented = (ROOT / "templates" / "components" / "language_segmented.html").read_text(encoding="utf-8")
     assert segmented.count('svg_icon "check"') == 1
     assert '{% if flags and l.active %}{% svg_icon "check" "icon" %}{% endif %}' in segmented, "the chosen one only"

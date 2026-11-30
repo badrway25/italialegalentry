@@ -99,9 +99,10 @@
 }
 
 .hb__statement {
+  --hb-gap: var(--s-5);
   display: grid;
   justify-items: start;
-  gap: var(--s-5);
+  gap: var(--hb-gap);
   min-inline-size: 0;
 }
 
@@ -110,8 +111,19 @@
 .hb__route { order: 2; }
 .hb__links { order: 3; }
 
-/* the gateway line: the display face, tight, each word in its mask (the clip keeps the sides and the ascenders free
-   and cuts under the descenders, so a word waits below its own line) */
+/* the brand's signature (ILE-7.7): the English line, small, in the accent's ink, close above the title it signs — on
+   the pages that are not English (the English page's title is that line) */
+.hb__tagline {
+  margin: 0;
+  margin-block-end: calc(var(--s-2) - var(--hb-gap));
+  font-size: var(--t-ui);
+  line-height: var(--t-ui-lh);
+  font-weight: var(--w-control);
+  color: var(--accent-text);
+}
+
+/* the gateway line, in the page's language: the display face, tight, each word in its mask (the clip keeps the sides
+   and the ascenders free and cuts under the descenders, so a word waits below its own line) */
 .hb__title {
   margin: 0;
   font-size: var(--t-hero);
@@ -120,6 +132,14 @@
   word-spacing: 0.08em;
   color: var(--text-1);
   text-wrap: balance;
+}
+
+/* a long sentence (six words: the Italian, the French) one step smaller, its lines filled in the order of the words:
+   «balance» evened the widths and left «d’accesso» alone on its line, between two shorter thoughts */
+.hb__title--long {
+  font-size: var(--t-display);
+  line-height: var(--t-display-lh);
+  text-wrap: wrap;
 }
 
 /* THE OPENING, ONCE PER TAB (the published technical-storage information: «ile.hero.discovered», sessionStorage). A home
@@ -146,6 +166,7 @@
 .hb__w:nth-child(3) > span { animation-delay: calc(var(--motion-enter-stagger) * 2); }
 .hb__w:nth-child(4) > span { animation-delay: calc(var(--motion-enter-stagger) * 3); }
 .hb__w:nth-child(5) > span { animation-delay: calc(var(--motion-enter-stagger) * 4); }
+.hb__w:nth-child(n + 6) > span { animation-delay: calc(var(--motion-enter-stagger) * 5); }
 
 @keyframes hb-word {
   from { translate: 0 135%; }
@@ -155,7 +176,6 @@
    statement's rhythm — it takes no row and no gap */
 .hb .he__title--name { position: absolute; block-size: 0; margin: 0; overflow: hidden; }
 
-.hb__promise,
 .hb .he__promise {
   margin: 0;
   max-inline-size: 22em;
@@ -175,11 +195,14 @@
   text-wrap: pretty;
 }
 
-[dir="rtl"] .hb .hb__title,
+/* an Arabic title is the page's own and starts on the page's edge; what is left to right on an Arabic page (the
+   signature, a sentence the catalogue could only give in another language) ends on that same edge */
+[dir="rtl"] .hb :is(.hb__tagline, .hb__title[dir="ltr"]),
 [dir="rtl"] .hb .he__promise[dir="ltr"] { text-align: end; }
+[dir="rtl"] .hb .hb__tagline { justify-self: stretch; }
 
-/* the entrance of what follows the line: one move, in order */
-.hb__promise,
+/* the entrance of what stands round the line: one move, in order */
+.hb__tagline,
 .hb .he__promise,
 .hb__lead,
 .hb__route,
@@ -188,7 +211,7 @@
   animation: hb-in var(--motion-enter) var(--ease-out-expo) backwards;
 }
 
-.hb__promise, .hb .he__promise { animation-delay: calc(var(--motion-enter-stagger) * 2); }
+.hb .he__promise { animation-delay: calc(var(--motion-enter-stagger) * 2); }
 .hb__lead, .hb__route { animation-delay: calc(var(--motion-enter-stagger) * 3); }
 .hb__doors { animation-delay: calc(var(--motion-enter-stagger) * 4); }
 .hb__links { animation-delay: calc(var(--motion-enter-stagger) * 5); }
@@ -568,12 +591,16 @@
 /* a phone (below 40 rem): tighter air, so the logo, the line and BOTH accesses stand in the first screen from 360 x 800 */
 @media (max-width: 39.999rem) {
   .hb__grid { gap: var(--s-4); padding-block-start: var(--s-4); }
-  .hb__statement { gap: var(--s-4); }
+  .hb__statement { --hb-gap: var(--s-4); }
   .hb__brand { inline-size: 14rem; }
   .hb__mark { padding: var(--s-2); }
   .hb__doors { margin-block-start: 0; }
   .hb-door__link { padding-block: var(--s-3); }
   .hb__scene { margin-block-start: var(--s-8); }
+  /* ILE-7.7: on a phone the brand's English tagline is not drawn — the logo's tile stands right above the line, and
+     with the gate open its row put the second access 3 px under the first screen at 360 x 800 (measured). It stays
+     in the document, as the lead does on a short phone; from 40 rem it is drawn */
+  .hb__tagline { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 }
 
 @media (min-width: 40rem) {
@@ -623,9 +650,13 @@
    «visually hidden» text is, so each sentence stays in its link's name */
 @media (max-width: 39.999rem) and (max-height: 46rem) {
   .hb__grid { gap: var(--s-3); padding-block-start: var(--s-3); }
-  .hb__statement { gap: var(--s-3); }
+  .hb__statement { --hb-gap: var(--s-3); }
   .hb__title { font-size: var(--t-title-1); }
-  .hb__promise, .hb .he__promise { font-size: var(--t-entry); line-height: var(--t-entry-lh); }
+  /* ILE-7.7: the line in the page's language is longer than the English one (six words in French and Italian) — with
+     the gate open the second access left the first screen at 320 x 568 (607 of 568 in French, 571 in Italian;
+     measured). Here a long line is set at the section title's size */
+  .hb__title--long { font-size: var(--t-title-2); line-height: var(--t-title-2-lh); }
+  .hb .he__promise { font-size: var(--t-entry); line-height: var(--t-entry-lh); }
   .hb-door__link { min-block-size: 3.5rem; padding-block: var(--s-2); }
   .hb__lead, .hb-door__gloss { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 }

@@ -29,7 +29,17 @@ FINAL HOMEPAGE VISUAL QA (owner, 11 Nov 2026; points 1 and 5):
   opens on its lead, the statement that already says both halves, at the statement's size; the two surfaces' heads
   are the visible titles. A section without a lead keeps its visible title.
 
-FINAL ART PASS (owner, 11 Nov 2026, B1–B2): the two sides say their meaning before a word is read — «what it does» a
+ILE-7.7 (the owner's directive of 30 Nov 2026, §4 — it REPLACES the art pass below): «completely rethought from the
+  point of view of the presentation, preserving the contents and the legal limits … not simply two rectangles with text
+  and icons … avoid an excessive use of red for what the platform does not do: it is institutional transparency, not
+  error messages … the legal limits must stay immediately legible, not hidden behind animations, hover or mandatory
+  interactions». Two MATERIALS: the bright sheet of what it does, the night of what it does not, the night a little
+  lower and over the sheet's edge (two levels); each statement its own glyph by meaning on a soft square tile
+  (pages.content.TRUST_GLYPHS — never a check or a cross); one plate per surface gliding under the hand, a light
+  following the pointer (static/js/src/chiaro.js), a coordinated arrival; the way to the Disclaimer inside the surface
+  that states the limits. Every statement is drawn whole at rest. No sentence reworded.
+
+FINAL ART PASS (owner, 11 Nov 2026, B1–B2 — superseded by ILE-7.7): the two sides say their meaning before a word is read — «what it does» a
   check on a mature institutional green plate, each of its lines a check; «what it does not do» a cross on a bordeaux
   plate, each line a cross (the owner's ruling for this split; v5/_home-b.css). The surfaces' titles are short and
   parallel («Ce qu’elle fait» / «Ce qu’elle ne fait pas»): the lead above already names the platform, so the title adds
@@ -41,25 +51,27 @@ FINAL ART PASS (owner, 11 Nov 2026, B1–B2): the two sides say their meaning be
     {% if s.heading and s.intro %}<h2 class="visually-hidden" id="home-trust-title"{% if s.heading.lang %} lang="{{ s.heading.lang }}"{% endif %}>{{ s.heading|typo }}</h2>
     <p class="chiaro__enunciato"{% if s.intro.lang %} lang="{{ s.intro.lang }}"{% endif %}>{{ s.intro|typo }}</p>
     {% elif s.heading %}{% include "components/sezioni/_testa.html" with role="statement" title_id="home-trust-title" title=s.heading|typo title_lang=s.heading.lang only %}{% else %}<h2 class="visually-hidden" id="home-trust-title">{{ fallback_title }}</h2>{% endif %}
-    <div class="chiaro" data-trust="{% if d.quotes %}split{% else %}interim{% endif %}">
+    <div class="chiaro" data-trust="{% if d.quotes %}split{% else %}interim{% endif %}"{% if not d.does %} data-solo{% endif %} data-chiaro>
       {% if d.does %}
-      <article class="chiaro__faccia chiaro__faccia--fa">
-        <h3 class="chiaro__titolo"><span class="chiaro__segno" aria-hidden="true">{% svg_icon "check" "icon" %}</span>{% translate "Ce qu’elle fait" %}</h3>
+      <article class="chiaro__faccia chiaro__faccia--fa" data-chiaro-faccia>
+        <span class="chiaro__luce" aria-hidden="true"></span>
+        <h3 class="chiaro__titolo">{% translate "Ce qu’elle fait" %}</h3>
         <ul class="chiaro__elenco" role="list">
-          {% for statement in d.does %}<li class="chiaro__voce home-trust__statement home-trust__statement--fragment"{% if statement.lang %} lang="{{ statement.lang }}"{% endif %}><span class="chiaro__glifo" aria-hidden="true">{% svg_icon "check" "icon" %}</span><span>{{ statement }}</span></li>{% endfor %}
+          {% for statement in d.does %}<li class="chiaro__voce home-trust__statement home-trust__statement--fragment"{% if statement.lang %} lang="{{ statement.lang }}"{% endif %} data-chiaro-voce><span class="chiaro__glifo" aria-hidden="true">{% svg_icon statement.glyph|default:"compass" "icon" %}</span><span class="chiaro__testo">{{ statement }}</span></li>{% endfor %}
         </ul>
+        <span class="chiaro__lastra" aria-hidden="true" data-chiaro-lastra></span>
       </article>
       {% endif %}
-      <article class="chiaro__faccia chiaro__faccia--non">
-        <h3 class="chiaro__titolo"><span class="chiaro__segno" aria-hidden="true">{% svg_icon "close" "icon" %}</span>{% translate "Ce qu’elle ne fait pas" %}</h3>
+      <article class="chiaro__faccia chiaro__faccia--non" data-chiaro-faccia>
+        <span class="chiaro__luce" aria-hidden="true"></span>
+        <h3 class="chiaro__titolo">{% translate "Ce qu’elle ne fait pas" %}</h3>
         <ul class="chiaro__elenco" role="list">
-          {% for statement in d.does_not %}<li class="chiaro__voce home-trust__statement"{% if statement.lang %} lang="{{ statement.lang }}"{% endif %}><span class="chiaro__glifo" aria-hidden="true">{% svg_icon "close" "icon" %}</span><span>{{ statement|typo }}</span></li>{% endfor %}
+          {% for statement in d.does_not %}<li class="chiaro__voce home-trust__statement"{% if statement.lang %} lang="{{ statement.lang }}"{% endif %} data-chiaro-voce><span class="chiaro__glifo" aria-hidden="true">{% svg_icon statement.glyph|default:"info" "icon" %}</span><span class="chiaro__testo">{{ statement|typo }}</span></li>{% endfor %}
         </ul>
+        {% if not d.quotes and d.disclaimer_url %}<p class="chiaro__azione"><a class="link-arrow chiaro__link" href="{{ d.disclaimer_url }}"><span>{% translate "Lire l’avertissement" %}</span>{% svg_icon "arrow" "icon icon--sm icon--flip-rtl" %}</a></p>{% endif %}
+        <span class="chiaro__lastra" aria-hidden="true" data-chiaro-lastra></span>
       </article>
     </div>
     {% if s.note %}<p class="home-section__note"{% if s.note.lang %} lang="{{ s.note.lang }}"{% endif %}>{{ s.note|typo }}</p>{% endif %}
-    {% if not d.quotes %}
-    {% if d.disclaimer_url %}<p class="chiaro__azione"><a class="btn btn--secondary" href="{{ d.disclaimer_url }}">{% translate "Lire l’avertissement" %}</a></p>{% endif %}
-    {% endif %}
   </div>
 </section>

@@ -146,6 +146,15 @@ html:has(.az-index) { scroll-padding-block-start: calc(var(--header-h) + var(--h
 
 .lessico__carta:hover .lessico__termine a { color: var(--accent-text); }
 
+/* ILE-7.7 (the owner's directive of 30 Nov 2026, §2 «focus-visible»): the row is its term's link stretched over it, and
+   that link hands its ring to its plate or to its list's row (v5/_sezioni.css) — an article is neither, so the
+   keyboard's focus was drawn NOWHERE on a term (measured on the glossary and on «vivere in Italia»: no outline on the
+   link, on its pseudo-elements or on seven ancestors). The row takes the ring, as a plate does. */
+.lessico__carta:has(.sez-stretch:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
 .lessico__definizione {
   max-inline-size: var(--measure-body);
   margin: 0;

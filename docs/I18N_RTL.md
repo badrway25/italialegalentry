@@ -237,8 +237,8 @@ i termini fondamentali sono anche in `tests/i18n/test_catalogues.py::test_glossa
 | Équipe du projet | Team del progetto | Project team | فريق المشروع |
 | Mon organisation | La mia organizzazione | My organisation | منظمتي |
 | Nature de l’organisme | Natura dell’organismo | Nature of the organisation | طبيعة الهيئة |
-| Votre rôle | Il suo ruolo | Your role | دوركم |
-| Votre espace | La sua area | Your area | فضاؤكم |
+| Votre rôle | Il tuo ruolo | Your role | دوركم |
+| Votre espace | La tua area | Your area | فضاؤكم |
 | Le projet | Il progetto | The project | المشروع |
 | Ma situation | La mia situazione | My situation | وضعيتي |
 | Mes dossiers | I miei fascicoli | My case files | ملفاتي |
@@ -288,6 +288,14 @@ i termini fondamentali sono anche in `tests/i18n/test_catalogues.py::test_glossa
 > corrette secondo la decisione del Direttore §9: la sezione «Échanges» della barra si chiama «Comunicazioni /
 > Communications / التبادلات» (in arabo la sezione non ripete più la voce «المراسلات»); «Votre rôle» in italiano è
 > «Il suo ruolo» (registro del «Lei», come «La sua area»).
+
+> **ILE-7.7 (30 novembre 2026) — la voce italiana dà del «tu».** Direttiva del titolare del 30 novembre 2026, §8:
+> «Continua a uniformare la voce italiana, privilegiando il "tu" nei contenuti editoriali e nell'interfaccia, senza
+> alterare le formulazioni giuridiche che richiedono un registro differente». Nei cataloghi: «Votre rôle» è «Il tuo
+> ruolo», «Votre espace» «La tua area», «Vous» «Tu», «Vos réponses» «Le tue risposte», «Saisissez le code»
+> «Inserisci il codice»; i testi italiani del questionario di orientamento (`cms.team_translations`) passano al «tu».
+> Le note qui sopra che parlano del registro del «Lei» descrivono le versioni fino a ILE-7.6. I testi giuridici
+> prescritti e le loro rese (`cms.locked_content`, `cms.locked_renderings`) non sono toccati.
 
 > **V5.24 / V5.27 (6 novembre 2026, corsia AR) — estensioni terminologiche.** «Équipe du projet» (il fornitore
 > dell'Academy di tipo progetto, `TrainingProvider.display_name`, seguito dal marchio in un'unica sequenza

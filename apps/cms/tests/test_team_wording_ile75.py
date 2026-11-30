@@ -53,8 +53,13 @@ def test_the_seed_brings_the_team_s_earlier_wording_to_the_current_one_and_spare
     assert len(rows) >= 3 and all("Area privati" in _text(row) and "Area Persone" not in _text(row) for row in rows)
     current = {(type(row).__name__, row.pk): _text(row) for row in rows}
     # the state of a database seeded before the wording changed: the team's earlier words, word for word
+    # RESTATED for ILE-7.7 (the questionnaire's Italian says «tu»: a second generation of wordings). Was: the earlier
+    # words rebuilt here by undoing the one replacement of ILE-7.5. Now: the earlier words as the module gives them —
+    # the team's FIRST wording, «Area Persone» and «Lei» together, which is what such a database holds.
     for row in rows:
-        _set(row, _text(row).replace("nell’Area privati", "nell’Area Persone"))
+        first = data.previous_wording("it", _text(row))
+        assert first and "nell’Area Persone" in first and "nell’Area privati" not in first
+        _set(row, first)
     # … except one that an editor rewrote, and one that an editor took over (another source)
     edited, taken = rows[0], rows[1]
     _set(edited, "Un testo riscritto da un redattore, che nomina l’Area Persone a modo suo.")

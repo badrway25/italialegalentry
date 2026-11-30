@@ -240,7 +240,10 @@ SHEETS = {
     # RESTATED for the owner's mandate of 28 Nov 2026 (ILE-6.3): the home's three chapters and the invitation call —
     # 12 060 B at the measure; the ceiling is the section system's cap (SECTION_SYSTEM_V2 §7.1: pages.css ≤ 12 288),
     # recorded with apps/pages/tests/test_home_v522_h.py
-    "pages/css/pages.css": 12_288,
+    # RESTATED for ILE-7.7 (the owner's directive of 30 Nov 2026, §4): the home's section «Che cosa fa / Che cosa non
+    # fa» rethought as two materials. Was: the section system's cap, 12 288. Now: the sheet's measure, only down;
+    # the home's total (PAGE_TOTALS below) is unchanged
+    "pages/css/pages.css": 12_441,
     "pages/css/interior.css": 7_842,
     "ecosystem/ecosystem.css": 4_719,
     "pathways/pathways.css": 4_423,
@@ -291,7 +294,10 @@ PAGE_TOTALS = {
     # the contact page left the interior's shared sheet for its own desk sheet (pages/css/contatto.css) — its type is
     # «contact» now, re-recorded at the measure (+ 3 %, only down): 52 457 → 41 642 (measured 40 430); the interior's
     # sheet stays held by the network's, the fraud page's and the promoter's totals below
-    "contact (desk)": ("/fr/contact/", 41_642),
+    # RESTATED for ILE-7.7: main.css rose by 202 B (the owner's directive of 30 Nov 2026, §2 — a link's ink without
+    # specificity, the boxed buttons' lift, no browser tint on a press) and this type had 197 B of room. Was: 41 642.
+    # Now: the page's measure, only down
+    "contact (desk)": ("/fr/contact/", 41_647),
     "pathways": ("/fr/parcours/", 55_067),
     "reading": ("/fr/faq/", 53_365),
     # RESTATED under V5.20 for the owner's GLOBAL SITE + PLATFORM DESIGN COMPLETION directive of 12 Nov 2026 (lane D):
@@ -321,7 +327,7 @@ def test_the_new_sheets_are_page_only_and_inside_their_own_budgets():
     assert "_fronte.css" not in main and "_compose.css" not in main
     for partial in ("_sezioni.css", "_sigillo.css", "_sec-"):
         assert partial not in main, f"{partial}: a V2 sheet is page-only, never in main.css"
-    assert _gz("css/dist/main.css") <= 32_452, "main.css never rises above 32 452 B (the V5.20 ratchet, recorded at the measure by CLOSING, FINAL_DELIVERY_V2 §3.9 c)"  # RESTATED ILE-7.1: at the measure (the bar's six-item band), was 32 430 (ILE-7.0), 32 105
+    assert _gz("css/dist/main.css") <= 32_654, "main.css never rises above its recorded measure (the V5.20 ratchet, recorded at the measure by CLOSING, FINAL_DELIVERY_V2 §3.9 c)"  # RESTATED ILE-7.7: at the measure (the owner's directive of 30 Nov 2026, §2: a link's ink without specificity and its opt-in list, the boxed buttons' lift, no browser tint on a press), was 32 452 (ILE-7.1: the bar's six-item band), 32 430 (ILE-7.0), 32 105
     for sheet, ceiling in SHEETS.items():
         assert _gz(f"css/dist/{sheet}") <= ceiling, (sheet, _gz(f"css/dist/{sheet}"), ceiling)
 

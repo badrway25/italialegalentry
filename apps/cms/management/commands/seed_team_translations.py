@@ -8,7 +8,8 @@ Idempotent: one ``get_or_create`` per ``(master, language)``, defaults on creati
 never
 overwritten (``core.seeds``: «never overwrite editorial changes to non-locked fields»). ILE-7.5: a row that still holds
 the team's own EARLIER wording, word for word, is brought to the current one (``team_translations.SUPERSEDED`` —
-«Area Persone» → «Area privati» in Italian); nothing else is ever updated. Registered as the seed
+in Italian: «Area Persone» → «Area privati» (ILE-7.5), «Lei» → «tu» in the questionnaire (ILE-7.7)); nothing else is
+ever updated. Registered as the seed
 ``cms.team_translations`` (order 99, after the masters' seeds), so ``seed_all`` — the preview's and the tests' — loads
 it on
 every environment.
@@ -33,7 +34,8 @@ def _ensure(model, master, language: str, **fields) -> tuple[bool, bool]:
 
 
 def _refresh(row, language: str, fields: dict) -> bool:
-    """ILE-7.5 — bring the team's OWN earlier wording to the current one (``cms.team_translations.SUPERSEDED``).
+    """ILE-7.5, ILE-7.7 — bring the team's OWN earlier wording, of any generation, to the current one
+    (``cms.team_translations.SUPERSEDED``).
 
     Only a row that is still the team's (same ``source``) and still says, word for word, what the team wrote before
     the wording changed: an editor's change — any other text, or another source — is never overwritten."""
@@ -42,7 +44,7 @@ def _refresh(row, language: str, fields: dict) -> bool:
     changed = []
     for name, wanted in fields.items():
         current = getattr(row, name)
-        if wanted and current != wanted and current == data.previous_wording(language, wanted):
+        if wanted and current != wanted and current in data.previous_wordings(language, wanted):
             setattr(row, name, wanted)
             changed.append(name)
     if changed:

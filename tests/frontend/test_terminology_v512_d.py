@@ -197,7 +197,9 @@ def test_the_person_is_you_on_their_own_next_action_and_concerned_to_anybody_els
     assert responsible_label(ResponsibleActor.PERSON, "La personne", own=False) == "La personne concernée"
     assert responsible_label(ResponsibleActor.AUTHORITY, "L’autorité compétente", own=True) == "L’autorité compétente"
     with translation.override("it"):
-        assert responsible_label(ResponsibleActor.PERSON, "", own=True) == "Lei"
+        # RESTATED for ILE-7.7 (the owner's directive of 30 Nov 2026, §8: the Italian interface says «tu»).
+        # Was: "Lei". Now: "Tu".
+        assert responsible_label(ResponsibleActor.PERSON, "", own=True) == "Tu"
         assert responsible_label(ResponsibleActor.PERSON, "", own=False) == "La persona interessata"
 
 

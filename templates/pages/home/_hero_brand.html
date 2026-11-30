@@ -9,9 +9,13 @@ THE GROUND. Paper, and on it an AURORA: three soft lights in the brand's own hue
 trace of the flag's red and green), blurred, drifting once slowly — decorative, hidden from assistive technology, still
 under reduced motion. No photograph is a ground any more.
 
-THE WORDS (the reading side). The gateway line — an English line in every language, its lang says so — set in the
-display face, each word in its own mask so that the line can rise word by word (CSS, at the first paint: the words are
-never held by a script). Then the promise in the page's language, the lead, THE TWO ACCESSES (individuals and
+THE WORDS (the reading side). ILE-7.7 (the owner's directive of 30 Nov 2026, §3: «I do not want the main title to stay
+in English when the site is shown in Italian»): THE GATEWAY LINE IS SAID IN THE PAGE'S LANGUAGE — the owner's four
+sentences, one catalogue entry (pages.content.HERO_BRAND["promise_fr"]) — set in the display face, each word in its own
+mask so that the line can rise word by word (CSS, at the first paint: the words are never held by a script; the order
+is the reading order, so an Arabic line rises from its own first word). The English line «Your Legal Gateway to Italy»
+stays as the brand's signature, small, above the title, on the pages that are not English (on the English page the
+title is that line: nothing is said twice). Then the lead, THE TWO ACCESSES (individuals and
 businesses, the distinction the mandate asks to make evident: two rows, a glyph, a name, a sentence, the way forward)
 and two quieter calls (the legal pathways, the assistance). Gate open: the prescribed Phase 3 texts take their places,
 each under the name that has always held it (he__title--name, he__promise, he-stations, he__body); nothing prescribed is
@@ -44,11 +48,12 @@ as the page scrolls past them. Without script, under reduced motion and from the
     <div class="hb__statement">
       {% if d.variant == "phase3" %}
       <h1 class="he__title he__title--name" id="hero-title" data-hero-title><span class="he__name" id="hero-name" translate="no" dir="ltr" lang="en">{{ d.title }}</span></h1>
-      <p class="hb__title" lang="en" dir="ltr">{% else %}
-      <h1 class="hb__title" id="hero-title" lang="en" dir="ltr">{% endif %}<span class="hb__w"><span>Your</span></span> <span class="hb__w"><span>Legal</span></span> <span class="hb__w"><span>Gateway</span></span> <span class="hb__w"><span>to</span></span> <span class="hb__w"><span>Italy</span></span>{% if d.variant == "phase3" %}</p>
+      {% endif %}
+      {% if current_lang != "en" %}<p class="hb__tagline" lang="en" dir="ltr" translate="no">Your Legal Gateway to Italy</p>{% endif %}
+      {% if d.variant == "phase3" %}<p class="hb__title{% if d.brand.promise_long %} hb__title--long{% endif %}"{% else %}<h1 class="hb__title{% if d.brand.promise_long %} hb__title--long{% endif %}" id="hero-title"{% endif %}{% if d.brand.promise_lang %} lang="{{ d.brand.promise_lang }}" dir="ltr"{% endif %}>{% for word in d.brand.promise_words %}<span class="hb__w"><span>{{ word }}</span></span>{% if not forloop.last %} {% endif %}{% endfor %}{% if d.variant == "phase3" %}</p>{% else %}</h1>{% endif %}
+      {% if d.variant == "phase3" %}
       <p class="he__promise"{% if d.subtitle.lang %} lang="{{ d.subtitle.lang }}" dir="ltr"{% endif %}>{{ d.subtitle }}</p>
-      {% else %}</h1>
-      {% if current_lang != "en" %}<p class="hb__promise">{{ d.brand.promise }}</p>{% endif %}
+      {% else %}
       <p class="hb__lead">{{ d.brand.lead }}</p>
       {% endif %}
       {% if d.variant == "phase3" %}{% locked "p3.pilot.sequence" as sequence %}{% locked_lang "p3.pilot.sequence" as sequence_lang %}

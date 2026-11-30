@@ -81,15 +81,39 @@ h3 { letter-spacing: var(--track-entry); }
 
 /* ---- links: the one interactive accent; underlined at rest in running text ---------------------- */
 a {
-  color: var(--accent-text);
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
   transition: color var(--motion-fast) var(--ease-enter);
 }
+/* THE INK OF A LINK (ILE-7.7 — the owner's directive of 30 Nov 2026, §2: «the text or the icon must never take a colour
+   close to its ground … identify the real cause and improve the shared components»). The cause: `a:hover` painted every
+   hovered link in the LIGHT ground's accent at (0,1,1) — above a component's own one-class ink — so a link drawn light
+   on a dark surface went dark on dark under the pointer unless its sheet remembered to say its ink again for :hover
+   (the mega-menu's feature, the promoter's address did not; the home's call restated an ink for a pill that has since
+   become paper, and went white on white). The base ink of a link, at rest and under the pointer, now has NO
+   specificity: it colours a bare link, and any component that says its ink keeps it in every state. */
+:where(a) { color: var(--accent-text); }
 @media (hover: hover) {
-  a:hover { color: var(--accent-text-hover); text-decoration-thickness: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :where(a:hover) { color: var(--accent-text-hover); }
+  /* the text links that take the accent's step under the pointer SAY SO, here — and the list WEIGHS what the old base
+     rule weighed, (0,1,1), no more (:where): above a component's one-class ink at rest, below a context that says a
+     link's ink with two classes — the night band, the photograph's caption, the institutions' hall give `.link-arrow`
+     a light ink, and it keeps it under the pointer as it always did (with :is() the list weighed (0,2,1) and painted
+     that link dark on the night: 2.05:1, measured). Links only: a span named `.email` inside a light link on the
+     night is not a link, and keeps that link's ink */
+  a:where(.link-arrow, .email, .hb__link, .hb-finder__row, .pubblici__link, .portico__space, .lang-menu__item, .indice__voce,
+      .sportello-porta__link, .forum-azioni__link, .lessico__chip, .privati__riga--link, .az-index__link, .filiera__link,
+      .domanda__link, .spazio__voce, .scheda-nav__link, .vivere-testa__azione):hover { color: var(--accent-text-hover); }
 }
+/* A PRESS SHOWS THE PAGE'S OWN STATE, NEVER THE BROWSER'S TINT (ILE-7.7, §2 «touch»). Android washes whatever a finger
+   presses with a 40 % blue; for the time of the tap a text link read 3.96:1 on stone and the hero's door 4.47:1 where
+   they read 5.29:1 and 9.94:1 at rest (measured on a phone, tests/frontend/test_contrast_states_browser_ile77.py). The
+   chrome and .btn had cleared the tint for themselves (W2-C2 m7); it is said ONCE here for every page — the property is
+   inherited — and a bare link answers the finger as it answers the pointer: its underline thickens, its ink stays. */
+html { -webkit-tap-highlight-color: transparent; }
+a:active { text-decoration-thickness: 2px; }
 /* tier 0 (plan §1.5, R-07; head.js: «each family writes its one rule»): a link the keyboard focuses takes its
    colour at once — the console bar's trail ran its 120 ms fade from Tab (W4-B's review, m3) */
 html[data-input="key"] a { transition-duration: 0ms; }

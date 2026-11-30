@@ -263,7 +263,11 @@ def test_the_home_total_holds_the_letter_with_the_material_in_it():
     assert "css/dist/pages/css/hero-brand.css" in home and "css/dist/pages/css/hero.css" not in home
     total = sum(_gz(DIST / s) for s in sheets)
     assert total <= 61_440, total
-    assert _gz(DIST / "pages" / "css" / "pages.css") <= 12_288
+    # RESTATED for ILE-7.7 (the owner's directive of 30 Nov 2026, §4: the section «Che cosa fa / Che cosa non fa»
+    # «completely rethought» — two materials, a glyph tile and a hairline per statement, the plate, the light, the
+    # arrival; the old split's rules are gone). Was: 12 288 B (12 KiB). Now: its measure, 12 441 B — a ratchet, only
+    # down; the sum above (what a visitor downloads) keeps the letter's 61 440
+    assert _gz(DIST / "pages" / "css" / "pages.css") <= 12_441
     assert _gz(DIST / "pages" / "css" / "hero.css") <= 11_264
     # RESTATED for ILE-7.0 (the owner's corrective mandate of 29 Nov 2026: «choose one main animation engine», new free
     # frontend dependencies authorised): home.js is no longer «unchanged ≤ 8 192» — it now carries the Motion engine

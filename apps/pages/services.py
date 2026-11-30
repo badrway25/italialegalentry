@@ -19,7 +19,7 @@ from __future__ import annotations
 import json
 import logging
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from typing import Any
 
@@ -77,6 +77,8 @@ class Text:
 
     value: Any = ""
     lang: str = ""
+    #: ILE-7.7: the glyph a statement is drawn with, when its section gives it one (core.icons name; "" = none)
+    glyph: str = ""
 
     def __bool__(self) -> bool:
         return bool(self.value)
@@ -509,8 +511,19 @@ def hero_brand(lang: str, legend: list[dict], phase3: bool = False) -> dict[str,
             words = {"gloss": editorial(gloss, lang), "gloss_lang": ""}
         doors.append({"key": key, "photo": photo, "icon": DOOR_ICONS.get(key, "arrow"), **words, **cta})
     links = [cta for label, url_name in source["links"] if (cta := _cta(label, url_name, lang))]
+    promise = editorial(source["promise_fr"], lang)
+    # ILE-7.7: the hero's main line is the promise in the page's language, word by word (each word its own mask).
+    # Its language mark is computed here: the source is a lazy catalogue string, already said in the page's language
+    # when `editorial` reads it, so that helper's own mark cannot tell a translation from the French fallback.
+    with translation.override(FALLBACK_LANGUAGE):
+        french = str(source["promise_fr"])
     return {
-        "promise": editorial(source["promise_fr"], lang),
+        "promise": promise,
+        "promise_words": str(promise).split(),
+        "promise_lang": FALLBACK_LANGUAGE if lang != FALLBACK_LANGUAGE and str(promise) == french else "",
+        # a long sentence (the Italian and the French: six words) is set one step smaller, so that it holds on three
+        # balanced lines beside the scene; the English and the Arabic keep the hero's size
+        "promise_long": len(str(promise)) > 32,
         "lead": editorial(source["lead_fr"], lang),
         "body": editorial(source["body_fr"], lang),
         "doors": doors,
@@ -977,12 +990,10 @@ def build_trust(ctx: BuildContext) -> dict | None:
             "jurisdiction": jurisdiction_segments(),
             # V5.31 (lane B): the clarity split above the questions — what it does, the prescribed Phase 1 fragments;
             # what it does not, the neutral statements of the Disclaimer's meaning (no text invented)
-            "does": [locked(key, ctx.lang) for key in content.TRUST_DOES_LOCKED_KEYS],
-            "does_not": [ui(statement) for statement in content.TRUST_DOES_NOT],
+            **_clarity(ctx.lang),
         }
     return {
-        "does": [locked(key, ctx.lang) for key in content.TRUST_DOES_LOCKED_KEYS],
-        "does_not": [ui(statement) for statement in content.TRUST_DOES_NOT],
+        **_clarity(ctx.lang),
         "disclaimer_url": public_url("legal:disclaimer"),  # gated while unpublished (V5.14 C/D, M-2)
         "jurisdiction": jurisdiction_segments(),
     }
@@ -1391,6 +1402,26 @@ def _route_ends(views: list[SectionView]) -> None:
             data["terminal"] = format_html('<p class="orienta__avvertenza"{}>{}</p>', lang, typo(str(view.note)))
         if data.get("url"):
             data["end_action"] = {"url": data["url"], "label": gettext("Commencer le questionnaire d’orientation")}
+
+
+def _clarity(lang: str) -> dict[str, list]:
+    """«La chiarezza»: what the platform does (the two prescribed Phase 1 fragments) and what it does not (the neutral
+    statements of the Disclaimer's meaning), each statement with the glyph of its meaning."""
+    does = [locked(key, lang) for key in content.TRUST_DOES_LOCKED_KEYS]
+    does_not = [ui(statement) for statement in content.TRUST_DOES_NOT]
+    return {
+        "does": _with_glyphs(does, content.TRUST_DOES_GLYPHS),
+        "does_not": _with_glyphs(does_not, content.TRUST_DOES_NOT_GLYPHS),
+    }
+
+
+def _with_glyphs(statements: list, glyphs: tuple[str, ...]) -> list:
+    """ILE-7.7 — each statement of «la chiarezza» carries the glyph of its meaning (content.TRUST_*_GLYPHS), on the
+    statement itself: ``_say_once`` may drop one, and the others keep theirs."""
+    out = []
+    for statement, glyph in zip(statements, glyphs, strict=True):
+        out.append(replace(statement, glyph=glyph) if statement else statement)
+    return out
 
 
 def _say_once(views: list[SectionView]) -> None:

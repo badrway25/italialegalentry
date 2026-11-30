@@ -134,8 +134,10 @@ HERO_INTERIM = {
 
 # The brand hero (ILE-6.1, the owner's mandate of 28 Nov 2026 §10–§11): the official logo in place of the monument and
 # the key, the gateway statement, and the two doors — individuals and businesses. French sources; the Italian is the
-# owner's own wording (locale/it). «Your Legal Gateway to Italy» is English in every language: the template
-# writes it (templates/pages/home/_hero_brand.html).
+# owner's own wording (locale/it). ILE-7.7 (the owner's directive of 30 Nov 2026, §3): the hero's MAIN line is
+# ``promise_fr`` in the page's language — «La tua porta d’accesso legale all’Italia.» / «Votre porte d’entrée légale
+# vers l’Italie.» / «Your Legal Gateway to Italy.» / «بوابتك القانونية إلى إيطاليا.» — and the English line stays as the
+# brand's small signature on the other three pages (templates/pages/home/_hero_brand.html writes it).
 #: ILE-6.3 (the owner's mandate of 28 Nov 2026, §11 «a clear narrative path», §14, §17, §18, §19): the home's chapters
 #: that are NOT back-office rows — international cooperation (the Veneto–Morocco pilot), businesses and training,
 #: professional assistance. Editorial, never prescribed, shown in both states of gate G3. French sources (the
@@ -383,6 +385,13 @@ TRUST_DOES_NOT: tuple = (
     _("Elle ne promet ni ne garantit aucun résultat administratif."),
     _("Ses pré-évaluations ont un caractère informatif et ne constituent pas un conseil juridique individualisé."),
 )
+
+#: ILE-7.7 — the glyph of each statement of «la chiarezza», by MEANING (core.icons: each symbol in its recorded sense):
+#: the orientation (the compass), a company's needs (the briefcase of needs); a competent public body (the landmark),
+#: an authority's own act (the stamp), information (the notice's mark). Never a check or a cross: the two sides are
+#: told by their surfaces and their titles (the owner's directive of 30 Nov 2026, §4).
+TRUST_DOES_GLYPHS: tuple[str, ...] = ("compass", "briefcase-business")
+TRUST_DOES_NOT_GLYPHS: tuple[str, ...] = ("landmark", "stamp", "info")
 
 # Prescribed FAQ entry presenting the promoter (rendered only when gate G3 is open).
 PROMOTER_FAQ_KEY = "faq_who"
