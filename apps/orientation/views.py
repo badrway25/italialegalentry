@@ -149,6 +149,22 @@ def _redirect_or_hx(request, url: str, full_page: bool = False):
     return response
 
 
+def _area_link(pathway_key: str) -> dict | None:
+    """Where a result leads in the Area privati while the sheets are closed: the page, at the family of the subject
+    its pathway answers for (the page's own anchor selects that family on arrival), with the subject's name for the
+    link's words; the page alone when the pathway has no subject; nothing if the page is not public."""
+    from core.links import public_url
+    from pathways import categories
+
+    url = public_url("pathways:index")
+    if not url:
+        return None
+    category = categories.for_pathway(pathway_key)
+    if category is None:
+        return {"url": url, "category": ""}
+    return {"url": f"{url}#privati-{category.family}", "category": category.label}
+
+
 @never_cache
 @require_http_methods(["GET"])
 def result(request, session_id):
@@ -172,6 +188,10 @@ def result(request, session_id):
         "is_saved": bool(session.user_id) and request.user.is_authenticated and session.user_id == request.user.id,
         "forms_enabled": forms_gate.open,
         "phase3_open": phase3_open,
+        # ILE-7.11: while the pathways' sheets are closed (G3) the result leads to the Area privati — its explanation
+        # says «consult the pathway's page in the Area privati» and no link led there. With the gate open the page
+        # keeps its own links to the sheet and to the presentation (unchanged)
+        "area": None if phase3_open else _area_link(presentation["pathway_key"]),
         # V5.32 (lane B): the family's photograph beside it — the site's one pairing (pathways.services.pathway_frame)
         "pathway_frame": _pathway_frame(presentation) if phase3_open else None,
         "answers": services.answers_summary(session),

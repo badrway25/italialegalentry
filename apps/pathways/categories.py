@@ -84,6 +84,13 @@ CATEGORIES: tuple[Category, ...] = (
 )
 
 
+def for_pathway(pathway_key: str) -> Category | None:
+    """The subject whose prescribed pathway is `pathway_key`, or None (three pathways have no subject of their own:
+    training in the country of origin, research, the other routes). ILE-7.11: the questionnaire's result leads to
+    its subject's family in the Area privati — the link the categories already declare, read the other way."""
+    return next((c for c in CATEGORIES if c.pathway and c.pathway == pathway_key), None)
+
+
 def _url(category: Category, sheet_urls: dict[str, str]) -> str:
     """Where a category leads right now: its own page when that page is public, else the sheet of its prescribed
     pathway when that sheet is live (``sheet_urls``: the live sheets' addresses by key), else nothing — plain text."""

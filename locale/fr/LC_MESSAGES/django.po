@@ -17535,3 +17535,7 @@ msgstr "Les mains ouvertes d’une personne qui explique, au-dessus d’une tabl
 #: apps/pages/imagery.py
 msgid "Une personne vue de dos, assise à son bureau devant une grande fenêtre"
 msgstr "Une personne vue de dos, assise à son bureau devant une grande fenêtre"
+
+#: templates/orientation/result.html
+msgid "Voir « %(category)s » dans l’Espace Personnes"
+msgstr "Voir « %(category)s » dans l’Espace Personnes"

@@ -17448,3 +17448,7 @@ msgstr "يدان مفتوحتان لشخص يشرح، فوق طاولة فاتح
 #: apps/pages/imagery.py
 msgid "Une personne vue de dos, assise à son bureau devant une grande fenêtre"
 msgstr "شخص يُرى من الخلف، جالس إلى مكتبه أمام نافذة كبيرة"
+
+#: templates/orientation/result.html
+msgid "Voir « %(category)s » dans l’Espace Personnes"
+msgstr "عرض «%(category)s» في فضاء الأفراد"

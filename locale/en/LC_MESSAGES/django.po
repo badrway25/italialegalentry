@@ -18184,3 +18184,7 @@ msgstr "A person’s open hands as they explain, above a bright table, a window 
 #: apps/pages/imagery.py
 msgid "Une personne vue de dos, assise à son bureau devant une grande fenêtre"
 msgstr "A person seen from behind, seated at a desk before a large window"
+
+#: templates/orientation/result.html
+msgid "Voir « %(category)s » dans l’Espace Personnes"
+msgstr "See “%(category)s” in the Individuals Area"

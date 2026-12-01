@@ -74,6 +74,8 @@ orientation/wizard.css), the page as a chain of questions:
       {% translate "Ce que cela signifie" as explanation_title %}{% include "pages/partials/_chapter_head.html" with title_id="explanation-title" title=explanation_title only %}
       <div class="chapter__body">
         <div class="chapter__prose wizard-result__explanation"{% if r.lang != site.lang %} lang="{{ r.lang }}"{% endif %}>{% for p in r.explanation_paragraphs %}<p>{{ p }}</p>{% endfor %}</div>
+        {# ILE-7.11 — gate G3 closed: the way to the Area privati, at the family of the result's subject (orientation.views._area_link); a team-authored string with guillemets: through `typo`, as the FAQ's «results for « … »» #}
+        {% if area %}<p class="wizard-result__go"><a class="btn btn--secondary btn--lg" href="{{ area.url }}">{% if area.category %}{% blocktranslate with category=area.category asvar area_label %}Voir « {{ category }} » dans l’Espace Personnes{% endblocktranslate %}{{ area_label|typo }}{% else %}{% translate "Voir l’Espace Personnes" %}{% endif %}</a></p>{% endif %}
       </div>
     </div>
   </section>
